@@ -1,9 +1,10 @@
 import React, { useMemo, useState } from "react";
 import { router, usePage } from "@inertiajs/react";
-import { ChevronDown, Search } from "lucide-react";
+import { ChevronDown, Search, AlertTriangle, Building2, Eye, ShieldAlert, Target, Users } from "lucide-react";
 import CourierFeedbackModal from "../common/CourierFeedbackModal";
 import useCourierActionModal from "../common/useCourierActionModal";
 
+import KpiCard from "../common/KpiCard";
 const EMPTY = {
     summary: {
         totalActiveClients: 0,
@@ -127,12 +128,12 @@ const ClientContent = () => {
 
     const summaryCards = useMemo(
         () => [
-            { key: "totalActiveClients", label: "Total Active Clients", value: clients.summary.totalActiveClients },
-            { key: "watchlistClients", label: "Watchlist Clients", value: clients.summary.watchlistClients },
-            { key: "criticalRiskClients", label: "Critical Risk", value: clients.summary.criticalRiskClients },
-            { key: "clientsWithOpenExceptions", label: "Open Exceptions", value: clients.summary.clientsWithOpenExceptions },
-            { key: "enterpriseClients", label: "Enterprise Clients", value: clients.summary.enterpriseClients },
-            { key: "avgSlaPerformance", label: "Avg SLA %", value: `${clients.summary.avgSlaPerformance}%` },
+            { key: "totalActiveClients", label: "Total Active Clients", value: clients.summary.totalActiveClients, icon: Users, tone: "blue" },
+            { key: "watchlistClients", label: "Watchlist Clients", value: clients.summary.watchlistClients, icon: Eye, tone: "amber" },
+            { key: "criticalRiskClients", label: "Critical Risk", value: clients.summary.criticalRiskClients, icon: AlertTriangle, tone: "red" },
+            { key: "clientsWithOpenExceptions", label: "Open Exceptions", value: clients.summary.clientsWithOpenExceptions, icon: ShieldAlert, tone: "orange" },
+            { key: "enterpriseClients", label: "Enterprise Clients", value: clients.summary.enterpriseClients, icon: Building2, tone: "purple" },
+            { key: "avgSlaPerformance", label: "Avg SLA %", value: `${clients.summary.avgSlaPerformance}%`, icon: Target, tone: "green" },
         ],
         [clients.summary],
     );
@@ -160,24 +161,26 @@ const ClientContent = () => {
             />
 
             <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
-                <div>
-                    <h1 className="figtree text-[34px] font-[700]">Courier Clients</h1>
-                    <p className="text-[14px] text-[#6B7280] mt-1">
-                        Client portfolio, risk intelligence, and relationship operations for assigned shipments.
-                    </p>
+                <div className="flex items-start gap-3">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] bg-[#EAF1FF] text-[#0955AC]">
+                        <Users size={22} />
+                    </span>
+                    <div>
+                        <h1 className="figtree text-[30px] lg:text-[34px] font-[700] text-[#0F2A52] leading-tight">Courier Clients</h1>
+                        <p className="text-[14px] text-[#6B7280] mt-1">
+                            Client portfolio, risk intelligence, and relationship operations for assigned shipments.
+                        </p>
+                    </div>
                 </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 xl:grid-cols-6 gap-4 mt-6">
+            <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4 mt-6">
                 {summaryCards.map((card) => (
-                    <div key={card.key} className="bg-white rounded-[10px] px-4 py-3" style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)" }}>
-                        <p className="text-[12px] text-[#6B7280] font-[600]">{card.label}</p>
-                        <p className="text-[26px] leading-tight font-[700] mt-1">{card.value}</p>
-                    </div>
+                    <KpiCard key={card.key} label={card.label} value={card.value} icon={card.icon} tone={card.tone} />
                 ))}
             </div>
 
-            <div className="bg-white rounded-[10px] p-4 mt-6" style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)" }}>
+            <div className="bg-white rounded-[14px] border border-[#E5E7EB] shadow-sm p-4 mt-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-7 gap-2 mb-4">
                     <div className="xl:col-span-2 h-[38px] rounded-[8px] bg-[#F3F4F6] px-3 flex items-center gap-2">
                         <Search size={16} className="text-[#6B7280]" />
@@ -223,7 +226,7 @@ const ClientContent = () => {
 
                 <div className="overflow-x-auto">
                     <table className="w-max min-w-full text-left text-[13px] whitespace-nowrap">
-                        <thead className="bg-[#D8E4F2]">
+                        <thead className="bg-[#EEF3FA] text-[#374151]">
                             <tr>
                                 <th className="px-3 py-3 font-[700]">Client</th>
                                 <th className="px-3 py-3 font-[700]">Tier</th>

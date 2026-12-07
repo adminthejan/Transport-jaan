@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { router, usePage } from "@inertiajs/react";
-import { CalendarDays, ChevronDown, Search } from "lucide-react";
+import { CalendarDays, ChevronDown, Search, CheckCircle2, ClipboardList, Clock, Package, ShieldAlert, Truck } from "lucide-react";
 import CourierFeedbackModal from "../common/CourierFeedbackModal";
 import useCourierActionModal from "../common/useCourierActionModal";
 
@@ -494,12 +494,12 @@ const UnitContent = () => {
 
     const summaryCards = useMemo(
         () => [
-            { key: "totalAssigned", label: "Total Assigned", value: shipments.summary.totalAssigned },
-            { key: "newAssignments", label: "New Assignments", value: shipments.summary.newAssignments },
-            { key: "readyForPickup", label: "Ready for Pickup", value: shipments.summary.readyForPickup },
-            { key: "inTransit", label: "In Transit", value: shipments.summary.inTransit },
-            { key: "exception", label: "Exception", value: shipments.summary.exception },
-            { key: "deliveredToday", label: "Delivered Today", value: shipments.summary.deliveredToday },
+            { key: "totalAssigned", label: "Total Assigned", value: shipments.summary.totalAssigned, icon: Package, surface: "bg-[#EEF4FF] border-[#D5E3FB]", iconWrap: "bg-[#D9E6FF] text-[#1D4FD8]" },
+            { key: "newAssignments", label: "New Assignments", value: shipments.summary.newAssignments, icon: ClipboardList, surface: "bg-[#EDFAF2] border-[#CDEFDB]", iconWrap: "bg-[#D2F3E0] text-[#15803D]" },
+            { key: "readyForPickup", label: "Ready for Pickup", value: shipments.summary.readyForPickup, icon: Clock, surface: "bg-[#FFF8EC] border-[#FBE7C2]", iconWrap: "bg-[#FFEBC8] text-[#B45309]" },
+            { key: "inTransit", label: "In Transit", value: shipments.summary.inTransit, icon: Truck, surface: "bg-[#F1EEFF] border-[#E1DAFB]", iconWrap: "bg-[#E4DCFF] text-[#5B3FC4]" },
+            { key: "exception", label: "Exception", value: shipments.summary.exception, icon: ShieldAlert, surface: "bg-[#FFF1F1] border-[#FAD4D4]", iconWrap: "bg-[#FDDADA] text-[#B91C1C]" },
+            { key: "deliveredToday", label: "Delivered Today", value: shipments.summary.deliveredToday, icon: CheckCircle2, surface: "bg-[#EDFAF2] border-[#CDEFDB]", iconWrap: "bg-[#D2F3E0] text-[#15803D]" },
         ],
         [shipments.summary],
     );
@@ -544,19 +544,31 @@ const UnitContent = () => {
             />
 
             <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
-                <div>
-                    <h1 className="figtree text-[34px] font-[700]">Courier Shipments</h1>
-                    <p className="text-[14px] text-[#6B7280] mt-1">
-                        Operational queue for assigned shipments in approved categories.
-                    </p>
+                <div className="flex items-start gap-3">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] bg-[#EAF1FF] text-[#0955AC]">
+                        <Truck size={22} />
+                    </span>
+                    <div>
+                        <h1 className="figtree text-[30px] lg:text-[34px] font-[700] text-[#0F2A52] leading-tight">Courier Shipments</h1>
+                        <p className="text-[14px] text-[#6B7280] mt-1">
+                            Operational queue for assigned shipments in approved categories.
+                        </p>
+                    </div>
                 </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 xl:grid-cols-6 gap-4 mt-6">
                 {summaryCards.map((card) => (
-                    <div key={card.key} className="bg-white rounded-[10px] px-4 py-3" style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)" }}>
-                        <p className="text-[12px] text-[#6B7280] font-[600]">{card.label}</p>
-                        <p className="text-[26px] leading-tight font-[700] mt-1">{card.value}</p>
+                    <div key={card.key} className={`rounded-[14px] border px-4 py-3.5 ${card.surface}`}>
+                        <div className="flex items-center gap-3">
+                            <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] ${card.iconWrap}`}>
+                                <card.icon size={19} />
+                            </span>
+                            <div className="min-w-0">
+                                <p className="text-[12px] text-[#4B5563] font-[600] leading-tight">{card.label}</p>
+                                <p className="text-[26px] leading-none font-[700] mt-1.5 text-[#111827]">{card.value}</p>
+                            </div>
+                        </div>
                     </div>
                 ))}
             </div>
@@ -573,10 +585,9 @@ const UnitContent = () => {
                             }}
                             className={`px-3 py-2 rounded-full text-[12px] font-[700] transition-colors ${
                                 filters.stage === pill.value
-                                    ? "bg-[#0955AC] text-white"
-                                    : "bg-white text-[#4B5563]"
+                                    ? "bg-[#0955AC] text-white border border-[#0955AC]"
+                                    : "bg-white text-[#4B5563] border border-[#E5E7EB] hover:border-[#0955AC]/40"
                             }`}
-                            style={filters.stage === pill.value ? {} : { boxShadow: "2px 2px 4px #00000014" }}
                         >
                             {pill.label}
                         </button>
@@ -584,7 +595,7 @@ const UnitContent = () => {
                 </div>
             </div>
 
-            <div className="bg-white rounded-[10px] p-4 mt-6" style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)" }}>
+            <div className="bg-white rounded-[14px] border border-[#E5E7EB] p-4 mt-6 shadow-sm">
                 <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-8 gap-2 mb-4">
                     <div className="xl:col-span-2 h-[38px] rounded-[8px] bg-[#F3F4F6] px-3 flex items-center gap-2">
                         <Search size={16} className="text-[#6B7280]" />
@@ -653,7 +664,7 @@ const UnitContent = () => {
                     <button
                         type="button"
                         onClick={() => submitFilters(1)}
-                        className="h-[38px] rounded-[8px] bg-[#0955AC] text-white text-[13px] font-[700]"
+                        className="h-[38px] rounded-[8px] bg-[#0955AC] hover:bg-[#074688] text-white text-[13px] font-[700]"
                     >
                         Apply
                     </button>
@@ -695,7 +706,7 @@ const UnitContent = () => {
 
                 <div className="overflow-x-auto">
                     <table className="w-max min-w-full text-left text-[13px] whitespace-nowrap">
-                        <thead className="bg-[#D8E4F2]">
+                        <thead className="bg-[#EEF3FA] text-[#374151]">
                             <tr>
                                 <th className="px-3 py-3 font-[700]">
                                     <input
@@ -731,7 +742,7 @@ const UnitContent = () => {
                                     const rowActions = buildRowActions(row);
 
                                     return (
-                                        <tr key={row.id} className="border-b border-[#E5E7EB] cursor-pointer" onClick={() => setSelectedShipment(row)}>
+                                        <tr key={row.id} className="border-b border-[#EEF1F5] cursor-pointer hover:bg-[#F8FAFF] transition-colors" onClick={() => setSelectedShipment(row)}>
                                         <td className="px-3 py-3">
                                             <input
                                                 type="checkbox"

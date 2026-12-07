@@ -1,9 +1,10 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { router, usePage } from "@inertiajs/react";
-import { KeyRound, Search, Shield, UserPlus, Users } from "lucide-react";
+import { KeyRound, Search, Shield, UserPlus, Users, CheckCircle2, Crown, ShieldOff } from "lucide-react";
 import CourierFeedbackModal from "../common/CourierFeedbackModal";
 import useCourierActionModal from "../common/useCourierActionModal";
 
+import KpiCard from "../common/KpiCard";
 const EMPTY = {
     members: [],
     summary: {
@@ -604,11 +605,16 @@ const TeamContent = () => {
             />
 
             <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mb-6">
-                <div>
-                    <h1 className="figtree text-[34px] font-[700]">Courier Team Management</h1>
-                    <p className="text-[14px] text-[#6B7280] mt-1">
-                        Manage courier team users, ownership, direct permissions, service blocking, and active sessions.
-                    </p>
+                <div className="flex items-start gap-3">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] bg-[#EAF1FF] text-[#0955AC]">
+                        <Users size={22} />
+                    </span>
+                    <div>
+                        <h1 className="figtree text-[30px] lg:text-[34px] font-[700] text-[#0F2A52] leading-tight">Courier Team Management</h1>
+                        <p className="text-[14px] text-[#6B7280] mt-1">
+                            Manage courier team users, ownership, direct permissions, service blocking, and active sessions.
+                        </p>
+                    </div>
                 </div>
                 <button
                     type="button"
@@ -625,26 +631,14 @@ const TeamContent = () => {
                 </button>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 mb-5">
-                <div className="bg-white rounded-[10px] px-4 py-3" style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)" }}>
-                    <p className="text-[12px] text-[#6B7280] font-[600]">Total Team Users</p>
-                    <p className="text-[26px] leading-tight font-[700] mt-1">{stats.total}</p>
-                </div>
-                <div className="bg-white rounded-[10px] px-4 py-3" style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)" }}>
-                    <p className="text-[12px] text-[#6B7280] font-[600]">Active</p>
-                    <p className="text-[26px] leading-tight font-[700] mt-1">{stats.active}</p>
-                </div>
-                <div className="bg-white rounded-[10px] px-4 py-3" style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)" }}>
-                    <p className="text-[12px] text-[#6B7280] font-[600]">Suspended</p>
-                    <p className="text-[26px] leading-tight font-[700] mt-1">{stats.suspended}</p>
-                </div>
-                <div className="bg-white rounded-[10px] px-4 py-3" style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)" }}>
-                    <p className="text-[12px] text-[#6B7280] font-[600]">Owners</p>
-                    <p className="text-[26px] leading-tight font-[700] mt-1">{stats.owners}</p>
-                </div>
+            <div className="grid grid-cols-2 xl:grid-cols-4 gap-4 mb-5">
+                <KpiCard label="Total Team Users" value={stats.total} icon={Users} tone="blue" />
+                <KpiCard label="Active" value={stats.active} icon={CheckCircle2} tone="green" />
+                <KpiCard label="Suspended" value={stats.suspended} icon={ShieldOff} tone="red" />
+                <KpiCard label="Owners" value={stats.owners} icon={Crown} tone="purple" />
             </div>
 
-            <div className="bg-white rounded-[10px] p-4 lg:p-6" style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)" }}>
+            <div className="bg-white rounded-[14px] border border-[#E5E7EB] shadow-sm p-4 lg:p-6">
                 <div className="flex items-center justify-between mb-4">
                     <h2 className="text-[22px] font-[700] text-[#111827]">Team Users</h2>
                     <div className="inline-flex items-center gap-2 text-[12px] text-[#6B7280]">
@@ -700,7 +694,7 @@ const TeamContent = () => {
 
                 <div className="overflow-x-auto">
                     <table className="min-w-full text-left text-[13px]">
-                        <thead className="bg-[#D8E4F2] text-[#1F2937]">
+                        <thead className="bg-[#EEF3FA] text-[#374151]">
                             <tr>
                                 <th className="px-4 py-3 font-[700]">
                                     <input
@@ -779,7 +773,7 @@ const TeamContent = () => {
                 </div>
             </div>
 
-            <div className="bg-white rounded-[10px] p-4 lg:p-6 mt-5" style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)" }}>
+            <div className="bg-white rounded-[14px] border border-[#E5E7EB] shadow-sm p-4 lg:p-6 mt-5">
                 <div className="flex items-center justify-between mb-4">
                     <h2 className="text-[22px] font-[700] text-[#111827]">Team Activity Timeline</h2>
                     <div className="inline-flex items-center gap-2 text-[12px] text-[#6B7280]">

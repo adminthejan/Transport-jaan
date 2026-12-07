@@ -1,17 +1,83 @@
 import React, { useMemo, useState } from "react";
 import { router, usePage } from "@inertiajs/react";
-import { CalendarDays, Download, Filter, Search } from "lucide-react";
+import {
+    AlertTriangle,
+    ArrowRight,
+    CalendarDays,
+    CheckCircle2,
+    Clock,
+    Download,
+    Filter,
+    PackageCheck,
+    PackageX,
+    Search,
+    ShieldAlert,
+    Tag,
+    Timer,
+    Truck,
+    Users,
+} from "lucide-react";
 
 
-const METRIC_CARD_CLASSES = {
-    delayed: "bg-[#FFE9E9] text-[#8A1C1C]",
-    exceptions: "bg-[#FFF2E5] text-[#8A4A00]",
-    labelCreated: "bg-[#EAF1FF] text-[#0F3D8A]",
-    pendingPickups: "bg-[#F2EEFF] text-[#3F2472]",
-    delivered: "bg-[#E8FAEF] text-[#1B6C3A]",
-    onTime: "bg-[#E9F8FF] text-[#0F5270]",
-    outForDelivery: "bg-[#E6F4FF] text-[#0B4F8A]",
-    failedDelivery: "bg-[#FFE9E9] text-[#8A1C1C]",
+// Pastel KPI cards, same order as the design. Values come from dashboard.metrics.
+const KPI_CARDS = [
+    { key: "labelCreated", label: "Label Created", icon: Tag, surface: "bg-[#F1EEFF] border-[#E1DAFB]", iconWrap: "bg-[#E4DCFF] text-[#5B3FC4]" },
+    { key: "outForDelivery", label: "Out for Delivery", icon: Truck, surface: "bg-[#EEF4FF] border-[#D5E3FB]", iconWrap: "bg-[#D9E6FF] text-[#1D4FD8]" },
+    { key: "delivered", label: "Delivered", icon: CheckCircle2, surface: "bg-[#EDFAF2] border-[#CDEFDB]", iconWrap: "bg-[#D2F3E0] text-[#15803D]" },
+    { key: "onTime", label: "On Time", icon: Timer, surface: "bg-[#EAF8FD] border-[#CDEBF6]", iconWrap: "bg-[#CFEEF9] text-[#0E7490]" },
+    { key: "delayed", label: "Delayed", icon: AlertTriangle, surface: "bg-[#FFF1F1] border-[#FAD4D4]", iconWrap: "bg-[#FDDADA] text-[#B91C1C]" },
+    { key: "exceptions", label: "Exceptions", icon: ShieldAlert, surface: "bg-[#FFF4EA] border-[#FBDDBF]", iconWrap: "bg-[#FDE2C4] text-[#C2410C]" },
+    { key: "failedDelivery", label: "Failed Delivery", icon: PackageX, surface: "bg-[#FFF1F1] border-[#FAD4D4]", iconWrap: "bg-[#FDDADA] text-[#B91C1C]" },
+];
+
+const COMMAND_STYLES = {
+    "urgent-total": { icon: AlertTriangle, surface: "bg-[#FFF1F1] border-[#FAD4D4]", iconWrap: "bg-[#FDDADA] text-[#B91C1C]", badge: "bg-[#DC2626]" },
+    "exceptions-now": { icon: ShieldAlert, surface: "bg-[#F6F0FF] border-[#E5D9FB]", iconWrap: "bg-[#E7DBFF] text-[#6D28D9]", badge: "bg-[#7C3AED]" },
+    "pending-pickups": { icon: PackageCheck, surface: "bg-[#EEF4FF] border-[#D5E3FB]", iconWrap: "bg-[#D9E6FF] text-[#1D4FD8]", badge: "bg-[#2563EB]" },
+    "sla-delayed": { icon: Clock, surface: "bg-[#FFF8EC] border-[#FBE7C2]", iconWrap: "bg-[#FFEBC8] text-[#B45309]", badge: "bg-[#D97706]" },
+};
+
+const FUNNEL_TONES = [
+    "bg-[#EEF4FF] text-[#1E3A8A]",
+    "bg-[#EAF8FD] text-[#0E4F66]",
+    "bg-[#EDFAF2] text-[#14532D]",
+    "bg-[#FFF8EC] text-[#7C4A03]",
+    "bg-[#F1EEFF] text-[#3B2A8C]",
+    "bg-[#E6F7EC] text-[#14532D]",
+    "bg-[#FFF1F1] text-[#7F1D1D]",
+    "bg-[#F3F4F6] text-[#374151]",
+];
+
+const STAGE_TONES = {
+    new_assignments: { header: "bg-[#EEF4FF] text-[#1E3A8A]", border: "border-[#D5E3FB]" },
+    ready_for_pickup: { header: "bg-[#FFF8EC] text-[#7C4A03]", border: "border-[#FBE7C2]" },
+    picked_up: { header: "bg-[#F1EEFF] text-[#3B2A8C]", border: "border-[#E1DAFB]" },
+    in_transit: { header: "bg-[#F1EEFF] text-[#3B2A8C]", border: "border-[#E1DAFB]" },
+    out_for_delivery: { header: "bg-[#EEF4FF] text-[#1D4FD8]", border: "border-[#D5E3FB]" },
+    exception: { header: "bg-[#FFF1F1] text-[#B91C1C]", border: "border-[#FAD4D4]" },
+    delivered: { header: "bg-[#EDFAF2] text-[#15803D]", border: "border-[#CDEFDB]" },
+    cancelled: { header: "bg-[#F3F4F6] text-[#4B5563]", border: "border-[#E5E7EB]" },
+    default: { header: "bg-[#F3F4F6] text-[#374151]", border: "border-[#E5E7EB]" },
+};
+
+const URGENT_STYLES = {
+    delayed: { icon: AlertTriangle, iconWrap: "bg-[#FDDADA] text-[#B91C1C]" },
+    exception: { icon: ShieldAlert, iconWrap: "bg-[#FDE2C4] text-[#C2410C]" },
+    pickup: { icon: Users, iconWrap: "bg-[#E4DCFF] text-[#5B3FC4]" },
+};
+
+const onTimePill = (rate) => {
+    const value = Number(rate);
+    if (value >= 90) return "bg-[#DCFCE7] text-[#166534]";
+    if (value >= 80) return "bg-[#FEF3C7] text-[#92400E]";
+    return "bg-[#FEE2E2] text-[#991B1B]";
+};
+
+const delayPill = (rate) => {
+    const value = Number(rate);
+    if (value <= 5) return "bg-[#DCFCE7] text-[#166534]";
+    if (value <= 15) return "bg-[#FEF3C7] text-[#92400E]";
+    return "bg-[#FEE2E2] text-[#991B1B]";
 };
 
 const EMPTY_DASHBOARD = {
@@ -69,15 +135,6 @@ const statusBadgeCls = (status) => {
     }
 };
 
-const metricCards = [
-    { key: "delayed", label: "Delayed" },
-    { key: "exceptions", label: "Exceptions" },
-    { key: "labelCreated", label: "Label Created" },
-    { key: "delivered", label: "Delivered" },
-    { key: "onTime", label: "On Time" },
-    { key: "outForDelivery", label: "Out for Delivery" },
-    { key: "failedDelivery", label: "Failed Delivery" },
-];
 
 const DashContent = ({ mode = "dashboard" }) => {
     const pageProps = usePage().props;
@@ -190,11 +247,11 @@ const DashContent = ({ mode = "dashboard" }) => {
 
     return (
         <div className="w-full h-auto px-4 lg:px-6 pt-6 pb-10">
-            <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mb-6">
+            <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4 mb-5">
                 <div>
-                    <h1 className="figtree text-[30px] lg:text-[34px] font-[700] text-[#111827]">{heading}</h1>
+                    <h1 className="figtree text-[30px] lg:text-[34px] font-[700] text-[#0F2A52] leading-tight">{heading}</h1>
                     <p className="text-[14px] text-[#6B7280] mt-1">
-                        Operational courier overview for approved shipment categories.
+                        Real-time overview of your courier operations, shipments and performance.
                     </p>
                     <p className="text-[12px] text-[#9CA3AF] mt-1">
                         Last refreshed: {dashboard.generatedAt || "-"}
@@ -202,97 +259,193 @@ const DashContent = ({ mode = "dashboard" }) => {
                 </div>
                 <a
                     href={reportUrl}
-                    className="inline-flex items-center justify-center gap-2 h-[40px] px-4 rounded-[8px] bg-[#0955AC] text-white text-[14px] font-[600]"
+                    className="inline-flex items-center justify-center gap-2 h-[42px] px-5 rounded-[10px] bg-[#0955AC] hover:bg-[#074688] transition-colors text-white text-[14px] font-[600] shadow-sm"
                 >
                     <Download size={16} />
                     Generate Report
                 </a>
             </div>
 
-            <div className="bg-white rounded-[10px] shadow-sm p-4 mb-6 border border-[#E5E7EB]">
-                <div className="flex items-center justify-between mb-3">
-                    <h2 className="text-[20px] font-[700] text-[#111827]">Dispatch Command Center</h2>
-                    <p className="text-[12px] text-[#6B7280]">Live operations shortcuts for fast triage</p>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3">
-                    {commandCenter.map((item) => (
-                        <div key={item.key} className={`rounded-[8px] px-3 py-3 ${item.tone}`}>
-                            <p className="text-[12px] font-[700]">{item.label}</p>
-                            <p className="text-[24px] font-[700] leading-tight mt-1">{item.value}</p>
-                            <a
-                                href={item.href}
-                                className="inline-flex mt-2 text-[11px] font-[700] underline underline-offset-2"
-                            >
-                                {item.cta}
-                            </a>
+            {/* KPI strip */}
+            <div className="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-7 gap-3 mb-5">
+                {KPI_CARDS.map((card) => {
+                    const Icon = card.icon;
+                    return (
+                        <div key={card.key} className={`rounded-[14px] border px-3.5 py-3 ${card.surface}`}>
+                            <div className="flex items-center gap-2.5">
+                                <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] ${card.iconWrap}`}>
+                                    <Icon size={18} />
+                                </span>
+                                <p className="text-[12px] font-[600] leading-tight text-[#374151]">{card.label}</p>
+                            </div>
+                            <p className="text-[26px] font-[700] leading-none mt-3 text-[#111827]">
+                                {dashboard.metrics[card.key] ?? 0}
+                            </p>
                         </div>
-                    ))}
-                </div>
+                    );
+                })}
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
-                {metricCards.map((item) => (
-                    <div
-                        key={item.key}
-                        className={`rounded-[10px] px-4 py-3 shadow-sm ${METRIC_CARD_CLASSES[item.key] || "bg-[#F4F4F5] text-[#1F2937]"}`}
-                    >
-                        <p className="text-[13px] font-[600]">{item.label}</p>
-                        <p className="text-[26px] font-[700] leading-tight mt-1">
-                            {dashboard.metrics[item.key] ?? 0}
-                        </p>
+            {/* Dispatch Command Center + Booking Funnel */}
+            <div className="grid grid-cols-1 xl:grid-cols-[1.05fr_1fr] gap-4 mb-5">
+                <div className="bg-white rounded-[14px] border border-[#E5E7EB] shadow-sm p-5">
+                    <div className="flex items-center justify-between mb-4">
+                        <h2 className="text-[18px] font-[700] text-[#0F2A52]">Dispatch Command Center</h2>
+                        <p className="text-[12px] text-[#6B7280] hidden sm:block">Live operations shortcuts for fast triage</p>
                     </div>
-                ))}
-            </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        {commandCenter.map((item) => {
+                            const style = COMMAND_STYLES[item.key] || COMMAND_STYLES["urgent-total"];
+                            const Icon = style.icon;
+                            return (
+                                <a
+                                    key={item.key}
+                                    href={item.href}
+                                    className={`group flex items-center gap-3 rounded-[12px] border px-3.5 py-3 transition-shadow hover:shadow-md ${style.surface}`}
+                                >
+                                    <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] ${style.iconWrap}`}>
+                                        <Icon size={18} />
+                                    </span>
+                                    <span className="min-w-0 flex-1">
+                                        <span className="flex items-center gap-2">
+                                            <span className="text-[13px] font-[700] text-[#111827] truncate">{item.label}</span>
+                                            <span className={`inline-flex min-w-[22px] justify-center rounded-full px-1.5 text-[11px] font-[700] text-white ${style.badge}`}>
+                                                {item.value}
+                                            </span>
+                                        </span>
+                                        <span className="mt-0.5 flex items-center gap-1 text-[12px] text-[#4B5563]">
+                                            {item.cta}
+                                            <ArrowRight size={12} className="transition-transform group-hover:translate-x-0.5" />
+                                        </span>
+                                    </span>
+                                </a>
+                            );
+                        })}
+                    </div>
+                </div>
 
-            <div className="grid grid-cols-1 xl:grid-cols-2 gap-5 mb-6">
-                <div className="bg-white rounded-[10px] shadow-sm p-5">
-                    <h2 className="text-[22px] font-[700] text-[#111827] mb-3">Booking Funnel</h2>
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-                        {bookingFunnel.map((item) => (
-                            <div key={item.status} className="rounded-[8px] border border-[#E5E7EB] px-3 py-3">
-                                <p className="text-[11px] text-[#6B7280] font-[600]">{item.label}</p>
-                                <p className="text-[20px] font-[700] mt-1">{item.count}</p>
+                <div className="bg-white rounded-[14px] border border-[#E5E7EB] shadow-sm p-5">
+                    <h2 className="text-[18px] font-[700] text-[#0F2A52] mb-4">Booking Funnel</h2>
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        {bookingFunnel.length > 0 ? bookingFunnel.map((item, index) => (
+                            <div
+                                key={item.status}
+                                className={`rounded-[10px] px-3 py-2.5 ${FUNNEL_TONES[index % FUNNEL_TONES.length]}`}
+                            >
+                                <p className="text-[11px] font-[600] leading-tight">{item.label}</p>
+                                <p className="text-[22px] font-[700] leading-none mt-1.5">{item.count}</p>
                             </div>
-                        ))}
-                    </div>
-                </div>
-
-                <div className="bg-white rounded-[10px] shadow-sm p-5">
-                    <h2 className="text-[22px] font-[700] text-[#111827] mb-3">Shipment Stage Board</h2>
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-                        {stageBoard.map((item) => (
-                            <div key={item.stage} className="rounded-[8px] border border-[#E5E7EB] px-3 py-3">
-                                <p className="text-[11px] text-[#6B7280] font-[600]">{item.label}</p>
-                                <p className="text-[20px] font-[700] mt-1">{item.count}</p>
-                            </div>
-                        ))}
+                        )) : (
+                            <p className="col-span-full text-[13px] text-[#6B7280]">No booking funnel data yet.</p>
+                        )}
                     </div>
                 </div>
             </div>
 
-            <div className="grid grid-cols-1 xl:grid-cols-2 gap-5 mb-6">
-                <div className="bg-white rounded-[10px] shadow-sm p-5">
-                    <h2 className="text-[22px] font-[700] text-[#111827] mb-3">Provider Performance</h2>
+            {/* Shipment Stage Board + Urgent Action Queue */}
+            <div className="grid grid-cols-1 xl:grid-cols-[1.6fr_1fr] gap-4 mb-5">
+                <div className="bg-white rounded-[14px] border border-[#E5E7EB] shadow-sm p-5">
+                    <div className="flex items-center justify-between mb-4">
+                        <h2 className="text-[18px] font-[700] text-[#0F2A52]">Shipment Stage Board</h2>
+                        <a href={route("courierService.units")} className="inline-flex items-center gap-1 text-[12px] font-[600] text-[#0955AC]">
+                            View All Shipments <ArrowRight size={12} />
+                        </a>
+                    </div>
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                        {stageBoard.length > 0 ? stageBoard.map((item) => {
+                            const tone = STAGE_TONES[item.stage] || STAGE_TONES.default;
+                            return (
+                                <div key={item.stage} className={`rounded-[12px] border overflow-hidden ${tone.border}`}>
+                                    <div className={`flex items-center justify-between px-3 py-2 ${tone.header}`}>
+                                        <p className="text-[12px] font-[700] truncate">{item.label}</p>
+                                        <span className="text-[13px] font-[700]">{item.count}</span>
+                                    </div>
+                                    <a
+                                        href={route("courierService.units", { stage: item.stage })}
+                                        className="block px-3 py-3 text-[12px] font-[600] text-[#0955AC] bg-white hover:bg-[#F8FAFF]"
+                                    >
+                                        View all ({item.count})
+                                    </a>
+                                </div>
+                            );
+                        }) : (
+                            <p className="col-span-full text-[13px] text-[#6B7280]">No shipments in any stage yet.</p>
+                        )}
+                    </div>
+                </div>
+
+                <div className="bg-white rounded-[14px] border border-[#E5E7EB] shadow-sm p-5">
+                    <div className="flex items-center justify-between mb-3">
+                        <h2 className="text-[18px] font-[700] text-[#0F2A52]">Urgent Action Queue</h2>
+                        <a href={route("courierService.tracking")} className="inline-flex items-center gap-1 text-[12px] font-[600] text-[#0955AC]">
+                            View All <ArrowRight size={12} />
+                        </a>
+                    </div>
+                    <div className="divide-y divide-[#F1F5F9] max-h-[310px] overflow-y-auto pr-1">
+                        {urgentQueue.length > 0 ? urgentQueue.map((item) => {
+                            const kind = item.hasException ? "exception" : item.pendingPickup ? "pickup" : "delayed";
+                            const style = URGENT_STYLES[kind];
+                            const Icon = style.icon;
+                            return (
+                                <div key={item.id} className="flex items-center gap-3 py-2.5">
+                                    <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${style.iconWrap}`}>
+                                        <Icon size={15} />
+                                    </span>
+                                    <div className="min-w-0 flex-1">
+                                        <p className="text-[13px] font-[600] text-[#111827] truncate">{item.statusLabel}</p>
+                                        <p className="text-[11px] text-[#6B7280] truncate">{item.bookingNumber} • {item.trackingNumber}</p>
+                                    </div>
+                                    <div className="flex shrink-0 flex-col items-end gap-0.5 text-[11px] font-[600]">
+                                        <a href={route("courierService.tracking", { q: item.trackingNumber })} className="text-[#0955AC] hover:underline">
+                                            Tracking
+                                        </a>
+                                        <a href={route("courierService.units", { q: item.trackingNumber })} className="text-[#374151] hover:underline">
+                                            Shipments
+                                        </a>
+                                    </div>
+                                </div>
+                            );
+                        }) : (
+                            <p className="py-4 text-[13px] text-[#6B7280]">No urgent actions right now.</p>
+                        )}
+                    </div>
+                </div>
+            </div>
+
+            {/* Provider Performance + Route Performance */}
+            <div className="grid grid-cols-1 xl:grid-cols-2 gap-4 mb-5">
+                <div className="bg-white rounded-[14px] border border-[#E5E7EB] shadow-sm p-5">
+                    <h2 className="text-[18px] font-[700] text-[#0F2A52] mb-3">Provider Performance</h2>
                     <div className="overflow-x-auto">
                         <table className="min-w-full text-left text-[13px]">
-                            <thead className="bg-[#F3F4F6]">
-                                <tr>
-                                    <th className="px-3 py-2 font-[700]">Provider</th>
-                                    <th className="px-3 py-2 font-[700]">Total</th>
-                                    <th className="px-3 py-2 font-[700]">Delayed</th>
-                                    <th className="px-3 py-2 font-[700]">Exceptions</th>
-                                    <th className="px-3 py-2 font-[700]">On-Time %</th>
+                            <thead>
+                                <tr className="text-[11px] uppercase tracking-wide text-[#6B7280] border-b border-[#E5E7EB]">
+                                    <th className="px-3 py-2 font-[600]">Provider</th>
+                                    <th className="px-3 py-2 font-[600]">Total</th>
+                                    <th className="px-3 py-2 font-[600]">Delayed</th>
+                                    <th className="px-3 py-2 font-[600]">Exceptions</th>
+                                    <th className="px-3 py-2 font-[600]">On-Time %</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 {providerPerformance.length > 0 ? providerPerformance.map((item) => (
-                                    <tr key={item.provider} className="border-b border-[#E5E7EB]">
-                                        <td className="px-3 py-2">{item.provider}</td>
-                                        <td className="px-3 py-2">{item.total}</td>
-                                        <td className="px-3 py-2">{item.delayed}</td>
-                                        <td className="px-3 py-2">{item.exceptions}</td>
-                                        <td className="px-3 py-2">{item.onTimeRate}%</td>
+                                    <tr key={item.provider} className="border-b border-[#F1F5F9] last:border-0">
+                                        <td className="px-3 py-2.5">
+                                            <span className="flex items-center gap-2.5">
+                                                <span className="flex h-7 w-7 items-center justify-center rounded-[8px] bg-[#EAF1FF] text-[11px] font-[700] text-[#0955AC]">
+                                                    {String(item.provider || "?").charAt(0).toUpperCase()}
+                                                </span>
+                                                <span className="font-[600] text-[#111827]">{item.provider}</span>
+                                            </span>
+                                        </td>
+                                        <td className="px-3 py-2.5">{item.total}</td>
+                                        <td className="px-3 py-2.5">{item.delayed}</td>
+                                        <td className="px-3 py-2.5">{item.exceptions}</td>
+                                        <td className="px-3 py-2.5">
+                                            <span className={`inline-flex rounded-full px-2.5 py-0.5 text-[12px] font-[700] ${onTimePill(item.onTimeRate)}`}>
+                                                {item.onTimeRate}%
+                                            </span>
+                                        </td>
                                     </tr>
                                 )) : (
                                     <tr>
@@ -304,71 +457,42 @@ const DashContent = ({ mode = "dashboard" }) => {
                     </div>
                 </div>
 
-                <div className="bg-white rounded-[10px] shadow-sm p-5">
-                    <h2 className="text-[22px] font-[700] text-[#111827] mb-3">Urgent Action Queue</h2>
-                    <div className="space-y-2 max-h-[310px] overflow-y-auto pr-1">
-                        {urgentQueue.length > 0 ? urgentQueue.map((item) => (
-                            <div key={item.id} className="border border-[#E5E7EB] rounded-[8px] px-3 py-3">
-                                <p className="text-[13px] font-[700]">{item.bookingNumber} • {item.trackingNumber}</p>
-                                <p className="text-[12px] text-[#6B7280] mt-1">{item.statusLabel}</p>
-                                <div className="flex gap-2 mt-2">
-                                    {item.timelineState === "delayed" && <span className="inline-flex px-2 py-0.5 rounded-full text-[10px] font-[700] bg-[#FFE9E9] text-[#8A1C1C]">Delayed</span>}
-                                    {item.hasException && <span className="inline-flex px-2 py-0.5 rounded-full text-[10px] font-[700] bg-[#FFF2E5] text-[#8A4A00]">Exception</span>}
-                                    {item.pendingPickup && <span className="inline-flex px-2 py-0.5 rounded-full text-[10px] font-[700] bg-[#F2EEFF] text-[#3F2472]">Pending Pickup</span>}
-                                </div>
-                                <div className="flex gap-2 mt-3">
-                                    <a
-                                        href={route("courierService.tracking", { q: item.trackingNumber })}
-                                        className="inline-flex items-center justify-center h-[28px] px-2 rounded-[6px] text-[11px] font-[700] border border-[#0955AC] text-[#0955AC]"
-                                    >
-                                        Open in Tracking
-                                    </a>
-                                    <a
-                                        href={route("courierService.units", { q: item.trackingNumber })}
-                                        className="inline-flex items-center justify-center h-[28px] px-2 rounded-[6px] text-[11px] font-[700] border border-[#111827] text-[#111827]"
-                                    >
-                                        Open in Shipments
-                                    </a>
-                                </div>
-                            </div>
-                        )) : (
-                            <p className="text-[13px] text-[#6B7280]">No urgent actions right now.</p>
-                        )}
+                <div className="bg-white rounded-[14px] border border-[#E5E7EB] shadow-sm p-5">
+                    <h2 className="text-[18px] font-[700] text-[#0F2A52] mb-3">Route Performance</h2>
+                    <div className="overflow-x-auto">
+                        <table className="min-w-full text-left text-[13px]">
+                            <thead>
+                                <tr className="text-[11px] uppercase tracking-wide text-[#6B7280] border-b border-[#E5E7EB]">
+                                    <th className="px-3 py-2 font-[600]">Route</th>
+                                    <th className="px-3 py-2 font-[600]">Shipments</th>
+                                    <th className="px-3 py-2 font-[600]">Delayed</th>
+                                    <th className="px-3 py-2 font-[600]">Delay Rate</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {topRoutes.length > 0 ? topRoutes.map((item) => (
+                                    <tr key={item.route} className="border-b border-[#F1F5F9] last:border-0">
+                                        <td className="px-3 py-2.5 font-[600] text-[#111827]">{item.route}</td>
+                                        <td className="px-3 py-2.5">{item.total}</td>
+                                        <td className="px-3 py-2.5">{item.delayed}</td>
+                                        <td className="px-3 py-2.5">
+                                            <span className={`inline-flex rounded-full px-2.5 py-0.5 text-[12px] font-[700] ${delayPill(item.delayRate)}`}>
+                                                {item.delayRate}%
+                                            </span>
+                                        </td>
+                                    </tr>
+                                )) : (
+                                    <tr>
+                                        <td colSpan={4} className="px-3 py-6 text-center text-[#6B7280]">No route insights available.</td>
+                                    </tr>
+                                )}
+                            </tbody>
+                        </table>
                     </div>
                 </div>
             </div>
 
-            <div className="bg-white rounded-[10px] shadow-sm p-5 mb-6">
-                <h2 className="text-[22px] font-[700] text-[#111827] mb-3">Top Routes (Delay Hotspots)</h2>
-                <div className="overflow-x-auto">
-                    <table className="min-w-full text-left text-[13px]">
-                        <thead className="bg-[#F3F4F6]">
-                            <tr>
-                                <th className="px-3 py-2 font-[700]">Route</th>
-                                <th className="px-3 py-2 font-[700]">Total Shipments</th>
-                                <th className="px-3 py-2 font-[700]">Delayed</th>
-                                <th className="px-3 py-2 font-[700]">Delay Rate</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {topRoutes.length > 0 ? topRoutes.map((item) => (
-                                <tr key={item.route} className="border-b border-[#E5E7EB]">
-                                    <td className="px-3 py-2">{item.route}</td>
-                                    <td className="px-3 py-2">{item.total}</td>
-                                    <td className="px-3 py-2">{item.delayed}</td>
-                                    <td className="px-3 py-2">{item.delayRate}%</td>
-                                </tr>
-                            )) : (
-                                <tr>
-                                    <td colSpan={4} className="px-3 py-6 text-center text-[#6B7280]">No route insights available.</td>
-                                </tr>
-                            )}
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-
-            <div className="bg-white rounded-[10px] shadow-sm p-4 lg:p-6">
+            <div className="bg-white rounded-[14px] border border-[#E5E7EB] shadow-sm p-4 lg:p-6">
                 <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4 mb-4">
                     <h2 className="text-[22px] font-[700] text-[#111827]">All Bookings</h2>
                     <div className="flex flex-col sm:flex-row gap-2">
@@ -506,7 +630,7 @@ const DashContent = ({ mode = "dashboard" }) => {
 
                 <div className="overflow-x-auto">
                     <table className="min-w-full text-left text-[13px]">
-                        <thead className="bg-[#D8E4F2] text-[#1F2937]">
+                        <thead className="bg-[#EEF3FA] text-[#374151]">
                             <tr>
                                 <th className="px-4 py-3 font-[700]">Booking</th>
                                 <th className="px-4 py-3 font-[700]">Pickup</th>

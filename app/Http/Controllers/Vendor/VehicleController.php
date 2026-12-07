@@ -103,8 +103,23 @@ class VehicleController extends Controller
                 'fuel_type'    => $fuel ? ucfirst($fuel) : null,
                 'image'        => $v->primary_image_url,
                 'images'       => $v->all_images_data,
+                'year'         => $v->manufacture_year,
+                'registration' => $v->registration_number,
+                'category'     => $v->type ? ucfirst((string) $v->type) : null,
+                'body_type'    => $v->landSpec?->body_type ? ucfirst((string) $v->landSpec->body_type) : null,
+                'currency'     => $v->currency ?: 'LKR',
             ];
         });
+
+        // Overall (unfiltered) counts for the KPI row, so they don't depend on the current page/filters.
+        $statsBase = Vehicle::query()->where('provider_id', $userId);
+        $stats = [
+            'total'       => (clone $statsBase)->count(),
+            'available'   => (clone $statsBase)->where('approval_status', 'approved')
+                                ->whereIn('status', ['active', 'available', 'ACTIVE', 'AVAILABLE'])->count(),
+            'pending'     => (clone $statsBase)->where('approval_status', 'pending')->count(),
+            'maintenance' => (clone $statsBase)->whereRaw('LOWER(status) = ?', ['maintenance'])->count(),
+        ];
 
         $out = new LengthAwarePaginator(
             $transformed,
@@ -117,7 +132,7 @@ class VehicleController extends Controller
             ]
         );
 
-        return response()->json($out);
+        return response()->json(array_merge($out->toArray(), ['stats' => $stats]));
     }
 
     /**

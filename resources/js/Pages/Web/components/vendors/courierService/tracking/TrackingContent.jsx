@@ -1,9 +1,10 @@
 import React, { useMemo, useState } from "react";
 import { router, usePage } from "@inertiajs/react";
-import { CalendarDays, ChevronDown, Search } from "lucide-react";
+import { CalendarDays, ChevronDown, Search, AlertTriangle, CheckCircle2, MapPin, PackageX, ShieldAlert, Timer, Truck } from "lucide-react";
 import CourierFeedbackModal from "../common/CourierFeedbackModal";
 import useCourierActionModal from "../common/useCourierActionModal";
 
+import KpiCard from "../common/KpiCard";
 const EMPTY = {
     summary: {
         inTransitNow: 0,
@@ -176,12 +177,12 @@ const TrackingContent = () => {
 
     const summaryCards = useMemo(
         () => [
-            { key: "inTransitNow", label: "In Transit Now", value: tracking.summary.inTransitNow },
-            { key: "outForDeliveryNow", label: "Out For Delivery", value: tracking.summary.outForDeliveryNow },
-            { key: "delayedNow", label: "Delayed", value: tracking.summary.delayedNow },
-            { key: "exceptionNow", label: "Exceptions", value: tracking.summary.exceptionNow },
-            { key: "unscanned6h", label: "Unscanned > 6h", value: tracking.summary.unscanned6h },
-            { key: "deliveredToday", label: "Delivered Today", value: tracking.summary.deliveredToday },
+            { key: "inTransitNow", label: "In Transit Now", value: tracking.summary.inTransitNow, icon: Truck, tone: "blue" },
+            { key: "outForDeliveryNow", label: "Out For Delivery", value: tracking.summary.outForDeliveryNow, icon: MapPin, tone: "purple" },
+            { key: "delayedNow", label: "Delayed", value: tracking.summary.delayedNow, icon: AlertTriangle, tone: "amber" },
+            { key: "exceptionNow", label: "Exceptions", value: tracking.summary.exceptionNow, icon: ShieldAlert, tone: "red" },
+            { key: "unscanned6h", label: "Unscanned > 6h", value: tracking.summary.unscanned6h, icon: Timer, tone: "orange" },
+            { key: "deliveredToday", label: "Delivered Today", value: tracking.summary.deliveredToday, icon: CheckCircle2, tone: "green" },
         ],
         [tracking.summary],
     );
@@ -323,24 +324,26 @@ const TrackingContent = () => {
             />
 
             <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
-                <div>
-                    <h1 className="figtree text-[34px] font-[700]">Courier Tracking</h1>
-                    <p className="text-[14px] text-[#6B7280] mt-1">
-                        Real-time shipment monitoring, SLA risk detection, and exception operations.
-                    </p>
+                <div className="flex items-start gap-3">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] bg-[#EAF1FF] text-[#0955AC]">
+                        <MapPin size={22} />
+                    </span>
+                    <div>
+                        <h1 className="figtree text-[30px] lg:text-[34px] font-[700] text-[#0F2A52] leading-tight">Courier Tracking</h1>
+                        <p className="text-[14px] text-[#6B7280] mt-1">
+                            Real-time shipment monitoring, SLA risk detection, and exception operations.
+                        </p>
+                    </div>
                 </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 xl:grid-cols-6 gap-4 mt-6">
+            <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4 mt-6">
                 {summaryCards.map((card) => (
-                    <div key={card.key} className="bg-white rounded-[10px] px-4 py-3" style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)" }}>
-                        <p className="text-[12px] text-[#6B7280] font-[600]">{card.label}</p>
-                        <p className="text-[26px] leading-tight font-[700] mt-1">{card.value}</p>
-                    </div>
+                    <KpiCard key={card.key} label={card.label} value={card.value} icon={card.icon} tone={card.tone} />
                 ))}
             </div>
 
-            <div className="bg-white rounded-[10px] p-4 mt-6" style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)" }}>
+            <div className="bg-white rounded-[14px] border border-[#E5E7EB] shadow-sm p-4 mt-6">
                 <div className="flex flex-wrap items-center gap-2 mb-4">
                     <button
                         type="button"
@@ -492,7 +495,7 @@ const TrackingContent = () => {
 
                 <div className="overflow-x-auto">
                     <table className="w-max min-w-full text-left text-[13px] whitespace-nowrap">
-                        <thead className="bg-[#D8E4F2]">
+                        <thead className="bg-[#EEF3FA] text-[#374151]">
                             <tr>
                                 <th className="px-3 py-3 font-[700]">Tracking No</th>
                                 <th className="px-3 py-3 font-[700]">Booking No</th>

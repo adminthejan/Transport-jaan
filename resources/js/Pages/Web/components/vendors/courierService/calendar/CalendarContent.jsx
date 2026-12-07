@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { router, usePage } from "@inertiajs/react";
-import { AlertTriangle, CalendarDays, ChevronLeft, ChevronRight, Search, Truck } from "lucide-react";
+import { AlertTriangle, CalendarDays, ChevronLeft, ChevronRight, Search, Truck, CheckCircle2, Flag, Package, CalendarCheck2, User } from "lucide-react";
 
+import KpiCard from "../common/KpiCard";
 const EMPTY = {
     summary: {
         totalEvents: 0,
@@ -171,11 +172,16 @@ const CalendarContent = () => {
     return (
         <div className="w-full h-auto lg:pl-4 lg:pr-5 pt-6 pb-12">
             <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mb-6">
-                <div>
-                    <h1 className="figtree text-[34px] font-[700]">Courier Operations Calendar</h1>
-                    <p className="text-[14px] text-[#6B7280] mt-1">
-                        Plan pickups, monitor delivery windows, and resolve exceptions by day.
-                    </p>
+                <div className="flex items-start gap-3">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] bg-[#EAF1FF] text-[#0955AC]">
+                        <CalendarDays size={22} />
+                    </span>
+                    <div>
+                        <h1 className="figtree text-[30px] lg:text-[34px] font-[700] text-[#0F2A52] leading-tight">Courier Operations Calendar</h1>
+                        <p className="text-[14px] text-[#6B7280] mt-1">
+                            Plan pickups, monitor delivery windows, and resolve exceptions by day.
+                        </p>
+                    </div>
                 </div>
                 <button
                     type="button"
@@ -187,34 +193,16 @@ const CalendarContent = () => {
                 </button>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-6 gap-4 mb-6">
-                <div className="bg-white rounded-[10px] px-4 py-3" style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)" }}>
-                    <p className="text-[12px] text-[#6B7280] font-[600]">Total Events</p>
-                    <p className="text-[26px] leading-tight font-[700] mt-1">{calendar.summary.totalEvents}</p>
-                </div>
-                <div className="bg-white rounded-[10px] px-4 py-3" style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)" }}>
-                    <p className="text-[12px] text-[#6B7280] font-[600]">Pickups</p>
-                    <p className="text-[26px] leading-tight font-[700] mt-1">{calendar.summary.pickups}</p>
-                </div>
-                <div className="bg-white rounded-[10px] px-4 py-3" style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)" }}>
-                    <p className="text-[12px] text-[#6B7280] font-[600]">Deliveries / ETA</p>
-                    <p className="text-[26px] leading-tight font-[700] mt-1">{calendar.summary.deliveries}</p>
-                </div>
-                <div className="bg-white rounded-[10px] px-4 py-3" style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)" }}>
-                    <p className="text-[12px] text-[#6B7280] font-[600]">Exceptions</p>
-                    <p className="text-[26px] leading-tight font-[700] mt-1 text-[#B91C1C]">{calendar.summary.exceptions}</p>
-                </div>
-                <div className="bg-white rounded-[10px] px-4 py-3" style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)" }}>
-                    <p className="text-[12px] text-[#6B7280] font-[600]">High Priority</p>
-                    <p className="text-[26px] leading-tight font-[700] mt-1 text-[#92400E]">{calendar.summary.highPriority}</p>
-                </div>
-                <div className="bg-white rounded-[10px] px-4 py-3" style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)" }}>
-                    <p className="text-[12px] text-[#6B7280] font-[600]">Active Shipments</p>
-                    <p className="text-[26px] leading-tight font-[700] mt-1">{calendar.summary.activeShipments}</p>
-                </div>
+            <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4 mb-6">
+                <KpiCard label="Total Events" value={calendar.summary.totalEvents} icon={CalendarCheck2} tone="blue" />
+                <KpiCard label="Pickups" value={calendar.summary.pickups} icon={Package} tone="cyan" />
+                <KpiCard label="Deliveries / ETA" value={calendar.summary.deliveries} icon={Truck} tone="green" />
+                <KpiCard label="Exceptions" value={calendar.summary.exceptions} icon={AlertTriangle} tone="red" />
+                <KpiCard label="High Priority" value={calendar.summary.highPriority} icon={Flag} tone="amber" />
+                <KpiCard label="Active Shipments" value={calendar.summary.activeShipments} icon={CheckCircle2} tone="purple" />
             </div>
 
-            <div className="bg-white rounded-[10px] p-4 mb-6" style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)" }}>
+            <div className="bg-white rounded-[14px] border border-[#E5E7EB] shadow-sm p-4 mb-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-[1fr_auto_auto_auto] gap-3 items-center">
                     <div className="h-[38px] rounded-[8px] bg-[#F3F4F6] px-3 flex items-center gap-2">
                         <Search size={16} className="text-[#6B7280]" />
@@ -268,7 +256,7 @@ const CalendarContent = () => {
             </div>
 
             <div className="grid grid-cols-1 xl:grid-cols-[1fr_330px] gap-5">
-                <div className="bg-white rounded-[10px] p-4" style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)" }}>
+                <div className="bg-white rounded-[14px] border border-[#E5E7EB] shadow-sm p-4">
                     <div className="grid grid-cols-7 gap-2 text-center text-[12px] font-[700] text-[#6B7280] mb-2">
                         <div>Sun</div>
                         <div>Mon</div>
@@ -331,7 +319,7 @@ const CalendarContent = () => {
                 </div>
 
                 <div className="space-y-4">
-                    <div className="bg-white rounded-[10px] p-4" style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)" }}>
+                    <div className="bg-white rounded-[14px] border border-[#E5E7EB] shadow-sm p-4">
                         <h2 className="text-[18px] font-[700] mb-1">Daily Agenda</h2>
                         <p className="text-[12px] text-[#6B7280] mb-3">{selectedDate || "Select a date"}</p>
 
@@ -355,7 +343,7 @@ const CalendarContent = () => {
                         </div>
                     </div>
 
-                    <div className="bg-white rounded-[10px] p-4" style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)" }}>
+                    <div className="bg-white rounded-[14px] border border-[#E5E7EB] shadow-sm p-4">
                         <div className="flex items-center gap-2 mb-3">
                             <AlertTriangle size={16} className="text-[#B91C1C]" />
                             <h2 className="text-[16px] font-[700]">Exception Queue</h2>
@@ -377,7 +365,7 @@ const CalendarContent = () => {
                         </div>
                     </div>
 
-                    <div className="bg-white rounded-[10px] p-4" style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)" }}>
+                    <div className="bg-white rounded-[14px] border border-[#E5E7EB] shadow-sm p-4">
                         <div className="flex items-center gap-2 mb-2">
                             <Truck size={16} className="text-[#0955AC]" />
                             <h2 className="text-[16px] font-[700]">Legend</h2>

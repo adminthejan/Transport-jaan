@@ -10751,18 +10751,23 @@ const Settings = () => {
             )}
 
             <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mb-6">
-                <div>
-                    <h1 className="figtree text-[34px] font-[700]">Courier Settings</h1>
-                    <p className="text-[14px] text-[#6B7280] mt-1">
-                        Configure courier operations, SLA policies, tracking rules, notifications, and access controls.
-                    </p>
+                <div className="flex items-start gap-3">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] bg-[#EAF1FF] text-[#0955AC]">
+                        <ShieldCheck size={22} />
+                    </span>
+                    <div>
+                        <h1 className="figtree text-[30px] lg:text-[34px] font-[700] text-[#0F2A52] leading-tight">Courier Settings</h1>
+                        <p className="text-[14px] text-[#6B7280] mt-1">
+                            Configure courier operations, SLA policies, tracking rules, notifications, and access controls.
+                        </p>
+                    </div>
                 </div>
 
                 <div className="flex gap-2">
-                    <button type="button" onClick={resetAll} className="h-[38px] px-4 rounded-[8px] border border-[#D1D5DB] text-[13px] font-[700]">
+                    <button type="button" onClick={resetAll} className="h-[40px] px-4 rounded-[10px] border border-[#BFD3EE] bg-white text-[#0955AC] text-[13px] font-[700] hover:bg-[#F4F8FF]">
                         Reset Defaults
                     </button>
-                    <button type="button" onClick={saveAll} className="h-[38px] px-4 rounded-[8px] bg-[#0955AC] text-white text-[13px] font-[700]">
+                    <button type="button" onClick={saveAll} className="h-[40px] px-5 rounded-[10px] bg-[#0955AC] hover:bg-[#074688] text-white text-[13px] font-[700] shadow-sm">
                         Save All
                     </button>
                 </div>

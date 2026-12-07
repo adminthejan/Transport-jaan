@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { router, usePage } from "@inertiajs/react";
-import { CalendarDays, Download, Search } from "lucide-react";
+import { AlertCircle, CalendarDays, CheckCircle2, Clock, Download, Receipt, Search, Wallet, XCircle } from "lucide-react";
+import KpiCard from "../../common/KpiCard";
 import { jsPDF } from "jspdf";
 import autoTable from "jspdf-autotable";
 
@@ -188,31 +189,43 @@ const PaymentContent = () => {
     const summaryCards = [
         {
             label: "Total Transactions",
+            icon: Receipt,
+            tone: "blue",
             value: summary.totalTransactions ?? 0,
             hint: "All card payment attempts",
         },
         {
             label: "Paid",
+            icon: CheckCircle2,
+            tone: "green",
             value: summary.paidTransactions ?? 0,
             hint: "Successfully settled",
         },
         {
             label: "Pending",
+            icon: Clock,
+            tone: "amber",
             value: summary.pendingTransactions ?? 0,
             hint: "Awaiting confirmation",
         },
         {
             label: "Failed / Cancelled",
+            icon: XCircle,
+            tone: "red",
             value: summary.failedTransactions ?? 0,
             hint: "Needs retry or support",
         },
         {
             label: "Collected",
+            icon: Wallet,
+            tone: "cyan",
             value: formatAmount(summary.collectedAmount ?? 0, summaryCurrency),
             hint: "Paid card collection",
         },
         {
             label: "Pending Amount",
+            icon: AlertCircle,
+            tone: "purple",
             value: formatAmount(summary.pendingAmount ?? 0, summaryCurrency),
             hint: "Pending card collection",
         },
@@ -222,10 +235,18 @@ const PaymentContent = () => {
         <div className="pt-6 pb-12">
             <div className="flex flex-col gap-8 w-full h-auto lg:pl-4 lg:pr-5">
                 <div className="flex flex-row gap-5 justify-between items-center">
-                    <h1 className="figtree text-[35px] font-[700]">Courier Service Payment</h1>
+                    <div className="flex items-start gap-3">
+                        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] bg-[#EAF1FF] text-[#0955AC]">
+                            <Wallet size={22} />
+                        </span>
+                        <div>
+                            <h1 className="figtree text-[30px] lg:text-[34px] font-[700] text-[#0F2A52] leading-tight">Payment Management</h1>
+                            <p className="text-[14px] text-[#6B7280] mt-1">Track payments, card collections and financial transactions.</p>
+                        </div>
+                    </div>
                     <button
                         onClick={downloadTableAsPDF}
-                        className="h-[40px] px-4 bg-[#0955AC] text-[14px] rounded-[6px] text-white font-[700] flex justify-center items-center gap-2"
+                        className="h-[42px] px-5 bg-[#0955AC] hover:bg-[#074688] text-[14px] rounded-[10px] text-white font-[700] flex justify-center items-center gap-2 shadow-sm"
                     >
                         <Download size={16} />
                         Download
@@ -243,23 +264,14 @@ const PaymentContent = () => {
                     </div>
                 )}
 
-                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 w-full">
+                <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4 w-full">
                     {summaryCards.map((card) => (
-                        <div
-                            key={card.label}
-                            className="w-full min-h-[92px] bg-white rounded-[8px] px-5 py-4"
-                            style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)" }}
-                        >
-                            <h2 className="text-[14px] font-[500] text-[#6c7583]">{card.label}</h2>
-                            <h3 className="text-[24px] font-[700] text-[#111827]">{card.value}</h3>
-                            <p className="text-[12px] text-[#8c96a3] mt-1">{card.hint}</p>
-                        </div>
+                        <KpiCard key={card.label} label={card.label} value={card.value} icon={card.icon} tone={card.tone} sub={card.hint} />
                     ))}
                 </div>
 
                 <div
-                    className="w-full h-auto bg-white rounded-[10px] px-6 py-6"
-                    style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)" }}
+                    className="w-full h-auto bg-white rounded-[14px] border border-[#E5E7EB] shadow-sm px-6 py-6"
                 >
                     <div className="flex flex-col gap-4">
                         <h2 className="text-[24px] font-[700]">Payment Transactions</h2>
@@ -388,7 +400,7 @@ const PaymentContent = () => {
                     <div className="mt-6 overflow-x-auto">
                         <table className="min-w-full border-separate border-spacing-0">
                             <thead>
-                                <tr className="bg-[#D8E4F2] text-[13px] text-[#1f2937]">
+                                <tr className="bg-[#EEF3FA] text-[13px] text-[#374151]">
                                     <th className="text-left px-4 py-3 rounded-tl-[8px]">Payment</th>
                                     <th className="text-left px-4 py-3">Shipment</th>
                                     <th className="text-left px-4 py-3">Client</th>

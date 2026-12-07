@@ -679,9 +679,9 @@ const DashContent = ({
                     </div>
                     <div className="space-y-3 my-auto">
                         {[
-                            { label: "Vehicles Due for Service", desc: "Service due within 7 days", count: 0, icon: Wrench, tone: "bg-amber-50 text-amber-600", badge: "bg-amber-100 text-amber-800" },
-                            { label: "Insurance Expiry", desc: "Insurance expiring within 30 days", count: 0, icon: ShieldAlert, tone: "bg-blue-50 text-[#0955AC]", badge: "bg-blue-100 text-[#0955AC]" },
-                            { label: "Revenue License Expiry", desc: "Expiring within 30 days", count: 0, icon: FileWarning, tone: "bg-indigo-50 text-indigo-600", badge: "bg-indigo-100 text-indigo-700" },
+                            { label: "Vehicles Due for Service", desc: "Service due within 7 days (not tracked yet)", count: null, icon: Wrench, tone: "bg-amber-50 text-amber-600", badge: "bg-amber-100 text-amber-800" },
+                            { label: "Insurance Expiry", desc: "Insurance expiring within 30 days (not tracked yet)", count: null, icon: ShieldAlert, tone: "bg-blue-50 text-[#0955AC]", badge: "bg-blue-100 text-[#0955AC]" },
+                            { label: "Revenue License Expiry", desc: "Expiring within 30 days (not tracked yet)", count: null, icon: FileWarning, tone: "bg-indigo-50 text-indigo-600", badge: "bg-indigo-100 text-indigo-700" },
                             { label: "Driver License Expiry", desc: "Expired driver licenses", count: expiredDrivers.length, icon: ShieldAlert, tone: "bg-rose-50 text-rose-600", badge: "bg-rose-100 text-rose-700" },
                         ].map((alertItem) => {
                             const Icon = alertItem.icon;
@@ -697,7 +697,7 @@ const DashContent = ({
                                         </div>
                                     </div>
                                     <span className={`px-2 py-0.5 rounded-full text-[11px] font-[700] shrink-0 ${alertItem.badge}`}>
-                                        {alertItem.count}
+                                        {alertItem.count ?? "–"}
                                     </span>
                                 </div>
                             );

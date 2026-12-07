@@ -21,7 +21,7 @@ import icon4 from "../../../assets/vendors/units/icons/icon4.svg"; // fuel
 import editIcon from "../../../assets/vendors/units/edit.svg";
 import deleteIcon from "../../../assets/vendors/units/delete.svg";
 
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Car, CheckCircle2, Clock, Pencil, Plus, Search, Trash2, Wrench } from "lucide-react";
 
 import UserDropdown from "../../../components/vendors/UserDropdown.jsx";
 
@@ -512,6 +512,7 @@ const UnitContent = () => {
                 last_page: json.last_page ?? json.meta?.last_page ?? 1,
                 links: json.links ?? [],
                 total: json.total ?? json.meta?.total ?? json.data?.length ?? 0,
+                stats: json.stats ?? null,
             });
         } catch (e) {
             console.error(e);
@@ -607,239 +608,194 @@ const UnitContent = () => {
         router.visit(`/vendors/unitDetails/${unit.id}`);
     const editUnit = (unit) => router.visit(`/vendors/addUnit/${unit.id}`);
 
-    return (
-        <div className="flex flex-col gap-6 w-full h-auto px-4 sm:px-6 lg:px-8 xl:pr-8 xl:pl-6 pt-6 pb-12">
-            {/* ==================== HEADER WITH DROPDOWN (Fully Responsive) ==================== */}
-            <div className="flex flex-col md:flex-row justify-between lg:items-start items-center gap-4 sm:gap-6 mb-2">
-                {/* Title */}
-                <h1 className="figtree text-[28px] leading-tight sm:text-[35px] font-[700] text-gray-900">
-                    Vehicle Rental Units
-                </h1>
+    const unitStats = unitsPage.stats || {};
+    const kpiCards = [
+        { label: "Total Vehicles", value: unitStats.total ?? unitsPage.total ?? 0, icon: Car, tone: "blue" },
+        { label: "Available", value: unitStats.available ?? 0, icon: CheckCircle2, tone: "green" },
+        { label: "Pending Approval", value: unitStats.pending ?? 0, icon: Clock, tone: "amber" },
+        { label: "Maintenance", value: unitStats.maintenance ?? 0, icon: Wrench, tone: "orange" },
+    ];
+    const KPI_TONES = {
+        blue: "bg-[#EEF4FF] border-[#D5E3FB] [&_.ic]:bg-[#D9E6FF] [&_.ic]:text-[#1D4FD8]",
+        green: "bg-[#EDFAF2] border-[#CDEFDB] [&_.ic]:bg-[#D2F3E0] [&_.ic]:text-[#15803D]",
+        amber: "bg-[#FFF8EC] border-[#FBE7C2] [&_.ic]:bg-[#FFEBC8] [&_.ic]:text-[#B45309]",
+        orange: "bg-[#FFF4EA] border-[#FBDDBF] [&_.ic]:bg-[#FDE2C4] [&_.ic]:text-[#C2410C]",
+    };
+    const statusPill = (label) =>
+        label === "Available"
+            ? "bg-[#DCFCE7] text-[#166534]"
+            : label === "Pending"
+            ? "bg-[#FEF3C7] text-[#92400E]"
+            : label === "Maintenance"
+            ? "bg-[#FFEDD5] text-[#9A3412]"
+            : "bg-[#F3F4F6] text-[#374151]";
+    const filterSelectCls =
+        "h-[40px] rounded-[10px] border border-[#E5E7EB] bg-white px-3 text-[13px] font-[500] text-[#374151] outline-none focus:border-[#0955AC] focus:ring-0";
 
+    return (
+        <div className="flex flex-col gap-5 w-full h-auto px-4 sm:px-6 lg:px-8 xl:pr-8 xl:pl-6 pt-6 pb-12">
+            {/* Header */}
+            <div className="flex items-start gap-3">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] bg-[#EAF1FF] text-[#0955AC]">
+                    <Car size={22} />
+                </span>
+                <div>
+                    <h1 className="figtree text-[28px] leading-tight sm:text-[34px] font-[700] text-[#0F2A52]">
+                        Vehicle Rental Units
+                    </h1>
+                    <p className="text-[14px] text-[#6B7280] mt-1">
+                        Manage your vehicle inventory, update status and keep track of availability.
+                    </p>
+                </div>
             </div>
 
-            {/* ==================== SEARCH / FILTERS (Responsive Layout) ==================== */}
-            <div className="mt-2 mb-2">
-                <div className="flex flex-wrap items-center justify-between gap-3 w-full">
-                    <div className="flex flex-wrap items-center gap-3">
-                        <div className="w-full min-w-40 sm:w-[240px] h-[34px] bg-[#F3F3F3] rounded-[6px] flex items-center py-1 px-3">
-                            <img
-                                src={miniSearchIcon}
-                                alt="Search"
-                                className="mr-2"
-                            />
-                            <input
-                                type="text"
-                                className="w-full bg-transparent text-[13px] placeholder:text-[#7B7BACC] border-0 outline-none ring-0 focus:border-transparent focus:outline-none focus:ring-0 focus-visible:outline-none"
-                                placeholder="Search brand, model…"
-                                value={searchTerm}
-                                onChange={(e) => setSearchTerm(e.target.value)}
-                                onKeyDown={onSearchEnter}
-                            />
+            {/* KPI row */}
+            <div className="grid grid-cols-2 xl:grid-cols-4 gap-4">
+                {kpiCards.map((card) => {
+                    const Icon = card.icon;
+                    return (
+                        <div key={card.label} className={`rounded-[14px] border px-4 py-3.5 ${KPI_TONES[card.tone]}`}>
+                            <div className="flex items-center gap-3">
+                                <span className="ic flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px]">
+                                    <Icon size={19} />
+                                </span>
+                                <div className="min-w-0">
+                                    <p className="text-[12px] text-[#4B5563] font-[600] leading-tight">{card.label}</p>
+                                    <p className="text-[26px] leading-none font-[700] mt-1.5 text-[#111827]">{card.value}</p>
+                                </div>
+                            </div>
                         </div>
+                    );
+                })}
+            </div>
 
-                        {/* Category Select */}
-                        <div className="w-[170px] h-[34px] bg-[#F3F3F3] rounded-[6px] flex items-center py-1 px-2 shrink-0">
-                            <img
-                                src={filterIcon}
-                                className="size-[12px] mr-2"
-                                alt="Filter"
-                            />
-                            <select
-                                className="w-full bg-transparent text-[13px] font-[500] text-[#7B7BACC] appearance-none border-0 outline-none ring-0 focus:border-transparent focus:outline-none focus:ring-0 focus-visible:outline-none"
-                                value={category}
-                                onChange={(e) =>
-                                    onCategoryChange(e.target.value)
-                                }
-                            >
-                                <option value="">Category</option>
-                                <option value="Land">Land</option>
-                                <option value="Air">Air</option>
-                                <option value="Sea">Sea</option>
-                            </select>
-                        </div>
-
-                        {/* Status Select */}
-                        <div className="w-[170px] h-[34px] bg-[#F3F3F3] rounded-[6px] flex items-center py-1 px-2 shrink-0">
-                            <img
-                                src={filterIcon}
-                                className="size-[12px] mr-2"
-                                alt="Filter"
-                            />
-                            <select
-                                className="w-full bg-transparent text-[13px] font-[500] text-[#7B7BACC] appearance-none border-0 outline-none ring-0 focus:border-transparent focus:outline-none focus:ring-0 focus-visible:outline-none"
-                                value={status}
-                                onChange={(e) => onStatusChange(e.target.value)}
-                            >
-                                <option value="">Status</option>
-                                <option value="Available">Available</option>
-                                <option value="Pending">Pending</option>
-                                <option value="Maintenance">Maintenance</option>
-                            </select>
-                        </div>
+            {/* Filters */}
+            <div className="bg-white rounded-[14px] border border-[#E5E7EB] shadow-sm p-4">
+                <div className="flex flex-wrap items-center gap-3">
+                    <div className="flex-1 min-w-[220px] h-[40px] bg-[#F3F4F6] rounded-[10px] flex items-center gap-2 px-3">
+                        <Search size={16} className="text-[#6B7280]" />
+                        <input
+                            type="text"
+                            className="w-full bg-transparent text-[13px] border-0 outline-none ring-0 focus:border-transparent focus:outline-none focus:ring-0"
+                            placeholder="Search by vehicle no, brand, model…"
+                            value={searchTerm}
+                            onChange={(e) => setSearchTerm(e.target.value)}
+                            onKeyDown={onSearchEnter}
+                        />
                     </div>
-
+                    <select className={filterSelectCls} value={category} onChange={(e) => onCategoryChange(e.target.value)}>
+                        <option value="">All Categories</option>
+                        <option value="Land">Land</option>
+                        <option value="Air">Air</option>
+                        <option value="Sea">Sea</option>
+                    </select>
+                    <select className={filterSelectCls} value={status} onChange={(e) => onStatusChange(e.target.value)}>
+                        <option value="">All Status</option>
+                        <option value="Available">Available</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Maintenance">Maintenance</option>
+                    </select>
                     <button
-                        className="w-[120px] h-[34px] bg-[#0955AC] text-[13px] rounded-[6px] text-white font-[700] shrink-0"
+                        className="h-[40px] px-5 bg-[#0955AC] hover:bg-[#074688] text-[13px] rounded-[10px] text-white font-[700] shrink-0 inline-flex items-center gap-1.5 shadow-sm"
                         onClick={handleAddUnitClick}
                     >
+                        <Plus size={16} />
                         Add Unit
                     </button>
                 </div>
             </div>
 
-            {/* ==================== BODY ==================== */}
+            {/* Table */}
+            <div className="bg-white rounded-[14px] border border-[#E5E7EB] shadow-sm overflow-hidden">
+                <div className="overflow-x-auto">
+                    <table className="min-w-full text-left text-[13px] whitespace-nowrap">
+                        <thead className="bg-[#EEF3FA] text-[#374151]">
+                            <tr>
+                                <th className="px-4 py-3 font-[700]">Vehicle</th>
+                                <th className="px-4 py-3 font-[700]">Vehicle No.</th>
+                                <th className="px-4 py-3 font-[700]">Year</th>
+                                <th className="px-4 py-3 font-[700]">Category</th>
+                                <th className="px-4 py-3 font-[700]">Fuel</th>
+                                <th className="px-4 py-3 font-[700]">Transmission</th>
+                                <th className="px-4 py-3 font-[700]">Rate (Daily)</th>
+                                <th className="px-4 py-3 font-[700]">Status</th>
+                                <th className="px-4 py-3 font-[700] text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {loading && (
+                                <tr>
+                                    <td colSpan={9} className="px-4 py-10 text-center text-[#6B7280]">Loading units…</td>
+                                </tr>
+                            )}
+                            {!loading && unitsPage.data.length === 0 && (
+                                <tr>
+                                    <td colSpan={9} className="px-4 py-10 text-center text-[#6B7280]">
+                                        No units found. Try adjusting your filters.
+                                    </td>
+                                </tr>
+                            )}
+                            {!loading && unitsPage.data.map((unit) => (
+                                <tr key={unit.id} className="border-t border-[#EEF1F5] hover:bg-[#F8FAFF] transition-colors">
+                                    <td className="px-4 py-3">
+                                        <div className="flex items-center gap-3">
+                                            <img
+                                                src={unit.image || car1}
+                                                alt=""
+                                                className="h-[44px] w-[68px] rounded-[8px] bg-[#F3F4F6] object-contain"
+                                                loading="lazy"
+                                                onError={(e) => {
+                                                    if (e.currentTarget.src !== car1) e.currentTarget.src = car1;
+                                                }}
+                                            />
+                                            <div className="min-w-0">
+                                                <p className="font-[700] text-[#111827] truncate">{unit.brand} {unit.model}</p>
+                                                <p className="text-[12px] text-[#6B7280] truncate">{unit.brand}</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td className="px-4 py-3 text-[#374151]">{unit.registration || "-"}</td>
+                                    <td className="px-4 py-3 text-[#374151]">{unit.year || "-"}</td>
+                                    <td className="px-4 py-3 text-[#374151]">{unit.body_type || unit.category || "-"}</td>
+                                    <td className="px-4 py-3 text-[#374151]">{unit.fuel_type ?? unit.fuelType ?? "-"}</td>
+                                    <td className="px-4 py-3 text-[#374151]">{unit.transmission ?? "-"}</td>
+                                    <td className="px-4 py-3 font-[600] text-[#111827]">
+                                        {unit.currency || "LKR"} {Number(unit.price ?? 0).toLocaleString()}
+                                    </td>
+                                    <td className="px-4 py-3">
+                                        <span className={`inline-flex rounded-full px-2.5 py-1 text-[11px] font-[700] ${statusPill(unit.status)}`}>
+                                            {unit.status || "—"}
+                                        </span>
+                                    </td>
+                                    <td className="px-4 py-3">
+                                        <div className="flex items-center justify-end gap-1.5">
+                                            <ViewButton onClick={() => viewDetails(unit)} />
+                                            <ActionButton onClick={() => setActionUnit(unit)} />
+                                            <button
+                                                type="button"
+                                                className="size-[34px] rounded-[8px] border border-[#BFD3EE] text-[#0955AC] flex items-center justify-center hover:bg-[#F4F8FF]"
+                                                onClick={() => editUnit(unit)}
+                                                aria-label="Edit"
+                                            >
+                                                <Pencil size={15} />
+                                            </button>
+                                            <button
+                                                type="button"
+                                                className="size-[34px] rounded-[8px] border border-[#F5C2C2] text-[#DC2626] flex items-center justify-center hover:bg-[#FFF5F5]"
+                                                onClick={() => requestDelete(unit.id)}
+                                                aria-label="Delete"
+                                            >
+                                                <Trash2 size={15} />
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
             <>
-                    {loading && (
-                        <div className="text-sm text-gray-600 my-3">
-                            Loading units…
-                        </div>
-                    )}
-                    {!loading && unitsPage.data.length === 0 && (
-                        <div className="text-sm text-gray-600 my-3">
-                            No units found. Try adjusting your filters.
-                        </div>
-                    )}
-
-                    {unitsPage.data.map((unit) => (
-                        <div
-                            key={unit.id}
-                            className="relative w-full bg-white rounded-[10px] my-4 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.08)] overflow-hidden"
-                        >
-                            <div className="flex flex-col lg:flex-row items-stretch">
-                                {/* Image container */}
-                                <div className="shrink-0 w-full h-[190px] lg:w-[250px] lg:h-[190px] self-stretch bg-[#F3F3F3]">
-                                    <img
-                                        src={unit.image || car1}
-                                        alt="Vehicle"
-                                        className="block w-full h-full object-contain"
-                                        loading="lazy"
-                                        onError={(e) => {
-                                            if (e.currentTarget.src !== car1) {
-                                                e.currentTarget.src = car1;
-                                            }
-                                        }}
-                                    />
-                                </div>
-
-                                <div className="flex-1 px-4 sm:px-6 py-4">
-                                    <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
-                                        <div className="min-w-0">
-                                            <div className="bebas-neue text-[28px] leading-7">
-                                                <span className="truncate block">
-                                                    {unit.brand}{" "}
-                                                    <span className="text-[#0955AC]">
-                                                        {unit.model}
-                                                    </span>
-                                                </span>
-                                            </div>
-                                            <div className="bebas-neue text-[24px] leading-6">
-                                                $
-                                                {Number(
-                                                    unit.price ?? 0
-                                                ).toFixed(0)}
-                                                <span className="figtree text-[#00000080] text-[14px] font-[600]">
-                                                    /day
-                                                </span>
-                                            </div>
-                                            <div className="poppins flex items-center gap-2 mt-1 text-[13px] font-[600]">
-                                                <img
-                                                    src={availableIcon}
-                                                    className="w-[16px] h-[16px]"
-                                                    alt="Status"
-                                                />
-                                                <span
-                                                    className={
-                                                        unit.status ===
-                                                        "Available"
-                                                            ? "text-[#3C9A34]"
-                                                            : unit.status ===
-                                                              "Pending"
-                                                            ? "text-[#D97706]"
-                                                            : "text-[#6B7280]"
-                                                    }
-                                                >
-                                                    {unit.status || "—"}
-                                                </span>
-                                            </div>
-                                        </div>
-
-                                        <div className="flex items-center gap-2 shrink-0">
-                                            <ViewButton
-                                                onClick={() =>
-                                                    viewDetails(unit)
-                                                }
-                                            />
-                                            <ActionButton
-                                                onClick={() =>
-                                                    setActionUnit(unit)
-                                                }
-                                            />
-                                        </div>
-                                    </div>
-
-                                    <div className="mt-4 flex flex-wrap justify-start items-center gap-x-6 gap-y-3">
-                                        <Spec
-                                            icon={icon1}
-                                            alt="Mileage"
-                                            label={unit.mileage ?? "-"}
-                                        />
-                                        <Spec
-                                            icon={icon2}
-                                            alt="Transmission"
-                                            label={unit.transmission ?? "-"}
-                                        />
-                                        <Spec
-                                            icon={icon3}
-                                            alt="Capacity"
-                                            label={
-                                                unit.capacity
-                                                    ? nbsp(unit.capacity)
-                                                    : "-"
-                                            }
-                                        />
-                                        <Spec
-                                            icon={icon4}
-                                            alt="Fuel"
-                                            label={
-                                                unit.fuel_type ??
-                                                unit.fuelType ??
-                                                "-"
-                                            }
-                                        />
-                                    </div>
-                                </div>
-
-                                <div className="w-full lg:w-[130px] bg-[#D8E4F2] py-4 px-6 lg:px-0 flex flex-row lg:flex-col justify-center items-center gap-4">
-                                    <button
-                                        type="button"
-                                        className="size-[40px] border-[1.5px] border-[#0955AC] bg-[#D8E4F2] rounded-[6px] flex justify-center items-center"
-                                        onClick={() => editUnit(unit)}
-                                        aria-label="Edit"
-                                    >
-                                        <img
-                                            src={editIcon}
-                                            className="size-[22px]"
-                                            alt=""
-                                        />
-                                    </button>
-                                    <button
-                                        type="button"
-                                        className="size-[40px] border-[1.5px] border-[#FF0000] bg-[#D8E4F2] rounded-[6px] flex justify-center items-center"
-                                        onClick={() => requestDelete(unit.id)}
-                                        aria-label="Delete"
-                                    >
-                                        <img
-                                            src={deleteIcon}
-                                            className="size-[22px]"
-                                            alt=""
-                                        />
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    ))}
-
                     {/* Pagination */}
                     <div className="flex flex-wrap justify-between items-center gap-4 mt-12">
                         <div className="flex items-center">
