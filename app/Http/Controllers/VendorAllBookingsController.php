@@ -264,6 +264,9 @@ class VendorAllBookingsController extends Controller
         }
 
         return Inertia::render('Web/home/vendors/AllBookingsDashboard', [
+            'actions' => $vendor->status === 'verified'
+                ? app(\App\Services\VendorActionService::class)->forVendor((int) $vendorId)
+                : [],
             'allBookings' => $allBookings,
             'statistics' => $statistics,
             'monthlyData' => $monthlyData,

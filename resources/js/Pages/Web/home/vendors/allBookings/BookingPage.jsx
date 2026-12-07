@@ -233,260 +233,198 @@ const BookingPage = () => {
     // ── render ────────────────────────────────────────────────────────────────
     return (
         <VendorShellLayout activeService="All Bookings">
-            <div className="px-5 lg:pr-5 lg:pl-6 pt-6 pb-10">
+            <div className="w-full max-w-full px-4 sm:px-6 lg:px-8 pt-6 pb-12 space-y-6">
                 {/* ── Header ── */}
-                <div className="flex md:flex-row flex-col gap-5 justify-between items-center mb-6">
-                    <div className="flex items-center gap-4">
-                        <h1 className="figtree text-[35px] sm:text-[28px] font-[700] text-center md:text-left">
-                            All Bookings
-                        </h1>
-                    </div>
-                    {/* <div className="hidden lg:flex items-center gap-3">
-                        <NotificationDropdown notifications={notifications} unreadCount={unreadCount} />
-                        <UserDropdown settingsRoute={route("settingsPage")} />
-                    </div> */}
+                <div>
+                    <h1 className="figtree text-[24px] sm:text-[28px] font-[700] text-slate-900 tracking-tight">
+                        All Bookings
+                    </h1>
+                    <p className="text-[13px] text-slate-500 mt-0.5">
+                        Manage and track bookings across all your active services.
+                    </p>
                 </div>
 
                 {/* ── Unverified Banner ── */}
-                <div className="mt-6">
-                    <UnverifiedBanner />
-                </div>
+                <UnverifiedBanner />
 
-                {/* ── Stats Cards (2 × 2) ── */}
-                <div className="flex flex-col gap-5 mt-14">
-                    <div className="flex xl:flex-row flex-col gap-5 justify-between w-full">
-                        {[
-                            { icon: icon1, label: "Upcoming", value: stats.upcoming, pct: pctUpcoming },
-                            { icon: icon2, label: "Pending", value: stats.pending, pct: pctPending },
-                        ].map(({ icon, label, value, pct }) => (
-                            <div
-                                key={label}
-                                className="w-full xl:min-h-[91px] bg-[#FFFFFF] rounded-[8px] flex justify-between items-center gap-2 px-5 py-3"
-                                style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)" }}
-                            >
-                                <div className="flex flex-row gap-5 justify-center items-center">
-                                    <div className="size-[50px] bg-[#D8E4F2] rounded-full flex justify-center items-center">
-                                        <img src={icon} alt={label} />
-                                    </div>
-                                    <div>
-                                        <h1 className="text-[16px] font-[500] text-[#7B7B7A]">{label} Bookings</h1>
-                                        <h1 className="text-[26px] font-[700]">{value}</h1>
-                                    </div>
+                {/* ── Stats Cards (4-column single row) ── */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+                    {[
+                        { icon: icon1, label: "Upcoming", value: stats.upcoming, pct: pctUpcoming, tone: "bg-blue-50" },
+                        { icon: icon2, label: "Pending", value: stats.pending, pct: pctPending, tone: "bg-amber-50" },
+                        { icon: icon3, label: "Cancelled", value: stats.cancelled, pct: pctCancelled, tone: "bg-rose-50" },
+                        { icon: icon4, label: "Completed", value: stats.completed, pct: pctCompleted, tone: "bg-emerald-50" },
+                    ].map(({ icon, label, value, pct, tone }) => (
+                        <div
+                            key={label}
+                            className="rounded-2xl border border-slate-200/70 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.08)] flex justify-between items-center gap-3"
+                        >
+                            <div className="flex items-center gap-3.5 min-w-0">
+                                <div className={`size-10 ${tone} rounded-xl flex justify-center items-center shrink-0`}>
+                                    <img src={icon} alt={label} className="size-5" />
                                 </div>
-                                <div className="flex flex-col gap-2 items-end text-[14px] font-[500]">
-                                    <div className={`w-[81px] h-[26px] rounded-[5px] flex flex-row justify-center items-center gap-1 ${pct >= 0 ? 'bg-[#D8E4F2]' : 'bg-[#FF888880]'}`}>
-                                        <img src={upArrow} className={`size-[19px] ${pct < 0 ? 'rotate-180' : ''}`} alt="trend" />
-                                        <h1>{pct >= 0 ? '+' : ''}{pct}%</h1>
-                                    </div>
-                                    <h1 className="text-[#7B7B7A]">from last week</h1>
+                                <div className="min-w-0">
+                                    <p className="text-[12px] font-[500] text-slate-500 truncate">{label} Bookings</p>
+                                    <p className="text-[22px] font-[700] text-slate-900 leading-tight mt-0.5">{value}</p>
                                 </div>
                             </div>
-                        ))}
-                    </div>
-
-                    <div className="flex xl:flex-row flex-col gap-5 w-full">
-                        {[
-                            { icon: icon3, label: "Cancelled", value: stats.cancelled, pct: pctCancelled },
-                            { icon: icon4, label: "Completed", value: stats.completed, pct: pctCompleted },
-                        ].map(({ icon, label, value, pct }) => (
-                            <div
-                                key={label}
-                                className="w-full xl:min-h-[91px] bg-[#FFFFFF] rounded-[8px] flex justify-between items-center gap-2 px-5 py-3"
-                                style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)" }}
-                            >
-                                <div className="flex flex-row gap-5 justify-center items-center">
-                                    <div className="size-[50px] bg-[#D8E4F2] rounded-full flex justify-center items-center">
-                                        <img src={icon} alt={label} />
-                                    </div>
-                                    <div>
-                                        <h1 className="text-[16px] font-[500] text-[#7B7B7A]">{label} Bookings</h1>
-                                        <h1 className="text-[26px] font-[700]">{value}</h1>
-                                    </div>
-                                </div>
-                                <div className="flex flex-col gap-2 items-end text-[14px] font-[500]">
-                                    <div className={`w-[81px] h-[26px] rounded-[5px] flex flex-row justify-center items-center gap-1 ${pct >= 0 ? 'bg-[#D8E4F2]' : 'bg-[#FF888880]'}`}>
-                                        <img src={upArrow} className={`size-[19px] ${pct < 0 ? 'rotate-180' : ''}`} alt="trend" />
-                                        <h1>{pct >= 0 ? '+' : ''}{pct}%</h1>
-                                    </div>
-                                    <h1 className="text-[#7B7B7A]">from last week</h1>
-                                </div>
+                            <div className="flex flex-col items-end gap-1 shrink-0">
+                                <span
+                                    className={`inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-[11px] font-[600] ${
+                                        pct >= 0 ? "bg-emerald-50 text-emerald-700" : "bg-rose-50 text-rose-700"
+                                    }`}
+                                >
+                                    <img src={upArrow} className={`size-3 ${pct < 0 ? "rotate-180" : ""}`} alt="trend" />
+                                    {pct >= 0 ? "+" : ""}{pct}%
+                                </span>
+                                <span className="text-[11px] text-slate-400">from last week</span>
                             </div>
-                        ))}
-                    </div>
+                        </div>
+                    ))}
                 </div>
 
-                {/* ── White Card: Toolbar + Table + Pagination ── */}
-                <div
-                    className="w-full bg-white rounded-[10px] px-5 py-6 mt-6"
-                    style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)" }}
-                >
-                    {/* car booking section */}
-                    <div
-                        className="w-full h-auto bg-[#FFFFFF] rounded-[10px] py-10 px-5 sm:px-10"
-                        style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)" }}
-                    >
-                        <div className="flex xl:flex-row flex-col justify-between gap-4">
-                            <h1 className="text-[24px] font-[700]">All Bookings</h1>
-                            <div className="flex flex-col sm:flex-row gap-3 mt-5 xl:mt-0 w-full sm:w-auto">
-                                <div className="w-full sm:w-[253px] h-[35px] bg-[#F3F3F3] rounded-[6px] flex flex-row items-center py-2 px-4">
-                                    <img src={miniSearchIcon} alt="Search" />
-                                    <input
-                                        type="text"
-                                        value={search}
-                                        onChange={(e) => {
-                                            setSearch(e.target.value);
-                                            resetPage();
-                                        }}
-                                        className="w-full outline-none bg-transparent shadow-none focus:ring-0 border-none placeholder:text-[#7B7B7ACC] truncate"
-                                        placeholder={
-                                            "Search client name, airline, etc."
-                                        }
-                                    />
-                                </div>
-                                <button onClick={() => setShowFilters((prev) => !prev)}
-                                    className="w-full sm:w-auto min-w-[110px] h-[35px] bg-white border border-gray-300 text-gray-700 rounded-[6px] flex flex-row items-center justify-center gap-2 py-2 px-4 hover:bg-[#0955AC] hover:text-white hover:border-[#0955AC] transition font-[500] text-[14px] group">
-                                    <img
-                                        src={filterIcon}
-                                        className="size-[14px] shrink-0 brightness-0 group-hover:brightness-0 group-hover:invert"
-                                        alt="Filter"
-                                    />
-                                    <span>Filter</span>
+                {/* ── Table Card ── */}
+                <div className="rounded-2xl border border-slate-200/70 bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.08)]">
+                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+                        <div>
+                            <h2 className="text-[18px] font-[700] text-slate-900">All Bookings</h2>
+                            <p className="text-[12px] text-slate-500 mt-0.5">
+                                Showing {filtered.length} of {rawBookings.length} bookings
+                            </p>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-2.5">
+                            <div className="relative flex-1 sm:flex-initial sm:w-64">
+                                <Search className="size-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                                <input
+                                    type="text"
+                                    value={search}
+                                    onChange={(e) => {
+                                        setSearch(e.target.value);
+                                        resetPage();
+                                    }}
+                                    className="w-full h-9 pl-9 pr-3 rounded-xl border border-slate-200 bg-slate-50/70 text-[13px] focus:outline-none focus:ring-2 focus:ring-[#0955AC]/30 focus:bg-white"
+                                    placeholder="Search client, service, code..."
+                                />
+                            </div>
+                            <button
+                                type="button"
+                                onClick={() => setShowFilters((prev) => !prev)}
+                                className={`h-9 px-3.5 rounded-xl border text-[13px] font-[600] inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
+                                    showFilters
+                                        ? "bg-[#0955AC] border-[#0955AC] text-white"
+                                        : "bg-white border-slate-200 text-slate-700 hover:bg-slate-50"
+                                }`}
+                            >
+                                <img
+                                    src={filterIcon}
+                                    className={`size-3.5 shrink-0 ${showFilters ? "brightness-0 invert" : ""}`}
+                                    alt="Filter"
+                                />
+                                <span>Filter</span>
+                            </button>
+
+                            <div className="relative" ref={exportMenuRef}>
+                                <button
+                                    type="button"
+                                    onClick={() => setShowExportMenu((prev) => !prev)}
+                                    className="h-9 px-3.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-[13px] font-[600] inline-flex items-center gap-1.5 cursor-pointer"
+                                >
+                                    <Download size={14} className="shrink-0" />
+                                    <span>Export</span>
+                                    <DropdownIcon size={12} />
                                 </button>
 
-                                <div className="relative" ref={exportMenuRef}>
-                                    <button
-                                        onClick={() => setShowExportMenu((prev) => !prev)}
-                                        className="w-full sm:w-auto min-w-[110px] h-[35px] bg-white border border-gray-300 text-gray-700 rounded-[6px] flex flex-row items-center justify-center gap-2 py-2 px-4 hover:bg-[#0955AC] hover:text-white hover:border-[#0955AC] transition font-[500] text-[14px] group"
-                                    >
-                                        <Download size={14} className="shrink-0" />
-                                        <span>Export</span>
-                                        <DropdownIcon size={12} />
-                                    </button>
+                                {showExportMenu && (
+                                    <div className="absolute right-0 mt-2 w-40 bg-white border border-slate-200 rounded-xl shadow-lg z-50 overflow-hidden">
+                                        <button onClick={exportCSV} className="w-full text-left px-4 py-2 hover:bg-slate-50 text-[13px] border-b border-slate-100">
+                                            Export to CSV
+                                        </button>
+                                        <button onClick={exportPDF} className="w-full text-left px-4 py-2 hover:bg-slate-50 text-[13px] border-b border-slate-100">
+                                            Export to PDF
+                                        </button>
+                                        <button onClick={exportXLSX} className="w-full text-left px-4 py-2 hover:bg-slate-50 text-[13px]">
+                                            Export to XLSX
+                                        </button>
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                    </div>
 
-                                    {showExportMenu && (
-                                        <div className="absolute right-0 mt-2 w-40 bg-white border border-gray-300 rounded-[6px] shadow-lg z-50">
-                                            <button
-                                                onClick={exportCSV}
-                                                className="w-full text-left px-4 py-2 hover:bg-gray-100 font-[500] text-[14px] border-b border-gray-200"
-                                            >
-                                                Export to CSV
-                                            </button>
-                                            <button
-                                                onClick={exportPDF}
-                                                className="w-full text-left px-4 py-2 hover:bg-gray-100 font-[500] text-[14px] border-b border-gray-200"
-                                            >
-                                                Export to PDF
-                                            </button>
-                                            <button
-                                                onClick={exportXLSX}
-                                                className="w-full text-left px-4 py-2 hover:bg-gray-100 font-[500] text-[14px]"
-                                            >
-                                                Export to XLSX
-                                            </button>
-                                        </div>
-                                    )}
+                    {showFilters && (
+                        <div className="mb-5 p-4 rounded-xl border border-slate-200 bg-slate-50/70">
+                            <div className="flex justify-between items-center mb-3">
+                                <h3 className="text-[13px] font-[700] text-slate-800">Filters</h3>
+                                <div className="flex items-center gap-3">
+                                    <button onClick={handleResetFilters} className="text-[12px] font-[600] text-[#0955AC] hover:underline">
+                                        Reset All
+                                    </button>
+                                    <button onClick={() => setShowFilters(false)} className="text-slate-400 hover:text-slate-700">
+                                        <X className="size-4" />
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                                <div>
+                                    <label className="block text-[11px] font-[600] text-slate-600 mb-1">Status</label>
+                                    <select
+                                        value={statusFilter}
+                                        onChange={(e) => { setStatusFilter(e.target.value); resetPage(); }}
+                                        className="w-full h-9 px-3 rounded-lg border border-slate-200 bg-white text-[13px]"
+                                    >
+                                        <option value="All">All</option>
+                                        <option value="Pending">Pending</option>
+                                        <option value="Confirmed">Confirmed</option>
+                                        <option value="Active">Active</option>
+                                        <option value="Completed">Completed</option>
+                                        <option value="Cancelled">Cancelled</option>
+                                        <option value="Paid">Paid</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label className="block text-[11px] font-[600] text-slate-600 mb-1">Payment</label>
+                                    <select
+                                        value={paymentStatusFilter}
+                                        onChange={(e) => { setPaymentStatusFilter(e.target.value); resetPage(); }}
+                                        className="w-full h-9 px-3 rounded-lg border border-slate-200 bg-white text-[13px]"
+                                    >
+                                        <option value="All">All</option>
+                                        <option value="Paid">Paid</option>
+                                        <option value="Pending">Pending</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label className="block text-[11px] font-[600] text-slate-600 mb-1">From Date</label>
+                                    <input
+                                        type="date"
+                                        value={dateFrom}
+                                        onChange={(e) => { setDateFrom(e.target.value); resetPage(); }}
+                                        className="w-full h-9 px-3 rounded-lg border border-slate-200 bg-white text-[13px]"
+                                    />
+                                </div>
+
+                                <div>
+                                    <label className="block text-[11px] font-[600] text-slate-600 mb-1">To Date</label>
+                                    <input
+                                        type="date"
+                                        value={dateTo}
+                                        onChange={(e) => { setDateTo(e.target.value); resetPage(); }}
+                                        className="w-full h-9 px-3 rounded-lg border border-slate-200 bg-white text-[13px]"
+                                    />
                                 </div>
                             </div>
                         </div>
+                    )}
 
-                        {showFilters && (
-                            <div className="border border-gray-300 rounded-[8px] p-4 bg-gray-50 w-full mt-4">
-                                <div className="flex justify-between items-center mb-4">
-                                    <h3 className="font-[600] text-[16px]">Filters</h3>
-                                    <div className="flex items-center gap-2">
-                                        <button
-                                            onClick={handleResetFilters}
-                                            className="px-3 py-2 text-[14px] bg-white border border-gray-300 rounded-[6px] text-gray-700 hover:bg-[#0955AC] hover:text-white hover:border-[#0955AC] transition font-[500]"
-                                        >
-                                            Reset Filters
-                                        </button>
-                                        <button
-                                            onClick={() => setShowFilters(false)}
-                                            className="text-gray-500 hover:text-blue-700 text-[24px] font-bold"
-                                        >
-                                            ×
-                                        </button>
-                                    </div>
-                                </div>
-
-                                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
-                                    <div className="flex flex-col gap-2">
-                                        <label className="text-[12px] font-[600] text-gray-700">Status</label>
-                                        <select
-                                            value={statusFilter}
-                                            onChange={(e) => {
-                                                setStatusFilter(e.target.value);
-                                                resetPage();
-                                            }}
-                                            className="w-full px-3 py-2 border border-gray-300 rounded-[6px] text-[14px] focus:outline-none focus:ring-2 focus:ring-[#0955AC]"
-                                        >
-                                            <option value="All">All</option>
-                                            <option value="Pending">Pending</option>
-                                            <option value="Confirmed">Confirmed</option>
-                                            <option value="Active">Active</option>
-                                            <option value="Completed">Completed</option>
-                                            <option value="Cancelled">Cancelled</option>
-                                            <option value="Paid">Paid</option>
-                                        </select>
-                                    </div>
-
-                                    <div className="flex flex-col gap-2">
-                                        <label className="text-[12px] font-[600] text-gray-700">Payment</label>
-                                        <select
-                                            value={paymentStatusFilter}
-                                            onChange={(e) => {
-                                                setPaymentStatusFilter(e.target.value);
-                                                resetPage();
-                                            }}
-                                            className="w-full px-3 py-2 border border-gray-300 rounded-[6px] text-[14px] focus:outline-none focus:ring-2 focus:ring-[#0955AC]"
-                                        >
-                                            <option value="All">All</option>
-                                            <option value="Paid">Paid</option>
-                                            <option value="Pending">Pending</option>
-                                        </select>
-                                    </div>
-
-                                    <div className="flex flex-col gap-2">
-                                        <label className="text-[12px] font-[600] text-gray-700">From Date</label>
-                                        <input
-                                            type="date"
-                                            value={dateFrom}
-                                            onChange={(e) => {
-                                                setDateFrom(e.target.value);
-                                                resetPage();
-                                            }}
-                                            className="w-full px-3 py-2 border border-gray-300 rounded-[6px] text-[14px] focus:outline-none focus:ring-2 focus:ring-[#0955AC]"
-                                        />
-                                    </div>
-
-                                    <div className="flex flex-col gap-2">
-                                        <label className="text-[12px] font-[600] text-gray-700">To Date</label>
-                                        <input
-                                            type="date"
-                                            value={dateTo}
-                                            onChange={(e) => {
-                                                setDateTo(e.target.value);
-                                                resetPage();
-                                            }}
-                                            className="w-full px-3 py-2 border border-gray-300 rounded-[6px] text-[14px] focus:outline-none focus:ring-2 focus:ring-[#0955AC]"
-                                        />
-                                    </div>
-                                </div>
-
-                                <div className="mt-3 text-[12px] text-gray-500">
-                                    Showing {filtered.length === 0 ? 0 : (page - 1) * ROWS + 1} to {Math.min(page * ROWS, filtered.length)} of {filtered.length} bookings
-                                </div>
-                            </div>
-                        )}
-
-                        <AllBookingTableTwo
-                            bookings={paginated}
-                            setBookings={setBookings}
-                            statusColors={statusColors}
-                            bookingType="All"
-                        />
-                    </div>
-                    {/* end */}
+                    <AllBookingTableTwo
+                        bookings={paginated}
+                        setBookings={setBookings}
+                        statusColors={statusColors}
+                        bookingType="All"
+                    />
                 </div>
             </div>
 

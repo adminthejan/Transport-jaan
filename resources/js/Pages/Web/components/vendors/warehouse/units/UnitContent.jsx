@@ -36,11 +36,7 @@ const initialInlineUnitForm = {
 
 const warehouseTypeOptions = [
     { value: "cold_storage", label: "Cold Storage" },
-    { value: "dry_storage", label: "Dry Storage" },
-    { value: "climate_controlled", label: "Climate Controlled" },
-    { value: "hazmat_storage", label: "Hazmat Storage" },
-    { value: "bonded_warehouse", label: "Bonded Storage" },
-    { value: "open_yard", label: "Open Yard" },
+    { value: "bonded_warehouse", label: "Bonded Warehouse" },
     { value: "general_warehouse", label: "General Warehouse" },
     { value: "distribution_center", label: "Distribution Center" },
     { value: "fulfillment_center", label: "Fulfillment Center" },

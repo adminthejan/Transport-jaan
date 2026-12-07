@@ -1,7 +1,25 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { chatRoute } from "@/Components/chat/chatUtils";
 import { Link, usePage, router } from "@inertiajs/react";
-import { ArrowLeft, FileText, MapPin, Menu, MessageCircle, Search, UserCircle, Users } from "lucide-react";
+import {
+    ArrowLeft,
+    CalendarCheck,
+    CalendarDays,
+    Car,
+    ChevronDown,
+    FileText,
+    Layers,
+    LayoutDashboard,
+    MapPin,
+    Menu,
+    MessageCircle,
+    Search,
+    Settings as SettingsIcon,
+    UserCircle,
+    UserCog,
+    Users,
+    Wallet,
+} from "lucide-react";
 import useChatUnread from "../chat/useChatUnread";
 import CompanyLogo from "../../Pages/Web/components/CompanyLogo";
 import NotificationDropdown from "../../Pages/Web/components/vendors/NotificationDropdown";
@@ -35,9 +53,9 @@ const SERVICE_CONFIG = {
         calendar: () => route("vendorCalendar"),
         clients: () => route("vendorAllBookingsClients"),
         drivers: null,
-        payment: () => route(""),
-        expenses: () => route(""),
-        settings: () => route(""),
+        payment: () => route("vendorAllBookingsPayment"),
+        expenses: () => route("vendorAllBookingsExpenses"),
+        settings: null,
         profile: () => route("vendor.profile.index"),
     },
     "Vehicle Rental": {
@@ -51,8 +69,8 @@ const SERVICE_CONFIG = {
         payment: () => route("vendors.payment"),
         expenses: () => route("vendors.expenses"),
         earnings: () => route("vendors.earnings"),
-        settings: () => route(""),
-        profile: () => route(""),
+        settings: null,
+        profile: () => route("vendor.profile.index"),
     },
     "Ticket Booking": {
         dashboard: () => route("ticketBooking.dashboard"),
@@ -63,8 +81,8 @@ const SERVICE_CONFIG = {
         drivers: null,
         payment: () => route("ticketBooking.payment"),
         expenses: () => route("ticketBooking.expenses"),
-        settings: () => route(""),
-        profile: () => route(""),
+        settings: () => route("ticketBooking.settingsPage"),
+        profile: () => route("vendor.profile.index"),
     },
     "Courier Service": {
         dashboard: () => route("courierService.dashboard"),
@@ -106,8 +124,8 @@ const SERVICE_CONFIG = {
         drivers: null,
         payment: () => route("vendors.warehouse.payment"),
         expenses: () => route("vendors.warehouse.expenses"),
-        settings: () => route(""),
-        profile: () => route(""),
+        settings: null,
+        profile: () => route("vendor.profile.index"),
     },
     "Freight": {
         dashboard: () => route("freight.dashboard"),
@@ -343,10 +361,11 @@ const VendorShellLayout = ({
     const settingsRoute = cfg.settings ? cfg.settings() : null;
 
     /** True when the current URL matches a given route-getter */
-    const isActive = (routeFn) => {
+    const isActive = (routeFn, exactOnly = false) => {
         if (!routeFn) return false;
         const p = routePath(routeFn);
         if (!p) return false;
+        if (exactOnly) return currentPath === p;
         return currentPath === p || currentPath.startsWith(`${p}/`);
     };
 
@@ -361,10 +380,13 @@ const VendorShellLayout = ({
     }, [settingsModuleActive]);
 
     const menuCls = (active) =>
-        `flex items-center gap-3 w-full h-11 rounded-[10px] px-3 cursor-pointer transition-colors text-[14px] font-[600] ${active
-            ? "bg-[#EEF3FA] text-[#0955AC] ring-1 ring-inset ring-[#D7E3F4]"
-            : "text-gray-700 hover:bg-[#EEF3FA] hover:text-[#0955AC]"
+        `flex items-center gap-3 w-full h-10 rounded-xl px-3 cursor-pointer transition-all text-[13.5px] font-[600] group ${active
+            ? "bg-[#0955AC] text-white shadow-sm"
+            : "text-slate-600 hover:bg-[#EEF3FA] hover:text-[#0955AC]"
         }`;
+
+    const iconCls = (active) =>
+        `w-[18px] h-[18px] shrink-0 transition-colors ${active ? "text-white" : "text-slate-400 group-hover:text-[#0955AC]"}`;
 
     const handleUnverified = (serviceName) => {
         if (!isVerified) {
@@ -489,127 +511,137 @@ const VendorShellLayout = ({
                         </div>
 
                         {/* Scrollable menu */}
-                        <div className="flex-1 overflow-y-auto overflow-x-hidden w-full pr-2 sidebar-scroll pb-4">
-                            <div className="figtree flex flex-col items-start gap-1 text-[14px] font-[600]">
+                        <div className="flex-1 overflow-y-auto overflow-x-hidden w-full pr-1 sidebar-scroll pb-4">
+                            <div className="figtree flex flex-col items-start gap-1">
+                                <p className="px-3 pt-1 pb-1.5 text-[10px] font-[700] uppercase tracking-wider text-slate-400">
+                                    Overview
+                                </p>
 
                                 {cfg.dashboard && hasCourierPermission("courier.dashboard.view") && (
-                                    <div className={menuCls(isActive(cfg.dashboard))} onClick={() => navigate(cfg.dashboard)}>
-                                        <img src={dashLogo} className="w-[22px]" alt="" />
+                                    <div className={menuCls(isActive(cfg.dashboard, true))} onClick={() => navigate(cfg.dashboard)}>
+                                        <LayoutDashboard className={iconCls(isActive(cfg.dashboard, true))} />
                                         <span>Dashboard</span>
                                     </div>
                                 )}
 
                                 {cfg.bookings && hasCourierPermission("courier.bookings.view") && (
                                     <div className={menuCls(isActive(cfg.bookings))} onClick={() => navigate(cfg.bookings)}>
-                                        <img src={bookLogo} className="w-[22px]" alt="" />
+                                        <CalendarCheck className={iconCls(isActive(cfg.bookings))} />
                                         <span>{cfg.bookingsLabel || "Bookings"}</span>
                                     </div>
                                 )}
 
                                 {cfg.quotes && (
                                     <div className={menuCls(isActive(cfg.quotes))} onClick={() => navigate(cfg.quotes)}>
-                                        <FileText className="w-[22px] h-[22px] text-[#666666]" />
+                                        <FileText className={iconCls(isActive(cfg.quotes))} />
                                         <span>Quotes</span>
                                     </div>
                                 )}
 
+                                <p className="px-3 pt-4 pb-1.5 text-[10px] font-[700] uppercase tracking-wider text-slate-400">
+                                    Operations
+                                </p>
+
                                 {cfg.units && hasCourierPermission("courier.shipments.view") && (
                                     <div className={menuCls(isActive(cfg.units))} onClick={() => navigate(cfg.units)}>
-                                        <img src={uniLogo} className="w-[22px]" alt="" />
+                                        <Layers className={iconCls(isActive(cfg.units))} />
                                         <span>{cfg.unitsLabel || "Units"}</span>
                                     </div>
                                 )}
 
                                 {cfg.vehicles && hasCourierPermission("courier.shipments.view") && (
                                     <div className={menuCls(isActive(cfg.vehicles))} onClick={() => navigate(cfg.vehicles)}>
-                                        <img src={driversLogo} className="w-[22px]" alt="" />
+                                        <Car className={iconCls(isActive(cfg.vehicles))} />
                                         <span>My Vehicles</span>
                                     </div>
                                 )}
 
                                 {cfg.tracking && hasCourierPermission("courier.tracking.view") && (
                                     <div className={menuCls(isActive(cfg.tracking))} onClick={() => navigate(cfg.tracking)}>
-                                        <MapPin className="w-[22px] h-[22px] text-[#666666]" />
+                                        <MapPin className={iconCls(isActive(cfg.tracking))} />
                                         <span>Tracking</span>
                                     </div>
                                 )}
 
                                 {cfg.calendar && hasCourierPermission("courier.calendar.view") && (
                                     <div className={menuCls(isActive(cfg.calendar))} onClick={() => navigate(cfg.calendar)}>
-                                        <img src={calendarLogo} className="w-[22px]" alt="" />
+                                        <CalendarDays className={iconCls(isActive(cfg.calendar))} />
                                         <span>Calendar</span>
                                     </div>
                                 )}
 
                                 {cfg.clients && hasCourierPermission("courier.clients.view") && (
                                     <div className={menuCls(isActive(cfg.clients))} onClick={() => navigate(cfg.clients)}>
-                                        <img src={clientsLogo} className="w-[22px]" alt="" />
+                                        <Users className={iconCls(isActive(cfg.clients))} />
                                         <span>Clients</span>
-                                    </div>
-                                )}
-
-                                <div className={menuCls(isActive(() => chatRoute("chat.page")))} onClick={() => navigate(() => chatRoute("chat.page"))}>
-                                    <MessageCircle className="w-[22px] h-[22px] text-[#666666]" />
-                                    <span>Messages</span>
-                                    {chatUnread > 0 && (
-                                        <span className="ml-auto min-w-[22px] h-[22px] px-1.5 rounded-full bg-[#0955AC] text-white text-[11px] font-[700] flex items-center justify-center">
-                                            {chatUnread > 99 ? "99+" : chatUnread}
-                                        </span>
-                                    )}
-                                </div>
-
-                                {cfg.team && hasCourierPermission("courier.team.view") && (
-                                    <div className={menuCls(isActive(cfg.team))} onClick={() => navigate(cfg.team)}>
-                                        <Users className="w-[22px] h-[22px] text-[#666666]" />
-                                        <span>Team</span>
                                     </div>
                                 )}
 
                                 {cfg.drivers && (
                                     <div className={menuCls(isActive(cfg.drivers))} onClick={() => navigate(cfg.drivers)}>
-                                        <img src={driversLogo} className="w-[22px]" alt="" />
+                                        <UserCog className={iconCls(isActive(cfg.drivers))} />
                                         <span>Drivers</span>
                                     </div>
                                 )}
 
+                                {cfg.team && hasCourierPermission("courier.team.view") && (
+                                    <div className={menuCls(isActive(cfg.team))} onClick={() => navigate(cfg.team)}>
+                                        <Users className={iconCls(isActive(cfg.team))} />
+                                        <span>Team</span>
+                                    </div>
+                                )}
+
+                                <div className={menuCls(isActive(() => chatRoute("chat.page")))} onClick={() => navigate(() => chatRoute("chat.page"))}>
+                                    <MessageCircle className={iconCls(isActive(() => chatRoute("chat.page")))} />
+                                    <span>Messages</span>
+                                    {chatUnread > 0 && (
+                                        <span className="ml-auto min-w-[20px] h-[20px] px-1.5 rounded-full bg-rose-500 text-white text-[10px] font-[700] flex items-center justify-center">
+                                            {chatUnread > 99 ? "99+" : chatUnread}
+                                        </span>
+                                    )}
+                                </div>
+
                                 {((cfg.payment && hasCourierPermission("courier.finance.view")) ||
                                     (cfg.expenses && hasCourierPermission("courier.finance.view"))) && (
                                     <>
+                                        <p className="px-3 pt-4 pb-1.5 text-[10px] font-[700] uppercase tracking-wider text-slate-400">
+                                            Finance
+                                        </p>
                                         <div
-                                            className={menuCls(
+                                            className={`flex items-center gap-3 w-full h-10 rounded-xl px-3 cursor-pointer transition-all text-[13.5px] font-[600] group ${
                                                 (cfg.payment && isActive(cfg.payment)) ||
-                                                (cfg.expenses && isActive(cfg.expenses))
-                                            )}
+                                                (cfg.expenses && isActive(cfg.expenses)) ||
+                                                (cfg.earnings && isActive(cfg.earnings))
+                                                    ? "bg-[#EEF3FA] text-[#0955AC]"
+                                                    : "text-slate-600 hover:bg-[#EEF3FA] hover:text-[#0955AC]"
+                                            }`}
                                             onClick={() => setShowFinancial((v) => !v)}
                                         >
-                                            <img src={finLogo} className="w-[22px]" alt="" />
+                                            <Wallet className="w-[18px] h-[18px] shrink-0 text-slate-400 group-hover:text-[#0955AC]" />
                                             <span>Financial</span>
-                                            <svg
-                                                className={`ml-auto w-4 h-4 text-gray-400 transition-transform ${showFinancial ? "rotate-180" : ""}`}
-                                                fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"
-                                            >
-                                                <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
-                                            </svg>
+                                            <ChevronDown
+                                                className={`ml-auto w-4 h-4 text-slate-400 transition-transform ${showFinancial ? "rotate-180" : ""}`}
+                                            />
                                         </div>
 
                                         {showFinancial && (
-                                            <div className="ml-[38px] pl-3 border-l-2 border-[#E3EBF5] w-[calc(100%-38px)] flex flex-col gap-0.5 text-[13px] font-[500]">
+                                            <div className="ml-[28px] pl-3 border-l-2 border-slate-200 w-[calc(100%-28px)] flex flex-col gap-0.5 text-[13px] font-[500] mt-0.5">
                                                 {cfg.payment && hasCourierPermission("courier.finance.view") && (
                                                     <div
-                                                        className={`px-3 py-2 cursor-pointer rounded-lg ${isActive(cfg.payment)
-                                                            ? "bg-[#EEF3FA] text-[#0955AC] font-[700]"
-                                                            : "text-gray-600 hover:text-[#0955AC] hover:bg-[#F3F7FC]"
+                                                        className={`px-3 py-2 cursor-pointer rounded-lg transition-colors ${isActive(cfg.payment)
+                                                            ? "bg-[#0955AC] text-white font-[600]"
+                                                            : "text-slate-600 hover:text-[#0955AC] hover:bg-[#F3F7FC]"
                                                             }`}
                                                         onClick={() => navigate(cfg.payment)}
                                                     >
-                                                        Payment
+                                                        Payments
                                                     </div>
                                                 )}
                                                 {cfg.expenses && hasCourierPermission("courier.finance.view") && (
                                                     <div
-                                                        className={`px-3 py-2 cursor-pointer rounded-lg ${isActive(cfg.expenses)
-                                                            ? "bg-[#EEF3FA] text-[#0955AC] font-[700]"
-                                                            : "text-gray-600 hover:text-[#0955AC] hover:bg-[#F3F7FC]"
+                                                        className={`px-3 py-2 cursor-pointer rounded-lg transition-colors ${isActive(cfg.expenses)
+                                                            ? "bg-[#0955AC] text-white font-[600]"
+                                                            : "text-slate-600 hover:text-[#0955AC] hover:bg-[#F3F7FC]"
                                                             }`}
                                                         onClick={() => navigate(cfg.expenses)}
                                                     >
@@ -618,9 +650,9 @@ const VendorShellLayout = ({
                                                 )}
                                                 {cfg.earnings && hasCourierPermission("courier.finance.view") && (
                                                     <div
-                                                        className={`px-3 py-2 cursor-pointer rounded-lg ${isActive(cfg.earnings)
-                                                            ? "bg-[#EEF3FA] text-[#0955AC] font-[700]"
-                                                            : "text-gray-600 hover:text-[#0955AC] hover:bg-[#F3F7FC]"
+                                                        className={`px-3 py-2 cursor-pointer rounded-lg transition-colors ${isActive(cfg.earnings)
+                                                            ? "bg-[#0955AC] text-white font-[600]"
+                                                            : "text-slate-600 hover:text-[#0955AC] hover:bg-[#F3F7FC]"
                                                             }`}
                                                         onClick={() => navigate(cfg.earnings)}
                                                     >
@@ -632,31 +664,36 @@ const VendorShellLayout = ({
                                     </>
                                 )}
 
+                                <p className="px-3 pt-4 pb-1.5 text-[10px] font-[700] uppercase tracking-wider text-slate-400">
+                                    Account
+                                </p>
+
                                 {cfg.settings && hasCourierPermission("courier.settings.view") && (
                                     Array.isArray(cfg.settingsModules) && cfg.settingsModules.length > 0 ? (
                                         <>
                                             <div
-                                                className={menuCls(isActive(cfg.settings) || settingsModuleActive)}
+                                                className={`flex items-center gap-3 w-full h-10 rounded-xl px-3 cursor-pointer transition-all text-[13.5px] font-[600] group ${
+                                                    isActive(cfg.settings) || settingsModuleActive
+                                                        ? "bg-[#EEF3FA] text-[#0955AC]"
+                                                        : "text-slate-600 hover:bg-[#EEF3FA] hover:text-[#0955AC]"
+                                                }`}
                                                 onClick={() => setShowSettingsMenu((prev) => !prev)}
                                             >
-                                                <img src={settingsLogo} className="w-[22px] opacity-60" alt="" />
+                                                <SettingsIcon className="w-[18px] h-[18px] shrink-0 text-slate-400 group-hover:text-[#0955AC]" />
                                                 <span>Settings</span>
-                                                <svg
-                                                    className={`ml-auto w-4 h-4 text-gray-400 transition-transform ${showSettingsMenu ? "rotate-180" : ""}`}
-                                                    fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"
-                                                >
-                                                    <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
-                                                </svg>
+                                                <ChevronDown
+                                                    className={`ml-auto w-4 h-4 text-slate-400 transition-transform ${showSettingsMenu ? "rotate-180" : ""}`}
+                                                />
                                             </div>
 
                                             {showSettingsMenu && (
-                                                <div className="ml-[38px] pl-3 border-l-2 border-[#E3EBF5] w-[calc(100%-38px)] flex flex-col gap-0.5 text-[13px] font-[500]">
+                                                <div className="ml-[28px] pl-3 border-l-2 border-slate-200 w-[calc(100%-28px)] flex flex-col gap-0.5 text-[13px] font-[500] mt-0.5">
                                                     {cfg.settingsModules.map((moduleItem) => (
                                                         <div
                                                             key={moduleItem.key}
-                                                            className={`px-3 py-2 cursor-pointer rounded-lg ${isActive(moduleItem.route)
-                                                                ? "bg-[#EEF3FA] text-[#0955AC] font-[700]"
-                                                                : "text-gray-600 hover:text-[#0955AC] hover:bg-[#F3F7FC]"
+                                                            className={`px-3 py-2 cursor-pointer rounded-lg transition-colors ${isActive(moduleItem.route)
+                                                                ? "bg-[#0955AC] text-white font-[600]"
+                                                                : "text-slate-600 hover:text-[#0955AC] hover:bg-[#F3F7FC]"
                                                                 }`}
                                                             onClick={() => navigate(moduleItem.route)}
                                                         >
@@ -668,7 +705,7 @@ const VendorShellLayout = ({
                                         </>
                                     ) : (
                                         <div className={menuCls(isActive(cfg.settings))} onClick={() => navigate(cfg.settings)}>
-                                            <img src={settingsLogo} className="w-[22px] opacity-60" alt="" />
+                                            <SettingsIcon className={iconCls(isActive(cfg.settings))} />
                                             <span>Settings</span>
                                         </div>
                                     )
@@ -676,11 +713,24 @@ const VendorShellLayout = ({
 
                                 {cfg.profile && hasCourierPermission("courier.profile.view") && (
                                     <div className={menuCls(isActive(cfg.profile))} onClick={() => navigate(cfg.profile)}>
-                                        <UserCircle className="w-[22px] h-[22px] text-gray-500" />
+                                        <UserCircle className={iconCls(isActive(cfg.profile))} />
                                         <span>Profile</span>
                                     </div>
                                 )}
+                            </div>
+                        </div>
 
+                        {/* Vendor Workspace Footer */}
+                        <div className="flex-shrink-0 pt-3 mt-2 border-t border-slate-100">
+                            <div className="flex items-center gap-2.5 px-2.5 py-2 rounded-xl bg-slate-50/90 border border-slate-200/70">
+                                <div className="size-8 rounded-lg bg-[#0955AC] text-white font-[700] text-[12px] flex items-center justify-center shrink-0">
+                                    {(user?.name || "V").slice(0, 1).toUpperCase()}
+                                </div>
+                                <div className="min-w-0 flex-1">
+                                    <p className="text-[12px] font-[600] text-slate-800 truncate">{user?.name || "Vendor Portal"}</p>
+                                    <p className="text-[10px] text-slate-500 truncate">{activeService}</p>
+                                </div>
+                                <span className={`size-2 rounded-full shrink-0 ${isVerified ? "bg-emerald-500" : "bg-amber-400"}`} title={isVerified ? "Verified" : "Pending Verification"} />
                             </div>
                         </div>
                     </div>
@@ -712,7 +762,7 @@ const VendorShellLayout = ({
                                     <Search size={16} className="text-[#0955AC]" />
                                 </button>
                                 <NotificationDropdown bellIcon={bellIcon} />
-                                {settingsRoute && <UserDropdown settingsRoute={settingsRoute} />}
+                                <UserDropdown settingsRoute={settingsRoute} />
                             </div>
                         </div>
 
@@ -777,7 +827,7 @@ const VendorShellLayout = ({
                                 <Search size={18} className="text-[#0955AC]" />
                             </button>
                             <NotificationDropdown bellIcon={bellIcon} />
-                            {settingsRoute && <UserDropdown settingsRoute={settingsRoute} />}
+                            <UserDropdown settingsRoute={settingsRoute} />
                         </div>
                     </div>
 

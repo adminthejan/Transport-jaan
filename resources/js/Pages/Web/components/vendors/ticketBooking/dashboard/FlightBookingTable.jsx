@@ -1,7 +1,4 @@
 import React, { useEffect, useState } from "react";
-import { ArrowUp, ArrowDown } from "lucide-react";
-
-
 
 const FlightBookingTable = ({ bookings }) => {
     const tableData = bookings || [];
@@ -15,260 +12,128 @@ const FlightBookingTable = ({ bookings }) => {
 
     useEffect(() => {
         setCurrentPage(1);
-    }, [bookings]);
+    }, [bookings, itemsPerPage]);
 
     useEffect(() => {
-        setCurrentPage(1);
-    }, [itemsPerPage]);
-
-    useEffect(() => {
-        if (currentPage > totalPages) {
-            setCurrentPage(totalPages);
-        }
+        if (currentPage > totalPages) setCurrentPage(totalPages);
     }, [currentPage, totalPages]);
 
-    const handleItemsPerPageChange = (e) => {
-        setItemsPerPage(parseInt(e.target.value, 10));
-    };
-
     const goToPage = (page) => {
-        if (page >= 1 && page <= totalPages) {
-            setCurrentPage(page);
-        }
+        if (page >= 1 && page <= totalPages) setCurrentPage(page);
     };
 
     const getPageNumbers = () => {
-        if (totalPages <= 4) {
-            return Array.from({ length: totalPages }, (_, index) => index + 1);
-        }
-
-        if (currentPage <= 2) {
-            return [1, 2, 3, 4];
-        }
-
-        if (currentPage >= totalPages - 1) {
-            return [totalPages - 3, totalPages - 2, totalPages - 1, totalPages];
-        }
-
+        if (totalPages <= 4) return Array.from({ length: totalPages }, (_, i) => i + 1);
+        if (currentPage <= 2) return [1, 2, 3, 4];
+        if (currentPage >= totalPages - 1) return [totalPages - 3, totalPages - 2, totalPages - 1, totalPages];
         return [currentPage - 1, currentPage, currentPage + 1, currentPage + 2];
     };
 
     if (tableData.length === 0) {
         return (
-            <div className="py-10 w-full flex flex-col items-center justify-center text-gray-500">
-                <p className="text-lg font-medium">No bookings found</p>
-                <p className="text-sm">Try adjusting your filters</p>
+            <div className="py-12 w-full flex flex-col items-center justify-center text-slate-400">
+                <p className="text-[15px] font-[600] text-slate-600">No bookings found</p>
+                <p className="text-[12px] mt-0.5">Try adjusting your search or filter criteria</p>
             </div>
         );
     }
-    return (
-        <div className="py-10 w-full">
-            {/* DESKTOP/TABLET TABLE (keeps your original layout) */}
-            <div className="hidden md:block overflow-auto">
-                {/* table headings */}
-                <div className="grid grid-cols-8 bg-[#D8E4F2] min-h-[48px] items-center rounded-[8px] text-[12px] font-[600] px-12 py-3 gap-x-6">
-                    <div className="flex flex-row gap-2 items-center">
-                        <h1>Booking ID</h1>
-                        <div className="flex flex-col justify-center items-center">
-                            <ArrowUp className="w-[6px] h-[10px]" />
-                            <ArrowDown className="w-[6px] h-[10px]" />
-                        </div>
-                    </div>
-                    <div className="flex flex-row gap-2 items-center">
-                        <h1>Booking Date</h1>
-                        <div className="flex flex-col justify-center items-center">
-                            <ArrowUp className="w-[6px] h-[10px]" />
-                            <ArrowDown className="w-[6px] h-[10px]" />
-                        </div>
-                    </div>
-                    <div className="flex flex-row gap-2 items-center">
-                        <h1>Client Name</h1>
-                        <div className="flex flex-col justify-center items-center">
-                            <ArrowUp className="w-[6px] h-[10px]" />
-                            <ArrowDown className="w-[6px] h-[10px]" />
-                        </div>
-                    </div>
-                    <div className="flex flex-row gap-2 items-center">
-                        <h1>Unit (Type & No.)</h1>
-                        <div className="flex flex-col justify-center items-center">
-                            <ArrowUp className="w-[6px] h-[10px]" />
-                            <ArrowDown className="w-[6px] h-[10px]" />
-                        </div>
-                    </div>
-                    <div className="flex flex-row gap-2 items-center">
-                        <h1>Route</h1>
-                        <div className="flex flex-col justify-center items-center">
-                            <ArrowUp className="w-[6px] h-[10px]" />
-                            <ArrowDown className="w-[6px] h-[10px]" />
-                        </div>
-                    </div>
-                    <div className="flex flex-row gap-2 items-center">
-                        <h1>Travel Date & Seats</h1>
-                        <div className="flex flex-col justify-center items-center">
-                            <ArrowUp className="w-[6px] h-[10px]" />
-                            <ArrowDown className="w-[6px] h-[10px]" />
-                        </div>
-                    </div>
-                    <div className="flex flex-row gap-2 items-center ml-10">
-                        <h1>Payment Status</h1>
-                        <div className="flex flex-col justify-center items-center">
-                            <ArrowUp className="w-[6px] h-[10px]" />
-                            <ArrowDown className="w-[6px] h-[10px]" />
-                        </div>
-                    </div>
-                    <div className="flex flex-row gap-2 items-center">
-                        <h1>Status</h1>
-                        <div className="flex flex-col justify-center items-center">
-                            <ArrowUp className="w-[6px] h-[10px]" />
-                            <ArrowDown className="w-[6px] h-[10px]" />
-                        </div>
-                    </div>
-                </div>
 
-                <div>
-                    {paginatedRows.map((row, index) => (
-                        <div
-                            key={index}
-                            className="hidden md:grid grid-cols-8 border-b-[1.5px] border-[#00000033] min-h-[110px] items-center text-[13px] font-[500] px-12 py-4 gap-x-6"
-                        >
-                            <div>{row.id}</div>
-                            <div>{row.date}</div>
-                            <div>{row.customer}</div>
-                            <div className="flex flex-col gap-2">
-                                <h1>{row.unitName}</h1>
-                                <div className="p-2 rounded-[4px] bg-[#D9D9D957] border-[1.5px] border-[#0000004D] flex justify-center items-center text-[#00000099] text-[11px]">
-                                    {row.unitLabel}
-                                </div>
-                            </div>
-                            <div>{row.route}</div>
-                            <div className="text-[14px] font-[500] text-[#939392] space-y-2">
-                                <div className="flex flex-row gap-2 justify-start items-center">
-                                    <h1>Date</h1>
-                                    <div className="p-1 border-[0.5px] bg-[#D9D9D957] border-[#0000004D] text-[8px] font-[500] text-[#00000099] flex justify-center items-center rounded-[4px]">
-                                        {row.travelDate}
-                                    </div>
-                                </div>
-                                <div className="flex flex-row gap-4 justify-start items-center">
-                                    <h1>Seats</h1>
-                                    <div className="p-1 border-[0.5px] bg-[#D9D9D957] border-[#0000004D] text-[8px] font-[500] text-[#00000099] flex justify-center items-center rounded-[4px]">
-                                        {row.seatsLabel}
-                                    </div>
-                                </div>
-                            </div>
-                            <div className="flex flex-col justify-center items-center gap-2">
-                                <h1>{row.price}</h1>
-                                <div
-                                    className="w-[66px] h-[19px] rounded-[4px] text-[10px] text-[#00000099] font-[500] flex justify-center items-center"
-                                    style={{
-                                        border: `0.5px solid ${row.paymentColor}`,
-                                        backgroundColor: row.paymentBg,
-                                    }}
-                                >
-                                    {row.paymentStatus}
-                                </div>
-                            </div>
-                            <div
-                                className="w-[75px] h-[19px] rounded-[4px] flex justify-center items-center text-[10px] font-[700]"
-                                style={{
-                                    backgroundColor: row.statusBg,
-                                    border: `1px solid ${row.statusBorder}`,
-                                    color: row.statusText,
-                                }}
-                            >
-                                {row.status}
-                            </div>
-                        </div>
-                    ))}
-                </div>
+    return (
+        <div className="w-full">
+            {/* Desktop Table */}
+            <div className="hidden md:block overflow-x-auto">
+                <table className="w-full text-left border-collapse">
+                    <thead>
+                        <tr className="border-y border-slate-100 bg-slate-50/80 text-[11px] font-[600] text-slate-500 uppercase tracking-wider">
+                            <th className="py-3 px-3">Booking ID</th>
+                            <th className="py-3 px-3">Booking Date</th>
+                            <th className="py-3 px-3">Client Name</th>
+                            <th className="py-3 px-3">Unit (Type & No.)</th>
+                            <th className="py-3 px-3">Route</th>
+                            <th className="py-3 px-3">Travel Date & Seats</th>
+                            <th className="py-3 px-3">Payment</th>
+                            <th className="py-3 px-3 text-right">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100 text-[13px]">
+                        {paginatedRows.map((row, index) => (
+                            <tr key={index} className="hover:bg-slate-50/70 transition-colors">
+                                <td className="py-3.5 px-3 font-[600] text-[#0955AC] whitespace-nowrap">{row.id}</td>
+                                <td className="py-3.5 px-3 text-slate-500 whitespace-nowrap">{row.date}</td>
+                                <td className="py-3.5 px-3 font-[500] text-slate-800 whitespace-nowrap">{row.customer}</td>
+                                <td className="py-3.5 px-3 whitespace-nowrap">
+                                    <div className="font-[600] text-slate-800">{row.unitName}</div>
+                                    <span className="inline-block mt-0.5 px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[11px] font-[500]">
+                                        {row.unitLabel}
+                                    </span>
+                                </td>
+                                <td className="py-3.5 px-3 text-slate-700 font-[500] whitespace-nowrap">{row.route}</td>
+                                <td className="py-3.5 px-3 text-[12px] text-slate-500 whitespace-nowrap">
+                                    <div>Date: <span className="font-[600] text-slate-700">{row.travelDate}</span></div>
+                                    <div>Seats: <span className="font-[600] text-slate-700">{row.seatsLabel}</span></div>
+                                </td>
+                                <td className="py-3.5 px-3 whitespace-nowrap">
+                                    <div className="font-[700] text-slate-900">{row.price}</div>
+                                    <span
+                                        className="inline-flex mt-0.5 px-2 py-0.5 rounded-full text-[10px] font-[600]"
+                                        style={{ backgroundColor: row.paymentBg, color: row.paymentColor }}
+                                    >
+                                        {row.paymentStatus}
+                                    </span>
+                                </td>
+                                <td className="py-3.5 px-3 text-right whitespace-nowrap">
+                                    <span
+                                        className="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-[600] border"
+                                        style={{
+                                            backgroundColor: row.statusBg,
+                                            borderColor: row.statusBorder,
+                                            color: row.statusText,
+                                        }}
+                                    >
+                                        {row.status}
+                                    </span>
+                                </td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
             </div>
 
-            {/* MOBILE VIEW: no side scroll, data stacked nicely */}
-            <div className="md:hidden space-y-4">
+            {/* Mobile Cards */}
+            <div className="md:hidden space-y-3">
                 {paginatedRows.map((row, index) => (
-                    <div
-                        key={index}
-                        className="border border-[#00000033] rounded-[8px] p-4 text-[14px] font-[500] space-y-2 bg-white"
-                    >
-                        <div className="flex justify-between">
-                            <span className="font-[600]">Booking ID</span>
-                            <span className="text-gray-600">{row.id}</span>
-                        </div>
-                        <div className="flex justify-between">
-                            <span className="font-[600]">Booking Date</span>
-                            <span className="text-gray-600">{row.date}</span>
-                        </div>
-                        <div className="flex justify-between">
-                            <span className="font-[600]">Client</span>
-                            <span className="text-gray-600">{row.customer}</span>
-                        </div>
-                        <div className="space-y-1">
-                            <span className="font-[600]">Unit</span>
-                            <div className="flex flex-col gap-1">
-                                <span className="text-gray-600">{row.unitName}</span>
-                                <div className="w-[140px] h-[22px] rounded-[4px] bg-[#D9D9D957] border-[1.5px] border-[#0000004D] flex justify-center items-center text-[#00000099] text-[13px]">
-                                    {row.unitLabel}
-                                </div>
-                            </div>
-                        </div>
-                        <div className="flex justify-between">
-                            <span className="font-[600]">Route</span>
-                            <span className="text-gray-600">{row.route}</span>
-                        </div>
-                        <div className="space-y-1 text-[#939392]">
-                            <div className="flex justify-between items-center">
-                                <span className="font-[600] text-black">Travel Date</span>
-                                <div className="w-[90px] h-[19px] border-[0.5px] bg-[#D9D9D957] border-[#0000004D] text-[10px] font-[500] text-[#00000099] flex justify-center items-center rounded-[4px]">
-                                    {row.travelDate}
-                                </div>
-                            </div>
-                            <div className="flex justify-between items-center">
-                                <span className="font-[600] text-black">Seats</span>
-                                <div className="w-[90px] h-[19px] border-[0.5px] bg-[#D9D9D957] border-[#0000004D] text-[10px] font-[500] text-[#00000099] flex justify-center items-center rounded-[4px]">
-                                    {row.seatsLabel}
-                                </div>
-                            </div>
-                        </div>
+                    <div key={index} className="rounded-xl border border-slate-200 bg-slate-50/50 p-4 text-[13px] space-y-2">
                         <div className="flex justify-between items-center">
-                            <span className="font-[600]">Price</span>
-                            <div className="flex flex-col items-end gap-1">
-                                <span className="text-gray-600">{row.price}</span>
-                                <div
-                                    className="w-[66px] h-[19px] rounded-[4px] text-[10px] text-[#00000099] font-[500] flex justify-center items-center"
-                                    style={{
-                                        border: `0.5px solid ${row.paymentColor}`,
-                                        backgroundColor: row.paymentBg,
-                                    }}
-                                >
-                                    {row.paymentStatus}
-                                </div>
-                            </div>
-                        </div>
-                        <div className="flex justify-between items-center">
-                            <span className="font-[600]">Status</span>
-                            <div
-                                className="w-[75px] h-[19px] rounded-[4px] flex justify-center items-center text-[10px] font-[700]"
-                                style={{
-                                    backgroundColor: row.statusBg,
-                                    border: `1px solid ${row.statusBorder}`,
-                                    color: row.statusText,
-                                }}
+                            <span className="font-[700] text-[#0955AC]">{row.id}</span>
+                            <span
+                                className="px-2.5 py-0.5 rounded-full text-[11px] font-[600] border"
+                                style={{ backgroundColor: row.statusBg, borderColor: row.statusBorder, color: row.statusText }}
                             >
                                 {row.status}
-                            </div>
+                            </span>
+                        </div>
+                        <div className="flex justify-between"><span className="text-slate-500">Client</span><span className="font-[600]">{row.customer}</span></div>
+                        <div className="flex justify-between"><span className="text-slate-500">Unit</span><span className="font-[500]">{row.unitName} ({row.unitLabel})</span></div>
+                        <div className="flex justify-between"><span className="text-slate-500">Route</span><span className="font-[500]">{row.route}</span></div>
+                        <div className="flex justify-between"><span className="text-slate-500">Travel</span><span className="text-[12px]">{row.travelDate} · {row.seatsLabel}</span></div>
+                        <div className="flex justify-between items-center pt-2 border-t border-slate-200/70">
+                            <span className="font-[700] text-slate-900">{row.price}</span>
+                            <span className="px-2 py-0.5 rounded-full text-[11px] font-[600]" style={{ backgroundColor: row.paymentBg, color: row.paymentColor }}>
+                                {row.paymentStatus}
+                            </span>
                         </div>
                     </div>
                 ))}
             </div>
 
-            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 px-8 py-4">
-                <div className="flex items-center">
-                    <span className="mr-3 text-[#00000080] text-[14px] sm:text-[15px]">
-                        Results per page
-                    </span>
+            {/* Pagination */}
+            <div className="flex flex-col sm:flex-row justify-between items-center gap-3 pt-4 mt-4 border-t border-slate-100">
+                <div className="flex items-center gap-2 text-[13px] text-slate-500">
+                    <span>Results per page</span>
                     <select
                         value={itemsPerPage}
-                        onChange={handleItemsPerPageChange}
-                        className="rounded px-3 py-1 font-[600] text-[14px] sm:text-[16px] bg-[#F4F3F3] border-[1px] border-[#BEBEBE] w-[80px] h-[36px] focus:outline-none"
+                        onChange={(e) => setItemsPerPage(parseInt(e.target.value, 10))}
+                        className="h-8 px-2 rounded-lg border border-slate-200 bg-white font-[600] text-slate-700"
                     >
                         <option value={5}>5</option>
                         <option value={10}>10</option>
@@ -277,35 +142,33 @@ const FlightBookingTable = ({ bookings }) => {
                     </select>
                 </div>
 
-                <div className="flex items-center gap-2 flex-wrap">
+                <div className="flex items-center gap-1.5 flex-wrap">
                     <button
                         onClick={() => goToPage(currentPage - 1)}
                         disabled={currentPage === 1}
-                        className="px-3 py-1 size-[36px] rounded-[4px] bg-[#F4F3F3] disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="size-8 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 text-[13px] font-[600]"
                     >
-                        <span className="text-lg">&#60;</span>
+                        &lt;
                     </button>
-
                     {getPageNumbers().map((pageNumber) => (
                         <button
                             key={pageNumber}
-                            className={`px-3 py-1 text-[14px] sm:text-[16px] font-[600] rounded-[4px] size-[36px] bg-[#F4F3F3] ${
+                            className={`size-8 rounded-lg text-[13px] font-[600] border transition-colors ${
                                 currentPage === pageNumber
-                                    ? "text-[#0955AC] border-[2px] border-[#0955AC]"
-                                    : "text-black"
+                                    ? "bg-[#0955AC] border-[#0955AC] text-white"
+                                    : "bg-white border-slate-200 text-slate-700 hover:bg-slate-50"
                             }`}
                             onClick={() => goToPage(pageNumber)}
                         >
                             {pageNumber}
                         </button>
                     ))}
-
                     <button
                         onClick={() => goToPage(currentPage + 1)}
                         disabled={currentPage === totalPages}
-                        className="px-3 py-1 size-[36px] rounded-[4px] bg-[#F4F3F3] disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="size-8 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 text-[13px] font-[600]"
                     >
-                        <span className="text-lg">&#62;</span>
+                        &gt;
                     </button>
                 </div>
             </div>

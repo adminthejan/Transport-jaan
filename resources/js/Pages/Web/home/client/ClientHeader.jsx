@@ -126,7 +126,7 @@ const ClientHeader = () => {
     const [walletCurrency, setWalletCurrency] = useState("LKR");
 
     useEffect(() => {
-        if (!auth?.user) return;
+        if (auth?.user?.role !== "client") return;
         let cancelled = false;
         axios
             .get(route("client.wallet.summary"))

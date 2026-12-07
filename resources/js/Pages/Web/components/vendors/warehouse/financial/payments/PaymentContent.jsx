@@ -287,7 +287,7 @@ const PaymentContent = () => {
                     <select
                         value={statusFilter}
                         onChange={(e) => setStatusFilter(e.target.value)}
-                        className="h-[36px] px-3 rounded-[6px] border border-[#D1D5DB] text-[12px] bg-white focus:outline-none focus:ring-1 focus:ring-[#0955AC]"
+                        className="h-[36px] pl-3 pr-8 rounded-[6px] border border-[#D1D5DB] text-[12px] bg-white focus:outline-none focus:ring-1 focus:ring-[#0955AC]"
                     >
                         <option value="all">All Statuses</option>
                         <option value="paid">Paid</option>

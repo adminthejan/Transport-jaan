@@ -15,11 +15,7 @@ import backArrow from '../../../assets/vendors/units/backArrow.svg';
 
 const warehouseTypes = [
   { value: 'cold_storage', label: 'Cold Storage' },
-  { value: 'dry_storage', label: 'Dry Storage' },
-  { value: 'climate_controlled', label: 'Climate Controlled' },
-  { value: 'hazmat_storage', label: 'Hazmat Storage' },
-  { value: 'bonded_warehouse', label: 'Bonded Storage' },
-  { value: 'open_yard', label: 'Open Yard' },
+  { value: 'bonded_warehouse', label: 'Bonded Warehouse' },
   { value: 'general_warehouse', label: 'General Warehouse' },
   { value: 'distribution_center', label: 'Distribution Center' },
   { value: 'fulfillment_center', label: 'Fulfillment Center' },
@@ -139,26 +135,6 @@ const EditUnit = () => {
 
         console.log('Fetching warehouse data for unit ID:', unitId);
 
-        // Debug request first
-        try {
-          const debugResponse = await fetch(`${API_BASE_URL}vendors/warehouse/api/debug/${unitId}`, {
-            method: 'GET',
-            headers: {
-              'Accept': 'application/json',
-              'Content-Type': 'application/json',
-              'X-Requested-With': 'XMLHttpRequest',
-            },
-            credentials: 'same-origin',
-          });
-
-          if (debugResponse.ok) {
-            const debugData = await debugResponse.json();
-            console.log('Debug info:', debugData);
-          }
-        } catch (debugError) {
-          console.warn('Debug request failed:', debugError);
-        }
-
         const response = await fetch(`${API_BASE_URL}vendors/warehouse/api/units/${unitId}`, {
           method: 'GET',
           headers: {
@@ -168,9 +144,6 @@ const EditUnit = () => {
           },
           credentials: 'same-origin',
         });
-
-        console.log('Response status:', response.status);
-        console.log('Response headers:', Object.fromEntries(response.headers));
 
         if (!response.ok) {
           const errorText = await response.text();

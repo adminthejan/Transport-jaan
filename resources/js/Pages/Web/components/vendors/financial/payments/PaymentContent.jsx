@@ -1,56 +1,54 @@
-// resources/js/Pages/Web/components/vendors/payments/PaymentContent.jsx
-import React, { useState, useEffect, useRef } from "react";
-import { usePage, Link } from "@inertiajs/react";
+// resources/js/Pages/Web/components/vendors/financial/payments/PaymentContent.jsx
+import React, { useState, useEffect, useMemo } from "react";
+import { usePage } from "@inertiajs/react";
 import { jsPDF } from "jspdf";
 import autoTable from "jspdf-autotable";
+import {
+    CheckCircle2,
+    Clock,
+    DollarSign,
+    Download,
+    Percent,
+    RotateCcw,
+    Search,
+    Wallet,
+} from "lucide-react";
 
-import bell from "../../../../assets/vendors/dashboard/bell.svg";
-import proPic from "../../../../assets/vendors/dashboard/proPic.svg";
-import upArrow from "../../../../assets/vendors/dashboard/icons/upArrow.svg";
-import wallet from "../../../../assets/financial/expenses/wallet.svg";
-import income from "../../../../assets/financial/expenses/income.svg";
-import expenses from "../../../../assets/financial/expenses/expenses.svg";
-import dotThree from "../../../../assets/financial/expenses/dots3.svg";
-import filterIcon from "../../../../assets/vendors/dashboard/icons/filterIcon.svg";
-import miniSearchIcon from "../../../../assets/vendors/dashboard/icons/miniSearchIcon.svg";
-import miniDownArrow from "../../../../assets/vendors/dashboard/icons/miniDownArrow.svg";
-import downloadLogo from "../../../../assets/financial/expenses/download.svg";
-import calendar from "../../../../assets/financial/expenses/cal.svg";
-import miniUp from "../../../../assets/vendors/dashboard/icons/miniUp.svg";
-import miniDown from "../../../../assets/vendors/dashboard/icons/miniDown.svg";
-import logOutLogo from "../../../../assets/vendors/dashboard/logOutLogo.svg"; // ← NEW
-
-import NotificationDropdown from "../../NotificationDropdown";
-import UserDropdown from "../../UserDropdown";
 import MobilePaymentCards from "./MobilePaymentCards";
+
+const cardCls =
+    "rounded-2xl border border-slate-200/70 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.08)]";
 
 const PaymentContent = () => {
     const {
-        auth,
         transactions: propsTransactions,
         stats,
-        monthlyRevenue,
-        unreadNotifications = 0,
     } = usePage().props;
-    const user = auth?.user;
 
-    // Use actual transactions from backend or fallback to empty array
     const [transactions] = useState(propsTransactions || []);
     const [searchTerm, setSearchTerm] = useState("");
+    const [statusFilter, setStatusFilter] = useState("All");
 
-    // Filter transactions based on search
-    const filteredTransactions = transactions.filter(
-        (txn) =>
-            txn.client?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-            txn.car?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-            txn.id?.toLowerCase().includes(searchTerm.toLowerCase())
-    );
+    const filteredTransactions = useMemo(() => {
+        const q = searchTerm.toLowerCase();
+        return transactions.filter((txn) => {
+            const matchesSearch =
+                !q ||
+                txn.client?.toLowerCase().includes(q) ||
+                txn.car?.toLowerCase().includes(q) ||
+                txn.id?.toLowerCase().includes(q);
+            const matchesStatus =
+                statusFilter === "All" ||
+                String(txn.status || "").toLowerCase() === statusFilter.toLowerCase();
+            return matchesSearch && matchesStatus;
+        });
+    }, [transactions, searchTerm, statusFilter]);
 
     const [currentPage, setCurrentPage] = useState(1);
     const [itemsPerPage, setItemsPerPage] = useState(10);
     const [selectedRows, setSelectedRows] = useState(new Set());
     const perPageOptions = [5, 10, 20, 50];
-    const totalPages = Math.ceil(filteredTransactions.length / itemsPerPage);
+    const totalPages = Math.max(1, Math.ceil(filteredTransactions.length / itemsPerPage));
     const startIdx = (currentPage - 1) * itemsPerPage;
     const endIdx = startIdx + itemsPerPage;
     const currentTransactions = filteredTransactions.slice(startIdx, endIdx);
@@ -64,28 +62,12 @@ const PaymentContent = () => {
         const pages = [];
         if (totalPages <= 5) {
             for (let i = 1; i <= totalPages; i++) pages.push(i);
+        } else if (currentPage <= 3) {
+            pages.push(1, 2, 3, "...", totalPages);
+        } else if (currentPage >= totalPages - 2) {
+            pages.push(1, "...", totalPages - 2, totalPages - 1, totalPages);
         } else {
-            if (currentPage <= 3) {
-                pages.push(1, 2, 3, "...", totalPages);
-            } else if (currentPage >= totalPages - 2) {
-                pages.push(
-                    1,
-                    "...",
-                    totalPages - 2,
-                    totalPages - 1,
-                    totalPages
-                );
-            } else {
-                pages.push(
-                    1,
-                    "...",
-                    currentPage - 1,
-                    currentPage,
-                    currentPage + 1,
-                    "...",
-                    totalPages
-                );
-            }
+            pages.push(1, "...", currentPage - 1, currentPage, currentPage + 1, "...", totalPages);
         }
         return pages;
     };
@@ -93,438 +75,269 @@ const PaymentContent = () => {
     const handleRowSelection = (rowIndex) => {
         const actualIndex = startIdx + rowIndex;
         const newSelectedRows = new Set(selectedRows);
-        if (newSelectedRows.has(actualIndex)) {
-            newSelectedRows.delete(actualIndex);
-        } else {
-            newSelectedRows.add(actualIndex);
-        }
+        if (newSelectedRows.has(actualIndex)) newSelectedRows.delete(actualIndex);
+        else newSelectedRows.add(actualIndex);
         setSelectedRows(newSelectedRows);
     };
 
     const handleSelectAll = () => {
-        if (selectedRows.size === currentTransactions.length) {
+        if (selectedRows.size === currentTransactions.length && currentTransactions.length > 0) {
             setSelectedRows(new Set());
         } else {
-            const allCurrentIndices = currentTransactions.map(
-                (_, index) => startIdx + index
-            );
-            setSelectedRows(new Set(allCurrentIndices));
+            setSelectedRows(new Set(currentTransactions.map((_, index) => startIdx + index)));
         }
     };
 
-    const handleEdit = (txn) => {
-        // TODO: Implement edit functionality
-        console.log("Edit transaction:", txn);
-    };
-
-    const handleDelete = (id) => {
-        // TODO: Implement delete functionality
-        console.log("Delete transaction:", id);
-    };
+    const handleEdit = (txn) => console.log("Edit transaction:", txn);
+    const handleDelete = (id) => console.log("Delete transaction:", id);
 
     const downloadTableAsPDF = () => {
         const doc = new jsPDF();
-        doc.setFontSize(18);
-        doc.text("Recent Transactions", 14, 20);
+        doc.setFontSize(16);
+        doc.text("Vehicle Rental Payments", 14, 18);
 
         const tableData = filteredTransactions.map((txn) => [
-            txn.id,
-            txn.client,
-            txn.car,
-            txn.rentPerDay,
-            txn.days,
-            txn.amount,
-            txn.dueDate,
-            txn.status,
+            txn.id, txn.client, txn.car, txn.rentPerDay, txn.days, txn.amount, txn.dueDate, txn.status,
         ]);
 
         autoTable(doc, {
-            head: [
-                [
-                    "Invoice Id",
-                    "Client Name",
-                    "Car Model",
-                    "Rent Per Day",
-                    "Days",
-                    "Amount",
-                    "DueDate",
-                    "Status",
-                ],
-            ],
+            head: [["Invoice Id", "Client Name", "Vehicle", "Rate", "Days", "Amount", "Due Date", "Status"]],
             body: tableData,
-            startY: 30,
+            startY: 26,
             theme: "grid",
-            headStyles: {
-                fillColor: [216, 228, 242],
-                textColor: [0, 0, 0],
-                fontStyle: "bold",
-            },
-            styles: {
-                cellPadding: 2,
-                fontSize: 10,
-                textColor: [0, 0, 0],
-                lineWidth: 0.1,
-                lineColor: [0, 0, 0],
-            },
-            columnStyles: {
-                0: { cellWidth: 25 },
-                1: { cellWidth: 30 },
-                2: { cellWidth: 30 },
-                3: { cellWidth: 25 },
-                4: { cellWidth: 15 },
-                5: { cellWidth: 25 },
-                6: { cellWidth: 25 },
-                7: { cellWidth: 20 },
-            },
+            headStyles: { fillColor: [9, 85, 172], textColor: [255, 255, 255], fontStyle: "bold" },
+            styles: { cellPadding: 2.5, fontSize: 9 },
         });
-
-        doc.save("transactions.pdf");
+        doc.save("vehicle-rental-payments.pdf");
     };
 
     useEffect(() => {
         setCurrentPage(1);
-    }, [itemsPerPage, searchTerm]);
+    }, [itemsPerPage, searchTerm, statusFilter]);
+
+    const kpiCards = [
+        { label: "Total Booking Value", value: stats?.total_booking_value ?? stats?.total_revenue ?? 0, icon: DollarSign, tone: "bg-blue-50 text-[#0955AC]" },
+        { label: "Amount Collected", value: stats?.total_completed ?? 0, icon: CheckCircle2, tone: "bg-emerald-50 text-emerald-600" },
+        { label: "Pending Payments", value: stats?.total_pending ?? 0, icon: Clock, tone: "bg-amber-50 text-amber-600" },
+        { label: "Refunds", value: stats?.total_refunds ?? 0, icon: RotateCcw, tone: "bg-rose-50 text-rose-600" },
+        { label: "Platform Commission", value: stats?.platform_commission ?? 0, icon: Percent, tone: "bg-indigo-50 text-indigo-600" },
+        { label: "Vendor Earnings", value: stats?.vendor_earnings ?? stats?.total_completed ?? 0, icon: Wallet, tone: "bg-sky-50 text-sky-600" },
+    ];
+
+    const statusBadge = (status) => {
+        const s = String(status || "").toLowerCase();
+        if (s === "paid" || s === "completed") return "bg-emerald-50 text-emerald-700 border-emerald-200";
+        if (s === "pending") return "bg-amber-50 text-amber-700 border-amber-200";
+        if (s === "overdue" || s === "failed") return "bg-rose-50 text-rose-700 border-rose-200";
+        return "bg-slate-100 text-slate-700 border-slate-200";
+    };
 
     return (
-        <div className="flex flex-col gap-10 w-full h-auto px-4 sm:px-6 lg:px-8 xl:pr-8 xl:pl-6 pt-6 pb-12">
-            {/* ==================== HEADER WITH DROPDOWN ==================== */}
-            <div className="flex flex-col md:flex-row gap-5 justify-between items-center">
-                <h1 className="figtree text-[20px] md:text-[35px] font-[700] text-center">Vehicle Rental Payments</h1>
-
-                {/* <div className="flex flex-row gap-5 relative items-center">
-                    <div className="flex flex-row gap-5 relative items-center">
-                    <UserDropdown settingsRoute={route("settingsPage")} />
+        <div className="w-full max-w-full px-4 sm:px-6 lg:px-8 pt-6 pb-12 space-y-6">
+            {/* Header */}
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <h1 className="figtree text-[24px] sm:text-[28px] font-[700] text-slate-900 tracking-tight">
+                        Vehicle Rental Payments
+                    </h1>
+                    <p className="text-[13px] text-slate-500 mt-0.5">
+                        Track and manage all rental payments, commissions and payouts.
+                    </p>
                 </div>
-                </div> */}
+                <button
+                    type="button"
+                    onClick={downloadTableAsPDF}
+                    className="inline-flex items-center gap-2 h-9 px-4 rounded-xl bg-[#0955AC] hover:bg-[#074288] text-white text-[13px] font-[600] shadow-sm transition-colors cursor-pointer self-start md:self-auto"
+                >
+                    <Download className="size-4" />
+                    Export PDF
+                </button>
             </div>
 
-            {/* ==================== PAYMENT SUMMARY ==================== */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5 w-full -mb-5">
-                {[
-                    { label: "Total Booking Value", value: stats?.total_booking_value, tone: "#D8E4F2" },
-                    { label: "Amount Collected", value: stats?.total_completed, tone: "#DDF3D3" },
-                    { label: "Pending Payments", value: stats?.total_pending, tone: "#FFF0C2" },
-                    { label: "Refunds", value: stats?.total_refunds, tone: "#FADADA" },
-                    { label: "Platform Commission", value: stats?.platform_commission, tone: "#E9DDF8" },
-                    { label: "Vendor Earnings", value: stats?.vendor_earnings, tone: "#D6EEF5" },
-                ].map((card) => (
-                    <div
-                        key={card.label}
-                        className="bg-[#FFFFFF] rounded-[8px] px-5 py-4 flex items-center gap-4"
-                        style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)", borderLeft: `6px solid ${card.tone}` }}
-                    >
-                        <div>
-                            <h2 className="text-[14px] font-[500] text-[#7B7B7A]">{card.label}</h2>
-                            <p className="text-[20px] font-[700]">${Number(card.value || 0).toFixed(2)}</p>
+            {/* 6 KPI Cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
+                {kpiCards.map((c) => {
+                    const Icon = c.icon;
+                    return (
+                        <div key={c.label} className={`${cardCls} p-4 flex items-center justify-between gap-3`}>
+                            <div className="min-w-0">
+                                <p className="text-[12px] font-[500] text-slate-500 truncate">{c.label}</p>
+                                <p className="text-[20px] font-[700] text-slate-900 mt-1 leading-tight">
+                                    ${Number(c.value || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                </p>
+                            </div>
+                            <div className={`size-9 rounded-xl flex items-center justify-center shrink-0 ${c.tone}`}>
+                                <Icon className="size-4.5" />
+                            </div>
                         </div>
-                    </div>
-                ))}
+                    );
+                })}
             </div>
 
-            {/* ==================== MINI CARDS ==================== */}
-            <div className="flex flex-col md:flex-row gap-5 w-full">
-                {/* card 1 */}
-                <div
-                    className="w-full xl:min-h-[91px] bg-[#FFFFFF] rounded-[8px] flex justify-between items-center gap-2 px-5 py-2"
-                    style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)" }}
-                >
-                    <div className="flex flex-row gap-5 justify-center items-center">
-                        <div className="size-[40px] xl:size-[50px] bg-[#D8E4F2] rounded-full flex justify-center items-center">
-                            <img src={wallet} alt="wallet" />
-                        </div>
-                        <div>
-                            <h1 className="text-[14px] font-[500] text-[#7B7B7A]">
-                                Total Revenue
-                            </h1>
-                            <h1 className="text-[20px] font-[700]">
-                                ${stats?.total_revenue?.toFixed(2) || "0.00"}
-                            </h1>
-                        </div>
-                    </div>
-                    <div className="flex flex-col gap-2 items-end text-[12px] font-[500]">
-                        <div className="w-[81px] h-[26px] bg-[#D8E4F2] rounded-[5px] flex flex-row justify-center items-center">
-                            <img
-                                src={upArrow}
-                                className="size-[19px]"
-                                alt="up"
-                            />
-                            <h1>+2.86%</h1>
-                        </div>
-                        <h1 className="text-[#7B7B7A]">from last week</h1>
-                    </div>
-                </div>
-
-                {/* card 2 */}
-                <div
-                    className="w-full xl:min-h-[91px] bg-[#FFFFFF] rounded-[8px] flex justify-between items-center gap-2 px-5 py-2"
-                    style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)" }}
-                >
-                    <div className="flex flex-row gap-5 justify-center items-center">
-                        <div className="size-[40px] xl:size-[50px] bg-[#D8E4F2] rounded-full flex justify-center items-center">
-                            <img src={income} alt="income" />
-                        </div>
-                        <div>
-                            <h1 className="text-[14px] font-[500] text-[#7B7B7A]">
-                                Completed
-                            </h1>
-                            <h1 className="text-[20px] font-[700]">
-                                ${stats?.total_completed?.toFixed(2) || "0.00"}
-                            </h1>
-                        </div>
-                    </div>
-                    <div className="flex flex-col gap-2 items-end text-[12px] font-[500]">
-                        <div className="w-[100px] h-[26px] bg-[#D8E4F2] rounded-[5px] flex flex-row justify-center items-center">
-                            <h1>{stats?.completed_count || 0} Payments</h1>
-                        </div>
-                        <h1 className="text-[#7B7B7A]">paid transactions</h1>
-                    </div>
-                </div>
-
-                {/* card 3 */}
-                <div
-                    className="w-full xl:min-h-[91px] bg-[#FFFFFF] rounded-[8px] flex justify-between items-center gap-2 px-5 py-2"
-                    style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)" }}
-                >
-                    <div className="flex flex-row gap-5 justify-center items-center">
-                        <div className="size-[40px] xl:size-[50px] bg-[#D8E4F2] rounded-full flex justify-center items-center">
-                            <img src={expenses} alt="expenses" />
-                        </div>
-                        <div>
-                            <h1 className="text-[14px] font-[500] text-[#7B7B7A]">
-                                Pending
-                            </h1>
-                            <h1 className="text-[20px] font-[700]">
-                                ${stats?.total_pending?.toFixed(2) || "0.00"}
-                            </h1>
-                        </div>
-                    </div>
-                    <div className="flex flex-col gap-2 items-end text-[12px] font-[500]">
-                        <div className="w-[100px] h-[26px] bg-[#FF888880] rounded-[5px] flex flex-row justify-center items-center">
-                            <h1>{stats?.pending_count || 0} Payments</h1>
-                        </div>
-                        <h1 className="text-[#7B7B7A]">awaiting payment</h1>
-                    </div>
-                </div>
-            </div>
-
-            {/* ==================== MOBILE CARDS ==================== */}
+            {/* Mobile Cards */}
             <MobilePaymentCards
                 transactions={currentTransactions}
                 handleEdit={handleEdit}
                 handleDelete={handleDelete}
             />
 
-            {/* ==================== TABLE CARD ==================== */}
-            {/* Card Header */}
-            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 md:gap-0 mb-5">
-                <h1 className="text-[24px] font-[700]">
-                    Recent Transactions
-                </h1>
-                <div className="flex flex-col md:flex-row gap-3 md:gap-5 w-full md:w-auto">
-                    <div className="w-full md:w-[253px] h-[35px] bg-[#F3F3F3] rounded-[6px] flex flex-row justify-center items-center py-2 px-5">
-                        <img src={miniSearchIcon} alt="search" />
-                        <input
-                            type="text"
-                            value={searchTerm}
-                            onChange={(e) => setSearchTerm(e.target.value)}
-                            className="w-full outline-none bg-transparent shadow-none focus:ring-0 border-none placeholder:text-[#7B7B7ACC]"
-                            placeholder="Search client name, car, invoice..."
-                        />
+            {/* Recent Transactions Card */}
+            <div className={`${cardCls} hidden md:block p-5 sm:p-6`}>
+                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
+                    <div>
+                        <h2 className="text-[18px] font-[700] text-slate-900">Recent Transactions</h2>
+                        <p className="text-[12px] text-slate-500 mt-0.5">
+                            Showing {currentTransactions.length} of {filteredTransactions.length} transactions
+                        </p>
                     </div>
-                    <div className="w-full md:w-[125px] h-[35px] bg-[#F3F3F3] rounded-[6px] flex flex-row items-center justify-between py-2 px-5">
-                        <img
-                            src={filterIcon}
-                            className="size-[12px]"
-                            alt="filter"
-                        />
-                        <input
-                            type="text"
-                            className="w-full outline-none bg-transparent shadow-none focus:ring-0 border-none placeholder:text-[#7B7B7ACC]"
-                            placeholder="Status"
-                        />
-                        <img src={miniDownArrow} alt="arrow" />
-                    </div>
-                    <div className="w-full md:w-[139px] h-[35px] bg-[#F3F3F3] rounded-[6px] flex flex-row items-center justify-between py-2 px-5">
-                        <img
-                            src={calendar}
-                            className="size-[17px]"
-                            alt="calendar"
-                        />
-                        <input
-                            type="text"
-                            className="w-full outline-none bg-transparent shadow-none focus:ring-0 border-none placeholder:text-[#7B7B7ACC]"
-                            placeholder="25th May"
-                        />
-                        <img src={miniDownArrow} alt="arrow" />
-                    </div>
-                    <button
-                        onClick={downloadTableAsPDF}
-                        className="w-full md:w-[125px] h-[35px] bg-[#0955AC] text-[14px] rounded-[6px] text-[#FFFFFF] font-[700] flex justify-center items-center gap-3"
-                    >
-                        <img src={downloadLogo} alt="download" />
-                        <h1>Download</h1>
-                    </button>
-                </div>
-            </div>
-            <div
-                className="hidden md:block w-full h-auto bg-[#FFFFFF] rounded-[10px] px-10 py-10"
-                style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)" }}
-            >
-
-                {/* Table Headings */}
-                <div className="figtree grid grid-cols-9 bg-[#D8E4F2] h-[42px] justify-center items-center rounded-[8px] text-[14px] font-[600] px-10 mt-10">
-                    {[
-                        ["Invoice Id", true],
-                        ["Client Name", false],
-                        ["Car Model", false],
-                        ["Rent Per Day", false],
-                        ["Days", false],
-                        ["Amount", false],
-                        ["DueDate", false],
-                        ["Status", false],
-                        ["Action", false],
-                    ].map(([label, hasCheckbox], idx) => (
-                        <div
-                            key={label}
-                            className={`flex flex-row gap-2 items-center ${
-                                idx === 3 ? "ml-5" : idx === 4 ? "ml-10" : ""
-                            }`}
-                        >
-                            {hasCheckbox && (
-                                <input
-                                    type="checkbox"
-                                    className="size-[20px] rounded-[4px] bg-[#CCCCCC73]"
-                                    checked={
-                                        selectedRows.size ===
-                                            currentTransactions.length &&
-                                        currentTransactions.length > 0
-                                    }
-                                    onChange={handleSelectAll}
-                                />
-                            )}
-                            <h1>{label}</h1>
-                            <div className="flex flex-col justify-center items-center">
-                                <img
-                                    src={miniUp}
-                                    className="w-[6px] h-[4px]"
-                                    alt="up"
-                                />
-                                <img
-                                    src={miniDown}
-                                    className="w-[6px] h-[4px]"
-                                    alt="down"
-                                />
-                            </div>
-                        </div>
-                    ))}
-                </div>
-
-                {/* Table Rows */}
-                {currentTransactions.map((txn, idx) => (
-                    <div
-                        key={startIdx + idx}
-                        className="grid grid-cols-9 h-[100px] justify-center items-center text-[15px] font-[500] px-10 border-b-[1.5px] border-[#00000033]"
-                        style={{
-                            backgroundColor: selectedRows.has(startIdx + idx)
-                                ? "#CCCCCC4F"
-                                : "transparent",
-                        }}
-                    >
-                        <div className="flex flex-row items-center gap-5">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                        <div className="relative w-64">
+                            <Search className="size-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                             <input
-                                type="checkbox"
-                                className="size-[20px] rounded-[4px] bg-[#CCCCCC73]"
-                                checked={selectedRows.has(startIdx + idx)}
-                                onChange={() => handleRowSelection(idx)}
+                                type="text"
+                                value={searchTerm}
+                                onChange={(e) => setSearchTerm(e.target.value)}
+                                placeholder="Search client, vehicle, invoice..."
+                                className="w-full h-9 pl-9 pr-3 rounded-xl border border-slate-200 bg-slate-50/70 text-[13px] focus:outline-none focus:ring-2 focus:ring-[#0955AC]/30 focus:bg-white"
                             />
-                            <h1>{txn.id}</h1>
                         </div>
-                        <div>{txn.client}</div>
-                        <div>{txn.car}</div>
-                        <div className="ml-5">{txn.rentPerDay}</div>
-                        <div className="ml-10">{txn.days}</div>
-                        <div>{txn.amount}</div>
-                        <div>{txn.dueDate}</div>
-                        <div>
-                            <div
-                                className="w-[72px] h-[20px] text-[10px] font-[700] rounded-[4px] flex justify-center items-center"
-                                style={{
-                                    border: `1px solid ${txn.statusColor}`,
-                                    background: txn.statusBg,
-                                    color: txn.statusColor,
-                                }}
-                            >
-                                {txn.status}
-                            </div>
-                        </div>
-                        <div className="flex flex-row justify-center items-center gap-2">
-                            <div className="w-[54px] h-[20px] border-[1px] border-[#0955AC] rounded-[4px] text-[10px] text-[#0955AC] font-500 flex justify-center items-center cursor-pointer">
-                                Edit
-                            </div>
-                            <div className="w-[54px] h-[20px] border-[1px] border-[#FF0000] rounded-[4px] text-[10px] text-[#FF0000] font-500 flex justify-center items-center cursor-pointer">
-                                Delete
-                            </div>
-                        </div>
+                        <select
+                            value={statusFilter}
+                            onChange={(e) => setStatusFilter(e.target.value)}
+                            className="h-9 px-3 rounded-xl border border-slate-200 bg-slate-50/70 text-[13px] font-[500] text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#0955AC]/30"
+                        >
+                            <option value="All">All Statuses</option>
+                            <option value="Paid">Paid</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Overdue">Overdue</option>
+                        </select>
                     </div>
-                ))}
-
-            </div>
-
-            {/* Pagination */}
-            <div className="flex flex-col md:flex-row justify-between items-center gap-2 mt-20">
-                <div className="flex items-center">
-                    <span className="mr-3 text-[#00000080] text-[15px]">
-                        Results per page
-                    </span>
-                    <select
-                        className="rounded px-3 py-1 font-[600] text-[16px] bg-[#F4F3F3] border-[1px] border-[#BEBEBE] w-[71px] h-[40px] focus:outline-none"
-                        value={itemsPerPage}
-                        onChange={(e) =>
-                            setItemsPerPage(Number(e.target.value))
-                        }
-                    >
-                        {perPageOptions.map((opt) => (
-                            <option key={opt} value={opt}>
-                                {opt}
-                            </option>
-                        ))}
-                    </select>
                 </div>
 
-                <div className="flex items-center gap-2">
-                    <button
-                        className="px-3 py-1 size-[40px] rounded-[4px] bg-[#F4F3F3] disabled:opacity-50"
-                        onClick={() => goToPage(currentPage - 1)}
-                        disabled={currentPage === 1}
-                    >
-                        <span className="text-lg">&lt;</span>
-                    </button>
-                    {getPageNumbers().map((num, idx) =>
-                        num === "..." ? (
-                            <span key={idx} className="px-2">
-                                ...
-                            </span>
-                        ) : (
-                            <button
-                                key={num}
-                                className={`px-3 py-1 text-[16px] font-[600] rounded-[4px] size-[40px] bg-[#F4F3F3] ${
-                                    currentPage === num
-                                        ? "text-[#0955AC] font-[600] border-[2px] border-[#0955AC]"
-                                        : "bg-[#F4F3F3]"
-                                }`}
-                                onClick={() => goToPage(num)}
-                            >
-                                {num}
-                            </button>
-                        )
-                    )}
-                    <button
-                        className="px-3 py-1 size-[40px] rounded-[4px] bg-[#F4F3F3] disabled:opacity-50"
-                        onClick={() => goToPage(currentPage + 1)}
-                        disabled={currentPage === totalPages}
-                    >
-                        <span className="text-lg">&gt;</span>
-                    </button>
+                <div className="overflow-x-auto">
+                    <table className="w-full text-left border-collapse">
+                        <thead>
+                            <tr className="border-y border-slate-100 bg-slate-50/70 text-[11px] font-[600] text-slate-500 uppercase tracking-wider">
+                                <th className="py-3 px-3">
+                                    <input
+                                        type="checkbox"
+                                        className="size-4 rounded border-slate-300"
+                                        checked={selectedRows.size === currentTransactions.length && currentTransactions.length > 0}
+                                        onChange={handleSelectAll}
+                                    />
+                                </th>
+                                <th className="py-3 px-3">Invoice ID</th>
+                                <th className="py-3 px-3">Client</th>
+                                <th className="py-3 px-3">Vehicle</th>
+                                <th className="py-3 px-3">Rate / Day</th>
+                                <th className="py-3 px-3">Days</th>
+                                <th className="py-3 px-3">Amount</th>
+                                <th className="py-3 px-3">Due Date</th>
+                                <th className="py-3 px-3">Status</th>
+                                <th className="py-3 px-3 text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-100 text-[13px]">
+                            {currentTransactions.length > 0 ? (
+                                currentTransactions.map((txn, idx) => (
+                                    <tr
+                                        key={startIdx + idx}
+                                        className={`hover:bg-slate-50/70 transition-colors ${
+                                            selectedRows.has(startIdx + idx) ? "bg-blue-50/40" : ""
+                                        }`}
+                                    >
+                                        <td className="py-3.5 px-3">
+                                            <input
+                                                type="checkbox"
+                                                className="size-4 rounded border-slate-300"
+                                                checked={selectedRows.has(startIdx + idx)}
+                                                onChange={() => handleRowSelection(idx)}
+                                            />
+                                        </td>
+                                        <td className="py-3.5 px-3 font-[600] text-[#0955AC] whitespace-nowrap">{txn.id}</td>
+                                        <td className="py-3.5 px-3 font-[500] text-slate-800 whitespace-nowrap">{txn.client}</td>
+                                        <td className="py-3.5 px-3 text-slate-600 whitespace-nowrap">{txn.car}</td>
+                                        <td className="py-3.5 px-3 text-slate-600 whitespace-nowrap">{txn.rentPerDay}</td>
+                                        <td className="py-3.5 px-3 text-slate-600 whitespace-nowrap">{txn.days}</td>
+                                        <td className="py-3.5 px-3 font-[700] text-slate-900 whitespace-nowrap">{txn.amount}</td>
+                                        <td className="py-3.5 px-3 text-slate-500 whitespace-nowrap">{txn.dueDate}</td>
+                                        <td className="py-3.5 px-3 whitespace-nowrap">
+                                            <span className={`inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-[600] border ${statusBadge(txn.status)}`}>
+                                                {txn.status}
+                                            </span>
+                                        </td>
+                                        <td className="py-3.5 px-3 text-right whitespace-nowrap">
+                                            <div className="inline-flex items-center gap-1.5">
+                                                <button
+                                                    type="button"
+                                                    onClick={() => handleEdit(txn)}
+                                                    className="px-2.5 py-1 rounded-lg border border-slate-200 hover:border-[#0955AC] text-[11px] font-[600] text-slate-700 hover:text-[#0955AC] cursor-pointer"
+                                                >
+                                                    View
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                ))
+                            ) : (
+                                <tr>
+                                    <td colSpan="10" className="py-12 text-center text-slate-400 text-[13px]">
+                                        No payment transactions found.
+                                    </td>
+                                </tr>
+                            )}
+                        </tbody>
+                    </table>
+                </div>
+
+                {/* Pagination */}
+                <div className="flex flex-col md:flex-row justify-between items-center gap-4 pt-5 mt-4 border-t border-slate-100">
+                    <div className="flex items-center gap-2 text-[13px] text-slate-500">
+                        <span>Results per page</span>
+                        <select
+                            className="h-8 px-2 rounded-lg border border-slate-200 bg-white font-[600] text-slate-700"
+                            value={itemsPerPage}
+                            onChange={(e) => setItemsPerPage(Number(e.target.value))}
+                        >
+                            {perPageOptions.map((opt) => (
+                                <option key={opt} value={opt}>{opt}</option>
+                            ))}
+                        </select>
+                    </div>
+
+                    <div className="flex items-center gap-1.5">
+                        <button
+                            className="size-8 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 text-[13px] font-[600]"
+                            onClick={() => goToPage(currentPage - 1)}
+                            disabled={currentPage === 1}
+                        >
+                            &lt;
+                        </button>
+                        {getPageNumbers().map((num, idx) =>
+                            num === "..." ? (
+                                <span key={idx} className="px-2 text-slate-400">...</span>
+                            ) : (
+                                <button
+                                    key={num}
+                                    className={`size-8 rounded-lg text-[13px] font-[600] border transition-colors ${
+                                        currentPage === num
+                                            ? "bg-[#0955AC] border-[#0955AC] text-white"
+                                            : "bg-white border-slate-200 text-slate-700 hover:bg-slate-50"
+                                    }`}
+                                    onClick={() => goToPage(num)}
+                                >
+                                    {num}
+                                </button>
+                            )
+                        )}
+                        <button
+                            className="size-8 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 text-[13px] font-[600]"
+                            onClick={() => goToPage(currentPage + 1)}
+                            disabled={currentPage === totalPages}
+                        >
+                            &gt;
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>

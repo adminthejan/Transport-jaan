@@ -49,7 +49,7 @@ function normalize(bookingData = []) {
 
 export default function BookingBarChart({
   bookingData = [],
-  dropdownLabel = "Last 8 monts",
+  dropdownLabel = "Last 8 months",
 }) {
   const { done, canc, yearByMonth } = normalize(bookingData);
 

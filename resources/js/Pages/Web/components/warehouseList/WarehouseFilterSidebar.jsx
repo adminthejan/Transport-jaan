@@ -7,11 +7,7 @@ import { asArray } from "./warehouseFilters";
 // sidebar only carries the facility-level filters.
 const WAREHOUSE_TYPES = [
   { id: "cold_storage", label: "Cold Storage" },
-  { id: "dry_storage", label: "Dry Storage" },
-  { id: "climate_controlled", label: "Climate Controlled" },
-  { id: "hazmat_storage", label: "Hazmat Storage" },
-  { id: "bonded_warehouse", label: "Bonded Storage" },
-  { id: "open_yard", label: "Open Yard" },
+  { id: "bonded_warehouse", label: "Bonded Warehouse" },
   { id: "general_warehouse", label: "General Warehouse" },
   { id: "distribution_center", label: "Distribution Center" },
   { id: "fulfillment_center", label: "Fulfillment Center" },

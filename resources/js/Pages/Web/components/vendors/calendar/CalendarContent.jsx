@@ -1,36 +1,29 @@
-// resources/js/Pages/Web/components/vendors/calendar/CalendarContent.jsx
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect } from "react";
 import { usePage, router, Link } from "@inertiajs/react";
-
-import bell from "../../../assets/vendors/dashboard/bell.svg";
-import proPic from "../../../assets/vendors/dashboard/proPic.svg";
-import logOutLogo from "../../../assets/vendors/dashboard/logOutLogo.svg"; // ← NEW
+import {
+    AlertCircle,
+    Calendar as CalendarIcon,
+    Car,
+    ChevronLeft,
+    ChevronRight,
+    Clock,
+    Plus,
+    User,
+} from "lucide-react";
 
 import proPicTwo from "../../../assets/vendors/tracking/proPic.svg";
 import car1 from "../../../assets/vendors/dashboard/icons/car1.svg";
 
-import leftArrow from "../../../assets/vendors/calendar/leftArrow.svg";
-import miniDownArrow from "../../../assets/vendors/calendar/miniDown.svg";
-
 import CalendarMonthPicker from "./CalendarMonthPicker";
 import CalendarGrid from "./CalendarGrid";
 
-import UserDropdown from "../../../components/vendors/UserDropdown.jsx";
-
 const monthNames = [
-    "January",
-    "February",
-    "March",
-    "April",
-    "May",
-    "June",
-    "July",
-    "August",
-    "September",
-    "October",
-    "November",
-    "December",
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December",
 ];
+
+const cardCls =
+    "rounded-2xl border border-slate-200/70 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.08)]";
 
 const CalendarContent = ({
     events: initialEvents,
@@ -43,22 +36,17 @@ const CalendarContent = ({
     const user = auth?.user;
 
     const today = new Date();
-    const [currentMonth, setCurrentMonth] = useState(
-        initialMonth || today.getMonth()
-    );
-    const [currentYear, setCurrentYear] = useState(
-        initialYear || today.getFullYear()
-    );
+    const [currentMonth, setCurrentMonth] = useState(initialMonth || today.getMonth());
+    const [currentYear, setCurrentYear] = useState(initialYear || today.getFullYear());
     const [selectedUser, setSelectedUser] = useState(selectedUserId || null);
     const [selectedBooking, setSelectedBooking] = useState(null);
+    const [eventFilter, setEventFilter] = useState("all");
 
-    // Update when props change
     useEffect(() => {
         if (initialMonth !== undefined) setCurrentMonth(initialMonth);
         if (initialYear !== undefined) setCurrentYear(initialYear);
     }, [initialMonth, initialYear]);
 
-    // Set first booking as selected by default
     useEffect(() => {
         if (initialEvents && initialEvents.length > 0 && !selectedBooking) {
             setSelectedBooking(initialEvents[0]);
@@ -99,9 +87,9 @@ const CalendarContent = ({
     };
 
     const handleTodayClick = () => {
-        const today = new Date();
-        const newMonth = today.getMonth();
-        const newYear = today.getFullYear();
+        const now = new Date();
+        const newMonth = now.getMonth();
+        const newYear = now.getFullYear();
         setCurrentMonth(newMonth);
         setCurrentYear(newYear);
         router.get(
@@ -111,11 +99,10 @@ const CalendarContent = ({
         );
     };
 
-    // Convert events
     const processedEvents =
         initialEvents?.map((event) => {
             const pickupDate = new Date(event.pickup_at);
-            const dayOfWeek = (pickupDate.getDay() + 6) % 7; // Monday = 0
+            const dayOfWeek = (pickupDate.getDay() + 6) % 7;
             return {
                 day: dayOfWeek,
                 time: event.pickup_time,
@@ -130,216 +117,200 @@ const CalendarContent = ({
         }) || [];
 
     const times = [
-        "8:00 AM",
-        "9:00 AM",
-        "10:00 AM",
-        "11:00 AM",
-        "12:00 PM",
-        "1:00 PM",
-        "2:00 PM",
-        "3:00 PM",
-        "4:00 PM",
+        "8:00 AM", "9:00 AM", "10:00 AM", "11:00 AM", "12:00 PM",
+        "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM",
     ];
 
     return (
-        <div className="flex flex-col gap-10 w-full h-auto px-4 sm:px-6 lg:px-8 xl:pr-8 xl:pl-6 pt-6 pb-12">
-            {/* ==================== HEADER WITH DROPDOWN ==================== */}
-            <div className="flex flex-col sm:flex-row gap-5 justify-between items-center">
-                <h1 className="figtree text-[25px] sm:text-[35px] font-[700]">Vehicle Rental Calendar</h1>
-
-                {/* <div className="flex flex-row gap-5 relative items-center">
-                    <div className="flex flex-row gap-5 relative items-center">
-                    <UserDropdown settingsRoute={route("settingsPage")} />
+        <div className="w-full max-w-full px-4 sm:px-6 lg:px-8 pt-6 pb-12 space-y-6">
+            {/* Header */}
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <h1 className="figtree text-[24px] sm:text-[28px] font-[700] text-slate-900 tracking-tight">
+                        Vehicle Rental Calendar
+                    </h1>
+                    <p className="text-[13px] text-slate-500 mt-0.5">
+                        View and manage vehicle availability, pickups, and returns.
+                    </p>
                 </div>
-                </div> */}
+                <div className="flex flex-wrap items-center gap-2.5">
+                    <Link
+                        href={route("vendors.bookings")}
+                        className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl bg-[#0955AC] hover:bg-[#074288] text-white text-[13px] font-[600] shadow-sm transition-colors"
+                    >
+                        <Plus className="size-4" />
+                        Add Booking
+                    </Link>
+                </div>
             </div>
 
-            {/* ==================== TOP ROW: Booking + Reminders + Month Picker ==================== */}
-            <div className="mt-10 flex flex-col lg:flex-row gap-5 w-full justify-between">
+            {/* Top Row: Selected Booking + Reminders + Month Picker */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
                 {/* Selected Booking Details */}
-                <div
-                    className="w-full h-auto bg-[#FFFFFF] rounded-[10px] flex flex-col gap-5 justify-between px-8 py-10"
-                    style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)" }}
-                >
+                <div className={`${cardCls} lg:col-span-5 p-5 flex flex-col justify-between gap-4`}>
+                    <div className="flex items-center justify-between">
+                        <h2 className="text-[16px] font-[700] text-slate-900">Selected Booking</h2>
+                        {selectedBooking && (
+                            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-[600] bg-blue-50 text-[#0955AC] border border-blue-200">
+                                {selectedBooking.status || "Scheduled"}
+                            </span>
+                        )}
+                    </div>
+
                     {selectedBooking ? (
-                        <>
-                            <div className="flex flex-row gap-2 justify-center items-center w-full h-auto bg-[#E5E5E5] rounded-[10px] px-5 py-5">
+                        <div className="space-y-4">
+                            <div className="flex items-center gap-4 p-3.5 rounded-xl bg-slate-50/80 border border-slate-100">
                                 <img
-                                    src={
-                                        user?.image || selectedBooking.personImage
-                                    }
-                                    className="size-[90px] rounded-full object-cover"
+                                    src={selectedBooking.personImage || user?.image || proPicTwo}
+                                    className="size-14 rounded-full object-cover border border-slate-200 bg-white shrink-0"
                                     alt="client"
                                 />
-                                <div className="flex flex-col gap-3">
-                                    <h1 className="text-[18px] font-[700]">
-                                        {selectedBooking.client?.name ||
-                                            selectedBooking.person}
-                                    </h1>
-                                    <div className="flex flex-col sm:flex-row gap-10 text-[16px] font-[500]">
-                                        <div className="flex flex-col gap-3 text-[#00000080]">
-                                            <h1>Start Date</h1>
-                                            <h1>End Date</h1>
+                                <div className="min-w-0 flex-1 space-y-1">
+                                    <p className="text-[15px] font-[700] text-slate-900 flex items-center gap-1.5 truncate">
+                                        <User className="size-3.5 text-slate-400 shrink-0" />
+                                        {selectedBooking.client?.name || selectedBooking.person}
+                                    </p>
+                                    <div className="grid grid-cols-2 gap-2 text-[12px]">
+                                        <div>
+                                            <span className="text-slate-400 block text-[11px]">Start Date</span>
+                                            <span className="font-[600] text-slate-700">
+                                                {new Date(selectedBooking.pickup_at).toLocaleDateString("en-GB", {
+                                                    day: "numeric", month: "short", year: "numeric",
+                                                })}
+                                            </span>
                                         </div>
-                                        <div className="flex flex-col gap-3">
-                                            <h1>
-                                                {new Date(
-                                                    selectedBooking.pickup_at
-                                                ).toLocaleDateString("en-GB", {
-                                                    day: "numeric",
-                                                    month: "long",
-                                                    year: "numeric",
+                                        <div>
+                                            <span className="text-slate-400 block text-[11px]">End Date</span>
+                                            <span className="font-[600] text-slate-700">
+                                                {new Date(selectedBooking.dropoff_at).toLocaleDateString("en-GB", {
+                                                    day: "numeric", month: "short", year: "numeric",
                                                 })}
-                                            </h1>
-                                            <h1>
-                                                {new Date(
-                                                    selectedBooking.dropoff_at
-                                                ).toLocaleDateString("en-GB", {
-                                                    day: "numeric",
-                                                    month: "long",
-                                                    year: "numeric",
-                                                })}
-                                            </h1>
+                                            </span>
                                         </div>
                                     </div>
                                     {selectedBooking.notes && (
-                                        <h1 className="text-[16px] font-[600] text-[#0955AC]">
-                                            {selectedBooking.notes}
-                                        </h1>
+                                        <p className="text-[12px] font-[500] text-[#0955AC] pt-0.5">{selectedBooking.notes}</p>
                                     )}
                                 </div>
                             </div>
 
-                            <div className="flex flex-row gap-2 justify-center items-center w-full h-auto bg-[#E5E5E5] rounded-[10px] px-5 py-5">
+                            <div className="flex items-center gap-4 p-3.5 rounded-xl bg-slate-50/80 border border-slate-100">
                                 <img
                                     src={selectedBooking.vehicleImage || car1}
-                                    className="size-[90px] object-cover rounded"
+                                    className="size-14 object-cover rounded-xl border border-slate-200 bg-white shrink-0"
                                     alt="vehicle"
                                 />
-                                <div className="flex flex-col gap-2">
-                                    <h1 className="text-[18px] font-[700]">
-                                        {selectedBooking.vehicle?.name ||
-                                            selectedBooking.title}
-                                    </h1>
-                                    <div className="flex flex-col sm:flex-row gap-10 text-[16px] font-[500]">
-                                        <div className="flex flex-col gap-2 text-[#00000080]">
-                                            <h1>Car Type</h1>
-                                            <h1>Car Number</h1>
-                                            <h1>Transmission</h1>
+                                <div className="min-w-0 flex-1 space-y-1">
+                                    <p className="text-[15px] font-[700] text-slate-900 flex items-center gap-1.5 truncate">
+                                        <Car className="size-3.5 text-[#0955AC] shrink-0" />
+                                        {selectedBooking.vehicle?.name || selectedBooking.title}
+                                    </p>
+                                    <div className="grid grid-cols-3 gap-2 text-[12px]">
+                                        <div>
+                                            <span className="text-slate-400 block text-[11px]">Type</span>
+                                            <span className="font-[600] text-slate-700">{selectedBooking.vehicle?.type || "N/A"}</span>
                                         </div>
-                                        <div className="flex flex-col gap-2">
-                                            <h1>
-                                                {selectedBooking.vehicle
-                                                    ?.type || "N/A"}
-                                            </h1>
-                                            <h1>
-                                                {selectedBooking.vehicle
-                                                    ?.plate_number || "N/A"}
-                                            </h1>
-                                            <h1>
-                                                {selectedBooking.vehicle
-                                                    ?.transmission || "N/A"}
-                                            </h1>
+                                        <div>
+                                            <span className="text-slate-400 block text-[11px]">Plate</span>
+                                            <span className="font-[600] text-slate-700">{selectedBooking.vehicle?.plate_number || "N/A"}</span>
+                                        </div>
+                                        <div>
+                                            <span className="text-slate-400 block text-[11px]">Transmission</span>
+                                            <span className="font-[600] text-slate-700">{selectedBooking.vehicle?.transmission || "N/A"}</span>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                        </>
+                        </div>
                     ) : (
-                        <div className="flex justify-center items-center h-full text-gray-500">
-                            No booking selected
+                        <div className="flex flex-col items-center justify-center py-10 text-slate-400 text-[13px]">
+                            <CalendarIcon className="size-8 mb-2 opacity-40" />
+                            Select a booking from the calendar grid to inspect details.
                         </div>
                     )}
                 </div>
 
                 {/* Reminders */}
-                <div
-                    className="w-full lg:min-w-[349px] lg:w-full h-auto min-h-[428px] bg-[#FFFFFF] rounded-[10px] px-10 py-10"
-                    style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)" }}
-                >
-                    <div className="flex flex-row items-center justify-between w-full">
-                        <h1 className="text-[24px] font-[700]">Reminders</h1>
-                        <div className="w-[39px] h-[33px] bg-[#D9D9D94F] rounded-[6px] flex justify-center items-center gap-3 text-[#00000080] font-[600] text-[30px] cursor-pointer">
-                            +
-                        </div>
+                <div className={`${cardCls} lg:col-span-4 p-5 flex flex-col`}>
+                    <div className="flex items-center justify-between mb-4">
+                        <h2 className="text-[16px] font-[700] text-slate-900">Upcoming Pickups</h2>
+                        <span className="text-[11px] font-[600] px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">
+                            {initialEvents?.length || 0} scheduled
+                        </span>
                     </div>
-                    <div className="py-5 flex flex-col justify-center items-center gap-5">
+                    <div className="space-y-2.5 flex-1">
                         {initialEvents?.slice(0, 4).map((event, idx) => (
                             <div
                                 key={idx}
-                                className="w-full max-w-[286px] h-[68px] bg-[#D8E4F2] rounded-[10px] flex flex-row justify-center items-center gap-5 px-3 py-2"
+                                onClick={() => setSelectedBooking(event)}
+                                className="flex items-start gap-3 p-3 rounded-xl bg-slate-50/70 hover:bg-blue-50/50 border border-slate-100 hover:border-blue-200 cursor-pointer transition-all"
                             >
-                                <div className="size-[24px] border-[1px] border-[#FF0000] rounded-full bg-[#FFFFFF] flex justify-center items-center text-[18px] font-[600] text-[#FF0000]">
-                                    !
+                                <div className="size-7 rounded-lg bg-blue-50 text-[#0955AC] flex items-center justify-center shrink-0 mt-0.5">
+                                    <Clock className="size-3.5" />
                                 </div>
-                                <h1 className="text-[14px] font-[500] flex-1">
-                                    {event.title} pickup at {event.pickup_time}{" "}
-                                    on {event.pickup_date}
-                                </h1>
+                                <div className="min-w-0 flex-1">
+                                    <p className="text-[13px] font-[600] text-slate-800 truncate">{event.title}</p>
+                                    <p className="text-[11px] text-slate-500">
+                                        Pickup at {event.pickup_time} on {event.pickup_date}
+                                    </p>
+                                </div>
                             </div>
                         ))}
                         {(!initialEvents || initialEvents.length === 0) && (
-                            <p className="text-gray-500 text-sm">
-                                No upcoming reminders
-                            </p>
+                            <div className="flex flex-col items-center justify-center py-10 text-slate-400 text-[13px]">
+                                <AlertCircle className="size-6 mb-1.5 opacity-40" />
+                                No upcoming pickups
+                            </div>
                         )}
                     </div>
                 </div>
 
                 {/* Calendar Month Picker */}
-                <div
-                    className="w-full lg:min-w-[315px] lg:w-full h-auto min-h-[428px] bg-[#FFFFFF] rounded-[10px] flex justify-center items-center px-5 py-5"
-                    style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)" }}
-                >
+                <div className={`${cardCls} lg:col-span-3 p-4 flex items-center justify-center`}>
                     <CalendarMonthPicker />
                 </div>
             </div>
 
-            {/* ==================== MAIN CALENDAR GRID ==================== */}
-            <div
-                className="w-full h-auto bg-[#FFFFFF] rounded-[10px] mt-10 py-10"
-                style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)" }}
-            >
-                <div className="px-5 sm:px-10 lg:px-20 flex flex-col sm:flex-row items-center justify-between gap-4">
-                    <div className="flex flex-col sm:flex-row justify-center items-center gap-6">
-                        <div
-                            className="w-[75px] h-[35px] bg-[#F3F3F3] rounded-[6px] text-[14px] font-[500] text-[#00000080] flex justify-center items-center cursor-pointer hover:bg-[#e0e0e0]"
+            {/* Main Calendar Grid */}
+            <div className={`${cardCls} p-5 sm:p-6`}>
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+                    <div className="flex items-center gap-3">
+                        <button
+                            type="button"
                             onClick={handleTodayClick}
+                            className="h-9 px-3.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-[13px] font-[600] text-slate-700 cursor-pointer"
                         >
                             Today
-                        </div>
-                        <div className="flex flex-row justify-center items-center gap-2">
-                            <div
-                                className="size-[35px] bg-[#F3F3F3] rounded-[6px] flex justify-center items-center cursor-pointer hover:bg-[#e0e0e0]"
+                        </button>
+                        <div className="flex items-center gap-1">
+                            <button
+                                type="button"
                                 onClick={handlePrevMonth}
+                                className="size-9 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 flex items-center justify-center text-slate-600 cursor-pointer"
+                                aria-label="Previous month"
                             >
-                                <img src={leftArrow} alt="previous" />
-                            </div>
-                            <div
-                                className="size-[35px] bg-[#F3F3F3] rounded-[6px] flex justify-center items-center cursor-pointer hover:bg-[#e0e0e0]"
+                                <ChevronLeft className="size-4" />
+                            </button>
+                            <button
+                                type="button"
                                 onClick={handleNextMonth}
+                                className="size-9 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 flex items-center justify-center text-slate-600 cursor-pointer"
+                                aria-label="Next month"
                             >
-                                <img
-                                    src={leftArrow}
-                                    className="rotate-180"
-                                    alt="next"
-                                />
-                            </div>
+                                <ChevronRight className="size-4" />
+                            </button>
                         </div>
-                        <h1 className="text-[18px] font-[700]">
+                        <h2 className="text-[17px] font-[700] text-slate-900 ml-1">
                             {monthNames[currentMonth]} {currentYear}
-                        </h1>
+                        </h2>
                     </div>
 
-                    <div className="flex flex-col sm:flex-row justify-center items-center gap-5">
-                        {/* Client Filter */}
+                    <div className="flex flex-wrap items-center gap-3">
                         {clients && clients.length > 0 && (
                             <select
                                 value={selectedUser || ""}
-                                onChange={(e) =>
-                                    handleUserChange(e.target.value || null)
-                                }
-                                className="w-full sm:w-[200px] h-[35px] bg-[#F3F3F3] rounded-[6px] text-[14px] font-[500] text-[#00000080] px-3"
+                                onChange={(e) => handleUserChange(e.target.value || null)}
+                                className="h-9 px-3 rounded-xl border border-slate-200 bg-slate-50/70 text-[13px] font-[500] text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#0955AC]/30"
                             >
                                 <option value="">All Clients</option>
                                 {clients.map((client) => (
@@ -350,51 +321,50 @@ const CalendarContent = ({
                             </select>
                         )}
 
-                        <div className="flex flex-row justify-center items-center text-[#0955AC] text-[14px] font-[700]">
-                            <div className="w-[85px] h-[35px] bg-[#F3F3F3] rounded-l-[6px] flex justify-center items-center">
-                                All
-                            </div>
-                            <div className="w-[85px] h-[35px] bg-[#F3F3F3] flex justify-center items-center">
-                                Pickup
-                            </div>
-                            <div className="w-[85px] h-[35px] bg-[#F3F3F3] rounded-r-[6px] flex justify-center items-center">
-                                Return
-                            </div>
-                        </div>
-
-                        <div className="w-full sm:w-[96px] h-[35px] bg-[#F3F3F3] rounded-[6px] text-[14px] font-[500] text-[#00000080] flex justify-center items-center gap-3">
-                            <h1>Week</h1>
-                            <img src={miniDownArrow} alt="dropdown" />
+                        <div className="inline-flex rounded-xl border border-slate-200 bg-slate-100/70 p-0.5">
+                            {["all", "pickup", "return"].map((key) => (
+                                <button
+                                    key={key}
+                                    type="button"
+                                    onClick={() => setEventFilter(key)}
+                                    className={`px-3 py-1.5 rounded-lg text-[12px] font-[600] capitalize transition-colors cursor-pointer ${
+                                        eventFilter === key
+                                            ? "bg-white text-[#0955AC] shadow-xs"
+                                            : "text-slate-600 hover:text-slate-900"
+                                    }`}
+                                >
+                                    {key}
+                                </button>
+                            ))}
                         </div>
                     </div>
                 </div>
 
-                <div className="flex flex-row gap-10 justify-start items-center px-5 sm:px-10 lg:px-20 py-5">
-                    <div className="flex flex-row justify-start items-center gap-5">
-                        <div className="size-[16px] bg-[#C5E6F9] rounded-[4px]" />
-                        <h1 className="text-[#00000080] font-[600] text-[16px]">
-                            Done
-                        </h1>
-                    </div>
-                    <div className="flex flex-row justify-start items-center gap-5">
-                        <div className="size-[16px] bg-[#FFDBDF] rounded-[4px]" />
-                        <h1 className="text-[#00000080] font-[600] text-[16px]">
-                            Cancelled
-                        </h1>
-                    </div>
+                {/* Status Legend */}
+                <div className="flex flex-wrap items-center gap-6 py-4 text-[12px] font-[600] text-slate-600">
+                    <span className="flex items-center gap-2">
+                        <span className="size-3 rounded-full bg-emerald-500" /> Available
+                    </span>
+                    <span className="flex items-center gap-2">
+                        <span className="size-3 rounded-full bg-[#0955AC]" /> Booked / Done
+                    </span>
+                    <span className="flex items-center gap-2">
+                        <span className="size-3 rounded-full bg-amber-400" /> Reserved
+                    </span>
+                    <span className="flex items-center gap-2">
+                        <span className="size-3 rounded-full bg-rose-500" /> Cancelled
+                    </span>
                 </div>
 
-                <div className="sm:overflow-x-auto">
-                    <div className="sm:grid sm:grid-cols-8 sm:border-t sm:border-l sm:border-[#00000026] sm:min-w-[1400px]">
+                <div className="sm:overflow-x-auto rounded-xl border border-slate-200/70">
+                    <div className="sm:grid sm:grid-cols-8 sm:min-w-[1400px]">
                         <CalendarGrid
                             times={times}
                             events={processedEvents}
                             proPicTwo={proPicTwo}
                             currentMonth={currentMonth}
                             currentYear={currentYear}
-                            onEventClick={(event) =>
-                                setSelectedBooking(event.fullData)
-                            }
+                            onEventClick={(event) => setSelectedBooking(event.fullData)}
                         />
                     </div>
                 </div>

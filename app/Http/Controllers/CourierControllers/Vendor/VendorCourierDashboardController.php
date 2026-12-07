@@ -2905,31 +2905,36 @@ class VendorCourierDashboardController extends Controller
                     : null,
                 'codCollectionRecordedAt' => optional($shipment->cod_collection_recorded_at)->format('Y-m-d H:i'),
                 'confirmHours' => $confirmHours,
-                'pickupDate' => $shipment->pickup_date ? \Carbon\Carbon::parse($shipment->pickup_date)->format('Y-m-d') : optional($shipment->created_at)->format('Y-m-d'),
-                'pickupTime' => trim(($shipment->pickup_window_start ?? '') . ($shipment->pickup_window_end ? ' - ' . $shipment->pickup_window_end : '')) ?: '09:00 AM - 12:00 PM',
-                'estimatedDeliveryDate' => optional($estimatedDelivery)->format('Y-m-d') ?: optional($shipment->created_at?->addDays(2))->format('Y-m-d'),
-                'deliveryTimeSlot' => '02:00 PM - 05:00 PM',
-                'packageType' => $shipment->shipment_type ?: 'Standard Box',
-                'numberOfPackages' => max(1, (int) ($shipment->packages?->count() ?: 1)),
-                'weight' => ($shipment->packages?->sum('weight_kg') ? round($shipment->packages->sum('weight_kg'), 2) : 1.5) . ' kg',
-                'dimensions' => $shipment->packages?->first() ? ($shipment->packages->first()->length_cm . ' x ' . $shipment->packages->first()->width_cm . ' x ' . $shipment->packages->first()->height_cm . ' cm') : '30 x 20 x 15 cm',
-                'deliveryPriority' => $shipment->service_level ?: 'Standard Express',
-                'customerContact' => $shipment->recipient?->phone ?: ($shipment->sender?->phone ?: '+94 77 123 4567'),
-                'recipientName' => $shipment->recipient?->name ?: 'Consignee',
-                'pickupLocation' => trim(implode(', ', array_filter([optional($shipment->senderAddress)->address_line_1, optional($shipment->senderAddress)->city]))) ?: 'Colombo Central Depot',
-                'deliveryLocation' => trim(implode(', ', array_filter([optional($shipment->recipientAddress)->address_line_1, optional($shipment->recipientAddress)->city]))) ?: 'Delivery Address',
-                'paymentMethod' => $shipment->latestPayment?->payment_method ?: ($shipment->is_cod_enabled ? 'Cash on Delivery (COD)' : 'Credit Card'),
-                'codAmount' => (float) ($shipment->cod_requested_amount ?? 0),
-                'shippingCharge' => (float) ($shipment->estimated_cost ?? 1250),
-                'totalAmount' => (float) ($shipment->actual_cost ?? $shipment->estimated_cost ?? 1250),
-                'assignedProvider' => $shipment->assignedVendor?->name ?: 'LARA Logistics Partner',
-                'providerStatus' => $shipment->assignment_status ? ucwords(str_replace('_', ' ', $shipment->assignment_status)) : 'Assigned',
+                'pickupDate' => $shipment->pickup_date ? \Carbon\Carbon::parse($shipment->pickup_date)->format('Y-m-d') : null,
+                'pickupTime' => collect([$shipment->pickup_window_start, $shipment->pickup_window_end])->filter()->implode(' - ') ?: null,
+                'estimatedDeliveryDate' => optional($estimatedDelivery)->format('Y-m-d'),
+                'deliveryTimeSlot' => optional($shipment->packages->first())->service_eta ?: null,
+                'packageType' => $this->formatPackageType(optional($shipment->packages->first())->package_type),
+                'numberOfPackages' => (int) $shipment->packages->sum('quantity'),
+                'weight' => $shipment->packages->isNotEmpty()
+                    ? round((float) $shipment->packages->sum(fn ($p) => (float) $p->weight_kg * max(1, (int) $p->quantity)), 2) . ' kg'
+                    : null,
+                'dimensions' => $this->formatPackageDimensions($shipment->packages->first()),
+                'deliveryPriority' => $shipment->service_level ? $this->normalizeServiceLabel($shipment->service_level) : null,
+                'customerContact' => $shipment->recipient?->phone ?: $shipment->sender?->phone,
+                'recipientName' => $shipment->recipient?->name,
+                'pickupLocation' => trim(implode(', ', array_filter([$shipment->senderAddress?->line1, $shipment->senderAddress?->city]))) ?: null,
+                'deliveryLocation' => trim(implode(', ', array_filter([$shipment->recipientAddress?->line1, $shipment->recipientAddress?->city]))) ?: null,
+                'paymentMethod' => ($method = $shipment->latestPayment?->payment_method ?: ($shipment->is_cod_enabled ? 'cod' : null))
+                    ? ($method === 'cod' ? 'Cash on Delivery (COD)' : ucwords(str_replace('_', ' ', $method)))
+                    : null,
+                'codAmount' => $shipment->cod_requested_amount !== null ? (float) $shipment->cod_requested_amount : null,
+                'shippingCharge' => $shipment->estimated_cost !== null ? (float) $shipment->estimated_cost : null,
+                'totalAmount' => ($shipment->actual_cost ?? $shipment->estimated_cost) !== null ? (float) ($shipment->actual_cost ?? $shipment->estimated_cost) : null,
+                'assignedProvider' => $shipment->assignedVendor?->name ?: optional($shipment->packages->first())->courier_provider_name,
+                'providerStatus' => $shipment->assignment_status ? ucwords(str_replace('_', ' ', $shipment->assignment_status)) : null,
             ];
         })->values();
 
         if (!$canViewRates) {
             $rows = $rows->map(function (array $row) {
-                $row['quoteAmount'] = null;
+                // Staff without rate permission must not receive any price field.
+                $row['quoteAmount'] = $row['shippingCharge'] = $row['totalAmount'] = null;
                 return $row;
             })->values();
         }

@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { usePage, Link } from "@inertiajs/react";
-import { Download, ChevronDown as DropdownIcon, Plane, Car, Search as SearchIcon, Filter as FilterIcon, ChevronDown, Zap, Calendar } from "lucide-react";
+import { Download, ChevronDown as DropdownIcon, Plane, Car, Search as SearchIcon, Filter as FilterIcon, ChevronDown, ChevronLeft, ChevronRight, X, Zap, Calendar } from "lucide-react";
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
 import * as XLSX from "xlsx";
@@ -373,358 +373,265 @@ const VendorAllBookings = ({
     };
 
     return (
-        <div className="w-full h-auto px-4 sm:px-6 lg:px-8 xl:pr-8 xl:pl-6 pt-6 pb-8 lg:pb-12">
-            {/* Header section - matching DashContent */}
-            <div className="flex xl:flex-row flex-col gap-5 justify-between items-center mb-6">
-                <h1 className="figtree text-[35px] sm:text-[28px] font-[700] text-center">
+        <div className="w-full max-w-full px-4 sm:px-6 lg:px-8 pt-6 pb-12 space-y-6">
+            {/* Header */}
+            <div>
+                <h1 className="figtree text-[24px] sm:text-[28px] font-[700] text-slate-900 tracking-tight">
                     All Bookings Dashboard
                 </h1>
+                <p className="text-[13px] text-slate-500 mt-0.5">
+                    Unified performance and bookings across all your transport &amp; logistics services.
+                </p>
             </div>
-
-
 
             {/* Unverified Warning */}
-            <div className="mt-6">
-                <UnverifiedBanner />
+            <UnverifiedBanner />
+
+            {/* 4 KPI Cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+                {[
+                    { label: "Total Bookings", value: displayStatistics.total_bookings || 0, pct: pctTotalBookings, icon: bookingIcon, tone: "bg-blue-50" },
+                    { label: "Active Bookings", value: displayStatistics.active_bookings || 0, pct: pctActiveBookings, lucide: Zap, tone: "bg-emerald-50 text-emerald-600" },
+                    { label: "Total Earned", value: `Rs. ${(displayStatistics.total_earned || 0).toLocaleString()}`, pct: pctTotalEarned, icon: dollarIcon, tone: "bg-indigo-50" },
+                    { label: "This Month", value: displayStatistics.this_month || 0, pct: pctThisMonth, lucide: Calendar, tone: "bg-amber-50 text-amber-600" },
+                ].map((c) => {
+                    const LucideIcon = c.lucide;
+                    return (
+                        <div
+                            key={c.label}
+                            className="rounded-2xl border border-slate-200/70 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.08)] flex justify-between items-center gap-3"
+                        >
+                            <div className="flex items-center gap-3.5 min-w-0">
+                                <div className={`size-10 ${c.tone} rounded-xl flex justify-center items-center shrink-0`}>
+                                    {LucideIcon ? <LucideIcon className="size-5" /> : <img src={c.icon} alt={c.label} className="size-5" />}
+                                </div>
+                                <div className="min-w-0">
+                                    <p className="text-[12px] font-[500] text-slate-500 truncate">{c.label}</p>
+                                    <p className="text-[22px] font-[700] text-slate-900 leading-tight mt-0.5 truncate">{c.value}</p>
+                                </div>
+                            </div>
+                            <div className="flex flex-col items-end gap-1 shrink-0">
+                                <span
+                                    className={`inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-[11px] font-[600] ${
+                                        c.pct >= 0 ? "bg-emerald-50 text-emerald-700" : "bg-rose-50 text-rose-700"
+                                    }`}
+                                >
+                                    <img src={upArrow} className={`size-3 ${c.pct < 0 ? "rotate-180" : ""}`} alt="trend" />
+                                    {c.pct >= 0 ? "+" : ""}{c.pct}%
+                                </span>
+                                <span className="text-[11px] text-slate-400">from last week</span>
+                            </div>
+                        </div>
+                    );
+                })}
             </div>
 
-
-            {/* Dashboard Content */}
-            <div className="flex flex-col gap-5 py-10">
-                {/* KPI Cards - matching DashContent styling */}
-                <div className="flex flex-col gap-5">
-                    <div className="flex xl:flex-row flex-col gap-5 justify-between w-full">
-                        {/* Card 1 - Total Bookings */}
-                        <div
-                            className="w-full xl:min-h-[91px] bg-[#FFFFFF] rounded-[8px] flex justify-between items-center gap-2 px-5 py-2"
-                            style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)" }}
-                        >
-                            <div className="flex flex-row gap-5 justify-center items-center">
-                                <div className="size-[50px] bg-[#D8E4F2] rounded-full flex justify-center items-center">
-                                    <img src={bookingIcon} alt="booking" />
-                                </div>
-                                <div>
-                                    <h1 className="text-[14px] font-[500] text-[#7B7B7A]">
-                                        Total Bookings
-                                    </h1>
-                                    <h1 className="text-[20px] font-[700]">
-                                        {displayStatistics.total_bookings || 0}
-                                    </h1>
-                                </div>
-                            </div>
-                            <div className="flex flex-col gap-2 items-end text-[12px] font-[500]">
-                                <div className={`w-[81px] h-[26px] rounded-[5px] flex flex-row justify-center items-center ${pctTotalBookings >= 0 ? 'bg-[#D8E4F2]' : 'bg-[#FF888880]'}`}>
-                                    <img src={upArrow} className={`size-[19px] ${pctTotalBookings < 0 ? 'rotate-180' : ''}`} alt="trend" />
-                                    <h1>{pctTotalBookings >= 0 ? '+' : ''}{pctTotalBookings}%</h1>
-                                </div>
-                                <h1 className="text-[#7B7B7A]">from last week</h1>
-                            </div>
+                {/* Bookings Table Section */}
+                <div className="w-full max-w-full rounded-2xl border border-slate-200/70 bg-white shadow-sm overflow-hidden">
+                    <div className="px-5 sm:px-6 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <h2 className="text-base font-semibold text-slate-900">Recent Bookings</h2>
+                            <p className="text-xs text-slate-500 mt-0.5">
+                                {filteredBookings.length} total booking{filteredBookings.length === 1 ? "" : "s"} across your services
+                            </p>
                         </div>
 
-                        {/* Card 2 - Active Bookings */}
-                        <div
-                            className="w-full xl:min-h-[91px] bg-[#FFFFFF] rounded-[8px] flex justify-between items-center gap-2 px-5 py-2"
-                            style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)" }}
-                        >
-                            <div className="flex flex-row gap-5 justify-center items-center">
-                                <div className="size-[50px] bg-[#D8E4F2] rounded-full flex justify-center items-center">
-                                    <Zap className="w-[24px] h-[24px] text-black" />
-                                </div>
-                                <div>
-                                    <h1 className="text-[14px] font-[500] text-[#7B7B7A]">
-                                        Active Bookings
-                                    </h1>
-                                    <h1 className="text-[20px] font-[700]">
-                                        {displayStatistics.active_bookings || 0}
-                                    </h1>
-                                </div>
+                        <div className="flex flex-wrap items-center gap-2.5">
+                            <div className="relative w-full sm:w-64">
+                                <SearchIcon className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                                <input
+                                    type="text"
+                                    value={searchQuery}
+                                    onChange={(e) => setSearchQuery(e.target.value)}
+                                    className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0955AC]/20 focus:border-[#0955AC]"
+                                    placeholder="Search client name, service..."
+                                />
                             </div>
-                            <div className="flex flex-col gap-2 items-end text-[12px] font-[500]">
-                                <div className={`w-[81px] h-[26px] rounded-[5px] flex flex-row justify-center items-center ${pctActiveBookings >= 0 ? 'bg-[#D8E4F2]' : 'bg-[#FF888880]'}`}>
-                                    <img src={upArrow} className={`size-[19px] ${pctActiveBookings < 0 ? 'rotate-180' : ''}`} alt="trend" />
-                                    <h1>{pctActiveBookings >= 0 ? '+' : ''}{pctActiveBookings}%</h1>
-                                </div>
-                                <h1 className="text-[#7B7B7A]">from last week</h1>
-                            </div>
-                        </div>
-                    </div>
 
-                    <div className="flex xl:flex-row flex-col gap-5 w-full">
-                        {/* Card 3 - Total Earned */}
-                        <div
-                            className="w-full xl:min-h-[91px] bg-[#FFFFFF] rounded-[8px] flex justify-between items-center gap-2 px-5 py-2"
-                            style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)" }}
-                        >
-                            <div className="flex flex-row gap-5 justify-center items-center">
-                                <div className="size-[50px] bg-[#D8E4F2] rounded-full flex justify-center items-center">
-                                    <img src={dollarIcon} alt="earned" />
-                                </div>
-                                <div>
-                                    <h1 className="text-[14px] font-[500] text-[#7B7B7A]">
-                                        Total Earned
-                                    </h1>
-                                    <h1 className="text-[20px] font-[700]">
-                                        Rs. {(displayStatistics.total_earned || 0).toLocaleString()}
-                                    </h1>
-                                </div>
-                            </div>
-                            <div className="flex flex-col gap-2 items-end text-[12px] font-[500]">
-                                <div className={`w-[81px] h-[26px] rounded-[5px] flex flex-row justify-center items-center ${pctTotalEarned >= 0 ? 'bg-[#D8E4F2]' : 'bg-[#FF888880]'}`}>
-                                    <img src={upArrow} className={`size-[19px] ${pctTotalEarned < 0 ? 'rotate-180' : ''}`} alt="trend" />
-                                    <h1>{pctTotalEarned >= 0 ? '+' : ''}{pctTotalEarned}%</h1>
-                                </div>
-                                <h1 className="text-[#7B7B7A]">from last week</h1>
-                            </div>
-                        </div>
+                            <button
+                                onClick={() => setShowFilters(!showFilters)}
+                                className={`inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl border text-sm font-medium transition-colors ${
+                                    showFilters
+                                        ? "bg-[#0955AC] text-white border-[#0955AC]"
+                                        : "bg-white border-slate-200 text-slate-700 hover:bg-slate-50"
+                                }`}
+                            >
+                                <FilterIcon className="w-4 h-4" />
+                                <span>Filter</span>
+                            </button>
 
-                        {/* Card 4 - This Month */}
-                        <div
-                            className="w-full xl:min-h-[91px] bg-[#FFFFFF] rounded-[8px] flex justify-between items-center gap-2 px-5 py-2"
-                            style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)" }}
-                        >
-                            <div className="flex flex-row gap-5 justify-center items-center">
-                                <div className="size-[50px] bg-[#D8E4F2] rounded-full flex justify-center items-center">
-                                    <Calendar className="w-[24px] h-[24px] text-black" />
-                                </div>
-                                <div>
-                                    <h1 className="text-[14px] font-[500] text-[#7B7B7A]">
-                                        This Month
-                                    </h1>
-                                    <h1 className="text-[20px] font-[700]">
-                                        {displayStatistics.this_month || 0}
-                                    </h1>
-                                </div>
-                            </div>
-                            <div className="flex flex-col gap-2 items-end text-[12px] font-[500]">
-                                <div className={`w-[81px] h-[26px] rounded-[5px] flex flex-row justify-center items-center ${pctThisMonth >= 0 ? 'bg-[#D8E4F2]' : 'bg-[#FF888880]'}`}>
-                                    <img src={upArrow} className={`size-[19px] ${pctThisMonth < 0 ? 'rotate-180' : ''}`} alt="trend" />
-                                    <h1>{pctThisMonth >= 0 ? '+' : ''}{pctThisMonth}%</h1>
-                                </div>
-                                <h1 className="text-[#7B7B7A]">from last week</h1>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                {/* Bookings Table Section - matching DashContent styling */}
-                <div className="w-full max-w-full overflow-hidden">
-                    {/* Bookings table */}
-                    <div
-                        className="w-full max-w-full h-auto bg-white flex flex-col justify-center items-center rounded-[10px] py-6 md:py-15 px-3 md:px-10"
-                        style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)" }}
-                    >
-                        <div className="flex flex-col gap-4 w-full">
-                            {/* Header and Buttons */}
-                            <div className="flex flex-col sm:flex-row justify-between gap-4 mb-4 w-full">
-                                <h1 className="text-[20px] md:text-[24px] font-[700]">
-                                    All Bookings
-                                </h1>
-
-                                <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
-                                    <div className="w-full sm:w-[253px] h-[35px] bg-[#F3F3F3] rounded-[6px] flex flex-row items-center py-2 px-4">
-                                        <img
-                                            src={miniSearchIcon}
-                                            className="shrink-0"
-                                        />
-                                        <input
-                                            type="text"
-                                            value={searchQuery}
-                                            onChange={(e) => setSearchQuery(e.target.value)}
-                                            className="w-full outline-none bg-transparent placeholder:text-[#7B7B7ACC] border-0 focus:ring-0 text-sm"
-                                            placeholder="Search client name, car, etc."
-                                        />
-                                    </div>
-
-                                    <button onClick={() => setShowFilters(!showFilters)}
-                                        className="w-full sm:w-auto min-w-[110px] h-[35px] bg-white border border-gray-300 text-gray-700 rounded-[6px] flex flex-row items-center justify-center gap-2 py-2 px-4 hover:bg-[#0955AC] hover:text-white hover:border-[#0955AC] transition font-[500] text-[14px] group">
-                                        <img
-                                            src={filterIcon}
-                                            className="size-[14px] shrink-0 brightness-0 group-hover:brightness-0 group-hover:invert"
-                                        />
-                                        <span>Filter</span>
-                                    </button>
-
-                                    <div className="relative" ref={exportMenuRef}>
+                            <div className="relative" ref={exportMenuRef}>
+                                <button
+                                    onClick={() => setShowExportMenu(!showExportMenu)}
+                                    className="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors"
+                                >
+                                    <Download className="w-4 h-4" />
+                                    <span>Export</span>
+                                    <DropdownIcon className="w-3.5 h-3.5 text-slate-400" />
+                                </button>
+                                {showExportMenu && (
+                                    <div className="absolute right-0 mt-2 w-44 bg-white border border-slate-200 rounded-xl shadow-lg py-1 z-50">
                                         <button
-                                            onClick={() => setShowExportMenu(!showExportMenu)}
-                                            className="w-full sm:w-auto min-w-[110px] h-[35px] bg-white border border-gray-300 text-gray-700 rounded-[6px] flex flex-row items-center justify-center gap-2 py-2 px-4 hover:bg-[#0955AC] hover:text-white hover:border-[#0955AC] transition font-[500] text-[14px] group">
-                                            <Download size={14} className="shrink-0" />
-                                            <span>Export</span>
-                                            <DropdownIcon size={12} />
+                                            onClick={exportToCSV}
+                                            className="w-full text-left px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 font-medium"
+                                        >
+                                            Export to CSV
                                         </button>
-                                        {showExportMenu && (
-                                            <div className="absolute right-0 mt-2 w-40 bg-white border border-gray-300 rounded-[6px] shadow-lg z-50">
-                                                <button
-                                                    onClick={exportToCSV}
-                                                    className="w-full text-left px-4 py-2 hover:bg-gray-100 font-[500] text-[14px] border-b border-gray-200"
-                                                >
-                                                    Export to CSV
-                                                </button>
-                                                <button
-                                                    onClick={exportToPDF}
-                                                    className="w-full text-left px-4 py-2 hover:bg-gray-100 font-[500] text-[14px] border-b border-gray-200"
-                                                >
-                                                    Export to PDF
-                                                </button>
-                                                <button
-                                                    onClick={exportToXLSX}
-                                                    className="w-full text-left px-4 py-2 hover:bg-gray-100 font-[500] text-[14px]"
-                                                >
-                                                    Export to XLSX
-                                                </button>
-                                            </div>
-                                        )}
+                                        <button
+                                            onClick={exportToPDF}
+                                            className="w-full text-left px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 font-medium"
+                                        >
+                                            Export to PDF
+                                        </button>
+                                        <button
+                                            onClick={exportToXLSX}
+                                            className="w-full text-left px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 font-medium"
+                                        >
+                                            Export to XLSX
+                                        </button>
                                     </div>
+                                )}
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Filter Panel */}
+                    {showFilters && (
+                        <div className="px-5 sm:px-6 py-4 bg-slate-50/70 border-b border-slate-100">
+                            <div className="flex justify-between items-center mb-3">
+                                <h3 className="font-semibold text-sm text-slate-800">Filters</h3>
+                                <div className="flex items-center gap-2">
+                                    <button
+                                        onClick={handleResetFilters}
+                                        className="px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg text-slate-600 hover:bg-slate-100 transition font-medium"
+                                    >
+                                        Reset Filters
+                                    </button>
+                                    <button
+                                        onClick={() => setShowFilters(false)}
+                                        className="p-1 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-200/50"
+                                        aria-label="Close filters"
+                                    >
+                                        <X className="w-4 h-4" />
+                                    </button>
                                 </div>
                             </div>
 
-                            {/* Filter Panel */}
-                            {showFilters && (
-                                <div className="border border-gray-300 rounded-[8px] p-4 bg-gray-50 w-full">
-                                    <div className="flex justify-between items-center mb-4">
-                                        <h3 className="font-[600] text-[16px]">Filters</h3>
-                                        <div className="flex items-center gap-2">
-                                            <button
-                                                onClick={handleResetFilters}
-                                                className="px-3 py-2 text-[14px] bg-white border border-gray-300 rounded-[6px] text-gray-700 hover:bg-[#0955AC] hover:text-white hover:border-[#0955AC] transition font-[500]"
-                                            >
-                                                Reset Filters
-                                            </button>
-                                            <button
-                                                onClick={() => setShowFilters(false)}
-                                                className="text-gray-500 hover:text-blue-700 text-[24px] font-bold"
-                                            >
-                                                ×
-                                            </button>
-                                        </div>
-                                    </div>
-
-                                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
-
-                                        {/* Status */}
-                                        <div className="flex flex-col gap-2">
-                                            <label className="text-[12px] font-[600] text-gray-700">Status</label>
-                                            <select
-                                                value={statusFilter}
-                                                onChange={(e) => setStatusFilter(e.target.value)}
-                                                className="w-full px-3 py-2 border border-gray-300 rounded-[6px] text-[14px] focus:outline-none focus:ring-2 focus:ring-[#0955AC]"
-                                            >
-                                                <option value="All">All</option>
-                                                <option value="Pending">Pending</option>
-                                                <option value="Confirmed">Confirmed</option>
-                                                <option value="Ongoing">Ongoing</option>
-                                                <option value="Completed">Completed</option>
-                                                <option value="Cancelled">Cancelled</option>
-                                            </select>
-                                        </div>
-
-                                        {/* Payment */}
-                                        <div className="flex flex-col gap-2">
-                                            <label className="text-[12px] font-[600] text-gray-700">Payment</label>
-                                            <select
-                                                value={paymentStatusFilter}
-                                                onChange={(e) => setPaymentStatusFilter(e.target.value)}
-                                                className="w-full px-3 py-2 border border-gray-300 rounded-[6px] text-[14px] focus:outline-none focus:ring-2 focus:ring-[#0955AC]"
-                                            >
-                                                <option value="All">All</option>
-                                                <option value="Paid">Paid</option>
-                                                <option value="Pending">Pending</option>
-                                            </select>
-                                        </div>
-
-                                        {/* From Date */}
-                                        <div className="flex flex-col gap-2">
-                                            <label className="text-[12px] font-[600] text-gray-700">From Date</label>
-                                            <input
-                                                type="date"
-                                                value={dateFromFilter}
-                                                onChange={(e) => setDateFromFilter(e.target.value)}
-                                                className="w-full px-3 py-2 border border-gray-300 rounded-[6px] text-[14px] focus:outline-none focus:ring-2 focus:ring-[#0955AC]"
-                                            />
-                                        </div>
-
-                                        {/* To Date */}
-                                        <div className="flex flex-col gap-2">
-                                            <label className="text-[12px] font-[600] text-gray-700">To Date</label>
-                                            <input
-                                                type="date"
-                                                value={dateToFilter}
-                                                onChange={(e) => setDateToFilter(e.target.value)}
-                                                className="w-full px-3 py-2 border border-gray-300 rounded-[6px] text-[14px] focus:outline-none focus:ring-2 focus:ring-[#0955AC]"
-                                            />
-                                        </div>
-                                    </div>
-
-                                    {/* Results count */}
-                                    <div className="mt-3 text-[12px] text-gray-500">
-                                        Showing {filteredBookings.length === 0 ? 0 : startIndex + 1} to {Math.min(endIndex, filteredBookings.length)} of {filteredBookings.length} bookings
-                                    </div>
-                                </div>
-                            )}
-                        </div>
-
-                        <AllBookingTable
-                            rows={paginatedBookings}
-                        />
-
-                        {filteredBookings.length > 0 && (
-                            <div className="w-full flex flex-col sm:flex-row justify-between items-center gap-4 sm:gap-2 mt-6 sm:mt-8 px-1">
-                                <div className="flex items-center">
-                                    <span className="mr-2 sm:mr-3 text-[#00000080] text-[13px] sm:text-[15px]">Results per page</span>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                                <div className="flex flex-col gap-1.5">
+                                    <label className="text-xs font-medium text-slate-600">Status</label>
                                     <select
-                                        value={rowsPerPage}
-                                        onChange={(e) => setRowsPerPage(Number(e.target.value))}
-                                        className="rounded px-2 sm:px-3 py-2 font-[600] text-[14px] sm:text-[16px] bg-[#F4F3F3] border border-[#BEBEBE] w-[70px] sm:w-[90px] h-[36px] sm:h-[40px] focus:outline-none"
+                                        value={statusFilter}
+                                        onChange={(e) => setStatusFilter(e.target.value)}
+                                        className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#0955AC]/20 focus:border-[#0955AC]"
                                     >
-                                        {perPageOptions.map((opt) => (
-                                            <option key={opt} value={opt}>{opt}</option>
-                                        ))}
+                                        <option value="All">All</option>
+                                        <option value="Pending">Pending</option>
+                                        <option value="Confirmed">Confirmed</option>
+                                        <option value="Ongoing">Ongoing</option>
+                                        <option value="Completed">Completed</option>
+                                        <option value="Cancelled">Cancelled</option>
                                     </select>
                                 </div>
 
-                                <div className="flex items-center gap-1 sm:gap-2 overflow-x-auto max-w-full">
-                                    <button
-                                        onClick={() => setCurrentPage((prev) => Math.max(1, prev - 1))}
-                                        disabled={currentPage === 1}
-                                        className="size-[36px] sm:size-[40px] rounded-[4px] bg-[#F4F3F3] disabled:opacity-50 flex-shrink-0"
-                                        aria-label="Previous page"
+                                <div className="flex flex-col gap-1.5">
+                                    <label className="text-xs font-medium text-slate-600">Payment</label>
+                                    <select
+                                        value={paymentStatusFilter}
+                                        onChange={(e) => setPaymentStatusFilter(e.target.value)}
+                                        className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#0955AC]/20 focus:border-[#0955AC]"
                                     >
-                                        {'<'}
-                                    </button>
+                                        <option value="All">All</option>
+                                        <option value="Paid">Paid</option>
+                                        <option value="Pending">Pending</option>
+                                    </select>
+                                </div>
 
-                                    {getPageNumbers().map((num, i) =>
-                                        num === "..." ? (
-                                            <span key={`dots-${i}`} className="px-1 sm:px-2">...</span>
-                                        ) : (
-                                            <button
-                                                key={`p-${num}`}
-                                                className={`size-[36px] sm:size-[40px] rounded-[4px] text-[14px] sm:text-[16px] font-[600] flex-shrink-0 ${
-                                                    currentPage === num
-                                                        ? "bg-white border-2 border-[#0955AC] text-[#0955AC]"
-                                                        : "bg-[#F4F3F3]"
-                                                }`}
-                                                onClick={() => setCurrentPage(num)}
-                                                aria-current={currentPage === num ? "page" : undefined}
-                                            >
-                                                {num}
-                                            </button>
-                                        )
-                                    )}
+                                <div className="flex flex-col gap-1.5">
+                                    <label className="text-xs font-medium text-slate-600">From Date</label>
+                                    <input
+                                        type="date"
+                                        value={dateFromFilter}
+                                        onChange={(e) => setDateFromFilter(e.target.value)}
+                                        className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#0955AC]/20 focus:border-[#0955AC]"
+                                    />
+                                </div>
 
-                                    <button
-                                        onClick={() => setCurrentPage((prev) => Math.min(totalPages, prev + 1))}
-                                        disabled={currentPage === totalPages}
-                                        className="size-[36px] sm:size-[40px] rounded-[4px] bg-[#F4F3F3] disabled:opacity-50 flex-shrink-0"
-                                        aria-label="Next page"
-                                    >
-                                        {'>'}
-                                    </button>
+                                <div className="flex flex-col gap-1.5">
+                                    <label className="text-xs font-medium text-slate-600">To Date</label>
+                                    <input
+                                        type="date"
+                                        value={dateToFilter}
+                                        onChange={(e) => setDateToFilter(e.target.value)}
+                                        className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#0955AC]/20 focus:border-[#0955AC]"
+                                    />
                                 </div>
                             </div>
-                        )}
-                    </div>
+
+                            <div className="mt-3 text-xs text-slate-500">
+                                Showing {filteredBookings.length === 0 ? 0 : startIndex + 1} to {Math.min(endIndex, filteredBookings.length)} of {filteredBookings.length} bookings
+                            </div>
+                        </div>
+                    )}
+
+                    <AllBookingTable rows={paginatedBookings} />
+
+                    {filteredBookings.length > 0 && (
+                        <div className="px-5 sm:px-6 py-4 border-t border-slate-100 flex flex-col sm:flex-row justify-between items-center gap-3">
+                            <div className="flex items-center gap-2 text-xs text-slate-500">
+                                <span>Results per page</span>
+                                <select
+                                    value={rowsPerPage}
+                                    onChange={(e) => setRowsPerPage(Number(e.target.value))}
+                                    className="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#0955AC]/20"
+                                >
+                                    {perPageOptions.map((opt) => (
+                                        <option key={opt} value={opt}>{opt}</option>
+                                    ))}
+                                </select>
+                            </div>
+
+                            <div className="flex items-center gap-1.5 overflow-x-auto max-w-full">
+                                <button
+                                    onClick={() => setCurrentPage((prev) => Math.max(1, prev - 1))}
+                                    disabled={currentPage === 1}
+                                    className="w-8 h-8 rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 disabled:opacity-40 flex items-center justify-center transition-colors"
+                                    aria-label="Previous page"
+                                >
+                                    <ChevronLeft className="w-4 h-4" />
+                                </button>
+
+                                {getPageNumbers().map((num, i) =>
+                                    num === "..." ? (
+                                        <span key={`dots-${i}`} className="px-1.5 text-xs text-slate-400">...</span>
+                                    ) : (
+                                        <button
+                                            key={`p-${num}`}
+                                            className={`w-8 h-8 rounded-lg text-xs font-semibold flex items-center justify-center transition-colors ${
+                                                currentPage === num
+                                                    ? "bg-[#0955AC] text-white shadow-sm"
+                                                    : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                                            }`}
+                                            onClick={() => setCurrentPage(num)}
+                                            aria-current={currentPage === num ? "page" : undefined}
+                                        >
+                                            {num}
+                                        </button>
+                                    )
+                                )}
+
+                                <button
+                                    onClick={() => setCurrentPage((prev) => Math.min(totalPages, prev + 1))}
+                                    disabled={currentPage === totalPages}
+                                    className="w-8 h-8 rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 disabled:opacity-40 flex items-center justify-center transition-colors"
+                                    aria-label="Next page"
+                                >
+                                    <ChevronRight className="w-4 h-4" />
+                                </button>
+                            </div>
+                        </div>
+                    )}
                 </div>
-            </div>
         </div>
     );
 };

@@ -358,7 +358,7 @@ const DashContent = () => {
                                 <select
                                     value={filterUnitType}
                                     onChange={(e) => setFilterUnitType(e.target.value)}
-                                    className="w-full h-[34px] px-2.5 rounded-[6px] border border-[#D1D5DB] text-[12px] bg-white focus:outline-none focus:ring-1 focus:ring-[#0955AC]"
+                                    className="w-full h-[38px] py-1.5 px-2.5 leading-normal rounded-[6px] border border-[#D1D5DB] text-[12px] bg-white focus:outline-none focus:ring-1 focus:ring-[#0955AC]"
                                 >
                                     <option value="all">All types</option>
                                     <option value="cold">Cold Storage</option>

@@ -324,101 +324,86 @@ const CalendarContent = () => {
     };
 
     return (
-        <div className="w-full max-w-full px-4 sm:px-6 lg:px-8 xl:pr-8 xl:pl-6 pt-6 pb-12">
+        <div className="w-full max-w-full px-4 sm:px-6 lg:px-8 pt-6 pb-12 space-y-6">
             {/* Header section */}
-            <div className="flex flex-col lg:flex-row gap-2 lg:gap-5 justify-between lg:items-start items-center mb-6">
-                <h1 className="figtree text-[24px] lg:text-[35px] font-[700]">
-                    All Booking Calendar
-                </h1>
-                <div className="flex flex-row gap-5 relative items-center">
-                    {/* <div className="size-[60px] rounded-[10px] bg-[#E8EBEF] flex justify-center items-center">
-            <img src={search} alt="Search" />
-          </div>
-          <div className="size-[60px] rounded-[10px] bg-[#E8EBEF] flex justify-center items-center">
-            <img src={settings} alt="Settings" />
-          </div>
-          <div className="size-[60px] rounded-[10px] bg-[#E8EBEF] flex justify-center items-center">
-            <img src={bell} alt="Notifications" />
-          </div> */}
-                    {/* 
-                    <div className="flex flex-row gap-5 relative items-center">
-                        <UserDropdown
-                            settingsRoute={route("ticketBooking.settingsPage")}
-                        />
-                    </div> */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+                        All Booking Calendar
+                    </h1>
+                    <p className="text-sm text-slate-500 mt-0.5">
+                        Manage cross-service booking schedules and availability
+                    </p>
                 </div>
             </div>
-            {/* end of header section */}
-
-
 
             {/* Unverified Warning */}
-            <div className="mt-6">
-                <UnverifiedBanner />
-            </div>
+            <UnverifiedBanner />
 
-            <div
-                className="w-full h-auto bg-[#FFFFFF] rounded-[10px] mt-10 py-10"
-                style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)" }}
-            >
-                <div className="px-20 flex flex-row items-center justify-between">
-                    <div className="flex flex-row justify-center items-center gap-6">
-                        <div className="w-[75px] h-[35px] bg-[#F3F3F3] rounded-[6px] text-[14px] font-[500] text-[#00000080] flex justify-center items-center">
+            <div className="w-full bg-white rounded-2xl border border-slate-200/70 shadow-sm overflow-hidden">
+                <div className="px-5 sm:px-6 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-4">
+                    <div className="flex flex-wrap items-center gap-3">
+                        <button
+                            type="button"
+                            onClick={handleToday}
+                            className="px-3.5 py-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 transition-colors"
+                        >
                             Today
-                        </div>
-                        <div className="flex flex-row justify-center items-center gap-2">
-                            <div
-                                className="size-[35px] bg-[#F3F3F3] rounded-[6px] flex justify-center items-center cursor-pointer"
+                        </button>
+                        <div className="flex items-center gap-1.5">
+                            <button
+                                type="button"
+                                className="w-8 h-8 bg-white hover:bg-slate-50 border border-slate-200 rounded-lg flex justify-center items-center text-slate-600 transition-colors"
                                 onClick={handlePrev}
+                                aria-label="Previous"
                             >
                                 <ChevronLeft size={16} />
-                            </div>
-                            <div
-                                className="size-[35px] bg-[#F3F3F3] rounded-[6px] flex justify-center items-center cursor-pointer"
+                            </button>
+                            <button
+                                type="button"
+                                className="w-8 h-8 bg-white hover:bg-slate-50 border border-slate-200 rounded-lg flex justify-center items-center text-slate-600 transition-colors"
                                 onClick={handleNext}
+                                aria-label="Next"
                             >
                                 <ChevronRight size={16} />
-                            </div>
+                            </button>
                         </div>
-                        <h1 className="text-[18px] font-[700]">
+                        <h2 className="text-base font-semibold text-slate-900 ml-1">
                             {monthNames[currentMonth]} {currentYear}
-                        </h1>
+                        </h2>
                     </div>
-                    <div className="flex flex-row justify-center items-center gap-5">
-                        <div className="flex flex-row justify-center items-center text-[#0955AC] text-[14px] font-[700]">
-                            <div className="w-[85px] h-[35px] bg-[#F3F3F3] rounded-l-[6px] flex justify-center items-center">
+
+                    <div className="flex flex-wrap items-center gap-3">
+                        <div className="inline-flex items-center bg-slate-100 p-1 rounded-xl text-xs font-semibold">
+                            <span className="px-3 py-1.5 rounded-lg bg-white text-[#0955AC] shadow-sm">
                                 All
-                            </div>
-                            <div className="w-[85px] h-[35px] bg-[#F3F3F3] flex justify-center items-center">
+                            </span>
+                            <span className="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 cursor-pointer">
                                 Pickup
-                            </div>
-                            <div className="w-[85px] h-[35px] bg-[#F3F3F3] rounded-r-[6px] flex justify-center items-center">
+                            </span>
+                            <span className="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 cursor-pointer">
                                 Delivery
-                            </div>
+                            </span>
                         </div>
-                        <div className="w-[96px] h-[35px] bg-[#F3F3F3] rounded-[6px] text-[14px] font-[500] text-[#00000080] flex justify-center items-center gap-3">
-                            <h1>Week</h1>
-                            <ChevronDown size={14} />
+                        <div className="inline-flex items-center gap-2 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-700">
+                            <span>Week</span>
+                            <ChevronDown size={14} className="text-slate-400" />
                         </div>
                     </div>
                 </div>
 
-                <div className="flex flex-row gap-10 justify-start items-center px-20 py-5">
-                    <div className="flex flex-row justify-start items-center gap-5">
-                        <div className="size-[16px] bg-[#C5E6F9] rounded-[4px]" />
-                        <h1 className="text-[#00000080] font-[600] text-[16px]">
-                            Delivered
-                        </h1>
+                <div className="flex flex-wrap items-center gap-6 px-5 sm:px-6 py-3 bg-slate-50/50 border-b border-slate-100">
+                    <div className="flex items-center gap-2">
+                        <span className="w-3 h-3 bg-[#C5E6F9] rounded-sm inline-block" />
+                        <span className="text-xs font-medium text-slate-600">Delivered</span>
                     </div>
-                    <div className="flex flex-row justify-start items-center gap-5">
-                        <div className="size-[16px] bg-[#FFDBDF] rounded-[4px]" />
-                        <h1 className="text-[#00000080] font-[600] text-[16px]">
-                            Cancelled
-                        </h1>
+                    <div className="flex items-center gap-2">
+                        <span className="w-3 h-3 bg-[#FFDBDF] rounded-sm inline-block" />
+                        <span className="text-xs font-medium text-slate-600">Cancelled</span>
                     </div>
                 </div>
 
-                <div className="grid grid-cols-8 border-t border-l border-[#00000026]">
+                <div className="grid grid-cols-8 border-t border-l border-slate-200/70">
                     <CalendarGrid
                         days={days}
                         times={times}

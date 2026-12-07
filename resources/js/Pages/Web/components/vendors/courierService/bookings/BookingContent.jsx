@@ -42,6 +42,10 @@ const EMPTY = {
     statusCounts: [],
 };
 
+// A missing amount shows as "-", never as 0.00.
+const formatAmount = (currency, value) =>
+    value === null || value === undefined ? "-" : `${currency || "LKR"} ${Number(value).toFixed(2)}`;
+
 const actionLabels = {
     accept_booking: "Accept",
     request_revision: "Request Revision",
@@ -627,7 +631,7 @@ const BookingContent = () => {
                                     </div>
                                     <div>
                                         <p className="text-[11px] text-[#6B7280]">Delivery Time / Slot</p>
-                                        <p className="font-[600] text-[#1F2937]">{selectedBooking.deliveryTimeSlot || "Standard Window"}</p>
+                                        <p className="font-[600] text-[#1F2937]">{selectedBooking.deliveryTimeSlot || "-"}</p>
                                     </div>
                                 </div>
                             </div>
@@ -644,23 +648,23 @@ const BookingContent = () => {
                                     </div>
                                     <div>
                                         <p className="text-[11px] text-[#6B7280]">Package Type</p>
-                                        <p className="font-[600] text-[#1F2937]">{selectedBooking.packageType || selectedBooking.category || "Parcel"}</p>
+                                        <p className="font-[600] text-[#1F2937]">{selectedBooking.packageType || "-"}</p>
                                     </div>
                                     <div>
                                         <p className="text-[11px] text-[#6B7280]">Number of Packages</p>
-                                        <p className="font-[600] text-[#1F2937]">{selectedBooking.numberOfPackages || 1}</p>
+                                        <p className="font-[600] text-[#1F2937]">{selectedBooking.numberOfPackages || "-"}</p>
                                     </div>
                                     <div>
                                         <p className="text-[11px] text-[#6B7280]">Weight</p>
-                                        <p className="font-[600] text-[#1F2937]">{selectedBooking.weight || "1.5 kg"}</p>
+                                        <p className="font-[600] text-[#1F2937]">{selectedBooking.weight || "-"}</p>
                                     </div>
                                     <div>
                                         <p className="text-[11px] text-[#6B7280]">Dimensions</p>
-                                        <p className="font-[600] text-[#1F2937]">{selectedBooking.dimensions || "30 x 20 x 15 cm"}</p>
+                                        <p className="font-[600] text-[#1F2937]">{selectedBooking.dimensions || "-"}</p>
                                     </div>
                                     <div>
                                         <p className="text-[11px] text-[#6B7280]">Delivery Priority</p>
-                                        <p className="font-[600] text-[#1F2937]">{selectedBooking.deliveryPriority || selectedBooking.service || "Standard"}</p>
+                                        <p className="font-[600] text-[#1F2937]">{selectedBooking.deliveryPriority || "-"}</p>
                                     </div>
                                 </div>
                             </div>
@@ -673,7 +677,7 @@ const BookingContent = () => {
                                 <div className="space-y-2">
                                     <div>
                                         <p className="text-[11px] text-[#6B7280]">Customer / Sender</p>
-                                        <p className="font-[600] text-[#1F2937]">{selectedBooking.client || "Customer"} {selectedBooking.clientCompany ? `(${selectedBooking.clientCompany})` : ""}</p>
+                                        <p className="font-[600] text-[#1F2937]">{selectedBooking.client || "-"} {selectedBooking.clientCompany ? `(${selectedBooking.clientCompany})` : ""}</p>
                                     </div>
                                     <div>
                                         <p className="text-[11px] text-[#6B7280]">Customer Contact</p>
@@ -704,24 +708,24 @@ const BookingContent = () => {
                                     </div>
                                     <div>
                                         <p className="text-[11px] text-[#6B7280]">Payment Method</p>
-                                        <p className="font-[600] text-[#1F2937]">{selectedBooking.paymentMethod || "Card"}</p>
+                                        <p className="font-[600] text-[#1F2937]">{selectedBooking.paymentMethod || "-"}</p>
                                     </div>
                                     <div>
                                         <p className="text-[11px] text-[#6B7280]">COD Amount</p>
                                         <p className="font-[600] text-[#1F2937]">
-                                            {selectedBooking.currency || "LKR"} {Number(selectedBooking.codAmount || selectedBooking.codRequestedAmount || 0).toFixed(2)}
+                                            {formatAmount(selectedBooking.currency, selectedBooking.codAmount)}
                                         </p>
                                     </div>
                                     <div>
                                         <p className="text-[11px] text-[#6B7280]">Shipping Charge</p>
                                         <p className="font-[600] text-[#1F2937]">
-                                            {selectedBooking.currency || "LKR"} {Number(selectedBooking.shippingCharge || selectedBooking.quoteAmount || 0).toFixed(2)}
+                                            {formatAmount(selectedBooking.currency, selectedBooking.shippingCharge)}
                                         </p>
                                     </div>
                                     <div className="col-span-2 pt-2 border-t border-[#E5E7EB] flex justify-between items-center">
                                         <span className="text-[12px] font-[700] text-[#1F2937]">Total Amount</span>
                                         <span className="text-[15px] font-[700] text-[#0955AC]">
-                                            {selectedBooking.currency || "LKR"} {Number(selectedBooking.totalAmount || selectedBooking.quoteAmount || 0).toFixed(2)}
+                                            {formatAmount(selectedBooking.currency, selectedBooking.totalAmount)}
                                         </span>
                                     </div>
                                 </div>
@@ -735,12 +739,12 @@ const BookingContent = () => {
                                 <div className="grid grid-cols-2 gap-2.5">
                                     <div>
                                         <p className="text-[11px] text-[#6B7280]">Assigned Provider</p>
-                                        <p className="font-[600] text-[#1F2937]">{selectedBooking.assignedProvider || "LARA Delivery Fleet"}</p>
+                                        <p className="font-[600] text-[#1F2937]">{selectedBooking.assignedProvider || "Unassigned"}</p>
                                     </div>
                                     <div>
                                         <p className="text-[11px] text-[#6B7280]">Provider Status</p>
                                         <span className="inline-block mt-0.5 px-2 py-0.5 rounded-full text-[11px] font-[700] bg-[#DCFCE7] text-[#166534]">
-                                            {selectedBooking.providerStatus || "Assigned"}
+                                            {selectedBooking.providerStatus || "-"}
                                         </span>
                                     </div>
                                 </div>

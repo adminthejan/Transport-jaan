@@ -16,7 +16,8 @@ class WarehouseUnitController extends Controller
     // Warehouse Type describes the facility itself; Services describes what a
     // client can book on top of storage. Kept as two separate filters/fields.
     private const WAREHOUSE_TYPES = [
-        'general_warehouse', 'bonded_warehouse', 'cold_storage',
+        'cold_storage', 'dry_storage', 'climate_controlled', 'hazmat_storage',
+        'bonded_warehouse', 'open_yard', 'general_warehouse',
         'distribution_center', 'fulfillment_center', 'smart_warehouse',
     ];
 
