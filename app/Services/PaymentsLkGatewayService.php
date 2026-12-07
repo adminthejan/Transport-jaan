@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use PaymentsLk\Client;
+use PaymentsLk\Exception\NotFoundException;
 use PaymentsLk\Webhook;
 
 /**
@@ -95,8 +96,21 @@ class PaymentsLkGatewayService
 
             // Reuse the checkout we already created for this order if it is still open.
             $existingId = $this->storedCheckoutId($payment);
+            $existing = null;
             if ($existingId !== null) {
-                $existing = $client->checkouts->retrieve($existingId);
+                try {
+                    $existing = $client->checkouts->retrieve($existingId);
+                } catch (NotFoundException $e) {
+                    // The stored checkout belongs to another key/mode (e.g. created with a
+                    // live key, now running on a test key) or no longer exists. It can't
+                    // be reused or confirmed, so fall through and create a fresh one.
+                    Log::warning('Payments.lk: stored checkout not found, creating a new one', [
+                        'order_id' => $orderId,
+                        'checkout_id' => $existingId,
+                    ]);
+                }
+            }
+            if ($existing !== null) {
                 if ($this->isCheckoutOpen($existing)) {
                     return $this->readyPayload($existing);
                 }
