@@ -46,7 +46,7 @@ const LandVehicleReports = ({ bookings = [], stats = {} }) => {
                         </td>
                         <td className='py-3 px-2'>
                           <span className={`px-2 py-1 rounded text-xs ${
-                            booking.status === 'confirmed' ? 'bg-green-600 text-white' : 'bg-yellow-600 text-white'
+                            booking.status === 'confirmed' ? 'bg-green-700 text-white' : 'bg-yellow-700 text-white'
                           }`}>
                             {booking.status}
                           </span>

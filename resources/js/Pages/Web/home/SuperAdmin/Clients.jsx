@@ -99,7 +99,7 @@ const Clients = ({ users, counts, filters, pagination }) => {
                         initial={{ opacity: 0, y: -20 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -20 }}
-                        className="fixed top-4 right-4 bg-green-600 text-white px-4 py-2 rounded-md shadow-lg z-50"
+                        className="fixed top-4 right-4 bg-green-700 text-white px-4 py-2 rounded-md shadow-lg z-50"
                     >
                         {flash.success}
                     </motion.div>
@@ -264,7 +264,7 @@ const Clients = ({ users, counts, filters, pagination }) => {
                                     <div className="flex-[0.8]">
                                         <span className="text-[#AEB9E1] text-[12px]">
                                             {user.phone && user.phone !== 'N/A' ? user.phone : (
-                                                <span className="text-[#343B4F]">—</span>
+                                                <span className="text-[#7E8AB2]">—</span>
                                             )}
                                         </span>
                                     </div>
@@ -275,7 +275,7 @@ const Clients = ({ users, counts, filters, pagination }) => {
                                             {user.city && user.country
                                                 ? `${user.city}, ${user.country}`
                                                 : user.country || user.city || (
-                                                    <span className="text-[#343B4F]">—</span>
+                                                    <span className="text-[#7E8AB2]">—</span>
                                                 )
                                             }
                                         </span>
@@ -330,7 +330,7 @@ const Clients = ({ users, counts, filters, pagination }) => {
                                 <button
                                     onClick={() => handlePageChange(pagination.current_page - 1)}
                                     disabled={pagination.current_page <= 1}
-                                    className={`px-3 py-1 rounded text-[12px] ${pagination.current_page <= 1 ? 'text-gray-600 cursor-not-allowed' : 'text-white bg-[#0B1739] border border-[#343B4F] hover:bg-[#0F1A3A]'}`}
+                                    className={`px-3 py-1 rounded text-[12px] ${pagination.current_page <= 1 ? 'text-gray-500 cursor-not-allowed' : 'text-white bg-[#0B1739] border border-[#343B4F] hover:bg-[#0F1A3A]'}`}
                                 >
                                     Prev
                                 </button>
@@ -362,7 +362,7 @@ const Clients = ({ users, counts, filters, pagination }) => {
                                 <button
                                     onClick={() => handlePageChange(pagination.current_page + 1)}
                                     disabled={pagination.current_page >= pagination.last_page}
-                                    className={`px-3 py-1 rounded text-[12px] ${pagination.current_page >= pagination.last_page ? 'text-gray-600 cursor-not-allowed' : 'text-white bg-[#0B1739] border border-[#343B4F] hover:bg-[#0F1A3A]'}`}
+                                    className={`px-3 py-1 rounded text-[12px] ${pagination.current_page >= pagination.last_page ? 'text-gray-500 cursor-not-allowed' : 'text-white bg-[#0B1739] border border-[#343B4F] hover:bg-[#0F1A3A]'}`}
                                 >
                                     Next
                                 </button>

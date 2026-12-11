@@ -660,6 +660,8 @@ Route::middleware(['auth', 'superadmin'])->prefix('superadmin')->name('superadmi
         'conversationId' => request()->integer('conversation') ?: null,
     ]))->name('support');
 
+    Route::get('/chat-monitoring', [\App\Http\Controllers\SuperAdmin\ChatMonitoringController::class, 'index'])->name('chat-monitoring');
+
     // Profile Routes
     Route::get('/profile', [\App\Http\Controllers\SuperAdmin\ProfileController::class, 'index'])->name('profile');
     Route::put('/profile', [\App\Http\Controllers\SuperAdmin\ProfileController::class, 'update'])->name('profile.update');

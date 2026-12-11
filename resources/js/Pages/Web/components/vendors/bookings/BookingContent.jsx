@@ -199,20 +199,20 @@ const BookingContent = ({
     const statCards = [
         { label: "Total Bookings", value: kpis.total, sub: "from last 30 days", icon: FileText, tone: "bg-blue-50 text-[#0955AC]" },
         { label: "Upcoming", value: kpis.upcoming, sub: "from last 30 days", icon: Calendar, tone: "bg-indigo-50 text-indigo-600" },
-        { label: "Pending Confirmation", value: kpis.pending, sub: "from last 30 days", icon: Clock, tone: "bg-amber-50 text-amber-600" },
-        { label: "Ongoing Rentals", value: kpis.ongoing, sub: "from last 30 days", icon: Car, tone: "bg-sky-50 text-sky-600" },
-        { label: "Completed", value: kpis.completed, sub: "from last 30 days", icon: CheckCircle2, tone: "bg-emerald-50 text-emerald-600" },
-        { label: "Cancelled", value: kpis.cancelled, sub: "from last 30 days", icon: XCircle, tone: "bg-rose-50 text-rose-600" },
+        { label: "Pending Confirmation", value: kpis.pending, sub: "from last 30 days", icon: Clock, tone: "bg-amber-50 text-amber-700" },
+        { label: "Ongoing Rentals", value: kpis.ongoing, sub: "from last 30 days", icon: Car, tone: "bg-sky-50 text-sky-700" },
+        { label: "Completed", value: kpis.completed, sub: "from last 30 days", icon: CheckCircle2, tone: "bg-emerald-50 text-emerald-700" },
+        { label: "Cancelled", value: kpis.cancelled, sub: "from last 30 days", icon: XCircle, tone: "bg-rose-50 text-rose-700" },
     ];
 
     const lifecycleSteps = [
         { label: "New Booking", icon: FileText, tone: "bg-blue-50 text-[#0955AC] border-blue-200" },
-        { label: "Pending", icon: Clock, tone: "bg-amber-50 text-amber-600 border-amber-200" },
-        { label: "Confirmed", icon: CheckCircle2, tone: "bg-sky-50 text-sky-600 border-sky-200" },
+        { label: "Pending", icon: Clock, tone: "bg-amber-50 text-amber-700 border-amber-200" },
+        { label: "Confirmed", icon: CheckCircle2, tone: "bg-sky-50 text-sky-700 border-sky-200" },
         { label: "Handed Over", icon: KeyRound, tone: "bg-indigo-50 text-indigo-600 border-indigo-200" },
         { label: "Ongoing Rental", icon: Car, tone: "bg-violet-50 text-violet-600 border-violet-200" },
-        { label: "Returned", icon: RotateCcw, tone: "bg-teal-50 text-teal-600 border-teal-200" },
-        { label: "Completed", icon: CheckCircle2, tone: "bg-emerald-50 text-emerald-600 border-emerald-200" },
+        { label: "Returned", icon: RotateCcw, tone: "bg-teal-50 text-teal-700 border-teal-200" },
+        { label: "Completed", icon: CheckCircle2, tone: "bg-emerald-50 text-emerald-700 border-emerald-200" },
     ];
 
     return (
@@ -271,7 +271,7 @@ const BookingContent = ({
                             <div className="min-w-0">
                                 <p className="text-[12px] font-[500] text-slate-500 truncate">{c.label}</p>
                                 <p className="text-[22px] font-[700] text-slate-900 mt-1 leading-tight">{c.value}</p>
-                                <p className="text-[10px] text-slate-400 mt-1 truncate">{c.sub}</p>
+                                <p className="text-[10px] text-slate-500 mt-1 truncate">{c.sub}</p>
                             </div>
                             <div className={`size-9 rounded-xl flex items-center justify-center shrink-0 ${c.tone}`}>
                                 <Icon className="size-4.5" />
@@ -294,7 +294,7 @@ const BookingContent = ({
                                     <span className="font-[600] text-slate-700">{item.name}</span>
                                     <div className="flex gap-3">
                                         <span className="font-[700] text-[#0955AC]">{item.done} done</span>
-                                        <span className="font-[700] text-rose-600">{item.cancelled} cancelled</span>
+                                        <span className="font-[700] text-rose-700">{item.cancelled} cancelled</span>
                                     </div>
                                 </div>
                             ))}
@@ -323,7 +323,7 @@ const BookingContent = ({
                         </div>
                     </div>
                     <div className="mt-5 p-3.5 rounded-xl bg-rose-50/70 border border-rose-100 flex items-center gap-3">
-                        <XCircle className="size-5 text-rose-500 shrink-0" />
+                        <XCircle className="size-5 text-rose-700 shrink-0" />
                         <div>
                             <p className="text-[12px] font-[600] text-rose-900">Cancelled / Disputed ({kpis.cancelled})</p>
                             <p className="text-[11px] text-rose-700">Booking cancelled by customer or vendor before or during rental period.</p>
@@ -343,7 +343,7 @@ const BookingContent = ({
                     </div>
                     <div className="flex flex-wrap items-center gap-2.5">
                         <div className="relative flex-1 sm:flex-initial sm:w-64">
-                            <Search className="size-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                            <Search className="size-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
                             <input
                                 type="text"
                                 placeholder="Search booking ID, customer, vehicle..."
@@ -375,7 +375,7 @@ const BookingContent = ({
                                 <button onClick={handleResetFilters} className="text-[12px] font-[600] text-[#0955AC] hover:underline">
                                     Clear All
                                 </button>
-                                <button onClick={() => setShowFilters(false)} className="text-slate-400 hover:text-slate-700">
+                                <button onClick={() => setShowFilters(false)} className="text-slate-500 hover:text-slate-700">
                                     <X className="size-4" />
                                 </button>
                             </div>

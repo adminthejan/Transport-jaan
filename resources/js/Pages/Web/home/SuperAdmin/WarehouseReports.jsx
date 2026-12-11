@@ -242,7 +242,7 @@ const WarehouseReports = ({ bookings = [], stats = {} }) => {
                         <td className='text-gray-300 py-3 px-2'>{booking.storage_type || 'N/A'}</td>
                         <td className='py-3 px-2'>
                           <span className={`px-2 py-1 rounded text-xs ${
-                            booking.status === 'active' ? 'bg-green-600 text-white' : 'bg-yellow-600 text-white'
+                            booking.status === 'active' ? 'bg-green-700 text-white' : 'bg-yellow-700 text-white'
                           }`}>
                             {booking.status}
                           </span>
@@ -269,7 +269,7 @@ const WarehouseReports = ({ bookings = [], stats = {} }) => {
               <h2 className="text-xl font-semibold text-gray-900">Export Warehouse Reports</h2>
               <button 
                 onClick={() => setShowExportModal(false)}
-                className="text-gray-400 hover:text-gray-600 transition-colors"
+                className="text-gray-500 hover:text-gray-700 transition-colors"
               >
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>

@@ -68,7 +68,7 @@ class ClientDashboardController extends Controller
                 'sea' => $this->section(\App\Models\SeaTicketRequest::class, 'user_id', $userId, null, '/clientTicketBookingDashboard', 'booking_reference', 'travel_date'),
             ],
             'courier' => $this->section(\App\Models\Courier\CourierShipment::class, 'requested_by_user_id', $userId, null, '/courierBookingDashboard', 'reference', 'pickup_date', $this->courierPay()),
-            'warehouse' => $this->section(\App\Models\Warehouse\WarehouseBooking::class, 'user_id', $userId, 'total_amount', '/warehouseBookingDashboard', 'booking_reference', 'start_date', $this->warehousePay()),
+            'warehouse' => $this->section(\App\Models\Warehouse\WarehouseBooking::class, 'user_id', $userId, 'final_amount', '/warehouseBookingDashboard', 'booking_reference', 'start_date', $this->warehousePay()),
             'multimodal' => $this->section(\App\Models\MultiModel\MultiModelBooking::class, 'user_id', $userId, 'total_amount', '/client/dashboard'),
         ];
 
@@ -223,13 +223,16 @@ class ClientDashboardController extends Controller
                 $up = (clone $base)->whereIn(DB::raw('LOWER(status)'), array_merge(self::STATUS_BUCKETS['active'], self::STATUS_BUCKETS['pending']));
                 if (str_contains($dateColumn, '.')) {
                     [$rel, $col] = explode('.', $dateColumn, 2);
-                    $up->whereHas($rel, fn ($q) => $q->where($col, '>=', now()->startOfDay()))
-                        ->with($rel)
-                        ->get()
-                        ->each(fn ($r) => $out['upcoming'][] = $row($r, ($v = optional($r->{$rel})->{$col}) ? \Carbon\Carbon::parse($v)->toIso8601String() : null));
+                    // foreach, not ->each(fn ...): arrow functions capture $out by value,
+                    // so appending inside one silently drops every upcoming item.
+                    foreach ($up->whereHas($rel, fn ($q) => $q->where($col, '>=', now()->startOfDay()))->with($rel)->get() as $r) {
+                        $v = optional($r->{$rel})->{$col};
+                        $out['upcoming'][] = $row($r, $v ? \Carbon\Carbon::parse($v)->toIso8601String() : null);
+                    }
                 } else {
-                    $up->where($dateColumn, '>=', now()->startOfDay())->orderBy($dateColumn)->limit(5)->get()
-                        ->each(fn ($r) => $out['upcoming'][] = $row($r, ($r->{$dateColumn} ? \Carbon\Carbon::parse($r->{$dateColumn})->toIso8601String() : null)));
+                    foreach ($up->where($dateColumn, '>=', now()->startOfDay())->orderBy($dateColumn)->limit(5)->get() as $r) {
+                        $out['upcoming'][] = $row($r, $r->{$dateColumn} ? \Carbon\Carbon::parse($r->{$dateColumn})->toIso8601String() : null);
+                    }
                 }
                 usort($out['upcoming'], fn ($a, $b) => strcmp((string) $a['date'], (string) $b['date']));
                 $out['upcoming'] = array_slice($out['upcoming'], 0, 5);
@@ -263,6 +266,11 @@ class ClientDashboardController extends Controller
                     $date = $v ? \Carbon\Carbon::parse($v)->toIso8601String() : null;
                 }
                 $amount = $amountColumn ? (float) ($r->{$amountColumn} ?? 0) : null;
+
+                // Paid but not yet accepted by the vendor is not a "pending payment".
+                if ($status === 'pending' && $r->getAttribute('payment_status') === 'paid') {
+                    $status = 'awaiting_approval';
+                }
 
                 return [
                     'id' => $r->getKey(),
@@ -395,7 +403,7 @@ class ClientDashboardController extends Controller
                 'state' => $st,
                 'url' => route('warehouse-bookings.paymentslk.checkout', $params, false),
                 'retry_url' => $st === 'failed' ? route('warehouse-bookings.paymentslk.retry', $params, false) : null,
-                'amount' => (float) $r->total_amount,
+                'amount' => (float) $r->final_amount,
             ];
         };
     }

@@ -114,7 +114,7 @@ console.log('Driver data:', driver);
                         initial={{ opacity: 0, y: -20 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -20 }}
-                        className="fixed top-4 right-4 bg-green-600 text-white px-4 py-2 rounded-md shadow-lg z-50"
+                        className="fixed top-4 right-4 bg-green-700 text-white px-4 py-2 rounded-md shadow-lg z-50"
                     >
                         {flash.success}
                     </motion.div>
@@ -140,7 +140,7 @@ console.log('Driver data:', driver);
                 <div className="mb-6">
                     <Link
                         href="/superadmin/users/drivers"
-                        className="text-[#5B8DEF] text-[14px] hover:text-[#0E43FB] transition-colors"
+                        className="text-[#5B8DEF] text-[14px] hover:text-[#6EA8FF] transition-colors"
                     >
                         ← Back to Drivers
                     </Link>
@@ -168,16 +168,16 @@ console.log('Driver data:', driver);
                                     )}
                                     {driver.phone && (
                                         <>
-                                            <span className="text-[#343B4F]">|</span>
+                                            <span className="text-[#7E8AB2]">|</span>
                                             <span className="text-[#AEB9E1] text-[12px]">{driver.phone}</span>
                                         </>
                                     )}
                                     {vendor && (
                                         <>
-                                            <span className="text-[#343B4F]">|</span>
+                                            <span className="text-[#7E8AB2]">|</span>
                                             <Link
                                                 href={`/superadmin/users/service-providers/${vendor.id}/review`}
-                                                className="text-[#5B8DEF] text-[12px] hover:text-[#0E43FB] transition-colors"
+                                                className="text-[#5B8DEF] text-[12px] hover:text-[#6EA8FF] transition-colors"
                                             >
                                                 {vendor.name}
                                             </Link>
@@ -276,7 +276,7 @@ console.log('Driver data:', driver);
                                     onClick={() => setActiveTab(tab.key)}
                                     className={`px-5 py-3 text-[13px] font-[500] transition-colors border-b-2 -mb-[1px] ${
                                         activeTab === tab.key
-                                            ? 'text-[#0E43FB] border-[#0E43FB]'
+                                            ? 'text-[#6EA8FF] border-[#0E43FB]'
                                             : 'text-[#AEB9E1] border-transparent hover:text-white'
                                     }`}
                                 >
@@ -331,7 +331,7 @@ console.log('Driver data:', driver);
                                                         )}
                                                     </div>
                                                 ) : (
-                                                    <p className="text-[#343B4F] text-[13px]">—</p>
+                                                    <p className="text-[#7E8AB2] text-[13px]">—</p>
                                                 )}
                                             </div>
                                         </div>
@@ -346,7 +346,7 @@ console.log('Driver data:', driver);
                                                     <p className="text-[#AEB9E1] text-[10px] font-[600] tracking-wider uppercase mb-1">Vendor Name</p>
                                                     <Link
                                                         href={`/superadmin/users/service-providers/${vendor.id}/review`}
-                                                        className="text-[#5B8DEF] text-[13px] hover:text-[#0E43FB] transition-colors"
+                                                        className="text-[#5B8DEF] text-[13px] hover:text-[#6EA8FF] transition-colors"
                                                     >
                                                         {vendor.name}
                                                     </Link>
@@ -437,7 +437,7 @@ console.log('Driver data:', driver);
                                             </div>
 
                                             {filtered.length === 0 ? (
-                                                <div className="text-center py-12 text-[#4A5578] text-[13px]">No trips found</div>
+                                                <div className="text-center py-12 text-[#7E8AB2] text-[13px]">No trips found</div>
                                             ) : (
                                                 <div className="overflow-x-auto">
                                                     <table className="w-full text-[13px]">
@@ -455,15 +455,15 @@ console.log('Driver data:', driver);
                                                                     <td className="py-3 pr-4 text-[#E0E6F7]">{t.client_name}</td>
                                                                     <td className="py-3 pr-4">
                                                                         <div className="text-[#E0E6F7]">{t.vehicle_name}</div>
-                                                                        <div className="text-[#4A5578] text-[11px]">{t.vehicle_plate}</div>
+                                                                        <div className="text-[#7E8AB2] text-[11px]">{t.vehicle_plate}</div>
                                                                     </td>
                                                                     <td className="py-3 pr-4">
                                                                         <div className="text-[#E0E6F7]">{t.pickup_at}</div>
-                                                                        <div className="text-[#4A5578] text-[11px]">{t.pickup_location}</div>
+                                                                        <div className="text-[#7E8AB2] text-[11px]">{t.pickup_location}</div>
                                                                     </td>
                                                                     <td className="py-3 pr-4">
                                                                         <div className="text-[#E0E6F7]">{t.dropoff_at}</div>
-                                                                        <div className="text-[#4A5578] text-[11px]">{t.dropoff_location}</div>
+                                                                        <div className="text-[#7E8AB2] text-[11px]">{t.dropoff_location}</div>
                                                                     </td>
                                                                     <td className="py-3 pr-4 text-[#AEB9E1]">{t.created_at}</td>
                                                                     <td className="py-3 pr-4 text-[#E0E6F7] font-[500]">{t.currency} {Number(t.total_amount).toLocaleString()}</td>
@@ -556,7 +556,7 @@ console.log('Driver data:', driver);
                                             </div>
 
                                             {filtered.length === 0 ? (
-                                                <div className="text-center py-12 text-[#4A5578] text-[13px]">No payments found</div>
+                                                <div className="text-center py-12 text-[#7E8AB2] text-[13px]">No payments found</div>
                                             ) : (
                                                 <div className="overflow-x-auto">
                                                     <table className="w-full text-[13px]">
@@ -833,7 +833,7 @@ const InfoField = ({ label, value }) => (
     <div>
         <p className="text-[#AEB9E1] text-[10px] font-[600] tracking-wider uppercase mb-1">{label}</p>
         <p className="text-[#E0E6F7] text-[13px]">
-            {value || <span className="text-[#343B4F]">—</span>}
+            {value || <span className="text-[#7E8AB2]">—</span>}
         </p>
     </div>
 );
@@ -893,7 +893,7 @@ const DocumentCard = ({ label, url, onPreview, highlight }) => (
                 <a
                     href={url}
                     download
-                    className="flex items-center justify-center gap-2 text-[#5B8DEF] text-[12px] hover:text-[#0E43FB] transition-colors"
+                    className="flex items-center justify-center gap-2 text-[#5B8DEF] text-[12px] hover:text-[#6EA8FF] transition-colors"
                 >
                     <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
                         <path d="M6 1V7.5M6 7.5L4 5.5M6 7.5L8 5.5M2 9.5H10" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"/>
@@ -903,7 +903,7 @@ const DocumentCard = ({ label, url, onPreview, highlight }) => (
             </div>
         ) : (
             <div className="w-full h-[140px] rounded-[6px] bg-[#081028] border border-[#343B4F] flex items-center justify-center">
-                <p className="text-[#343B4F] text-[12px]">Not uploaded</p>
+                <p className="text-[#7E8AB2] text-[12px]">Not uploaded</p>
             </div>
         )}
     </div>

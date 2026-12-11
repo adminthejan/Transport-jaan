@@ -47,7 +47,7 @@ const TrackingContent = () => {
 
                     <div className="figtree flex flex-col justify-center items-start">
                         <h1 className="text-[20px] font-[700]">{user?.name || 'Service Provider'}</h1>
-                        <h1 className="text-[16px] font-[600] text-[#7B7B7A]">
+                        <h1 className="text-[16px] font-[600] text-[#6B6B6A]">
                             Service Provider
                         </h1>
                     </div>
@@ -72,7 +72,7 @@ const TrackingContent = () => {
                             <img src={miniSearchIcon} />
                             <input
                                 type="text"
-                                className="w-full outline-none bg-transparent shadow-none focus:ring-0 border-none placeholder:text-[#7B7B7ACC]"
+                                className="w-full outline-none bg-transparent shadow-none focus:ring-0 border-none placeholder:text-[#737372]"
                                 placeholder="Search client name, car, etc."
                             />
                         </div>
@@ -93,13 +93,13 @@ const TrackingContent = () => {
                                     <h1 className="text-[18px] md:text-[20px] font-[700]">
                                         Fiona Brown
                                     </h1>
-                                    <div className="flex flex-row justify-start items-start text-[14px] md:text-[16px] font-[500] text-[#00000080] gap-3">
+                                    <div className="flex flex-row justify-start items-start text-[14px] md:text-[16px] font-[500] text-[#595959] gap-3">
                                         <img src={miniCarIcon} />
                                         <h1>BMW LX3</h1>
                                     </div>
                                 </div>
                                 <div className="flex justify-center items-center mt-2 md:mt-0">
-                                    <div className=" w-[101px] h-[33px] rounded-[5px] border-[1.5px] bg-[#50AE3140] border-[#50AE31] text-[14px] md:text-[16px] font-[700] text-[#50AE31] flex justify-center items-center">
+                                    <div className=" w-[101px] h-[33px] rounded-[5px] border-[1.5px] bg-[#50AE3140] border-[#50AE31] text-[14px] md:text-[16px] font-[700] text-[#2F7D27] flex justify-center items-center">
                                         On Trip
                                     </div>
                                 </div>
@@ -116,13 +116,13 @@ const TrackingContent = () => {
                                     <h1 className="text-[18px] md:text-[20px] font-[700]">
                                         Fiona Brown
                                     </h1>
-                                    <div className="flex flex-row justify-start items-start text-[14px] md:text-[16px] font-[500] text-[#00000080] gap-3">
+                                    <div className="flex flex-row justify-start items-start text-[14px] md:text-[16px] font-[500] text-[#595959] gap-3">
                                         <img src={miniCarIcon} />
                                         <h1>BMW LX3</h1>
                                     </div>
                                 </div>
                                 <div className="flex justify-center items-center mt-2 md:mt-0">
-                                    <div className=" w-[101px] h-[33px] rounded-[5px] border-[1.5px] bg-[#50AE3140] border-[#50AE31] text-[14px] md:text-[16px] font-[700] text-[#50AE31] flex justify-center items-center">
+                                    <div className=" w-[101px] h-[33px] rounded-[5px] border-[1.5px] bg-[#50AE3140] border-[#50AE31] text-[14px] md:text-[16px] font-[700] text-[#2F7D27] flex justify-center items-center">
                                         On Trip
                                     </div>
                                 </div>
@@ -139,13 +139,13 @@ const TrackingContent = () => {
                                     <h1 className="text-[18px] md:text-[20px] font-[700]">
                                         Fiona Brown
                                     </h1>
-                                    <div className="flex flex-row justify-start items-start text-[14px] md:text-[16px] font-[500] text-[#00000080] gap-3">
+                                    <div className="flex flex-row justify-start items-start text-[14px] md:text-[16px] font-[500] text-[#595959] gap-3">
                                         <img src={miniCarIcon} />
                                         <h1>BMW LX3</h1>
                                     </div>
                                 </div>
                                 <div className="flex justify-center items-center mt-2 md:mt-0">
-                                    <div className=" w-[101px] h-[33px] rounded-[5px] border-[1.5px] bg-[#50AE3140] border-[#50AE31] text-[14px] md:text-[16px] font-[700] text-[#50AE31] flex justify-center items-center">
+                                    <div className=" w-[101px] h-[33px] rounded-[5px] border-[1.5px] bg-[#50AE3140] border-[#50AE31] text-[14px] md:text-[16px] font-[700] text-[#2F7D27] flex justify-center items-center">
                                         On Trip
                                     </div>
                                 </div>
@@ -162,13 +162,13 @@ const TrackingContent = () => {
                                     <h1 className="text-[18px] md:text-[20px] font-[700]">
                                         Fiona Brown
                                     </h1>
-                                    <div className="flex flex-row justify-start items-start text-[14px] md:text-[16px] font-[500] text-[#00000080] gap-3">
+                                    <div className="flex flex-row justify-start items-start text-[14px] md:text-[16px] font-[500] text-[#595959] gap-3">
                                         <img src={miniCarIcon} />
                                         <h1>BMW LX3</h1>
                                     </div>
                                 </div>
                                 <div className="flex justify-center items-center mt-2 md:mt-0">
-                                    <div className=" w-[101px] h-[33px] rounded-[5px] border-[1.5px] bg-[#50AE3140] border-[#50AE31] text-[14px] md:text-[16px] font-[700] text-[#50AE31] flex justify-center items-center">
+                                    <div className=" w-[101px] h-[33px] rounded-[5px] border-[1.5px] bg-[#50AE3140] border-[#50AE31] text-[14px] md:text-[16px] font-[700] text-[#2F7D27] flex justify-center items-center">
                                         On Trip
                                     </div>
                                 </div>
@@ -185,13 +185,13 @@ const TrackingContent = () => {
                                     <h1 className="text-[18px] md:text-[20px] font-[700]">
                                         Fiona Brown
                                     </h1>
-                                    <div className="flex flex-row justify-start items-start text-[14px] md:text-[16px] font-[500] text-[#00000080] gap-3">
+                                    <div className="flex flex-row justify-start items-start text-[14px] md:text-[16px] font-[500] text-[#595959] gap-3">
                                         <img src={miniCarIcon} />
                                         <h1>BMW LX3</h1>
                                     </div>
                                 </div>
                                 <div className="flex justify-center items-center mt-2 md:mt-0">
-                                    <div className=" w-[101px] h-[33px] rounded-[5px] border-[1.5px] bg-[#50AE3140] border-[#50AE31] text-[14px] md:text-[16px] font-[700] text-[#50AE31] flex justify-center items-center">
+                                    <div className=" w-[101px] h-[33px] rounded-[5px] border-[1.5px] bg-[#50AE3140] border-[#50AE31] text-[14px] md:text-[16px] font-[700] text-[#2F7D27] flex justify-center items-center">
                                         On Trip
                                     </div>
                                 </div>
@@ -208,13 +208,13 @@ const TrackingContent = () => {
                                     <h1 className="text-[18px] md:text-[20px] font-[700]">
                                         Fiona Brown
                                     </h1>
-                                    <div className="flex flex-row justify-start items-start text-[14px] md:text-[16px] font-[500] text-[#00000080] gap-3">
+                                    <div className="flex flex-row justify-start items-start text-[14px] md:text-[16px] font-[500] text-[#595959] gap-3">
                                         <img src={miniCarIcon} />
                                         <h1>BMW LX3</h1>
                                     </div>
                                 </div>
                                 <div className="flex justify-center items-center mt-2 md:mt-0">
-                                    <div className=" w-[101px] h-[33px] rounded-[5px] border-[1.5px] bg-[#50AE3140] border-[#50AE31] text-[14px] md:text-[16px] font-[700] text-[#50AE31] flex justify-center items-center">
+                                    <div className=" w-[101px] h-[33px] rounded-[5px] border-[1.5px] bg-[#50AE3140] border-[#50AE31] text-[14px] md:text-[16px] font-[700] text-[#2F7D27] flex justify-center items-center">
                                         On Trip
                                     </div>
                                 </div>
@@ -231,13 +231,13 @@ const TrackingContent = () => {
                                     <h1 className="text-[18px] md:text-[20px] font-[700]">
                                         Fiona Brown
                                     </h1>
-                                    <div className="flex flex-row justify-start items-start text-[14px] md:text-[16px] font-[500] text-[#00000080] gap-3">
+                                    <div className="flex flex-row justify-start items-start text-[14px] md:text-[16px] font-[500] text-[#595959] gap-3">
                                         <img src={miniCarIcon} />
                                         <h1>BMW LX3</h1>
                                     </div>
                                 </div>
                                 <div className="flex justify-center items-center mt-2 md:mt-0">
-                                    <div className=" w-[101px] h-[33px] rounded-[5px] border-[1.5px] bg-[#50AE3140] border-[#50AE31] text-[14px] md:text-[16px] font-[700] text-[#50AE31] flex justify-center items-center">
+                                    <div className=" w-[101px] h-[33px] rounded-[5px] border-[1.5px] bg-[#50AE3140] border-[#50AE31] text-[14px] md:text-[16px] font-[700] text-[#2F7D27] flex justify-center items-center">
                                         On Trip
                                     </div>
                                 </div>
@@ -254,13 +254,13 @@ const TrackingContent = () => {
                                     <h1 className="text-[18px] md:text-[20px] font-[700]">
                                         Fiona Brown
                                     </h1>
-                                    <div className="flex flex-row justify-start items-start text-[14px] md:text-[16px] font-[500] text-[#00000080] gap-3">
+                                    <div className="flex flex-row justify-start items-start text-[14px] md:text-[16px] font-[500] text-[#595959] gap-3">
                                         <img src={miniCarIcon} />
                                         <h1>BMW LX3</h1>
                                     </div>
                                 </div>
                                 <div className="flex justify-center items-center mt-2 md:mt-0">
-                                    <div className=" w-[101px] h-[33px] rounded-[5px] border-[1.5px] bg-[#50AE3140] border-[#50AE31] text-[14px] md:text-[16px] font-[700] text-[#50AE31] flex justify-center items-center">
+                                    <div className=" w-[101px] h-[33px] rounded-[5px] border-[1.5px] bg-[#50AE3140] border-[#50AE31] text-[14px] md:text-[16px] font-[700] text-[#2F7D27] flex justify-center items-center">
                                         On Trip
                                     </div>
                                 </div>
@@ -277,13 +277,13 @@ const TrackingContent = () => {
                                     <h1 className="text-[18px] md:text-[20px] font-[700]">
                                         Fiona Brown
                                     </h1>
-                                    <div className="flex flex-row justify-start items-start text-[14px] md:text-[16px] font-[500] text-[#00000080] gap-3">
+                                    <div className="flex flex-row justify-start items-start text-[14px] md:text-[16px] font-[500] text-[#595959] gap-3">
                                         <img src={miniCarIcon} />
                                         <h1>BMW LX3</h1>
                                     </div>
                                 </div>
                                 <div className="flex justify-center items-center mt-2 md:mt-0">
-                                    <div className=" w-[101px] h-[33px] rounded-[5px] border-[1.5px] bg-[#50AE3140] border-[#50AE31] text-[14px] md:text-[16px] font-[700] text-[#50AE31] flex justify-center items-center">
+                                    <div className=" w-[101px] h-[33px] rounded-[5px] border-[1.5px] bg-[#50AE3140] border-[#50AE31] text-[14px] md:text-[16px] font-[700] text-[#2F7D27] flex justify-center items-center">
                                         On Trip
                                     </div>
                                 </div>
@@ -311,11 +311,11 @@ const TrackingContent = () => {
                                         <h1 className="text-[14px] font-[500] text-[#616161]">
                                             steve@example.com
                                         </h1>
-                                        <h1 className="text-[13px] font-[500] text-[#00000080]">
+                                        <h1 className="text-[13px] font-[500] text-[#595959]">
                                             +94 77 301 1345
                                         </h1>
                                         <div className="flex justify-center items-center">
-                                            <div className=" w-[76px] h-[24px] rounded-[5px] border-[1.5px] bg-[#50AE3140] border-[#50AE31] text-[12px] font-[700] text-[#50AE31] flex justify-center items-center">
+                                            <div className=" w-[76px] h-[24px] rounded-[5px] border-[1.5px] bg-[#50AE3140] border-[#50AE31] text-[12px] font-[700] text-[#2F7D27] flex justify-center items-center">
                                                 On Trip
                                             </div>
                                         </div>
@@ -336,13 +336,13 @@ const TrackingContent = () => {
                                             BMW LX3
                                         </h1>
                                         <div className="flex flex-row gap-3">
-                                            <h1 className="text-[#00000080]">
+                                            <h1 className="text-[#595959]">
                                                 Car Type
                                             </h1>
                                             <h1>SUV</h1>
                                         </div>
                                         <div className="flex flex-row gap-3">
-                                            <h1 className="text-[#00000080]">
+                                            <h1 className="text-[#595959]">
                                                 Car Type
                                             </h1>
                                             <h1>CBK 2324</h1>
@@ -362,27 +362,27 @@ const TrackingContent = () => {
                                 <div className="flex flex-col gap-7 justify-center items-start text-[14px] font-[500]">
                                     <div className="flex flex-row gap-2">
                                         <img src={cal} />
-                                        <h1 className="text-[#00000080]">
+                                        <h1 className="text-[#595959]">
                                             Start Date{" "}
                                         </h1>
                                     </div>
 
                                     <div className="flex flex-row gap-2">
                                         <img src={cal2} />
-                                        <h1 className="text-[#00000080]">
+                                        <h1 className="text-[#595959]">
                                             End Date
                                         </h1>
                                     </div>
                                     <div className="flex flex-row gap-2">
                                         <img src={time} />
-                                        <h1 className="text-[#00000080]">
+                                        <h1 className="text-[#595959]">
                                             Trip Time
                                         </h1>
                                     </div>
 
                                     <div className="flex flex-row gap-2">
                                         <img src={distance} />
-                                        <h1 className="text-[#00000080]">
+                                        <h1 className="text-[#595959]">
                                             Total Distance
                                         </h1>
                                     </div>

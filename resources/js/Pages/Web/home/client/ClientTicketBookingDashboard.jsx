@@ -1,18 +1,16 @@
 import React from "react";
 import { Head } from "@inertiajs/react";
-import Header from "./ClientHeader";
-import BackToDashboard from "./BackToDashboard";
+import ClientShell from "./ClientShell";
 import Hero from "../../components/client/ticketBooking/Hero";
 
 const ClientTicketBookingDashboard = ({ bookings, monthlyData }) => {
     return (
         <div className="bg-gradient-to-b from-[#F5F8FF] via-[#F8FAFC] to-[#F8FAFC] min-h-screen">
             <Head title="Ticket Booking Dashboard" />
-            <Header />
-
-            <BackToDashboard />
+            <ClientShell>
 
             <Hero bookings={bookings} monthlyData={monthlyData} />
+            </ClientShell>
         </div>
     );
 };

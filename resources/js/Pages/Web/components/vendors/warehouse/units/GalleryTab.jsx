@@ -41,7 +41,7 @@ const GalleryTab = ({ warehouseData = {} }) => {
         <div className="relative w-auto xl:w-[880px] flex justify-center items-center">
             {images.length === 1 && warehouseData.images?.length === 0 ? (
                 // No images placeholder
-                <div className="w-full h-[400px] bg-[#F8F9FA] rounded-lg flex flex-col justify-center items-center text-[#7B7B7A]">
+                <div className="w-full h-[400px] bg-[#F8F9FA] rounded-lg flex flex-col justify-center items-center text-[#6B6B6A]">
                     <div className="text-[48px] mb-4">📷</div>
                     <h3 className="text-lg font-semibold mb-2">No Images Available</h3>
                     <p className="text-sm">Images for this warehouse haven't been uploaded yet.</p>

@@ -216,7 +216,7 @@ const CashflowChart = () => {
                     Cashflow
                 </h1>
                 <div className="ml-auto md:ml-auto">
-                    <button className="bg-[#F6F8FA] rounded-[8px] px-3 md:px-5 py-2 text-[12px] md:text-[14px] font-[600] text-[#00000080]">
+                    <button className="bg-[#F6F8FA] rounded-[8px] px-3 md:px-5 py-2 text-[12px] md:text-[14px] font-[600] text-[#595959]">
                         Last 8 months <span className="ml-2">▼</span>
                     </button>
                 </div>
@@ -225,13 +225,13 @@ const CashflowChart = () => {
                 <div className="flex flex-col md:flex-row gap-4 md:gap-6 items-center ml-4 md:ml-20 mb-2 px-4 md:px-10">
                     <div className="flex flex-row gap-2 items-center">
                         <div className="w-[22px] h-[4px] bg-[#0A56AD]" />
-                        <span className="figtree text-[16px] md:text-[20px] font-[600] text-[#00000080]">
+                        <span className="figtree text-[16px] md:text-[20px] font-[600] text-[#595959]">
                             Income
                         </span>
                     </div>
                     <div className="flex flex-row gap-2 items-center">
                         <div className="w-[22px] h-[4px] bg-[#000000]" />
-                        <span className="figtree text-[16px] md:text-[20px] font-[600] text-[#00000080]">
+                        <span className="figtree text-[16px] md:text-[20px] font-[600] text-[#595959]">
                             Expenses
                         </span>
                     </div>

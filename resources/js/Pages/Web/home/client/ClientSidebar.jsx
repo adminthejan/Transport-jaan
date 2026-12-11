@@ -29,9 +29,9 @@ const GROUPS = [
     {
         title: "Services",
         items: [
+            { icon: Package, label: "Courier Booking", href: "/courierBookingDashboard", match: ["/courierBookingDashboard", "/courier-shipment"] },
             { icon: Car, label: "Vehicle Rental", href: "/clientVehicleDashboard", match: ["/clientVehicleDashboard"] },
             { icon: Ticket, label: "Ticket Booking", href: "/clientTicketBookingDashboard", match: ["/clientTicketBookingDashboard"] },
-            { icon: Package, label: "Courier Booking", href: "/courierBookingDashboard", match: ["/courierBookingDashboard"] },
             { icon: Warehouse, label: "Warehouse", href: "/warehouseBookingDashboard", match: ["/warehouseBookingDashboard"] },
             { icon: Truck, label: "Freight", href: "/freightBookingDashboard", match: ["/freightBookingDashboard"] },
         ],
@@ -61,13 +61,13 @@ const ClientSidebar = () => {
     const path = (url || "").split("?")[0].split("#")[0];
 
     return (
-        <aside className="hidden w-[250px] shrink-0 lg:block">
-            <div className="sticky top-4 flex max-h-[calc(100vh-2rem)] flex-col overflow-y-auto rounded-2xl border border-slate-200/70 bg-white p-3 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.08)]">
+        <aside className="sticky top-4 hidden w-[250px] shrink-0 self-start py-4 lg:block">
+            <div className="flex max-h-[calc(100vh-2rem)] flex-col overflow-y-auto rounded-2xl border border-slate-200/70 bg-white p-3 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.08)]">
                 {GROUPS.map((g) => (
                     <div key={g.title} className="mb-3">
-                        <p className="px-3 pb-1 pt-2 text-[10.5px] font-[700] uppercase tracking-[0.12em] text-slate-400">{g.title}</p>
+                        <p className="px-3 pb-1 pt-2 text-[10.5px] font-[700] uppercase tracking-[0.12em] text-slate-500">{g.title}</p>
                         {g.items.map((it) => {
-                            const active = it.match.includes(path);
+                            const active = it.match.some((m) => path === m || path.startsWith(`${m}/`));
                             return (
                                 <Link
                                     key={it.label}
@@ -76,7 +76,7 @@ const ClientSidebar = () => {
                                         active ? "bg-blue-600 text-white shadow-sm" : "text-slate-600 hover:bg-blue-50 hover:text-blue-700"
                                     }`}
                                 >
-                                    <it.icon className={`h-[17px] w-[17px] shrink-0 ${active ? "text-white" : "text-slate-400"}`} />
+                                    <it.icon className={`h-[17px] w-[17px] shrink-0 ${active ? "text-white" : "text-slate-500"}`} />
                                     <span className="truncate">{it.label}</span>
                                 </Link>
                             );
@@ -99,7 +99,7 @@ const ClientSidebar = () => {
                             router.post("/logout");
                         }
                     }}
-                    className="flex h-10 w-full items-center gap-3 rounded-xl px-3 text-[13px] font-[600] text-rose-600 hover:bg-rose-50"
+                    className="flex h-10 w-full items-center gap-3 rounded-xl px-3 text-[13px] font-[600] text-rose-700 hover:bg-rose-50"
                 >
                     <LogOut className="h-[17px] w-[17px]" /> Logout
                 </button>

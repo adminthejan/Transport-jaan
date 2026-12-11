@@ -277,7 +277,7 @@ const BookingPage = () => {
                                     <img src={upArrow} className={`size-3 ${pct < 0 ? "rotate-180" : ""}`} alt="trend" />
                                     {pct >= 0 ? "+" : ""}{pct}%
                                 </span>
-                                <span className="text-[11px] text-slate-400">from last week</span>
+                                <span className="text-[11px] text-slate-500">from last week</span>
                             </div>
                         </div>
                     ))}
@@ -294,7 +294,7 @@ const BookingPage = () => {
                         </div>
                         <div className="flex flex-wrap items-center gap-2.5">
                             <div className="relative flex-1 sm:flex-initial sm:w-64">
-                                <Search className="size-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                                <Search className="size-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
                                 <input
                                     type="text"
                                     value={search}
@@ -359,7 +359,7 @@ const BookingPage = () => {
                                     <button onClick={handleResetFilters} className="text-[12px] font-[600] text-[#0955AC] hover:underline">
                                         Reset All
                                     </button>
-                                    <button onClick={() => setShowFilters(false)} className="text-slate-400 hover:text-slate-700">
+                                    <button onClick={() => setShowFilters(false)} className="text-slate-500 hover:text-slate-700">
                                         <X className="size-4" />
                                     </button>
                                 </div>

@@ -117,7 +117,7 @@ const CalendarGrid = ({ events = [], currentMonth, currentYear }) => {
         {weekDayLabels.map((label) => (
           <div
             key={label}
-            className="border-b border-r border-[#00000026] bg-[#F8F8F8] flex justify-center items-center py-2 text-[14px] font-[600] text-[#00000080]"
+            className="border-b border-r border-[#00000026] bg-[#F8F8F8] flex justify-center items-center py-2 text-[14px] font-[600] text-[#595959]"
           >
             {label}
           </div>
@@ -143,7 +143,7 @@ const CalendarGrid = ({ events = [], currentMonth, currentYear }) => {
                     className={`text-[13px] font-[600] mb-1 ${
                       isToday(day)
                         ? "text-white bg-[#0955AC] rounded-full w-[22px] h-[22px] flex items-center justify-center"
-                        : "text-[#00000080]"
+                        : "text-[#595959]"
                     }`}
                   >
                     {day}

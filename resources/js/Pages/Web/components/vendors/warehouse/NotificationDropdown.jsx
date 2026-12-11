@@ -42,13 +42,13 @@ const NotificationDropdown = ({ notifications = [], unreadCount = 0 }) => {
         switch (type) {
             case 'approval':
             case 'approved':
-                return <CheckCircle size={20} className="text-green-500" />;
+                return <CheckCircle size={20} className="text-green-700" />;
             case 'rejection':
             case 'rejected':
-                return <AlertCircle size={20} className="text-red-500" />;
+                return <AlertCircle size={20} className="text-red-600" />;
             case 'booking':
             case 'new_booking':
-                return <Package size={20} className="text-blue-500" />;
+                return <Package size={20} className="text-blue-600" />;
             default:
                 return <Info size={20} className="text-gray-500" />;
         }
@@ -108,9 +108,9 @@ const NotificationDropdown = ({ notifications = [], unreadCount = 0 }) => {
                     <div className="overflow-y-auto max-h-[500px]">
                         {notifications.length === 0 ? (
                             <div className="flex flex-col items-center justify-center py-12 px-4 text-center">
-                                <Bell size={48} className="text-gray-300 mb-3" />
+                                <Bell size={48} className="text-gray-400 mb-3" />
                                 <p className="text-gray-500 font-medium">No notifications</p>
-                                <p className="text-sm text-gray-400 mt-1">You're all caught up!</p>
+                                <p className="text-sm text-gray-500 mt-1">You're all caught up!</p>
                             </div>
                         ) : (
                             <div className="divide-y divide-gray-100">
@@ -146,7 +146,7 @@ const NotificationDropdown = ({ notifications = [], unreadCount = 0 }) => {
                                                     </div>
                                                     <button
                                                         onClick={() => handleDeleteNotification(notification.id)}
-                                                        className="flex-shrink-0 text-gray-400 hover:text-red-500 transition-colors"
+                                                        className="flex-shrink-0 text-gray-500 hover:text-red-600 transition-colors"
                                                         title="Delete"
                                                     >
                                                         <X size={16} />

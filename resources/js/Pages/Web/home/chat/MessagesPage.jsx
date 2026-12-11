@@ -3,7 +3,7 @@ import { chatRoute, errorMessage } from "@/Components/chat/chatUtils";
 import { Head } from "@inertiajs/react";
 import axios from "axios";
 import { MessageSquare } from "lucide-react";
-import ClientHeader from "../client/ClientHeader";
+import ClientShell from "../client/ClientShell";
 import VendorShellLayout from "../../../../Components/vendors/VendorShellLayout";
 import ChatThread from "../../../../Components/chat/ChatThread";
 import ConversationList from "../../../../Components/chat/ConversationList";
@@ -165,10 +165,11 @@ const MessagesPage = ({ side, conversationId }) => {
     return (
         <div className="min-h-screen bg-[#F6F8FB]">
             <Head title="Messages" />
-            <ClientHeader />
-            <div className="max-w-[1200px] mx-auto">
-                <Inbox side={side} conversationId={conversationId} />
-            </div>
+            <ClientShell>
+                <div className="max-w-[1200px] mx-auto">
+                    <Inbox side={side} conversationId={conversationId} />
+                </div>
+            </ClientShell>
         </div>
     );
 };

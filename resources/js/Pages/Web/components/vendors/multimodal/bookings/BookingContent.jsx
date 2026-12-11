@@ -351,7 +351,7 @@ const BookingContent = () => {
 
                     <div className="figtree flex flex-col justify-center items-start">
                         <h1 className="text-[20px] font-[700]">{user?.name || 'Service Provider'}</h1>
-                        <h1 className="text-[16px] font-[600] text-[#7B7B7A]">
+                        <h1 className="text-[16px] font-[600] text-[#6B6B6A]">
                             Service Provider
                         </h1>
                     </div>
@@ -377,7 +377,7 @@ const BookingContent = () => {
                                 <img src={icon1} alt="Upcoming Bookings" />
                             </div>
                             <div>
-                                <h1 className="text-[14px] md:text-[16px] font-[500] text-[#7B7B7A] text-nowrap">
+                                <h1 className="text-[14px] md:text-[16px] font-[500] text-[#6B6B6A] text-nowrap">
                                     Upcoming Bookings
                                 </h1>
                                 <h1 className="text-[20px] md:text-[26px] font-[700]">145</h1>
@@ -392,7 +392,7 @@ const BookingContent = () => {
                                 />
                                 <h1 className="">+2.86%</h1>
                             </div>
-                            <h1 className="text-[#7B7B7A]">from last week</h1>
+                            <h1 className="text-[#6B6B6A]">from last week</h1>
                         </div>
                     </div>
                     {/* end of card 1 */}
@@ -408,7 +408,7 @@ const BookingContent = () => {
                                 <img src={icon2} alt="Pending Bookings" />
                             </div>
                             <div>
-                                <h1 className="text-[14px] md:text-[16px] font-[500] text-[#7B7B7A] text-nowrap">
+                                <h1 className="text-[14px] md:text-[16px] font-[500] text-[#6B6B6A] text-nowrap">
                                     Pending Bookings
                                 </h1>
                                 <h1 className="text-[20px] md:text-[26px] font-[700]">234</h1>
@@ -423,7 +423,7 @@ const BookingContent = () => {
                                 />
                                 <h1 className="">+2.86%</h1>
                             </div>
-                            <h1 className="text-[#7B7B7A]">from last week</h1>
+                            <h1 className="text-[#6B6B6A]">from last week</h1>
                         </div>
                     </div>
                     {/* end of card 2 */}
@@ -439,7 +439,7 @@ const BookingContent = () => {
                                 <img src={icon3} alt="Cancelled Bookings" />
                             </div>
                             <div>
-                                <h1 className="text-[14px] md:text-[16px] font-[500] text-[#7B7B7A] text-nowrap">
+                                <h1 className="text-[14px] md:text-[16px] font-[500] text-[#6B6B6A] text-nowrap">
                                     Cancelled Bookings
                                 </h1>
                                 <h1 className="text-[20px] md:text-[26px] font-[700]">24</h1>
@@ -454,7 +454,7 @@ const BookingContent = () => {
                                 />
                                 <h1 className="">+2.86%</h1>
                             </div>
-                            <h1 className="text-[#7B7B7A]">from last week</h1>
+                            <h1 className="text-[#6B6B6A]">from last week</h1>
                         </div>
                     </div>
                     {/* end of card 3 */}
@@ -470,7 +470,7 @@ const BookingContent = () => {
                                 <img src={icon4} alt="Completed Bookings" />
                             </div>
                             <div>
-                                <h1 className="text-[14px] md:text-[16px] font-[500] text-[#7B7B7A] text-nowrap">
+                                <h1 className="text-[14px] md:text-[16px] font-[500] text-[#6B6B6A] text-nowrap">
                                     Completed Bookings
                                 </h1>
                                 <h1 className="text-[20px] md:text-[26px] font-[700]">145</h1>
@@ -485,7 +485,7 @@ const BookingContent = () => {
                                 />
                                 <h1 className="">+2.86%</h1>
                             </div>
-                            <h1 className="text-[#7B7B7A]">from last week</h1>
+                            <h1 className="text-[#6B6B6A]">from last week</h1>
                         </div>
                     </div>
                     {/* end of card 4 */}
@@ -546,7 +546,7 @@ const BookingContent = () => {
                             <img src={miniSearchIcon} alt="Search" />
                             <input
                                 type="text"
-                                className="w-full outline-none bg-transparent shadow-none focus:ring-0 border-none placeholder:text-[#7B7B7ACC]"
+                                className="w-full outline-none bg-transparent shadow-none focus:ring-0 border-none placeholder:text-[#737372]"
                                 placeholder="Search client name, car, etc."
                             />
                         </div>

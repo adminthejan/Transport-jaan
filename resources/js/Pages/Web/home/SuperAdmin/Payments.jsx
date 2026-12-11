@@ -13,8 +13,8 @@ const Payments = ({
 }) => {
     const getStatusBadge = (status) => {
         const statusConfig = {
-            paid: 'bg-green-600 text-white',
-            pending: 'bg-yellow-600 text-white',
+            paid: 'bg-green-700 text-white',
+            pending: 'bg-yellow-700 text-white',
             cancelled: 'bg-red-600 text-white',
             failed: 'bg-red-600 text-white'
         };
@@ -231,14 +231,14 @@ const Payments = ({
                                             <div key={batch.id} className='flex flex-col gap-1 rounded-md border border-gray-700 bg-[#03091E] px-3 py-2 text-xs md:flex-row md:items-center md:justify-between'>
                                                 <div className='text-gray-200'>
                                                     <span className='font-semibold text-white'>{batch.reference}</span>
-                                                    <span className='mx-2 text-gray-500'>|</span>
+                                                    <span className='mx-2 text-gray-400'>|</span>
                                                     <span>{batch.statusLabel}</span>
-                                                    <span className='mx-2 text-gray-500'>|</span>
+                                                    <span className='mx-2 text-gray-400'>|</span>
                                                     <span>{batch.reconciliationStatusLabel}</span>
                                                 </div>
                                                 <div className='text-gray-300'>
                                                     {batch.currencyCode || 'LKR'} {formatAmount(batch.netPayoutAmount)}
-                                                    <span className='mx-2 text-gray-500'>|</span>
+                                                    <span className='mx-2 text-gray-400'>|</span>
                                                     {batch.generatedAt || '-'}
                                                 </div>
                                             </div>

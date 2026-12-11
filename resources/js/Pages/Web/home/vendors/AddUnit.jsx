@@ -18,7 +18,7 @@ const Toast = ({ show, title, message, onClose }) =>
     <div className="fixed z-[11000] right-6 bottom-6 w-full max-w-sm shadow-lg rounded-lg overflow-hidden bg-white border border-green-200">
       <div className="p-4 flex items-start gap-3">
         <div className="shrink-0">
-          <svg className="h-5 w-5 text-green-600" viewBox="0 0 20 20" fill="currentColor">
+          <svg className="h-5 w-5 text-green-700" viewBox="0 0 20 20" fill="currentColor">
             <path fillRule="evenodd" d="M16.707 5.293a1 1 0 00-1.414 0L8 12.586 4.707 9.293A1 1 0 103.293 10.707l4 4a1 1 0 001.414 0l8-8a1 1 0 000-1.414z" clipRule="evenodd" />
           </svg>
         </div>
@@ -26,7 +26,7 @@ const Toast = ({ show, title, message, onClose }) =>
           <p className="text-sm font-semibold text-gray-900">{title}</p>
           {message ? <p className="mt-1 text-sm text-gray-600">{message}</p> : null}
         </div>
-        <button type="button" onClick={onClose} className="shrink-0 text-gray-400 hover:text-gray-600" aria-label="Close" title="Close">✕</button>
+        <button type="button" onClick={onClose} className="shrink-0 text-gray-500 hover:text-gray-600" aria-label="Close" title="Close">✕</button>
       </div>
     </div>
   );
@@ -508,19 +508,19 @@ const AddUnit = () => {
                     <span
                       className={`px-2 py-0.5 rounded-[6px] text-xs ${d.status === "Active"
                           ? "bg-[#C5E6F9] text-[#0955AC]"
-                          : "bg-[#FFDBDF] text-[#7B7B7A]"
+                          : "bg-[#FFDBDF] text-[#6B6B6A]"
                         }`}
                     >
                       {d.status}
                     </span>
                   </div>
-                  <div className="text-[14px] text-[#00000080]">
+                  <div className="text-[14px] text-[#595959]">
                     {d.phone || "-"}
                   </div>
-                  <div className="text-[14px] text-[#00000080]">
+                  <div className="text-[14px] text-[#595959]">
                     {d.vehicle_type || "—"} • {d.vehicle_no || "—"}
                   </div>
-                  <div className="text-[12px] text-[#7B7B7A]">
+                  <div className="text-[12px] text-[#6B6B6A]">
                     License: {d.license_no || "—"} {d.license_expiry ? `• Exp: ${d.license_expiry}` : ""}
                   </div>
 
@@ -569,7 +569,7 @@ const AddUnit = () => {
                 <select id="category" name="category" className={selectClasses("category")} value={form.category} onChange={handleChange} {...req("Please select a category.")}>
                   <option value="">Select category</option>{categoryOptions.map((c) => <option key={c} value={c}>{c}</option>)}
                 </select>
-                {errors.category && <div className="text-red-500 text-xs mt-1">{errors.category}</div>}
+                {errors.category && <div className="text-red-600 text-xs mt-1">{errors.category}</div>}
               </div>
             </div>
           </section>
@@ -581,32 +581,32 @@ const AddUnit = () => {
               <div className="space-y-2">
                 <label htmlFor="model" className="block text-[14px] font-medium text-gray-700">Model <Req /></label>
                 <input id="model" name="model" className={inputClasses("model")} value={form.model} onChange={handleChange} placeholder="Enter model" {...req("Please enter the model.")} />
-                {errors.model && <div className="text-red-500 text-xs mt-1">{errors.model}</div>}
+                {errors.model && <div className="text-red-600 text-xs mt-1">{errors.model}</div>}
               </div>
               <div className="space-y-2">
                 <label htmlFor="manufacture" className="block text-[14px] font-medium text-gray-700">Manufacturer <Req /></label>
                 <input id="manufacture" name="manufacture" className={inputClasses("manufacture")} value={form.manufacture} onChange={handleChange} placeholder="Enter manufacturer" {...req("Please enter the manufacturer.")} />
-                {errors.manufacture && <div className="text-red-500 text-xs mt-1">{errors.manufacture}</div>}
+                {errors.manufacture && <div className="text-red-600 text-xs mt-1">{errors.manufacture}</div>}
               </div>
               <div className="space-y-2">
                 <label htmlFor="manufactureYear" className="block text-[14px] font-medium text-gray-700">Manufacture Year <Req /></label>
                 <input id="manufactureYear" type="number" name="manufactureYear" className={inputClasses("manufactureYear")} value={form.manufactureYear} onChange={handleChange} min="1900" max="2100" placeholder="YYYY" {...req("Please enter the manufacture year.")} />
-                {errors.manufactureYear && <div className="text-red-500 text-xs mt-1">{errors.manufactureYear}</div>}
+                {errors.manufactureYear && <div className="text-red-600 text-xs mt-1">{errors.manufactureYear}</div>}
               </div>
               <div className="space-y-2">
                 <label htmlFor="registerYear" className="block text-[14px] font-medium text-gray-700">Register Year <Req /></label>
                 <input id="registerYear" type="number" name="registerYear" className={inputClasses("registerYear")} value={form.registerYear} onChange={handleChange} min="1900" max="2100" placeholder="YYYY" {...req("Please enter the registration year.")} />
-                {errors.registerYear && <div className="text-red-500 text-xs mt-1">{errors.registerYear}</div>}
+                {errors.registerYear && <div className="text-red-600 text-xs mt-1">{errors.registerYear}</div>}
               </div>
               <div className="space-y-2">
                 <label htmlFor="number" className="block text-[14px] font-medium text-gray-700">{form.category === "Air" ? "Aircraft Registration" : form.category === "Sea" ? "Vessel IMO Number" : "Vehicle Number"} <Req /></label>
                 <input id="number" name="number" className={inputClasses("number")} value={form.number} onChange={handleChange} placeholder={form.category === "Air" ? "Enter aircraft registration" : form.category === "Sea" ? "Enter IMO number" : "Enter vehicle number"} {...req("Please enter the registration/number.")} />
-                {errors.number && <div className="text-red-500 text-xs mt-1">{errors.number}</div>}
+                {errors.number && <div className="text-red-600 text-xs mt-1">{errors.number}</div>}
               </div>
               <div className="space-y-2">
                 <label htmlFor="colour" className="block text-[14px] font-medium text-gray-700">Colour <Req /></label>
                 <input id="colour" name="colour" className={inputClasses("colour")} value={form.colour} onChange={handleChange} placeholder="Enter colour" {...req("Please enter the colour.")} />
-                {errors.colour && <div className="text-red-500 text-xs mt-1">{errors.colour}</div>}
+                {errors.colour && <div className="text-red-600 text-xs mt-1">{errors.colour}</div>}
               </div>
               {form.category === "Land" && (
                 <>
@@ -668,9 +668,9 @@ const AddUnit = () => {
                   </div>
                   <div className="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-lg hover:border-blue-500">
                     <div className="space-y-1 text-center">
-                      <svg className="mx-auto h-12 w-12 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48"><path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                      <svg className="mx-auto h-12 w-12 text-gray-500" stroke="currentColor" fill="none" viewBox="0 0 48 48"><path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
                       <div className="flex text-sm text-gray-600">
-                        <label htmlFor="images" className={`relative bg-white rounded-md font-medium ${canAddMoreImages ? 'cursor-pointer text-blue-600 hover:text-blue-500' : 'opacity-50 cursor-not-allowed text-gray-400'}`}>
+                        <label htmlFor="images" className={`relative bg-white rounded-md font-medium ${canAddMoreImages ? 'cursor-pointer text-blue-600 hover:text-blue-600' : 'opacity-50 cursor-not-allowed text-gray-500'}`}>
                           <span>{canAddMoreImages ? 'Upload images' : 'Max reached'}</span>
                           <input ref={imagesInputRef} id="images" name="images" type="file" multiple accept="image/*" onChange={handleChange} className="sr-only" disabled={!canAddMoreImages} />
                         </label>
@@ -679,7 +679,7 @@ const AddUnit = () => {
                       <p className="text-xs text-gray-500">PNG, JPG, GIF, WEBP up to 10MB</p>
                     </div>
                   </div>
-                  {errors.images && <div className="text-red-500 text-xs mt-1">{errors.images}</div>}
+                  {errors.images && <div className="text-red-600 text-xs mt-1">{errors.images}</div>}
 
                   {imagePreviews.length > 0 && (
                     <div className="mt-3 grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-2">
@@ -702,7 +702,7 @@ const AddUnit = () => {
                         <option value="">Select category</option>
                         {INDUSTRY_CATEGORY_OPTIONS.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
                       </select>
-                      {errors.industryCategory && <div className="text-red-500 text-xs mt-1">{errors.industryCategory}</div>}
+                      {errors.industryCategory && <div className="text-red-600 text-xs mt-1">{errors.industryCategory}</div>}
                     </div>
 
                     <div className="space-y-2">
@@ -724,53 +724,53 @@ const AddUnit = () => {
                       <label htmlFor="bodyType" className="block text-[14px] font-medium text-gray-700">Body Type <Req /></label>
                       <select id="bodyType" name="bodyType" className={selectClasses("bodyType")} value={form.bodyType} onChange={handleChange} {...req("Please select a body type.")}>
                         <option value="">Select body type</option>{bodyTypeOptions.map((b) => <option key={b} value={b}>{b}</option>)}
-                      </select>{errors.bodyType && <div className="text-red-500 text-xs mt-1">{errors.bodyType}</div>}
+                      </select>{errors.bodyType && <div className="text-red-600 text-xs mt-1">{errors.bodyType}</div>}
                     </div>
 
                     <div className="space-y-2">
                       <label htmlFor="fuelType" className="block text-[14px] font-medium text-gray-700">Fuel Type <Req /></label>
                       <select id="fuelType" name="fuelType" className={selectClasses("fuelType")} value={form.fuelType} onChange={handleChange} {...req("Please select a fuel type.")}>
                         <option value="">Select fuel type</option>{fuelTypeOptions.map((f) => <option key={f} value={f}>{f}</option>)}
-                      </select>{errors.fuelType && <div className="text-red-500 text-xs mt-1">{errors.fuelType}</div>}
+                      </select>{errors.fuelType && <div className="text-red-600 text-xs mt-1">{errors.fuelType}</div>}
                     </div>
 
                     <div className="space-y-2">
                       <label htmlFor="transmissionType" className="block text-[14px] font-medium text-gray-700">Transmission Type <Req /></label>
                       <select id="transmissionType" name="transmissionType" className={selectClasses("transmissionType")} value={form.transmissionType} onChange={handleChange} {...req("Please select a transmission type.")}>
                         <option value="">Select transmission type</option>{transmissionOptions.map((t) => <option key={t} value={t}>{t}</option>)}
-                      </select>{errors.transmissionType && <div className="text-red-500 text-xs mt-1">{errors.transmissionType}</div>}
+                      </select>{errors.transmissionType && <div className="text-red-600 text-xs mt-1">{errors.transmissionType}</div>}
                     </div>
 
                     {!isGearsIrrelevant(form.transmissionType) && (
                       <div className="space-y-2">
                         <label htmlFor="gears" className="block text-[14px] font-medium text-gray-700">Number of Gears <Req /></label>
                         <input id="gears" type="number" name="gears" min="1" className={inputClasses("gears")} value={form.gears} onChange={handleChange} placeholder="Enter number of gears" {...req("Please enter number of gears.")} />
-                        {errors.gears && <div className="text-red-500 text-xs mt-1">{errors.gears}</div>}
+                        {errors.gears && <div className="text-red-600 text-xs mt-1">{errors.gears}</div>}
                       </div>
                     )}
 
                     <div className="space-y-2">
                       <label htmlFor="seats" className="block text-[14px] font-medium text-gray-700">Number of Seats <Req /></label>
                       <input id="seats" type="number" name="seats" min="1" className={inputClasses("seats")} value={form.seats} onChange={handleChange} placeholder="Enter number of seats" {...req("Please enter number of seats.")} />
-                      {errors.seats && <div className="text-red-500 text-xs mt-1">{errors.seats}</div>}
+                      {errors.seats && <div className="text-red-600 text-xs mt-1">{errors.seats}</div>}
                     </div>
 
                     <div className="space-y-2">
                       <label htmlFor="doors" className="block text-[14px] font-medium text-gray-700">Number of Doors <Req /></label>
                       <input id="doors" type="number" name="doors" min="1" className={inputClasses("doors")} value={form.doors} onChange={handleChange} placeholder="Enter number of doors" {...req("Please enter number of doors.")} />
-                      {errors.doors && <div className="text-red-500 text-xs mt-1">{errors.doors}</div>}
+                      {errors.doors && <div className="text-red-600 text-xs mt-1">{errors.doors}</div>}
                     </div>
 
                     <div className="space-y-2">
                       <label htmlFor="luggageCapacity" className="block text-[14px] font-medium text-gray-700">Luggage Capacity (bags)</label>
                       <input id="luggageCapacity" type="number" name="luggageCapacity" min="0" className={inputClasses("luggageCapacity")} value={form.luggageCapacity} onChange={handleChange} placeholder="Enter luggage capacity" />
-                      {errors.luggageCapacity && <div className="text-red-500 text-xs mt-1">{errors.luggageCapacity}</div>}
+                      {errors.luggageCapacity && <div className="text-red-600 text-xs mt-1">{errors.luggageCapacity}</div>}
                     </div>
 
                     <div className="space-y-2">
                       <label htmlFor="fuelTankCapacity" className="block text-[14px] font-medium text-gray-700">Fuel Tank Capacity (liters) <Req /></label>
                       <input id="fuelTankCapacity" type="number" name="fuelTankCapacity" min="0" step="0.1" className={inputClasses("fuelTankCapacity")} value={form.fuelTankCapacity} onChange={handleChange} placeholder="Enter fuel tank capacity" {...req("Please enter fuel tank capacity.")} />
-                      {errors.fuelTankCapacity && <div className="text-red-500 text-xs mt-1">{errors.fuelTankCapacity}</div>}
+                      {errors.fuelTankCapacity && <div className="text-red-600 text-xs mt-1">{errors.fuelTankCapacity}</div>}
                     </div>
                   </>
                 )}
@@ -782,28 +782,28 @@ const AddUnit = () => {
                       <label htmlFor="aircraft_type" className="block text-[14px] font-medium text-gray-700">Aircraft Type <Req /></label>
                       <select id="aircraft_type" name="aircraft_type" className={selectClasses("aircraft_type")} value={form.aircraft_type} onChange={handleChange} {...req("Please select an aircraft type.")}>
                         <option value="">Select aircraft type</option>{aircraftTypeOptions.map((a) => <option key={a} value={a}>{airTypeLabel(a)}</option>)}
-                      </select>{errors.aircraft_type && <div className="text-red-500 text-xs mt-1">{errors.aircraft_type}</div>}
+                      </select>{errors.aircraft_type && <div className="text-red-600 text-xs mt-1">{errors.aircraft_type}</div>}
                     </div>
                     <div className="space-y-2">
                       <label htmlFor="icao_type_designator" className="block text-[14px] font-medium text-gray-700">ICAO Type Designator</label>
                       <input id="icao_type_designator" name="icao_type_designator" maxLength="8" className={inputClasses("icao_type_designator")} value={form.icao_type_designator} onChange={handleChange} placeholder="Enter ICAO type designator" />
-                      {errors.icao_type_designator && <div className="text-red-500 text-xs mt-1">{errors.icao_type_designator}</div>}
+                      {errors.icao_type_designator && <div className="text-red-600 text-xs mt-1">{errors.icao_type_designator}</div>}
                     </div>
                     <div className="space-y-2">
                       <label htmlFor="base_airport_iata" className="block text-[14px] font-medium text-gray-700">Base Airport IATA</label>
                       <input id="base_airport_iata" name="base_airport_iata" maxLength="3" className={inputClasses("base_airport_iata")} value={form.base_airport_iata} onChange={handleChange} placeholder="Enter IATA code" />
-                      {errors.base_airport_iata && <div className="text-red-500 text-xs mt-1">{errors.base_airport_iata}</div>}
+                      {errors.base_airport_iata && <div className="text-red-600 text-xs mt-1">{errors.base_airport_iata}</div>}
                     </div>
                     <div className="space-y-2">
                       <label htmlFor="base_airport_icao" className="block text-[14px] font-medium text-gray-700">Base Airport ICAO</label>
                       <input id="base_airport_icao" name="base_airport_icao" maxLength="4" className={inputClasses("base_airport_icao")} value={form.base_airport_icao} onChange={handleChange} placeholder="Enter ICAO code" />
-                      {errors.base_airport_icao && <div className="text-red-500 text-xs mt-1">{errors.base_airport_icao}</div>}
+                      {errors.base_airport_icao && <div className="text-red-600 text-xs mt-1">{errors.base_airport_icao}</div>}
                     </div>
                     <div className="space-y-2">
                       <label htmlFor="air_fuel_type" className="block text-[14px] font-medium text-gray-700">Fuel Type <Req /></label>
                       <select id="air_fuel_type" name="air_fuel_type" className={selectClasses("air_fuel_type")} value={form.air_fuel_type} onChange={handleChange} {...req("Please select a fuel type.")}>
                         <option value="">Select fuel type</option>{airFuelTypeOptions.map((f) => <option key={f} value={f}>{f.replace("_", " ").toUpperCase()}</option>)}
-                      </select>{errors.air_fuel_type && <div className="text-red-500 text-xs mt-1">{errors.air_fuel_type}</div>}
+                      </select>{errors.air_fuel_type && <div className="text-red-600 text-xs mt-1">{errors.air_fuel_type}</div>}
                     </div>
                   </>
                 )}
@@ -815,45 +815,45 @@ const AddUnit = () => {
                       <label htmlFor="vessel_type" className="block text-[14px] font-medium text-gray-700">Vessel Type <Req /></label>
                       <select id="vessel_type" name="vessel_type" className={selectClasses("vessel_type")} value={form.vessel_type} onChange={handleChange} {...req("Please select a vessel type.")}>
                         <option value="">Select vessel type</option>{vesselTypeOptions.map((v) => <option key={v} value={v}>{seaTypeLabel(v)}</option>)}
-                      </select>{errors.vessel_type && <div className="text-red-500 text-xs mt-1">{errors.vessel_type}</div>}
+                      </select>{errors.vessel_type && <div className="text-red-600 text-xs mt-1">{errors.vessel_type}</div>}
                     </div>
                     <div className="space-y-2">
                       <label htmlFor="hull_material" className="block text-[14px] font-medium text-gray-700">Hull Material <Req /></label>
                       <select id="hull_material" name="hull_material" className={selectClasses("hull_material")} value={form.hull_material} onChange={handleChange} {...req("Please select a hull material.")}>
                         <option value="">Select hull material</option>{hullMaterialOptions.map((h) => <option key={h} value={h}>{h}</option>)}
-                      </select>{errors.hull_material && <div className="text-red-500 text-xs mt-1">{errors.hull_material}</div>}
+                      </select>{errors.hull_material && <div className="text-red-600 text-xs mt-1">{errors.hull_material}</div>}
                     </div>
                     <div className="space-y-2">
                       <label htmlFor="length_m" className="block text-[14px] font-medium text-gray-700">Length (m) <Req /></label>
                       <input id="length_m" type="number" name="length_m" min="0" step="0.01" max="999999.99" className={inputClasses("length_m")} value={form.length_m} onChange={handleChange} placeholder="Enter length in meters" {...req("Please enter length.")} />
-                      {errors.length_m && <div className="text-red-500 text-xs mt-1">{errors.length_m}</div>}
+                      {errors.length_m && <div className="text-red-600 text-xs mt-1">{errors.length_m}</div>}
                     </div>
                     <div className="space-y-2">
                       <label htmlFor="beam_m" className="block text-[14px] font-medium text-gray-700">Beam (m) <Req /></label>
                       <input id="beam_m" type="number" name="beam_m" min="0" step="0.01" max="999999.99" className={inputClasses("beam_m")} value={form.beam_m} onChange={handleChange} placeholder="Enter beam in meters" {...req("Please enter beam.")} />
-                      {errors.beam_m && <div className="text-red-500 text-xs mt-1">{errors.beam_m}</div>}
+                      {errors.beam_m && <div className="text-red-600 text-xs mt-1">{errors.beam_m}</div>}
                     </div>
                     <div className="space-y-2">
                       <label htmlFor="draft_m" className="block text-[14px] font-medium text-gray-700">Draft (m) <Req /></label>
                       <input id="draft_m" type="number" name="draft_m" min="0" step="0.01" max="999999.99" className={inputClasses("draft_m")} value={form.draft_m} onChange={handleChange} placeholder="Enter draft in meters" {...req("Please enter draft.")} />
-                      {errors.draft_m && <div className="text-red-500 text-xs mt-1">{errors.draft_m}</div>}
+                      {errors.draft_m && <div className="text-red-600 text-xs mt-1">{errors.draft_m}</div>}
                     </div>
                     <div className="space-y-2">
                       <label htmlFor="engine_type" className="block text-[14px] font-medium text-gray-700">Engine Type <Req /></label>
                       <select id="engine_type" name="engine_type" className={selectClasses("engine_type")} value={form.engine_type} onChange={handleChange} {...req("Please select an engine type.")}>
                         <option value="">Select engine type</option>{engineTypeOptions.map((e) => <option key={e} value={e}>{e.charAt(0).toUpperCase() + e.slice(1)}</option>)}
-                      </select>{errors.engine_type && <div className="text-red-500 text-xs mt-1">{errors.engine_type}</div>}
+                      </select>{errors.engine_type && <div className="text-red-600 text-xs mt-1">{errors.engine_type}</div>}
                     </div>
                     <div className="space-y-2">
                       <label htmlFor="engine_power_hp" className="block text-[14px] font-medium text-gray-700">Engine Power (hp) <Req /></label>
                       <input id="engine_power_hp" type="number" name="engine_power_hp" min="0" className={inputClasses("engine_power_hp")} value={form.engine_power_hp} onChange={handleChange} placeholder="Enter engine power in hp" {...req("Please enter engine power.")} />
-                      {errors.engine_power_hp && <div className="text-red-500 text-xs mt-1">{errors.engine_power_hp}</div>}
+                      {errors.engine_power_hp && <div className="text-red-600 text-xs mt-1">{errors.engine_power_hp}</div>}
                     </div>
                     <div className="space-y-2">
                       <label htmlFor="sea_fuel_type" className="block text-[14px] font-medium text-gray-700">Fuel Type <Req /></label>
                       <select id="sea_fuel_type" name="sea_fuel_type" className={selectClasses("sea_fuel_type")} value={form.sea_fuel_type} onChange={handleChange} {...req("Please select a fuel type.")}>
                         <option value="">Select fuel type</option>{seaFuelTypeOptions.map((f) => <option key={f} value={f}>{f.charAt(0).toUpperCase() + f.slice(1)}</option>)}
-                      </select>{errors.sea_fuel_type && <div className="text-red-500 text-xs mt-1">{errors.sea_fuel_type}</div>}
+                      </select>{errors.sea_fuel_type && <div className="text-red-600 text-xs mt-1">{errors.sea_fuel_type}</div>}
                     </div>
                   </>
                 )}
@@ -862,7 +862,7 @@ const AddUnit = () => {
                 <div className="space-y-2">
                   <label htmlFor="description" className="block text-[14px] font-medium text-gray-700">Description</label>
                   <textarea id="description" name="description" rows="4" className={inputClasses("description")} value={form.description} onChange={handleChange} placeholder="Enter description" />
-                  {errors.description && <div className="text-red-500 text-xs mt-1">{errors.description}</div>}
+                  {errors.description && <div className="text-red-600 text-xs mt-1">{errors.description}</div>}
                 </div>
               </div>
 
@@ -873,18 +873,18 @@ const AddUnit = () => {
                     <label htmlFor="condition" className="block text-[14px] font-medium text-gray-700">Condition <Req /></label>
                     <select id="condition" name="condition" className={selectClasses("condition")} value={form.condition} onChange={handleChange} {...req("Please select a condition.")}>
                       <option value="">Select condition</option>{conditionOptions.map((c) => <option key={c} value={c}>{c}</option>)}
-                    </select>{errors.condition && <div className="text-red-500 text-xs mt-1">{errors.condition}</div>}
+                    </select>{errors.condition && <div className="text-red-600 text-xs mt-1">{errors.condition}</div>}
                   </div>
                   <div className="space-y-2">
                     <label htmlFor="ownershipType" className="block text-[14px] font-medium text-gray-700">Ownership Type <Req /></label>
                     <select id="ownershipType" name="ownershipType" className={selectClasses("ownershipType")} value={form.ownershipType} onChange={handleChange} {...req("Please select an ownership type.")}>
                       <option value="">Select ownership type</option>{ownershipTypeOptions.map((c) => <option key={c} value={c}>{c}</option>)}
-                    </select>{errors.ownershipType && <div className="text-red-500 text-xs mt-1">{errors.ownershipType}</div>}
+                    </select>{errors.ownershipType && <div className="text-red-600 text-xs mt-1">{errors.ownershipType}</div>}
                   </div>
                   <div className="space-y-2">
                     <label htmlFor="passengerCapacity" className="block text-[14px] font-medium text-gray-700">Passenger Capacity <Req /></label>
                     <input id="passengerCapacity" type="number" name="passengerCapacity" min="0" max="255" className={inputClasses("passengerCapacity")} value={form.passengerCapacity} onChange={handleChange} placeholder="Enter passenger capacity" {...req("Please enter passenger capacity.")} />
-                    {errors.passengerCapacity && <div className="text-red-500 text-xs mt-1">{errors.passengerCapacity}</div>}
+                    {errors.passengerCapacity && <div className="text-red-600 text-xs mt-1">{errors.passengerCapacity}</div>}
                   </div>
                 </div>
 
@@ -893,7 +893,7 @@ const AddUnit = () => {
                   <div className="space-y-2">
                     <label htmlFor="mileage" className="block text-[14px] font-medium text-gray-700">Mileage (km) <Req /></label>
                     <input id="mileage" type="number" name="mileage" min="0" className={inputClasses("mileage")} value={form.mileage} onChange={handleChange} placeholder="Enter mileage" {...req("Please enter mileage.")} />
-                    {errors.mileage && <div className="text-red-500 text-xs mt-1">{errors.mileage}</div>}
+                    {errors.mileage && <div className="text-red-600 text-xs mt-1">{errors.mileage}</div>}
                   </div>
                 )}
 
@@ -903,27 +903,27 @@ const AddUnit = () => {
                     <div className="space-y-2">
                       <label htmlFor="crew_required" className="block text-[14px] font-medium text-gray-700">Crew Required <Req /></label>
                       <input id="crew_required" type="number" name="crew_required" min="0" max="255" className={inputClasses("crew_required")} value={form.crew_required} onChange={handleChange} placeholder="Enter number of crew required" {...req("Please enter crew required.")} />
-                      {errors.crew_required && <div className="text-red-500 text-xs mt-1">{errors.crew_required}</div>}
+                      {errors.crew_required && <div className="text-red-600 text-xs mt-1">{errors.crew_required}</div>}
                     </div>
                     <div className="space-y-2">
                       <label htmlFor="range_km" className="block text-[14px] font-medium text-gray-700">Range (km)</label>
                       <input id="range_km" type="number" name="range_km" min="0" className={inputClasses("range_km")} value={form.range_km} onChange={handleChange} placeholder="Enter range in km" />
-                      {errors.range_km && <div className="text-red-500 text-xs mt-1">{errors.range_km}</div>}
+                      {errors.range_km && <div className="text-red-600 text-xs mt-1">{errors.range_km}</div>}
                     </div>
                     <div className="space-y-2">
                       <label htmlFor="mtow_kg" className="block text-[14px] font-medium text-gray-700">MTOW (kg)</label>
                       <input id="mtow_kg" type="number" name="mtow_kg" min="0" className={inputClasses("mtow_kg")} value={form.mtow_kg} onChange={handleChange} placeholder="Enter MTOW in kg" />
-                      {errors.mtow_kg && <div className="text-red-500 text-xs mt-1">{errors.mtow_kg}</div>}
+                      {errors.mtow_kg && <div className="text-red-600 text-xs mt-1">{errors.mtow_kg}</div>}
                     </div>
                     <div className="space-y-2">
                       <label htmlFor="cruising_speed_kts" className="block text-[14px] font-medium text-gray-700">Cruising Speed (kts)</label>
                       <input id="cruising_speed_kts" type="number" name="cruising_speed_kts" min="0" className={inputClasses("cruising_speed_kts")} value={form.cruising_speed_kts} onChange={handleChange} placeholder="Enter cruising speed" />
-                      {errors.cruising_speed_kts && <div className="text-red-500 text-xs mt-1">{errors.cruising_speed_kts}</div>}
+                      {errors.cruising_speed_kts && <div className="text-red-600 text-xs mt-1">{errors.cruising_speed_kts}</div>}
                     </div>
                     <div className="space-y-2">
                       <label htmlFor="flight_hours_total" className="block text-[14px] font-medium text-gray-700">Total Flight Hours</label>
                       <input id="flight_hours_total" type="number" name="flight_hours_total" min="0" className={inputClasses("flight_hours_total")} value={form.flight_hours_total} onChange={handleChange} placeholder="Enter total flight hours" />
-                      {errors.flight_hours_total && <div className="text-red-500 text-xs mt-1">{errors.flight_hours_total}</div>}
+                      {errors.flight_hours_total && <div className="text-red-600 text-xs mt-1">{errors.flight_hours_total}</div>}
                     </div>
                   </>
                 )}
@@ -932,7 +932,7 @@ const AddUnit = () => {
                 <div className="space-y-2">
                   <label htmlFor="insuranceProvider" className="block text-[14px] font-medium text-gray-700">Insurance Provider</label>
                   <input id="insuranceProvider" name="insuranceProvider" className={inputClasses("insuranceProvider")} value={form.insuranceProvider} onChange={handleChange} placeholder="Enter insurance provider name" />
-                  {errors.insuranceProvider && <div className="text-red-500 text-xs mt-1">{errors.insuranceProvider}</div>}
+                  {errors.insuranceProvider && <div className="text-red-600 text-xs mt-1">{errors.insuranceProvider}</div>}
                 </div>
 
                 {/* upload insurance */}
@@ -943,9 +943,9 @@ const AddUnit = () => {
                   </div>
                   <div className="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-lg hover:border-blue-500">
                     <div className="space-y-1 text-center">
-                      <svg className="mx-auto h-12 w-12 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48"><path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                      <svg className="mx-auto h-12 w-12 text-gray-500" stroke="currentColor" fill="none" viewBox="0 0 48 48"><path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
                       <div className="flex text-sm text-gray-600">
-                        <label htmlFor="insuranceDocs" className={`relative bg-white rounded-md font-medium ${canAddMoreInsurance ? 'cursor-pointer text-blue-600 hover:text-blue-500' : 'opacity-50 cursor-not-allowed text-gray-400'}`}>
+                        <label htmlFor="insuranceDocs" className={`relative bg-white rounded-md font-medium ${canAddMoreInsurance ? 'cursor-pointer text-blue-600 hover:text-blue-600' : 'opacity-50 cursor-not-allowed text-gray-500'}`}>
                           <span>{canAddMoreInsurance ? 'Upload photos' : 'Max reached'}</span>
                           <input ref={insuranceInputRef} id="insuranceDocs" name="insuranceDocs" type="file" multiple accept="image/*" onChange={handleChange} className="sr-only" disabled={!canAddMoreInsurance} />
                         </label>
@@ -954,7 +954,7 @@ const AddUnit = () => {
                       <p className="text-xs text-gray-500">Images only (PNG, JPG, JPEG, WEBP), up to 5 photos</p>
                     </div>
                   </div>
-                  {errors.insuranceDocs && <div className="text-red-500 text-xs mt-1">{errors.insuranceDocs}</div>}
+                  {errors.insuranceDocs && <div className="text-red-600 text-xs mt-1">{errors.insuranceDocs}</div>}
                   {insurancePreviews.length > 0 && (
                     <div className="mt-3 grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-2">
                       {insurancePreviews.map((src, i) => (
@@ -996,17 +996,17 @@ const AddUnit = () => {
                 <div className="space-y-2">
                   <label htmlFor="rentalPricePerDay" className="block text-[14px] font-medium text-gray-700">Daily Rental Price ($) <Req /></label>
                   <input id="rentalPricePerDay" type="number" name="rentalPricePerDay" min="0" step="0.01" className={inputClasses("rentalPricePerDay")} value={form.rentalPricePerDay} onChange={handleChange} placeholder="0.00" {...req("Please enter daily rental price.")} />
-                  {errors.rentalPricePerDay && <div className="text-red-500 text-xs mt-1">{errors.rentalPricePerDay}</div>}
+                  {errors.rentalPricePerDay && <div className="text-red-600 text-xs mt-1">{errors.rentalPricePerDay}</div>}
                 </div>
                 <div className="space-y-2">
                   <label htmlFor="deposit" className="block text-[14px] font-medium text-gray-700">Deposit Amount ($) <Req /></label>
                   <input id="deposit" type="number" name="deposit" min="0" step="0.01" className={inputClasses("deposit")} value={form.deposit} onChange={handleChange} placeholder="0.00" {...req("Please enter the deposit amount.")} />
-                  {errors.deposit && <div className="text-red-500 text-xs mt-1">{errors.deposit}</div>}
+                  {errors.deposit && <div className="text-red-600 text-xs mt-1">{errors.deposit}</div>}
                 </div>
                 <div className="space-y-2">
                   <label htmlFor="advancePayment" className="block text-[14px] font-medium text-gray-700">Advance Payment ($) <Req /></label>
                   <input id="advancePayment" type="number" name="advancePayment" min="0" step="0.01" className={inputClasses("advancePayment")} value={form.advancePayment} onChange={handleChange} placeholder="0.00" {...req("Please enter the advance payment.")} />
-                  {errors.advancePayment && <div className="text-red-500 text-xs mt-1">{errors.advancePayment}</div>}
+                  {errors.advancePayment && <div className="text-red-600 text-xs mt-1">{errors.advancePayment}</div>}
                 </div>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -1028,7 +1028,7 @@ const AddUnit = () => {
 
               {/* additional features */}
               <div className="space-y-4">
-                <label className="block text-[14px] font-medium text-gray-700">Additional Features <span className="text-gray-400 text-xs">(optional)</span></label>
+                <label className="block text-[14px] font-medium text-gray-700">Additional Features <span className="text-gray-500 text-xs">(optional)</span></label>
 
                 {/* gps */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
@@ -1038,7 +1038,7 @@ const AddUnit = () => {
                   </label>
                   <div className="md:col-span-2">
                     <input type="number" min="0" step="0.01" name="gpsPrice" value={form.gpsPrice} onChange={handleChange} placeholder="GPS price per day (0.00)" className={inputClasses("gpsPrice")} disabled={!form.gps} {...(form.gps ? req("Enter GPS price.") : {})} />
-                    {errors.gpsPrice && <div className="text-red-500 text-xs mt-1">{errors.gpsPrice}</div>}
+                    {errors.gpsPrice && <div className="text-red-600 text-xs mt-1">{errors.gpsPrice}</div>}
                   </div>
                 </div>
 
@@ -1051,7 +1051,7 @@ const AddUnit = () => {
                     </label>
                     <div className="md:col-span-2">
                       <input type="number" min="0" step="0.01" name="childSeatPrice" value={form.childSeatPrice} onChange={handleChange} placeholder="Child seat price per day (0.00)" className={inputClasses("childSeatPrice")} disabled={!form.childSeat} {...(form.childSeat ? req("Enter child seat price.") : {})} />
-                      {errors.childSeatPrice && <div className="text-red-500 text-xs mt-1">{errors.childSeatPrice}</div>}
+                      {errors.childSeatPrice && <div className="text-red-600 text-xs mt-1">{errors.childSeatPrice}</div>}
                     </div>
                   </div>
                 )}
@@ -1064,7 +1064,7 @@ const AddUnit = () => {
                   </label>
                   <div className="md:col-span-2">
                     <input type="number" min="0" step="0.01" name="wifiPrice" value={form.wifiPrice} onChange={handleChange} placeholder="Wi-Fi price per day (0.00)" className={inputClasses("wifiPrice")} disabled={!form.wifi} {...(form.wifi ? req("Enter Wi-Fi price.") : {})} />
-                    {errors.wifiPrice && <div className="text-red-500 text-xs mt-1">{errors.wifiPrice}</div>}
+                    {errors.wifiPrice && <div className="text-red-600 text-xs mt-1">{errors.wifiPrice}</div>}
                   </div>
                 </div>
 
@@ -1076,14 +1076,14 @@ const AddUnit = () => {
                   </label>
                   <div className="md:col-span-2">
                     <input type="number" min="0" step="0.01" name="insuranceCoveragePrice" value={form.insuranceCoveragePrice} onChange={handleChange} placeholder="Insurance coverage price per day (0.00)" className={inputClasses("insuranceCoveragePrice")} disabled={!form.insuranceCoverage} {...(form.insuranceCoverage ? req("Enter insurance coverage price.") : {})} />
-                    {errors.insuranceCoveragePrice && <div className="text-red-500 text-xs mt-1">{errors.insuranceCoveragePrice}</div>}
+                    {errors.insuranceCoveragePrice && <div className="text-red-600 text-xs mt-1">{errors.insuranceCoveragePrice}</div>}
                   </div>
                 </div>
 
                 {/* more features */}
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <label className="block text-[14px] font-medium text-gray-700">More Features (name + price) <span className="text-gray-400 text-xs">(optional)</span></label>
+                    <label className="block text-[14px] font-medium text-gray-700">More Features (name + price) <span className="text-gray-500 text-xs">(optional)</span></label>
                     <button type="button" onClick={addExtraFeature} className="inline-flex items-center px-3 py-1.5 rounded-lg bg-gray-100 text-gray-700 hover:bg-gray-200" title="Add feature">
                       <svg className="mr-1 h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M5 12h14" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
                       Add
@@ -1113,7 +1113,7 @@ const AddUnit = () => {
                   </label>
                   <div className="md:col-span-2">
                     <input type="number" min="0" step="0.01" name="addDriverPrice" value={form.addDriverPrice} onChange={handleChange} placeholder="Driver price per day (0.00)" className={inputClasses("addDriverPrice")} disabled={!form.addDriver} {...(form.addDriver ? req("Enter driver price.") : {})} />
-                    {errors.addDriverPrice && <div className="text-red-500 text-xs mt-1">{errors.addDriverPrice}</div>}
+                    {errors.addDriverPrice && <div className="text-red-600 text-xs mt-1">{errors.addDriverPrice}</div>}
                   </div>
                 </div>
 
@@ -1129,7 +1129,7 @@ const AddUnit = () => {
                           <span className="text-[16px] font-[700] text-[#000000CC]">
                             {selectedDriver.full_name}
                           </span>
-                          <span className="text-[14px] text-[#00000080]">
+                          <span className="text-[14px] text-[#595959]">
                             {selectedDriver.phone || "-"} • {selectedDriver.vehicle_type || "—"} • {selectedDriver.vehicle_no || "—"}
                           </span>
                         </div>
@@ -1144,7 +1144,7 @@ const AddUnit = () => {
                           <button
                             type="button"
                             onClick={() => setSelectedDriver(null)}
-                            className="h-[35px] px-4 rounded-[6px] bg-[#FFDBDF] text-[#7B7B7A] font-[700]"
+                            className="h-[35px] px-4 rounded-[6px] bg-[#FFDBDF] text-[#6B6B6A] font-[700]"
                           >
                             Clear
                           </button>
@@ -1155,7 +1155,7 @@ const AddUnit = () => {
                         className="w-full bg-[#FFFFFF] rounded-[10px] border border-dashed border-[#E5E5E5] px-4 py-6 flex items-center justify-between"
                         style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)" }}
                       >
-                        <div className="text-[14px] text-[#00000080]">
+                        <div className="text-[14px] text-[#595959]">
                           No driver selected.
                         </div>
                         <button
@@ -1169,7 +1169,7 @@ const AddUnit = () => {
                     )}
                     {/* Hidden field for backend fallback */}
                     <input type="hidden" name="driver_id" value={selectedDriver?.id || ""} />
-                    {errors.addDriver && <div className="text-red-500 text-xs mt-2">{errors.addDriver}</div>}
+                    {errors.addDriver && <div className="text-red-600 text-xs mt-2">{errors.addDriver}</div>}
                   </div>
                 )}
               </div>

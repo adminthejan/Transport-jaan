@@ -289,7 +289,7 @@ const UnitContent = () => {
                         </div>
                         <div className="figtree flex flex-col justify-center items-start">
                             <h1 className="text-[20px] font-[700]">{user?.name || 'Service Provider'}</h1>
-                            <h1 className="text-[16px] font-[600] text-[#7B7B7A]">
+                            <h1 className="text-[16px] font-[600] text-[#6B6B6A]">
                                 Service Provider
                             </h1>
                         </div>
@@ -308,7 +308,7 @@ const UnitContent = () => {
                             <img src={miniSearchIcon} alt="Search" />
                             <input
                                 type="text"
-                                className="w-full outline-none bg-transparent shadow-none focus:ring-0 border-none placeholder:text-[#7B7B7ACC]"
+                                className="w-full outline-none bg-transparent shadow-none focus:ring-0 border-none placeholder:text-[#737372]"
                                 placeholder="Search client name, car, etc."
                             />
                         </div>
@@ -372,7 +372,7 @@ const UnitContent = () => {
                                         </h1>
                                         <h1>
                                             ${unit.price}
-                                            <span className="figtree text-[#00000080] text-[12px] font-[600]">
+                                            <span className="figtree text-[#595959] text-[12px] font-[600]">
                                                 /day
                                             </span>
                                         </h1>
@@ -384,7 +384,7 @@ const UnitContent = () => {
                                                 className="w-[20px] h-[20px] md:w-[24px] md:h-[24px]"
                                                 alt="Status"
                                             />
-                                            <h1 className="text-[#3C9A34]">
+                                            <h1 className="text-[#2F7D27]">
                                                 {unit.status}
                                             </h1>
                                         </div>
@@ -461,7 +461,7 @@ const UnitContent = () => {
                     <div className="flex flex-col md:flex-row justify-between items-center gap-4 mt-10 md:mt-20">
                         {/* Left: Results per page */}
                         <div className="flex items-center">
-                            <span className="mr-3 text-[#00000080] text-[14px] md:text-[15px]">
+                            <span className="mr-3 text-[#595959] text-[14px] md:text-[15px]">
                                 Results per page
                             </span>
                             <select

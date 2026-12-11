@@ -39,7 +39,7 @@ const ClientContent = () => {
 
                     <div className="figtree flex flex-col justify-center items-start">
                         <h1 className="text-[20px] font-[700]">{user?.name || 'Service Provider'}</h1>
-                        <h1 className="text-[16px] font-[600] text-[#7B7B7A]">
+                        <h1 className="text-[16px] font-[600] text-[#6B6B6A]">
                             Service Provider
                         </h1>
                     </div>

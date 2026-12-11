@@ -128,8 +128,8 @@ const ExpensesContent = () => {
 
     const kpiCards = [
         { label: "Balance", value: "$8,450", trend: "+2.86%", positive: true, sub: "from last week", icon: Wallet, tone: "bg-blue-50 text-[#0955AC]" },
-        { label: "Income", value: "$25,700", trend: "+1.73%", positive: true, sub: "from last week", icon: TrendingUp, tone: "bg-emerald-50 text-emerald-600" },
-        { label: "Expenses", value: "$14,756", trend: "-2.86%", positive: false, sub: "from last week", icon: Receipt, tone: "bg-rose-50 text-rose-600" },
+        { label: "Income", value: "$25,700", trend: "+1.73%", positive: true, sub: "from last week", icon: TrendingUp, tone: "bg-emerald-50 text-emerald-700" },
+        { label: "Expenses", value: "$14,756", trend: "-2.86%", positive: false, sub: "from last week", icon: Receipt, tone: "bg-rose-50 text-rose-700" },
     ];
 
     const statusBadge = (status) =>
@@ -183,7 +183,7 @@ const ExpensesContent = () => {
                                     {c.positive ? <ArrowUpRight className="size-3" /> : <ArrowDownRight className="size-3" />}
                                     {c.trend}
                                 </span>
-                                <span className="text-[11px] text-slate-400">{c.sub}</span>
+                                <span className="text-[11px] text-slate-500">{c.sub}</span>
                             </div>
                         </div>
                     );
@@ -201,7 +201,7 @@ const ExpensesContent = () => {
                                     <span className="font-[600] text-slate-700">{m.month}</span>
                                     <div className="flex gap-3">
                                         <span className="font-[600] text-[#0955AC]">+${m.income.toLocaleString()}</span>
-                                        <span className="font-[600] text-rose-600">-${m.expenses.toLocaleString()}</span>
+                                        <span className="font-[600] text-rose-700">-${m.expenses.toLocaleString()}</span>
                                     </div>
                                 </div>
                             ))}
@@ -244,7 +244,7 @@ const ExpensesContent = () => {
                     </div>
                     <div className="flex flex-wrap items-center gap-2.5">
                         <div className="relative flex-1 sm:flex-initial sm:w-64">
-                            <Search className="size-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                            <Search className="size-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
                             <input
                                 type="text"
                                 value={searchQuery}
@@ -325,7 +325,7 @@ const ExpensesContent = () => {
                                             <button
                                                 type="button"
                                                 onClick={() => handleDelete(expense.id)}
-                                                className="px-2.5 py-1 rounded-lg border border-rose-200 hover:bg-rose-50 text-[11px] font-[600] text-rose-600 cursor-pointer"
+                                                className="px-2.5 py-1 rounded-lg border border-rose-200 hover:bg-rose-50 text-[11px] font-[600] text-rose-700 cursor-pointer"
                                             >
                                                 Delete
                                             </button>

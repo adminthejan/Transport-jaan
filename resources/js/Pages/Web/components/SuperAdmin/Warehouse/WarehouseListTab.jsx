@@ -273,7 +273,7 @@ const WarehouseListTab = ({ warehouses = {}, filters = {}, error }) => {
                                                         </span>
                                                     </td>
                                                     <td className="px-4 py-3">
-                                                        <span className="text-[#0955AC] text-[10px] font-medium">{wh.owner_name}</span>
+                                                        <span className="text-[#5B8DEF] text-[10px] font-medium">{wh.owner_name}</span>
                                                     </td>
                                                     <td className="px-4 py-3 text-[#14CA74] text-[10px]">
                                                         LKR {Number(wh.pricing?.monthly_rate || 0).toLocaleString()}
@@ -283,7 +283,7 @@ const WarehouseListTab = ({ warehouses = {}, filters = {}, error }) => {
                                                             onClick={() => { setSelectedWarehouse(wh); setIsModalOpen(true); }}
                                                             className="p-1.5 rounded hover:bg-[#0E43FB20] transition-colors"
                                                         >
-                                                            <Eye size={14} className="text-[#0E43FB]" />
+                                                            <Eye size={14} className="text-[#6EA8FF]" />
                                                         </button>
                                                     </td>
                                                 </tr>
@@ -355,7 +355,7 @@ const WarehouseListTab = ({ warehouses = {}, filters = {}, error }) => {
                     >
                         <div className="flex items-center justify-between mb-6">
                             <h2 className="text-lg font-semibold flex items-center gap-2">
-                                <Building2 size={20} className="text-[#0E43FB]" />
+                                <Building2 size={20} className="text-[#6EA8FF]" />
                                 Warehouse Details
                             </h2>
                             <button
@@ -494,7 +494,7 @@ const DetailItem = ({ icon: Icon, label, value, highlight }) => (
         <span className="text-[#AEB9E1] text-[10px] flex items-center gap-1 mb-1">
             <Icon size={10} /> {label}
         </span>
-        <span className={`text-xs ${highlight ? "text-[#0955AC] font-medium" : "text-white"}`}>{value || "N/A"}</span>
+        <span className={`text-xs ${highlight ? "text-[#5B8DEF] font-medium" : "text-white"}`}>{value || "N/A"}</span>
     </div>
 );
 

@@ -70,7 +70,10 @@ class QuickTrackController extends Controller
 
         $query = array_filter(['reference' => $reference, 'email' => $email]);
 
-        if (!($emailMatches && $pinMatches)) {
+        $isOwner = $type === 'courier' && $request->user()
+            && (int) $model->requested_by_user_id === (int) $request->user()->id;
+
+        if (!$isOwner && !($emailMatches && $pinMatches)) {
             return response()->json([
                 'status' => 'needs_verification',
                 'type' => $type,
@@ -79,11 +82,22 @@ class QuickTrackController extends Controller
             ]);
         }
 
+        $detailsUrl = $detailsPath . '?' . http_build_query(array_filter(array_merge($query, ['pin' => $pin])));
+
+        if ($type === 'courier' && $model->isAwaitingCardPayment()) {
+            return response()->json([
+                'status' => 'payment_required',
+                'type' => $type,
+                'message' => 'Complete the card payment for this shipment to start tracking it.',
+                'detailsUrl' => $detailsUrl,
+            ]);
+        }
+
         return response()->json([
             'status' => 'result',
             'type' => $type,
             'data' => $this->summarize($model, $type),
-            'detailsUrl' => $detailsPath . '?' . http_build_query(array_merge($query, ['pin' => $pin])),
+            'detailsUrl' => $detailsUrl,
         ]);
     }
 

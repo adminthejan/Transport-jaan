@@ -26,11 +26,11 @@ const ExpensesPieChart = () => {
             {isMobile ? (
                 <div className="flex flex-col w-full gap-4 px-4">
                     <div className="flex flex-col items-center justify-center w-full mb-4">
-                        <div className="text-[14px] font-[500] text-[#00000080] w-[114px] h-[33px] gap-3 bg-[#D9D9D94F] flex justify-center items-center rounded-[6px] px-3 py-1">
+                        <div className="text-[14px] font-[500] text-[#595959] w-[114px] h-[33px] gap-3 bg-[#D9D9D94F] flex justify-center items-center rounded-[6px] px-3 py-1">
                             This Week
                             <img src={miniArrow} />
                         </div>
-                        <div className="text-[14px] font-[500] text-[#00000080]">
+                        <div className="text-[14px] font-[500] text-[#595959]">
                             Total Expenses
                         </div>
                         <div className="text-[26px] font-[700] text-[#000000] w-full text-center pr-2 leading-tight">
@@ -52,7 +52,7 @@ const ExpensesPieChart = () => {
                                         {item.percent}%
                                     </span>
                                 </span>
-                                <span className="text-[16px] font-[600] text-[#00000080]">
+                                <span className="text-[16px] font-[600] text-[#595959]">
                                     {item.name}
                                 </span>
                             </div>
@@ -83,11 +83,11 @@ const ExpensesPieChart = () => {
                         </PieChart>
                         <div>
                             <div className="flex flex-col items-center justify-center w-full px-5">
-                                <div className="text-[14px] font-[500] text-[#00000080] w-[114px] h-[33px] gap-3 bg-[#D9D9D94F] flex justify-center items-center rounded-[6px] px-3 py-1">
+                                <div className="text-[14px] font-[500] text-[#595959] w-[114px] h-[33px] gap-3 bg-[#D9D9D94F] flex justify-center items-center rounded-[6px] px-3 py-1">
                                     This Week
                                     <img src={miniArrow} />
                                 </div>
-                                <div className="text-[14px] font-[500] text-[#00000080]">
+                                <div className="text-[14px] font-[500] text-[#595959]">
                                     Total Expenses
                                 </div>
 
@@ -115,7 +115,7 @@ const ExpensesPieChart = () => {
                                             {item.percent}%
                                         </span>
                                     </span>
-                                    <span className="text-[16px] font-[600] text-[#00000080]">
+                                    <span className="text-[16px] font-[600] text-[#595959]">
                                         {item.name}
                                     </span>
                                 </div>

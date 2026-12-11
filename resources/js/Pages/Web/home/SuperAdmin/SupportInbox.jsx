@@ -88,7 +88,7 @@ const SupportInbox = ({ conversationId = null }) => {
                                     className="flex-1"
                                 />
                             ) : (
-                                <div className="flex-1 flex flex-col items-center justify-center text-gray-400 gap-2">
+                                <div className="flex-1 flex flex-col items-center justify-center text-gray-500 gap-2">
                                     <MessageSquare className="w-10 h-10" />
                                     <p className="text-sm">Select a conversation</p>
                                 </div>

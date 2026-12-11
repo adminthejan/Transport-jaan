@@ -464,7 +464,7 @@ const InlineAddUnit = ({ onCancel, onCreated }) => {
                                     max="60"
                                     className="w-full rounded-lg border border-gray-200 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#0955AC]"
                                 />
-                                <span className="text-gray-400">to</span>
+                                <span className="text-gray-500">to</span>
                                 <input
                                     type="number"
                                     name="temperature_max_c"
@@ -904,9 +904,9 @@ const UnitContent = () => {
 
     const statusColor = (status) => {
         const map = {
-            Available: "text-green-600",
-            Occupied: "text-amber-600",
-            "Pending Approval": "text-yellow-600",
+            Available: "text-green-700",
+            Occupied: "text-amber-700",
+            "Pending Approval": "text-yellow-700",
             Rejected: "text-red-600",
             Inactive: "text-gray-500",
         };
@@ -951,7 +951,7 @@ const UnitContent = () => {
                         <img src={miniSearchIcon} alt="Search" className="w-4 h-4" />
                         <input
                             type="text"
-                            className="w-full outline-none bg-transparent shadow-none focus:ring-0 border-none placeholder:text-[#7B7B7ACC] text-sm ml-2"
+                            className="w-full outline-none bg-transparent shadow-none focus:ring-0 border-none placeholder:text-[#737372] text-sm ml-2"
                             placeholder="Search warehouse name, address..."
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
@@ -1101,7 +1101,7 @@ const UnitContent = () => {
                                                 </button>
                                                 <button
                                                     onClick={() => handleEditWarehouse(unit)}
-                                                    className="h-10 sm:h-12 px-4 sm:px-6 bg-orange-500 text-white text-sm sm:text-base font-bold rounded-lg hover:bg-orange-600"
+                                                    className="h-10 sm:h-12 px-4 sm:px-6 bg-orange-700 text-white text-sm sm:text-base font-bold rounded-lg hover:bg-orange-700"
                                                 >
                                                     Edit
                                                 </button>
@@ -1125,13 +1125,13 @@ const UnitContent = () => {
                                             <button onClick={() => handleViewWarehouse(unit)} className="w-28 h-10 bg-white border-2 border-[#0955AC] rounded-xl hover:bg-blue-50 transition flex items-center justify-center text-sm font-semibold text-[#0955AC]" title="View">
                                                 View
                                             </button>
-                                            <button onClick={() => handleEditWarehouse(unit)} className="w-28 h-10 bg-white border-2 border-orange-500 rounded-xl hover:bg-orange-50 transition flex items-center justify-center text-sm font-semibold text-orange-500" title="Edit">
+                                            <button onClick={() => handleEditWarehouse(unit)} className="w-28 h-10 bg-white border-2 border-orange-500 rounded-xl hover:bg-orange-50 transition flex items-center justify-center text-sm font-semibold text-orange-700" title="Edit">
                                                 Edit
                                             </button>
                                             <button onClick={() => handleDeleteWarehouse(unit)} className="w-28 h-10 bg-white border-2 border-red-600 rounded-xl hover:bg-red-50 transition flex items-center justify-center text-sm font-semibold text-red-600" title="Delete">
                                                 Delete
                                             </button>
-                                            <button onClick={() => handleToggleStatus(unit)} className={`w-28 h-10 bg-white border-2 rounded-xl transition flex items-center justify-center text-sm font-semibold ${unit.is_active ? "border-red-600 text-red-600 hover:bg-red-50" : "border-green-600 text-green-600 hover:bg-green-50"}`} title={unit.is_active ? "Deactivate" : "Activate"}>
+                                            <button onClick={() => handleToggleStatus(unit)} className={`w-28 h-10 bg-white border-2 rounded-xl transition flex items-center justify-center text-sm font-semibold ${unit.is_active ? "border-red-600 text-red-600 hover:bg-red-50" : "border-green-600 text-green-700 hover:bg-green-50"}`} title={unit.is_active ? "Deactivate" : "Activate"}>
                                                 {unit.is_active ? "Deactivate" : "Activate"}
                                             </button>
                                         </div>

@@ -86,10 +86,10 @@ const BookingContent = () => {
     const kpiCards = [
         { label: "Total Tickets Sold", value: stats.total, icon: Ticket, tone: "bg-blue-50 text-[#0955AC]" },
         { label: "Upcoming Bookings", value: stats.upcoming, icon: Calendar, tone: "bg-indigo-50 text-indigo-600" },
-        { label: "Pending Bookings", value: stats.pending, icon: Clock, tone: "bg-amber-50 text-amber-600" },
-        { label: "Completed Bookings", value: stats.completed, icon: CheckCircle2, tone: "bg-emerald-50 text-emerald-600" },
-        { label: "Cancelled Bookings", value: stats.cancelled, icon: XCircle, tone: "bg-rose-50 text-rose-600" },
-        { label: "Total Passengers", value: stats.passengers, icon: Users, tone: "bg-sky-50 text-sky-600" },
+        { label: "Pending Bookings", value: stats.pending, icon: Clock, tone: "bg-amber-50 text-amber-700" },
+        { label: "Completed Bookings", value: stats.completed, icon: CheckCircle2, tone: "bg-emerald-50 text-emerald-700" },
+        { label: "Cancelled Bookings", value: stats.cancelled, icon: XCircle, tone: "bg-rose-50 text-rose-700" },
+        { label: "Total Passengers", value: stats.passengers, icon: Users, tone: "bg-sky-50 text-sky-700" },
     ];
 
     return (
@@ -136,14 +136,14 @@ const BookingContent = () => {
                     {isMobile ? (
                         <div className="w-full space-y-2">
                             {monthlyAggregate.length === 0 ? (
-                                <p className="text-center text-slate-400 text-[13px] py-8">No booking data yet.</p>
+                                <p className="text-center text-slate-500 text-[13px] py-8">No booking data yet.</p>
                             ) : (
                                 monthlyAggregate.map((item) => (
                                     <div key={item.key} className="bg-slate-50 rounded-xl p-3 flex justify-between items-center text-[13px]">
                                         <span className="font-[600] text-slate-700">{MONTH_NAMES[item.month]} {item.year}</span>
                                         <div className="flex gap-3">
                                             <span className="font-[700] text-[#0955AC]">{item.done} done</span>
-                                            <span className="font-[700] text-rose-600">{item.cancelled} cancelled</span>
+                                            <span className="font-[700] text-rose-700">{item.cancelled} cancelled</span>
                                         </div>
                                     </div>
                                 ))
@@ -179,11 +179,11 @@ const BookingContent = () => {
                             <span className="font-[600] text-slate-800">35%</span>
                         </div>
                         <div className="flex justify-between items-center">
-                            <span className="flex items-center gap-2 text-slate-600"><Train className="size-3.5 text-emerald-600" /> Train</span>
+                            <span className="flex items-center gap-2 text-slate-600"><Train className="size-3.5 text-emerald-700" /> Train</span>
                             <span className="font-[600] text-slate-800">32%</span>
                         </div>
                         <div className="flex justify-between items-center">
-                            <span className="flex items-center gap-2 text-slate-600"><Bus className="size-3.5 text-amber-500" /> Bus</span>
+                            <span className="flex items-center gap-2 text-slate-600"><Bus className="size-3.5 text-amber-700" /> Bus</span>
                             <span className="font-[600] text-slate-800">33%</span>
                         </div>
                     </div>
@@ -206,7 +206,7 @@ const BookingContent = () => {
                             <div key={r.route} className="space-y-1">
                                 <div className="flex justify-between items-center text-[12px]">
                                     <span className="font-[600] text-slate-800 flex items-center gap-1.5">
-                                        <MapPin className="size-3.5 text-slate-400" /> {r.route}
+                                        <MapPin className="size-3.5 text-slate-500" /> {r.route}
                                     </span>
                                     <span className="text-slate-600 font-[600]">{r.sold} sold ({r.occupancy}%)</span>
                                 </div>
@@ -246,7 +246,7 @@ const BookingContent = () => {
 
                     <div className="flex flex-wrap items-center gap-2.5">
                         <div className="relative flex-1 sm:flex-initial sm:w-64">
-                            <Search className="size-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                            <Search className="size-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
                             <input
                                 type="text"
                                 value={searchQuery}

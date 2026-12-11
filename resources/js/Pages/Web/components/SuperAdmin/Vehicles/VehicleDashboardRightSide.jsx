@@ -162,7 +162,7 @@ const VehicleDashboardRightSide = ({
             confirmed: { bg: "bg-[#05C16833]", border: "border-[#05C16880]", text: "text-[#14CA74]", dot: "bg-[#14CA74]" },
             cancelled: { bg: "bg-[#FF5A6533]", border: "border-[#FF5A6580]", text: "text-[#FF5A65]", dot: "bg-[#FF5A65]" },
             rejected: { bg: "bg-[#FF572233]", border: "border-[#FF572280]", text: "text-[#FF5722]", dot: "bg-[#FF5722]" },
-            completed: { bg: "bg-[#0E43FB33]", border: "border-[#0E43FB80]", text: "text-[#0E43FB]", dot: "bg-[#0E43FB]" },
+            completed: { bg: "bg-[#0E43FB33]", border: "border-[#0E43FB80]", text: "text-[#6EA8FF]", dot: "bg-[#0E43FB]" },
         };
         const s = styles[status] || styles.pending;
         return (
@@ -261,7 +261,7 @@ const VehicleDashboardRightSide = ({
                     {/* Second Row - Vehicle Type Breakdown + Mini Stats */}
                     <div className="grid grid-cols-2 lg:grid-cols-7 gap-3">
                         <div className="flex items-center gap-3 bg-[#0B1739] border border-[#343B4F] rounded-lg p-3">
-                            <Car size={18} className="text-[#0E43FB]" />
+                            <Car size={18} className="text-[#6EA8FF]" />
                             <div>
                                 <p className="text-white text-lg font-bold">{overview.landVehicles || 0}</p>
                                 <p className="text-[#AEB9E1] text-[10px]">Land</p>
@@ -321,7 +321,7 @@ const VehicleDashboardRightSide = ({
                                     <p className="text-[#AEB9E1] text-xs mt-0.5">Last 12 months</p>
                                 </div>
                                 <div className="flex items-center gap-3">
-                                    <span className="flex items-center gap-1 text-[10px] text-[#0E43FB]">
+                                    <span className="flex items-center gap-1 text-[10px] text-[#6EA8FF]">
                                         <span className="w-2 h-2 rounded-full bg-[#0E43FB]" /> Land
                                     </span>
                                     <span className="flex items-center gap-1 text-[10px] text-[#AB47BC]">
@@ -630,7 +630,7 @@ const VehicleDashboardRightSide = ({
                                                             <VehicleTypeBadge type={vh.type} />
                                                         </div>
                                                     </td>
-                                                    <td className="text-[#0955AC] text-[10px] py-2.5">{vh.owner}</td>
+                                                    <td className="text-[#5B8DEF] text-[10px] py-2.5">{vh.owner}</td>
                                                     <td className="text-white text-[11px] text-right py-2.5">{vh.bookings}</td>
                                                     <td className="text-[#14CA74] text-[11px] text-right py-2.5">{formatCurrency(vh.revenue)}</td>
                                                     <td className="text-right py-2.5">
@@ -701,7 +701,7 @@ const VehicleDashboardRightSide = ({
                             <h3 className="text-white text-sm font-medium">Recent Bookings (All Types)</h3>
                             <button
                                 onClick={() => setActiveTab("vehicles")}
-                                className="text-[#0E43FB] text-xs hover:text-[#00C2FF] transition-colors flex items-center gap-1"
+                                className="text-[#6EA8FF] text-xs hover:text-[#00C2FF] transition-colors flex items-center gap-1"
                             >
                                 View All <ArrowUpRight size={12} />
                             </button>
@@ -725,7 +725,7 @@ const VehicleDashboardRightSide = ({
                                         {recentBookings.map((booking) => (
                                             <tr key={`${booking.vehicle_type}-${booking.id}`} className="border-b border-[#343B4F]/30 hover:bg-[#081028] transition-colors">
                                                 <td className="py-2.5">
-                                                    <span className="text-[#0955AC] text-[11px] font-medium">#{booking.id}</span>
+                                                    <span className="text-[#5B8DEF] text-[11px] font-medium">#{booking.id}</span>
                                                 </td>
                                                 <td className="py-2.5">
                                                     <VehicleTypeBadge type={booking.vehicle_type.toLowerCase()} />

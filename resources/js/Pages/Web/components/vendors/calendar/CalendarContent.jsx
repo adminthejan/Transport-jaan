@@ -167,12 +167,12 @@ const CalendarContent = ({
                                 />
                                 <div className="min-w-0 flex-1 space-y-1">
                                     <p className="text-[15px] font-[700] text-slate-900 flex items-center gap-1.5 truncate">
-                                        <User className="size-3.5 text-slate-400 shrink-0" />
+                                        <User className="size-3.5 text-slate-500 shrink-0" />
                                         {selectedBooking.client?.name || selectedBooking.person}
                                     </p>
                                     <div className="grid grid-cols-2 gap-2 text-[12px]">
                                         <div>
-                                            <span className="text-slate-400 block text-[11px]">Start Date</span>
+                                            <span className="text-slate-500 block text-[11px]">Start Date</span>
                                             <span className="font-[600] text-slate-700">
                                                 {new Date(selectedBooking.pickup_at).toLocaleDateString("en-GB", {
                                                     day: "numeric", month: "short", year: "numeric",
@@ -180,7 +180,7 @@ const CalendarContent = ({
                                             </span>
                                         </div>
                                         <div>
-                                            <span className="text-slate-400 block text-[11px]">End Date</span>
+                                            <span className="text-slate-500 block text-[11px]">End Date</span>
                                             <span className="font-[600] text-slate-700">
                                                 {new Date(selectedBooking.dropoff_at).toLocaleDateString("en-GB", {
                                                     day: "numeric", month: "short", year: "numeric",
@@ -207,15 +207,15 @@ const CalendarContent = ({
                                     </p>
                                     <div className="grid grid-cols-3 gap-2 text-[12px]">
                                         <div>
-                                            <span className="text-slate-400 block text-[11px]">Type</span>
+                                            <span className="text-slate-500 block text-[11px]">Type</span>
                                             <span className="font-[600] text-slate-700">{selectedBooking.vehicle?.type || "N/A"}</span>
                                         </div>
                                         <div>
-                                            <span className="text-slate-400 block text-[11px]">Plate</span>
+                                            <span className="text-slate-500 block text-[11px]">Plate</span>
                                             <span className="font-[600] text-slate-700">{selectedBooking.vehicle?.plate_number || "N/A"}</span>
                                         </div>
                                         <div>
-                                            <span className="text-slate-400 block text-[11px]">Transmission</span>
+                                            <span className="text-slate-500 block text-[11px]">Transmission</span>
                                             <span className="font-[600] text-slate-700">{selectedBooking.vehicle?.transmission || "N/A"}</span>
                                         </div>
                                     </div>
@@ -223,7 +223,7 @@ const CalendarContent = ({
                             </div>
                         </div>
                     ) : (
-                        <div className="flex flex-col items-center justify-center py-10 text-slate-400 text-[13px]">
+                        <div className="flex flex-col items-center justify-center py-10 text-slate-500 text-[13px]">
                             <CalendarIcon className="size-8 mb-2 opacity-40" />
                             Select a booking from the calendar grid to inspect details.
                         </div>
@@ -257,7 +257,7 @@ const CalendarContent = ({
                             </div>
                         ))}
                         {(!initialEvents || initialEvents.length === 0) && (
-                            <div className="flex flex-col items-center justify-center py-10 text-slate-400 text-[13px]">
+                            <div className="flex flex-col items-center justify-center py-10 text-slate-500 text-[13px]">
                                 <AlertCircle className="size-6 mb-1.5 opacity-40" />
                                 No upcoming pickups
                             </div>

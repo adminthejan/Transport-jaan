@@ -122,6 +122,13 @@ const TrackWidget = ({ onNavigate }) => {
                 </p>
             )}
 
+            {result && result.status === "payment_required" && (
+                <div className="mt-3 rounded-[9px] bg-amber-50 border border-amber-200 px-3 py-2.5 text-[12px] text-amber-800">
+                    {result.message}{" "}
+                    <a href={result.detailsUrl} className="font-[700] underline">Continue</a>
+                </div>
+            )}
+
             {result && result.status === "result" && (
                 <div className="mt-3 rounded-[12px] border border-[#EEF2F6] bg-[#F8FAFC] p-3.5">
                     <div className="flex items-center justify-between gap-2 mb-2">

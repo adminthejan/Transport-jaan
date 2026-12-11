@@ -266,21 +266,21 @@ const Hero = () => {
                 <div className="mb-8 grid grid-cols-1 gap-4 md:grid-cols-3">
                     <div className="bg-white rounded-2xl shadow-sm">
                         <div className="px-5 pt-5 pb-2">
-                            <p className="flex items-center gap-3 text-[#7B7B7A] text-[16px] font-[700]">
+                            <p className="flex items-center gap-3 text-[#6B6B6A] text-[16px] font-[700]">
                                 <FileText className="h-8 w-8" /> Docs Today
                             </p>
                             <h3 className="text-[26px] font-[700] text-[#0955AC]">
                                 86
                             </h3>
                         </div>
-                        <div className="px-5 pb-5 text-[12px] text-[#7B7B7A]">
+                        <div className="px-5 pb-5 text-[12px] text-[#6B6B6A]">
                             +12 vs yesterday
                         </div>
                     </div>
 
                     <div className="bg-white rounded-2xl shadow-sm">
                         <div className="px-5 pt-5 pb-2">
-                            <p className="flex items-center gap-3 text-[#7B7B7A] text-[16px] font-[700]">
+                            <p className="flex items-center gap-3 text-[#6B6B6A] text-[16px] font-[700]">
                                 <Package className="h-8 w-8" /> Parcels In
                                 Transit
                             </p>
@@ -288,21 +288,21 @@ const Hero = () => {
                                 312
                             </h3>
                         </div>
-                        <div className="px-5 pb-5 text-[12px] text-[#7B7B7A]">
+                        <div className="px-5 pb-5 text-[12px] text-[#6B6B6A]">
                             15 hubs active
                         </div>
                     </div>
 
                     <div className="bg-white rounded-2xl shadow-sm">
                         <div className="px-5 pt-5 pb-2">
-                            <p className="flex items-center gap-3 text-[#7B7B7A] text-[16px] font-[700]">
+                            <p className="flex items-center gap-3 text-[#6B6B6A] text-[16px] font-[700]">
                                 <Truck className="h-8 w-8" /> Freight This Month
                             </p>
                             <h3 className="text-[26px] font-[700] text-[#0955AC]">
                                 1,030 cbm
                             </h3>
                         </div>
-                        <div className="px-5 pb-5 text-[12px] text-[#7B7B7A]">
+                        <div className="px-5 pb-5 text-[12px] text-[#6B6B6A]">
                             +8% vs last month
                         </div>
                     </div>
@@ -529,12 +529,12 @@ const Hero = () => {
                         <div className="grid items-center gap-3 md:grid-cols-2 lg:grid-cols-4 font-[600]">
                             {/* Search */}
                             <div className="relative">
-                                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
                                 <input
                                     value={q}
                                     onChange={(e) => setQ(e.target.value)}
                                     placeholder="Search routes, hubs…"
-                                    className="h-12 w-full rounded-[10px] border border-slate-300 bg-white pl-9 px-3 text-[14px] placeholder:text-slate-400 focus:outline-none"
+                                    className="h-12 w-full rounded-[10px] border border-slate-300 bg-white pl-9 px-3 text-[14px] placeholder:text-slate-500 focus:outline-none"
                                 />
                             </div>
 
@@ -877,7 +877,7 @@ const Hero = () => {
                 </div>
 
                 {/* Footer */}
-                <div className="mt-8 text-center text-xs text-slate-400">
+                <div className="mt-8 text-center text-xs text-slate-500">
                     © {new Date().getFullYear()} Courier Portal · Document •
                     Parcel • Freight
                 </div>

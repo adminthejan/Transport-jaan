@@ -196,7 +196,7 @@ const WebsiteSettings = () => {
                                                         }}
                                                     />
                                                 ) : (
-                                                    <div className='text-center text-gray-500'>
+                                                    <div className='text-center text-gray-400'>
                                                         <Upload className='w-8 h-8 mx-auto mb-2' />
                                                         <p className='text-xs'>No logo available</p>
                                                     </div>

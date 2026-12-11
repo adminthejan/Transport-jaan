@@ -77,7 +77,7 @@ const UnitDetailsContent = ({ unitId }) => {
                     </div>
                     <div className="figtree flex flex-col justify-center items-start">
                         <h1 className="text-[20px] font-[700]">{user?.name || 'Service Provider'}</h1>
-                        <h1 className="text-[16px] font-[600] text-[#7B7B7A]">
+                        <h1 className="text-[16px] font-[600] text-[#6B6B6A]">
                             Service Provider
                         </h1>
                     </div>
@@ -90,7 +90,7 @@ const UnitDetailsContent = ({ unitId }) => {
                     onClick={() => (window.location.href = "/vendors/warehouse/units")}
                 >
                     <img src={backArrow} alt="Back" />
-                    <h1 className="text-[22px] font-[500] text-[#00000080]">
+                    <h1 className="text-[22px] font-[500] text-[#595959]">
                         Warehouse Units / Unit Details
                     </h1>
                 </div>
@@ -99,7 +99,7 @@ const UnitDetailsContent = ({ unitId }) => {
                 {loading && (
                     <div className="py-20 flex justify-center items-center">
                         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#0955AC]"></div>
-                        <span className="ml-3 text-[#7B7B7A]">Loading warehouse details...</span>
+                        <span className="ml-3 text-[#6B6B6A]">Loading warehouse details...</span>
                     </div>
                 )}
 
@@ -107,8 +107,8 @@ const UnitDetailsContent = ({ unitId }) => {
                 {error && !loading && (
                     <div className="py-20 flex justify-center items-center">
                         <div className="text-center">
-                            <div className="text-red-500 text-lg font-semibold mb-2">Error</div>
-                            <div className="text-[#7B7B7A] mb-4">{error}</div>
+                            <div className="text-red-600 text-lg font-semibold mb-2">Error</div>
+                            <div className="text-[#6B6B6A] mb-4">{error}</div>
                             <button 
                                 onClick={() => fetchWarehouseDetails(unitId)}
                                 className="px-4 py-2 bg-[#0955AC] text-white rounded-md hover:bg-[#074A94] transition-colors"

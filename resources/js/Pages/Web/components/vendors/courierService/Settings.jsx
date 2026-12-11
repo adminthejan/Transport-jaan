@@ -927,7 +927,7 @@ const Field = ({ label, children, help }) => (
     <label className="block">
         <span className="text-[13px] font-[700] text-[#374151]">{label}</span>
         <div className="mt-1">{children}</div>
-        {help && <p className="text-[11px] text-[#6B7280] mt-1">{help}</p>}
+        {help && <p className="text-[11px] text-[#4B5563] mt-1">{help}</p>}
     </label>
 );
 
@@ -5623,16 +5623,16 @@ const Settings = () => {
                                         <div key={eventKey} className="grid grid-cols-[1.7fr_repeat(4,minmax(0,1fr))] border-b border-[#F1F5F9] last:border-b-0">
                                             <div className="px-3 py-2 text-[12px] font-[600]">{NOTIFICATION_EVENT_LABELS[eventKey] || eventKey}</div>
                                             <div className="px-3 py-2">
-                                                {supportsClient ? <input type="checkbox" checked={Boolean(notificationEventMatrix?.[eventKey]?.client?.email)} onChange={(e) => updateNotificationEventMatrix(eventKey, "client", "email", e.target.checked)} /> : <span className="text-[12px] text-[#94A3B8]">-</span>}
+                                                {supportsClient ? <input type="checkbox" checked={Boolean(notificationEventMatrix?.[eventKey]?.client?.email)} onChange={(e) => updateNotificationEventMatrix(eventKey, "client", "email", e.target.checked)} /> : <span className="text-[12px] text-[#6B7280]">-</span>}
                                             </div>
                                             <div className="px-3 py-2">
-                                                {supportsClient ? <input type="checkbox" checked={Boolean(notificationEventMatrix?.[eventKey]?.client?.inApp)} onChange={(e) => updateNotificationEventMatrix(eventKey, "client", "inApp", e.target.checked)} /> : <span className="text-[12px] text-[#94A3B8]">-</span>}
+                                                {supportsClient ? <input type="checkbox" checked={Boolean(notificationEventMatrix?.[eventKey]?.client?.inApp)} onChange={(e) => updateNotificationEventMatrix(eventKey, "client", "inApp", e.target.checked)} /> : <span className="text-[12px] text-[#6B7280]">-</span>}
                                             </div>
                                             <div className="px-3 py-2">
-                                                {supportsInternal ? <input type="checkbox" checked={Boolean(notificationEventMatrix?.[eventKey]?.internal?.email)} onChange={(e) => updateNotificationEventMatrix(eventKey, "internal", "email", e.target.checked)} /> : <span className="text-[12px] text-[#94A3B8]">-</span>}
+                                                {supportsInternal ? <input type="checkbox" checked={Boolean(notificationEventMatrix?.[eventKey]?.internal?.email)} onChange={(e) => updateNotificationEventMatrix(eventKey, "internal", "email", e.target.checked)} /> : <span className="text-[12px] text-[#6B7280]">-</span>}
                                             </div>
                                             <div className="px-3 py-2">
-                                                {supportsInternal ? <input type="checkbox" checked={Boolean(notificationEventMatrix?.[eventKey]?.internal?.inApp)} onChange={(e) => updateNotificationEventMatrix(eventKey, "internal", "inApp", e.target.checked)} /> : <span className="text-[12px] text-[#94A3B8]">-</span>}
+                                                {supportsInternal ? <input type="checkbox" checked={Boolean(notificationEventMatrix?.[eventKey]?.internal?.inApp)} onChange={(e) => updateNotificationEventMatrix(eventKey, "internal", "inApp", e.target.checked)} /> : <span className="text-[12px] text-[#6B7280]">-</span>}
                                             </div>
                                         </div>
                                     );
@@ -7861,7 +7861,7 @@ const Settings = () => {
                                             <tbody>
                                                 {activePricingRows.map((row, index) => (
                                                     <tr key={`${activePricingCategory}-${row?.id || index}`} className="border-x border-b border-[#E5E7EB]">
-                                                        <td className="px-2 py-3"><input className="h-[44px] w-full rounded-[8px] border border-[#D1D5DB] bg-white px-2 text-[#0F172A] placeholder:text-[#94A3B8]" value={String(row?.label || "")} onChange={(e) => updatePricingTier(activePricingCategory, index, "label", e.target.value)} /></td>
+                                                        <td className="px-2 py-3"><input className="h-[44px] w-full rounded-[8px] border border-[#D1D5DB] bg-white px-2 text-[#0F172A] placeholder:text-[#64748B]" value={String(row?.label || "")} onChange={(e) => updatePricingTier(activePricingCategory, index, "label", e.target.value)} /></td>
                                                         <td className="px-2 py-3 min-w-[180px]">
                                                             <select
                                                                 className="h-[44px] w-full min-w-[160px] rounded-[8px] border border-[#D1D5DB] bg-white px-2 text-[#0F172A]"
@@ -7873,11 +7873,11 @@ const Settings = () => {
                                                                 ))}
                                                             </select>
                                                         </td>
-                                                        <td className="px-2 py-3"><input type="number" min={1} className="h-[44px] w-full rounded-[8px] border border-[#D1D5DB] bg-white px-2 text-[#0F172A] placeholder:text-[#94A3B8]" value={Number(row?.slaDays || 1)} onChange={(e) => updatePricingTier(activePricingCategory, index, "slaDays", Number(e.target.value || 1))} /></td>
-                                                        <td className="px-2 py-3"><input type="number" min={0} step="0.01" className="h-[44px] w-full rounded-[8px] border border-[#D1D5DB] bg-white px-2 text-[#0F172A] placeholder:text-[#94A3B8]" value={Number(row?.basePrice || 0)} onChange={(e) => updatePricingTier(activePricingCategory, index, "basePrice", Number(e.target.value || 0))} /></td>
-                                                        <td className="px-2 py-3"><input type="number" min={0} step="0.01" className="h-[44px] w-full rounded-[8px] border border-[#D1D5DB] bg-white px-2 text-[#0F172A] placeholder:text-[#94A3B8]" value={Number(row?.perKgPrice || 0)} onChange={(e) => updatePricingTier(activePricingCategory, index, "perKgPrice", Number(e.target.value || 0))} /></td>
-                                                        <td className="px-2 py-3"><input type="number" min={0} step="0.01" className="h-[44px] w-full rounded-[8px] border border-[#D1D5DB] bg-white px-2 text-[#0F172A] placeholder:text-[#94A3B8]" value={Number(row?.minPrice || 0)} onChange={(e) => updatePricingTier(activePricingCategory, index, "minPrice", Number(e.target.value || 0))} /></td>
-                                                        <td className="px-2 py-3"><input type="number" min={0.1} step="0.01" className="h-[44px] w-full rounded-[8px] border border-[#D1D5DB] bg-white px-2 text-[#0F172A] placeholder:text-[#94A3B8]" value={Number(row?.priorityMultiplier || 1)} onChange={(e) => updatePricingTier(activePricingCategory, index, "priorityMultiplier", Number(e.target.value || 1))} /></td>
+                                                        <td className="px-2 py-3"><input type="number" min={1} className="h-[44px] w-full rounded-[8px] border border-[#D1D5DB] bg-white px-2 text-[#0F172A] placeholder:text-[#64748B]" value={Number(row?.slaDays || 1)} onChange={(e) => updatePricingTier(activePricingCategory, index, "slaDays", Number(e.target.value || 1))} /></td>
+                                                        <td className="px-2 py-3"><input type="number" min={0} step="0.01" className="h-[44px] w-full rounded-[8px] border border-[#D1D5DB] bg-white px-2 text-[#0F172A] placeholder:text-[#64748B]" value={Number(row?.basePrice || 0)} onChange={(e) => updatePricingTier(activePricingCategory, index, "basePrice", Number(e.target.value || 0))} /></td>
+                                                        <td className="px-2 py-3"><input type="number" min={0} step="0.01" className="h-[44px] w-full rounded-[8px] border border-[#D1D5DB] bg-white px-2 text-[#0F172A] placeholder:text-[#64748B]" value={Number(row?.perKgPrice || 0)} onChange={(e) => updatePricingTier(activePricingCategory, index, "perKgPrice", Number(e.target.value || 0))} /></td>
+                                                        <td className="px-2 py-3"><input type="number" min={0} step="0.01" className="h-[44px] w-full rounded-[8px] border border-[#D1D5DB] bg-white px-2 text-[#0F172A] placeholder:text-[#64748B]" value={Number(row?.minPrice || 0)} onChange={(e) => updatePricingTier(activePricingCategory, index, "minPrice", Number(e.target.value || 0))} /></td>
+                                                        <td className="px-2 py-3"><input type="number" min={0.1} step="0.01" className="h-[44px] w-full rounded-[8px] border border-[#D1D5DB] bg-white px-2 text-[#0F172A] placeholder:text-[#64748B]" value={Number(row?.priorityMultiplier || 1)} onChange={(e) => updatePricingTier(activePricingCategory, index, "priorityMultiplier", Number(e.target.value || 1))} /></td>
                                                         <td className="px-2 py-3">
                                                             <button type="button" className="h-[44px] px-2 rounded-[6px] border border-[#FCA5A5] text-[#B91C1C] text-[11px] font-[700]" onClick={() => removePricingTier(activePricingCategory, index)}>
                                                                 Remove
@@ -8106,7 +8106,7 @@ const Settings = () => {
                                         </div>
                                         <div className="flex items-center gap-2">
                                             <input
-                                                className="h-[32px] w-[220px] rounded-[8px] border border-[#D1D5DB] bg-white px-2 text-[#0F172A] placeholder:text-[#94A3B8]"
+                                                className="h-[32px] w-[220px] rounded-[8px] border border-[#D1D5DB] bg-white px-2 text-[#0F172A] placeholder:text-[#64748B]"
                                                 value={pricingZoneDraft}
                                                 placeholder="Add zone label"
                                                 onChange={(e) => setPricingZoneDraft(e.target.value)}
@@ -8136,7 +8136,7 @@ const Settings = () => {
                                                     <tr key={`zone-master-${zone?.key || index}`} className="border-x border-b border-[#E5E7EB]">
                                                         <td className="px-2 py-2">
                                                             <input
-                                                                className="h-[32px] w-full rounded-[8px] border border-[#D1D5DB] bg-white px-2 text-[#0F172A] placeholder:text-[#94A3B8]"
+                                                                className="h-[32px] w-full rounded-[8px] border border-[#D1D5DB] bg-white px-2 text-[#0F172A] placeholder:text-[#64748B]"
                                                                 value={String(zone?.label || "")}
                                                                 onChange={(e) => updatePricingZone(activePricingCategory, index, "label", e.target.value)}
                                                             />
@@ -8243,16 +8243,16 @@ const Settings = () => {
                                                                 ))}
                                                             </select>
                                                         </td>
-                                                        <td className="px-2 py-3"><input type="number" min={0} step="0.1" className="h-[44px] w-full rounded-[8px] border border-[#D1D5DB] bg-white px-2 text-[#0F172A] placeholder:text-[#94A3B8]" value={Number(row?.distanceFromKm || 0)} onChange={(e) => updatePricingLaneRule(activePricingCategory, index, "distanceFromKm", Number(e.target.value || 0))} /></td>
-                                                        <td className="px-2 py-3"><input type="number" min={0} step="0.1" className="h-[44px] w-full rounded-[8px] border border-[#D1D5DB] bg-white px-2 text-[#0F172A] placeholder:text-[#94A3B8]" value={row?.distanceToKm === null || row?.distanceToKm === undefined || row?.distanceToKm === "" ? "" : Number(row?.distanceToKm || 0)} placeholder="No limit" onChange={(e) => updatePricingLaneRule(activePricingCategory, index, "distanceToKm", e.target.value === "" ? null : Number(e.target.value || 0))} /></td>
-                                                        <td className="px-2 py-3"><input type="number" min={0} step="0.1" className="h-[44px] w-full rounded-[8px] border border-[#D1D5DB] bg-white px-2 text-[#0F172A] placeholder:text-[#94A3B8]" value={Number(row?.distanceBaseKm || 0)} onChange={(e) => updatePricingLaneRule(activePricingCategory, index, "distanceBaseKm", Number(e.target.value || 0))} /></td>
-                                                        <td className="px-2 py-3"><input type="number" min={0} step="0.01" className="h-[44px] w-full rounded-[8px] border border-[#D1D5DB] bg-white px-2 text-[#0F172A] placeholder:text-[#94A3B8]" value={Number(row?.perKmPrice || 0)} onChange={(e) => updatePricingLaneRule(activePricingCategory, index, "perKmPrice", Number(e.target.value || 0))} /></td>
-                                                        <td className="px-2 py-3"><input type="number" min={0} step="0.01" className="h-[44px] w-full rounded-[8px] border border-[#D1D5DB] bg-white px-2 text-[#0F172A] placeholder:text-[#94A3B8]" value={Number(row?.distanceSurcharge || 0)} onChange={(e) => updatePricingLaneRule(activePricingCategory, index, "distanceSurcharge", Number(e.target.value || 0))} /></td>
-                                                        <td className="px-2 py-3"><input type="number" min={0.1} step="0.01" className="h-[44px] w-full rounded-[8px] border border-[#D1D5DB] bg-white px-2 text-[#0F172A] placeholder:text-[#94A3B8]" value={Number(row?.distanceMultiplier || 1)} onChange={(e) => updatePricingLaneRule(activePricingCategory, index, "distanceMultiplier", Number(e.target.value || 1))} /></td>
-                                                        <td className="px-2 py-3"><input type="number" min={0} step="0.01" className="h-[44px] w-full rounded-[8px] border border-[#D1D5DB] bg-white px-2 text-[#0F172A] placeholder:text-[#94A3B8]" value={Number(row?.basePrice || 0)} onChange={(e) => updatePricingLaneRule(activePricingCategory, index, "basePrice", Number(e.target.value || 0))} /></td>
-                                                        <td className="px-2 py-3"><input type="number" min={0} step="0.01" className="h-[44px] w-full rounded-[8px] border border-[#D1D5DB] bg-white px-2 text-[#0F172A] placeholder:text-[#94A3B8]" value={Number(row?.perKgPrice || 0)} onChange={(e) => updatePricingLaneRule(activePricingCategory, index, "perKgPrice", Number(e.target.value || 0))} /></td>
-                                                        <td className="px-2 py-3"><input type="number" min={0} step="0.01" className="h-[44px] w-full rounded-[8px] border border-[#D1D5DB] bg-white px-2 text-[#0F172A] placeholder:text-[#94A3B8]" value={Number(row?.minPrice || 0)} onChange={(e) => updatePricingLaneRule(activePricingCategory, index, "minPrice", Number(e.target.value || 0))} /></td>
-                                                        <td className="px-2 py-3"><input type="number" min={0.1} step="0.01" className="h-[44px] w-full rounded-[8px] border border-[#D1D5DB] bg-white px-2 text-[#0F172A] placeholder:text-[#94A3B8]" value={Number(row?.priorityMultiplier || 1)} onChange={(e) => updatePricingLaneRule(activePricingCategory, index, "priorityMultiplier", Number(e.target.value || 1))} /></td>
+                                                        <td className="px-2 py-3"><input type="number" min={0} step="0.1" className="h-[44px] w-full rounded-[8px] border border-[#D1D5DB] bg-white px-2 text-[#0F172A] placeholder:text-[#64748B]" value={Number(row?.distanceFromKm || 0)} onChange={(e) => updatePricingLaneRule(activePricingCategory, index, "distanceFromKm", Number(e.target.value || 0))} /></td>
+                                                        <td className="px-2 py-3"><input type="number" min={0} step="0.1" className="h-[44px] w-full rounded-[8px] border border-[#D1D5DB] bg-white px-2 text-[#0F172A] placeholder:text-[#64748B]" value={row?.distanceToKm === null || row?.distanceToKm === undefined || row?.distanceToKm === "" ? "" : Number(row?.distanceToKm || 0)} placeholder="No limit" onChange={(e) => updatePricingLaneRule(activePricingCategory, index, "distanceToKm", e.target.value === "" ? null : Number(e.target.value || 0))} /></td>
+                                                        <td className="px-2 py-3"><input type="number" min={0} step="0.1" className="h-[44px] w-full rounded-[8px] border border-[#D1D5DB] bg-white px-2 text-[#0F172A] placeholder:text-[#64748B]" value={Number(row?.distanceBaseKm || 0)} onChange={(e) => updatePricingLaneRule(activePricingCategory, index, "distanceBaseKm", Number(e.target.value || 0))} /></td>
+                                                        <td className="px-2 py-3"><input type="number" min={0} step="0.01" className="h-[44px] w-full rounded-[8px] border border-[#D1D5DB] bg-white px-2 text-[#0F172A] placeholder:text-[#64748B]" value={Number(row?.perKmPrice || 0)} onChange={(e) => updatePricingLaneRule(activePricingCategory, index, "perKmPrice", Number(e.target.value || 0))} /></td>
+                                                        <td className="px-2 py-3"><input type="number" min={0} step="0.01" className="h-[44px] w-full rounded-[8px] border border-[#D1D5DB] bg-white px-2 text-[#0F172A] placeholder:text-[#64748B]" value={Number(row?.distanceSurcharge || 0)} onChange={(e) => updatePricingLaneRule(activePricingCategory, index, "distanceSurcharge", Number(e.target.value || 0))} /></td>
+                                                        <td className="px-2 py-3"><input type="number" min={0.1} step="0.01" className="h-[44px] w-full rounded-[8px] border border-[#D1D5DB] bg-white px-2 text-[#0F172A] placeholder:text-[#64748B]" value={Number(row?.distanceMultiplier || 1)} onChange={(e) => updatePricingLaneRule(activePricingCategory, index, "distanceMultiplier", Number(e.target.value || 1))} /></td>
+                                                        <td className="px-2 py-3"><input type="number" min={0} step="0.01" className="h-[44px] w-full rounded-[8px] border border-[#D1D5DB] bg-white px-2 text-[#0F172A] placeholder:text-[#64748B]" value={Number(row?.basePrice || 0)} onChange={(e) => updatePricingLaneRule(activePricingCategory, index, "basePrice", Number(e.target.value || 0))} /></td>
+                                                        <td className="px-2 py-3"><input type="number" min={0} step="0.01" className="h-[44px] w-full rounded-[8px] border border-[#D1D5DB] bg-white px-2 text-[#0F172A] placeholder:text-[#64748B]" value={Number(row?.perKgPrice || 0)} onChange={(e) => updatePricingLaneRule(activePricingCategory, index, "perKgPrice", Number(e.target.value || 0))} /></td>
+                                                        <td className="px-2 py-3"><input type="number" min={0} step="0.01" className="h-[44px] w-full rounded-[8px] border border-[#D1D5DB] bg-white px-2 text-[#0F172A] placeholder:text-[#64748B]" value={Number(row?.minPrice || 0)} onChange={(e) => updatePricingLaneRule(activePricingCategory, index, "minPrice", Number(e.target.value || 0))} /></td>
+                                                        <td className="px-2 py-3"><input type="number" min={0.1} step="0.01" className="h-[44px] w-full rounded-[8px] border border-[#D1D5DB] bg-white px-2 text-[#0F172A] placeholder:text-[#64748B]" value={Number(row?.priorityMultiplier || 1)} onChange={(e) => updatePricingLaneRule(activePricingCategory, index, "priorityMultiplier", Number(e.target.value || 1))} /></td>
                                                         <td className="px-2 py-3">
                                                             <label className="inline-flex items-center gap-2 text-[11px] font-[700] text-[#334155]">
                                                                 <input
@@ -8390,7 +8390,7 @@ const Settings = () => {
                                                                     Enforce
                                                                 </label>
                                                             </div>
-                                                            <p className="text-[11px] text-[#6B7280] mt-1">{permissions.join(" + ")}</p>
+                                                            <p className="text-[11px] text-[#4B5563] mt-1">{permissions.join(" + ")}</p>
                                                             {!allPermissionsAvailable && (
                                                                 <p className="text-[11px] text-[#B91C1C] mt-1">Some permissions in this SoD pair are not yet available in current role options.</p>
                                                             )}
@@ -8609,11 +8609,11 @@ const Settings = () => {
                                                                     {titleCase(grant.status || "pending")}
                                                                 </span>
                                                             </div>
-                                                            <p className="text-[11px] text-[#6B7280] mt-1">
+                                                            <p className="text-[11px] text-[#4B5563] mt-1">
                                                                 Target: {grant.targetUser?.name || "-"} • Ticket: {grant.ticketRef || "-"} • Duration: {grant.durationMinutes || 0} min
                                                             </p>
-                                                            <p className="text-[11px] text-[#6B7280] mt-1">Reason: {grant.reason || "-"}</p>
-                                                            <p className="text-[11px] text-[#6B7280] mt-1">Start: {grant.startsAt || "-"} • Expires: {grant.expiresAt || "-"}</p>
+                                                            <p className="text-[11px] text-[#4B5563] mt-1">Reason: {grant.reason || "-"}</p>
+                                                            <p className="text-[11px] text-[#4B5563] mt-1">Start: {grant.startsAt || "-"} • Expires: {grant.expiresAt || "-"}</p>
 
                                                             <div className="mt-2 flex flex-wrap gap-2">
                                                                 {grant.status === "pending" && (
@@ -8879,7 +8879,7 @@ const Settings = () => {
 
                                             <div className="mt-3 border border-[#E5E7EB] rounded-[8px] p-3 bg-white">
                                                 <p className="text-[12px] font-[700] text-[#111827]">Step-up Verification (Runtime)</p>
-                                                <p className="text-[11px] text-[#6B7280] mt-1">Runtime step-up challenge has moved to Profile Security for all account-level authentication checks.</p>
+                                                <p className="text-[11px] text-[#4B5563] mt-1">Runtime step-up challenge has moved to Profile Security for all account-level authentication checks.</p>
                                                 <button
                                                     type="button"
                                                     className="mt-2 h-[30px] px-3 rounded-[6px] border border-[#0955AC] text-[#0955AC] text-[11px] font-[700]"
@@ -8978,7 +8978,7 @@ const Settings = () => {
                                                                         {titleCase(review.status || "pending")}
                                                                     </span>
                                                                 </div>
-                                                                <p className="text-[11px] text-[#6B7280] mt-1">
+                                                                <p className="text-[11px] text-[#4B5563] mt-1">
                                                                     Due: {review.dueAt || "-"} • Last Access: {review.lastAccessAt || "Unknown"}
                                                                 </p>
                                                                 <div className="mt-2 flex flex-wrap gap-2">
@@ -9007,7 +9007,7 @@ const Settings = () => {
 
                                             <div className="mt-3 border border-[#E5E7EB] rounded-[8px] p-3 bg-white">
                                                 <p className="text-[12px] font-[700] text-[#111827]">API and Service Access</p>
-                                                <p className="text-[11px] text-[#6B7280] mt-1">Move credential issuance, scope governance, and service-account analytics to a dedicated workspace.</p>
+                                                <p className="text-[11px] text-[#4B5563] mt-1">Move credential issuance, scope governance, and service-account analytics to a dedicated workspace.</p>
                                                 <div className="mt-2 flex items-center justify-between gap-2">
                                                     <p className="text-[11px] text-[#374151]">
                                                         Active Keys: {(apiCredentialQueue || []).filter((credential) => String(credential?.status || "active") === "active").length} / {(apiCredentialQueue || []).length}
@@ -9262,11 +9262,11 @@ const Settings = () => {
                                                                 {titleCase(item.status || "pending")}
                                                             </span>
                                                         </div>
-                                                        <p className="text-[11px] text-[#6B7280] mt-1">
+                                                        <p className="text-[11px] text-[#4B5563] mt-1">
                                                             Requested by {item.requester?.name || "-"} • Approvals {item.approvedCount || 0}/{item.requiredApprovals || 0}
                                                             {item.amount !== null ? ` • Amount LKR ${item.amount}` : ""}
                                                         </p>
-                                                        <p className="text-[11px] text-[#6B7280] mt-1">Created at {item.createdAt || "-"} • Expires at {item.expiresAt || "-"}</p>
+                                                        <p className="text-[11px] text-[#4B5563] mt-1">Created at {item.createdAt || "-"} • Expires at {item.expiresAt || "-"}</p>
 
                                                         {canAssignPermissions && item.status === "pending" && (
                                                             <div className="mt-2 flex items-center gap-2">
@@ -9790,7 +9790,7 @@ const Settings = () => {
 
                                                             <p className="text-[11px] text-[#374151] mt-1">{event.description || "-"}</p>
 
-                                                            <div className="text-[11px] text-[#6B7280] mt-1 flex flex-wrap gap-x-3 gap-y-1">
+                                                            <div className="text-[11px] text-[#4B5563] mt-1 flex flex-wrap gap-x-3 gap-y-1">
                                                                 {(meta.resource || meta.target_type) && <span>Resource: {titleCase(meta.resource || meta.target_type)}</span>}
                                                                 {meta.requested_action && <span>Action: {titleCase(meta.requested_action)}</span>}
                                                                 {meta.scope && <span>Scope: {titleCase(meta.scope)}</span>}
@@ -9812,7 +9812,7 @@ const Settings = () => {
                                                                 </div>
                                                             )}
 
-                                                            <p className="text-[10px] text-[#9CA3AF] mt-1">{event.createdAt || "-"}</p>
+                                                            <p className="text-[10px] text-[#6B7280] mt-1">{event.createdAt || "-"}</p>
                                                         </div>
                                                     );
                                                 })}
@@ -9965,8 +9965,8 @@ const Settings = () => {
                                         {settings.team.teamAccessControl.onboardingBundles.map((bundle) => (
                                             <div key={bundle.key} className="border border-[#E5E7EB] rounded-[8px] p-2">
                                                 <p className="text-[12px] font-[700]">{bundle.label}</p>
-                                                <p className="text-[11px] text-[#6B7280] mt-1">Role: {titleCase(bundle.role)}</p>
-                                                {bundle.description && <p className="text-[11px] text-[#6B7280] mt-1">{bundle.description}</p>}
+                                                <p className="text-[11px] text-[#4B5563] mt-1">Role: {titleCase(bundle.role)}</p>
+                                                {bundle.description && <p className="text-[11px] text-[#4B5563] mt-1">{bundle.description}</p>}
                                             </div>
                                         ))}
                                     </div>
@@ -10165,7 +10165,7 @@ const Settings = () => {
                                         ))}
                                     </select>
                                     {filteredRoleStudioRoles.length === 0 && (
-                                        <p className="text-[11px] text-[#6B7280] mt-1">No roles found for selected filter/search.</p>
+                                        <p className="text-[11px] text-[#4B5563] mt-1">No roles found for selected filter/search.</p>
                                     )}
                                     {selectedRole && (
                                         <div className="mt-2 text-[12px] text-[#374151] space-y-1">
@@ -10305,7 +10305,7 @@ const Settings = () => {
                                     {!loadingRoleVersions && roleVersionTimeline.map((version) => (
                                         <div key={`${selectedRoleName}-${version.version}`} className="border border-[#D1D5DB] rounded-[8px] p-2 bg-white">
                                             <p className="text-[12px] font-[700] text-[#111827]">v{version.version} • {titleCase(version.changeType)}</p>
-                                            <p className="text-[11px] text-[#6B7280] mt-1">{version.createdAt || "-"}</p>
+                                            <p className="text-[11px] text-[#4B5563] mt-1">{version.createdAt || "-"}</p>
                                             <p className="text-[11px] text-[#374151] mt-1">Permissions: {Array.isArray(version.permissions) ? version.permissions.length : 0}</p>
                                         </div>
                                     ))}
@@ -10527,12 +10527,12 @@ const Settings = () => {
                                                     {titleCase(credential.status || "active")}
                                                 </span>
                                             </div>
-                                            <p className="text-[11px] text-[#6B7280] mt-1">
+                                            <p className="text-[11px] text-[#4B5563] mt-1">
                                                 Role: {titleCase(credential.roleName || "-")} • Prefix: {credential.keyPrefix || "-"} • Expires: {credential.expiresAt || "Never"}
                                             </p>
-                                            <p className="text-[11px] text-[#6B7280] mt-1">Last Used: {credential.lastUsedAt || "Never"}</p>
-                                            <p className="text-[11px] text-[#6B7280] mt-1">Scopes: {(credential.permissionScopes || []).join(", ") || "-"}</p>
-                                            <p className="text-[11px] text-[#6B7280] mt-1">Webhook Scopes: {(credential.webhookScopes || []).join(", ") || "-"}</p>
+                                            <p className="text-[11px] text-[#4B5563] mt-1">Last Used: {credential.lastUsedAt || "Never"}</p>
+                                            <p className="text-[11px] text-[#4B5563] mt-1">Scopes: {(credential.permissionScopes || []).join(", ") || "-"}</p>
+                                            <p className="text-[11px] text-[#4B5563] mt-1">Webhook Scopes: {(credential.webhookScopes || []).join(", ") || "-"}</p>
 
                                             <div className="mt-2 flex items-center gap-2">
                                                 <button
@@ -10606,7 +10606,7 @@ const Settings = () => {
                                                 <span>Revoked: {row.revoked}</span>
                                                 <span>Expiring ≤ 7d: {row.expiringSoon}</span>
                                             </div>
-                                            <p className="text-[11px] text-[#6B7280] mt-1">Last Used: {row.lastUsedLabel}</p>
+                                            <p className="text-[11px] text-[#4B5563] mt-1">Last Used: {row.lastUsedLabel}</p>
                                         </div>
                                     ))}
                                 </div>
@@ -10663,7 +10663,7 @@ const Settings = () => {
                                                                 </div>
                                                                 <div className="w-[5px] rounded-[2px] bg-[#166534]" style={{ height: `${usedHeight}px` }} title={`${row.label}: Used ${row.used}`} />
                                                             </div>
-                                                            <span className="text-[9px] text-[#94A3B8] [writing-mode:vertical-rl] rotate-180 h-[32px]">{row.label}</span>
+                                                            <span className="text-[9px] text-[#6B7280] [writing-mode:vertical-rl] rotate-180 h-[32px]">{row.label}</span>
                                                         </div>
                                                     );
                                                 })}

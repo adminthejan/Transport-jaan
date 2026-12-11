@@ -26,7 +26,7 @@ const KpiCard = ({ label, value, icon: Icon, tone = "blue", sub }) => {
                 <div className="min-w-0">
                     <p className="text-[12px] text-[#4B5563] font-[600] leading-tight">{label}</p>
                     <p className="text-[26px] leading-none font-[700] mt-1.5 text-[#111827]">{value}</p>
-                    {sub ? <p className="text-[11px] text-[#6B7280] mt-1">{sub}</p> : null}
+                    {sub ? <p className="text-[11px] text-[#4B5563] mt-1">{sub}</p> : null}
                 </div>
             </div>
         </div>

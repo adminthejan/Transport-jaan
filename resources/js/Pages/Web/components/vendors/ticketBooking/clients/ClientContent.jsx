@@ -202,7 +202,7 @@ const ClientContent = () => {
                 <div className="bg-white rounded-[10px] p-4 border border-[#E5E7EB] shadow-sm">
                     <div className="flex items-center justify-between">
                         <p className="text-[12px] font-[600] text-[#6B7280]">VIP Clients</p>
-                        <div className="w-8 h-8 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center">
+                        <div className="w-8 h-8 rounded-full bg-amber-50 text-amber-700 flex items-center justify-center">
                             <Crown size={16} />
                         </div>
                     </div>
@@ -216,7 +216,7 @@ const ClientContent = () => {
                 <div className="bg-white rounded-[10px] p-4 border border-[#E5E7EB] shadow-sm">
                     <div className="flex items-center justify-between">
                         <p className="text-[12px] font-[600] text-[#6B7280]">New This Month</p>
-                        <div className="w-8 h-8 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                        <div className="w-8 h-8 rounded-full bg-emerald-50 text-emerald-700 flex items-center justify-center">
                             <UserPlus size={16} />
                         </div>
                     </div>
@@ -254,7 +254,7 @@ const ClientContent = () => {
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                             placeholder="Search client name, email or phone"
-                            className="w-full bg-transparent border-none text-[12px] outline-none focus:ring-0 placeholder:text-[#9CA3AF]"
+                            className="w-full bg-transparent border-none text-[12px] outline-none focus:ring-0 placeholder:text-[#6B7280]"
                         />
                     </div>
 

@@ -47,14 +47,14 @@ const WarehouseInfo = ({ warehouseData = {} }) => {
     const getStatusColor = (status) => {
         switch (status) {
             case 'Available':
-                return 'text-[#3C9A34]';
+                return 'text-[#2F7D27]';
             case 'Occupied':
                 return 'text-[#D97706]';
             case 'Unavailable':
             case 'Inactive':
                 return 'text-[#DC2626]';
             default:
-                return 'text-[#7B7B7A]';
+                return 'text-[#6B6B6A]';
         }
     };
 
@@ -78,7 +78,7 @@ const WarehouseInfo = ({ warehouseData = {} }) => {
 
     return (
         <div className="poppins w-full h-auto">
-            <h1 className="text-[12px] font-[600] text-[#00000080]">
+            <h1 className="text-[12px] font-[600] text-[#595959]">
                 {data.type}
             </h1>
             <div className="flex flex-col md:flex-row justify-between">
@@ -111,7 +111,7 @@ const WarehouseInfo = ({ warehouseData = {} }) => {
                             <div className="text-[20px] font-[700]">
                                 ${data.monthly_rate || data.price}
                             </div>
-                            <div className="text-[12px] text-[#7B7B7A]">
+                            <div className="text-[12px] text-[#6B6B6A]">
                                 {formatPricingModel(data.pricing_model)}
                             </div>
                             
@@ -175,14 +175,14 @@ const WarehouseInfo = ({ warehouseData = {} }) => {
             </div>
 
             {/* Address */}
-            <div className="mt-3 text-[12px] text-[#7B7B7A]">
+            <div className="mt-3 text-[12px] text-[#6B6B6A]">
                 <span>{data.address}</span>
             </div>
 
             {/* Description */}
             {data.description && (
                 <div className="mt-3 text-[12px] text-[#444444]">
-                    <div className="text-[#7B7B7A] font-[600] mb-1">Description</div>
+                    <div className="text-[#6B6B6A] font-[600] mb-1">Description</div>
                     <div>{data.description}</div>
                 </div>
             )}
@@ -190,19 +190,19 @@ const WarehouseInfo = ({ warehouseData = {} }) => {
             {/* Quick Info Section */}
             <div className="py-5 grid grid-cols-2 md:grid-cols-4 gap-4 text-[12px] poppins">
                 <div>
-                    <div className="text-[#7B7B7A]">Total Area</div>
+                    <div className="text-[#6B6B6A]">Total Area</div>
                     <div className="font-[600]">{data.total_area ? `${data.total_area} sqft` : 'N/A'}</div>
                 </div>
                 <div>
-                    <div className="text-[#7B7B7A]">Capacity</div>
+                    <div className="text-[#6B6B6A]">Capacity</div>
                     <div className="font-[600]">{data.capacity ? `${data.capacity} units` : 'N/A'}</div>
                 </div>
                 <div>
-                    <div className="text-[#7B7B7A]">Type</div>
+                    <div className="text-[#6B6B6A]">Type</div>
                     <div className="font-[600]">{data.type}</div>
                 </div>
                 <div>
-                    <div className="text-[#7B7B7A]">Amenities</div>
+                    <div className="text-[#6B6B6A]">Amenities</div>
                     <div className="font-[600]">
                         {data.amenities && data.amenities.length > 0 
                             ? data.amenities.slice(0, 2).join(', ') + (data.amenities.length > 2 ? '...' : '')
@@ -215,13 +215,13 @@ const WarehouseInfo = ({ warehouseData = {} }) => {
             {/* Coordinates if available */}
             {data.latitude && data.longitude && (
                 <div className="pb-3 text-[12px] poppins">
-                    <div className="text-[#7B7B7A]">Location Coordinates</div>
+                    <div className="text-[#6B6B6A]">Location Coordinates</div>
                     <div className="font-[600]">{data.latitude}, {data.longitude}</div>
                 </div>
             )}
 
             <div className="py-10">
-                <div className="flex flex-col md:flex-row md:gap-20 px-20 text-[12px] font-[600] text-[#00000080] border-b-[2px] border-[#0000001F]">
+                <div className="flex flex-col md:flex-row md:gap-20 px-20 text-[12px] font-[600] text-[#595959] border-b-[2px] border-[#0000001F]">
                     <h1
                         className={`border-b-[2px] pb-5 w-[120px] flex justify-center items-center cursor-pointer ${
                             selectedTab === "warehouse-details"

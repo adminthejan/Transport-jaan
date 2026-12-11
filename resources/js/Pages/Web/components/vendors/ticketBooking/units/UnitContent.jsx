@@ -5,7 +5,7 @@ import { BusFront, TrainFront, Search as SearchIcon, Pencil, Trash2, Plus, Calen
 const statusStyles = {
     active: { color: "#3B8F31", bg: "#ACE199" },
     inactive: { color: "#7B7B7A", bg: "#E8E8EF" },
-    maintenance: { color: "#F0BB0D", bg: "#FFCD294D" },
+    maintenance: { color: "#8A6A00", bg: "#FFCD294D" },
 };
 
 const UnitContent = () => {
@@ -53,7 +53,7 @@ const UnitContent = () => {
 
             <div className="flex flex-col md:flex-row gap-3 md:gap-5">
                 <div className="w-full md:w-[300px] h-[38px] bg-[#F3F3F3] rounded-[6px] flex items-center px-4 gap-2">
-                    <SearchIcon className="w-4 h-4 text-[#7B7B7A]" />
+                    <SearchIcon className="w-4 h-4 text-[#6B6B6A]" />
                     <input
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
@@ -77,7 +77,7 @@ const UnitContent = () => {
             </div>
 
             {filtered.length === 0 ? (
-                <div className="bg-white rounded-[10px] p-16 text-center text-[#7B7B7A]" style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)" }}>
+                <div className="bg-white rounded-[10px] p-16 text-center text-[#6B6B6A]" style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)" }}>
                     No buses or trains yet. Click "Add Bus / Train" to add your first one.
                 </div>
             ) : (
@@ -97,7 +97,7 @@ const UnitContent = () => {
                                         </div>
                                         <div>
                                             <h2 className="text-[15px] font-[700]">{unit.name}</h2>
-                                            <p className="text-[12px] text-[#7B7B7A]">{unit.number}</p>
+                                            <p className="text-[12px] text-[#6B6B6A]">{unit.number}</p>
                                         </div>
                                     </div>
                                     <div
@@ -110,16 +110,16 @@ const UnitContent = () => {
 
                                 <div className="grid grid-cols-2 gap-2 text-[13px]">
                                     <div>
-                                        <span className="text-[#7B7B7A]">Type:</span> <span className="font-[600]">{unit.subType || "—"}</span>
+                                        <span className="text-[#6B6B6A]">Type:</span> <span className="font-[600]">{unit.subType || "—"}</span>
                                     </div>
                                     <div>
-                                        <span className="text-[#7B7B7A]">Route:</span> <span className="font-[600]">{unit.routeNumber || "—"}</span>
+                                        <span className="text-[#6B6B6A]">Route:</span> <span className="font-[600]">{unit.routeNumber || "—"}</span>
                                     </div>
                                     <div>
-                                        <span className="text-[#7B7B7A]">Capacity:</span> <span className="font-[600]">{unit.capacity} seats</span>
+                                        <span className="text-[#6B6B6A]">Capacity:</span> <span className="font-[600]">{unit.capacity} seats</span>
                                     </div>
                                     <div>
-                                        <span className="text-[#7B7B7A]">Schedules:</span> <span className="font-[600]">{unit.schedulesCount}</span>
+                                        <span className="text-[#6B6B6A]">Schedules:</span> <span className="font-[600]">{unit.schedulesCount}</span>
                                     </div>
                                 </div>
 

@@ -209,6 +209,13 @@ class CourierShipment extends Model
             return (string) $latestPayment->status;
         }
 
+        // Cash on delivery is only paid once the vendor records the collection.
+        if ($this->is_cod_enabled) {
+            return $this->cod_collection_status === 'collected'
+                ? CourierShipmentPayment::STATUS_PAID
+                : CourierShipmentPayment::STATUS_PENDING;
+        }
+
         if ($this->status === self::STATUS_CANCELLED) {
             return CourierShipmentPayment::STATUS_FAILED;
         }
@@ -232,6 +239,21 @@ class CourierShipment extends Model
 
         return (bool) $latestPayment->is_required
             && (string) $latestPayment->payment_method === CourierShipmentPayment::PAYMENT_METHOD_CARD;
+    }
+
+    /** Card shipments can't be tracked until the card payment goes through. */
+    public function isAwaitingCardPayment(): bool
+    {
+        return $this->requiresCardPayment()
+            && $this->resolvedPaymentStatus() !== CourierShipmentPayment::STATUS_PAID
+            && !in_array($this->status, [self::STATUS_CANCELLED, 'delivered'], true);
+    }
+
+    public function isCodPaymentPending(): bool
+    {
+        return (bool) $this->is_cod_enabled
+            && $this->cod_collection_status !== 'collected'
+            && $this->status !== self::STATUS_CANCELLED;
     }
 
     public function isOperationsFrozen(): bool

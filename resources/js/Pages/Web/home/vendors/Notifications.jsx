@@ -123,7 +123,7 @@ const NotificationsPage = () => {
       case "new_booking":
         return (
           <div className="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center">
-            <svg className="w-6 h-6 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+            <svg className="w-6 h-6 text-green-700" fill="currentColor" viewBox="0 0 20 20">
               <path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z" />
               <path fillRule="evenodd" d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 100 2h.01a1 1 0 100-2H7zm3 0a1 1 0 100 2h3a1 1 0 100-2h-3z" clipRule="evenodd" />
             </svg>
@@ -181,11 +181,11 @@ const NotificationsPage = () => {
               </div>
               <div>
                 <p className="text-gray-500 text-sm">Unread</p>
-                <p className="text-2xl font-bold text-red-500">{unreadCount}</p>
+                <p className="text-2xl font-bold text-red-600">{unreadCount}</p>
               </div>
               <div>
                 <p className="text-gray-500 text-sm">Read</p>
-                <p className="text-2xl font-bold text-green-500">
+                <p className="text-2xl font-bold text-green-700">
                   {notifications.length - unreadCount}
                 </p>
               </div>
@@ -245,7 +245,7 @@ const NotificationsPage = () => {
           ) : filteredNotifications.length === 0 ? (
             <div className="px-8 py-20 text-center">
               <svg
-                className="w-20 h-20 mx-auto mb-4 text-gray-300"
+                className="w-20 h-20 mx-auto mb-4 text-gray-400"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -260,7 +260,7 @@ const NotificationsPage = () => {
               <p className="text-gray-500 text-lg font-semibold">
                 {filter === "all" ? "No notifications yet" : `No ${filter} notifications`}
               </p>
-              <p className="text-gray-400 text-sm mt-2">
+              <p className="text-gray-500 text-sm mt-2">
                 {filter === "all"
                   ? "When you receive notifications, they will appear here"
                   : `You don't have any ${filter} notifications at the moment`}
@@ -298,7 +298,7 @@ const NotificationsPage = () => {
                               Client: {notification.client_name}
                             </p>
                           )}
-                          <p className="text-xs text-gray-400 mt-2">
+                          <p className="text-xs text-gray-500 mt-2">
                             {notification.created_at}
                           </p>
                         </div>

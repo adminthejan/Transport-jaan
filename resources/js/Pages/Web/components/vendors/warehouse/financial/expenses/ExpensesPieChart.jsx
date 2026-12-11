@@ -51,7 +51,7 @@ const ExpensesPieChart = ({ categories = [] }) => {
 
     if (!data.length) {
         return (
-            <div className="flex items-center justify-center w-full h-full text-[#7B7B7A] text-[14px]">
+            <div className="flex items-center justify-center w-full h-full text-[#6B6B6A] text-[14px]">
                 No expenses recorded this month.
             </div>
         );
@@ -59,11 +59,11 @@ const ExpensesPieChart = ({ categories = [] }) => {
 
     const mobileView = (
         <div className="flex flex-col items-center justify-center w-full h-full p-4">
-            <div className="text-[12px] font-[500] text-[#00000080] w-[100px] h-[30px] gap-2 bg-[#D9D9D94F] flex justify-center items-center rounded-[6px] px-2 py-1 mb-4">
+            <div className="text-[12px] font-[500] text-[#595959] w-[100px] h-[30px] gap-2 bg-[#D9D9D94F] flex justify-center items-center rounded-[6px] px-2 py-1 mb-4">
                 This Month
                 <img src={miniArrow} className="w-3 h-3" />
             </div>
-            <div className="text-[12px] font-[500] text-[#00000080] mb-1">Total Expenses</div>
+            <div className="text-[12px] font-[500] text-[#595959] mb-1">Total Expenses</div>
             <div className="text-[20px] font-[700] text-[#000000] mb-6">LKR {total.toLocaleString()}</div>
             <div className="w-full h-[0.8px] bg-[#00000080] mb-4" />
             <div className="flex flex-col w-full space-y-2">
@@ -77,7 +77,7 @@ const ExpensesPieChart = ({ categories = [] }) => {
                                 >
                                     <span className="text-[8px] font-[700] text-[#FFFFFF]">{item.percent}%</span>
                                 </span>
-                                <span className="text-[14px] font-[600] text-[#00000080]">{item.name}</span>
+                                <span className="text-[14px] font-[600] text-[#595959]">{item.name}</span>
                             </div>
                             <span className="text-[15px] font-[600] text-[#000000]">
                                 LKR {item.value.toLocaleString()}
@@ -109,11 +109,11 @@ const ExpensesPieChart = ({ categories = [] }) => {
                     </Pie>
                 </PieChart>
                 <div className="flex flex-col items-center justify-center w-full px-2 sm:px-5">
-                    <div className="text-[12px] sm:text-[14px] font-[500] text-[#00000080] w-[100px] sm:w-[114px] h-[30px] sm:h-[33px] gap-2 sm:gap-3 bg-[#D9D9D94F] flex justify-center items-center rounded-[6px] px-2 sm:px-3 py-1">
+                    <div className="text-[12px] sm:text-[14px] font-[500] text-[#595959] w-[100px] sm:w-[114px] h-[30px] sm:h-[33px] gap-2 sm:gap-3 bg-[#D9D9D94F] flex justify-center items-center rounded-[6px] px-2 sm:px-3 py-1">
                         This Month
                         <img src={miniArrow} className="w-3 h-3 sm:w-auto sm:h-auto" />
                     </div>
-                    <div className="text-[12px] sm:text-[14px] font-[500] text-[#00000080] mt-1">Total Expenses</div>
+                    <div className="text-[12px] sm:text-[14px] font-[500] text-[#595959] mt-1">Total Expenses</div>
                     <div className="text-[20px] sm:text-[26px] font-[700] text-[#000000] w-full text-center pr-2 leading-tight">
                         LKR {total.toLocaleString()}
                     </div>
@@ -137,7 +137,7 @@ const ExpensesPieChart = ({ categories = [] }) => {
                                     {item.percent}%
                                 </span>
                             </span>
-                            <span className="text-[14px] sm:text-[16px] font-[600] text-[#00000080]">
+                            <span className="text-[14px] sm:text-[16px] font-[600] text-[#595959]">
                                 {item.name}
                             </span>
                         </div>

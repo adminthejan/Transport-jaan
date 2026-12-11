@@ -31,6 +31,8 @@ class ClientCourierShipmentTransformer
             'code' => $shipment->reference,
             'status' => $shipment->status,
             'serviceLevel' => $shipment->service_level,
+            'isInternational' => $shipment->senderAddress && $shipment->recipientAddress
+                && strcasecmp((string) $shipment->senderAddress->country, (string) $shipment->recipientAddress->country) !== 0,
             'pickupDate' => $shipment->pickup_date?->format('Y-m-d'),
             'pickupWindowStart' => $shipment->pickup_window_start?->format('H:i'),
             'pickupWindowEnd' => $shipment->pickup_window_end?->format('H:i'),
@@ -72,7 +74,7 @@ class ClientCourierShipmentTransformer
             'shipmentTypeDescription' => $shipment->shipment_type_description,
             'vendorApprovalStatus' => $shipment->vendor_approval_status,
             'requiresVendorApproval' => $shipment->isVendorApprovalBlocking(),
-            'latestTracking' => $latestTracking ? $this->mapTrackingEvent($latestTracking) : null,
+            'latestTracking' => $latestTracking && !$shipment->isAwaitingCardPayment() ? $this->mapTrackingEvent($latestTracking) : null,
             'createdAt' => $shipment->created_at?->format('Y-m-d H:i:s'),
             'updatedAt' => $shipment->updated_at?->format('Y-m-d H:i:s'),
         ];
@@ -105,7 +107,7 @@ class ClientCourierShipmentTransformer
                 ->map(fn ($package) => $this->mapPackageDetail($package))
                 ->values()
                 ->all(),
-            'trackingEvents' => $trackingEvents
+            'trackingEvents' => ($shipment->isAwaitingCardPayment() ? collect() : $trackingEvents)
                 ->map(fn ($event) => $this->mapTrackingEvent($event))
                 ->values()
                 ->all(),
@@ -412,6 +414,8 @@ class ClientCourierShipmentTransformer
             'paymentFailedAt' => $failedAt,
             'paymentLastNotifiedAt' => $lastNotifiedAt,
             'requiresCardPayment' => $shipment->requiresCardPayment(),
+            'awaitingCardPayment' => $shipment->isAwaitingCardPayment(),
+            'codPaymentPending' => $shipment->isCodPaymentPending(),
             'paymentCheckoutUrl' => $paymentNeedsAction
                 ? route('couriers.payments.checkout', ['shipment' => (int) $shipment->id])
                 : null,

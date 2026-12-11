@@ -289,7 +289,7 @@ const DashContent = () => {
                     <div>
                         <div className="flex items-center justify-between pb-3 border-b border-[#F3F4F6]">
                             <h2 className="text-[15px] font-[700] text-[#111827] flex items-center gap-2">
-                                <AlertTriangle size={16} className="text-amber-500" /> Needs attention
+                                <AlertTriangle size={16} className="text-amber-700" /> Needs attention
                             </h2>
                             <button
                                 type="button"
@@ -414,7 +414,7 @@ const DashContent = () => {
                     </div>
 
                     {/* Days of week header */}
-                    <div className="grid grid-cols-7 text-center text-[12px] font-[600] text-[#9CA3AF] mb-2">
+                    <div className="grid grid-cols-7 text-center text-[12px] font-[600] text-[#6B7280] mb-2">
                         <span>Sun</span>
                         <span>Mon</span>
                         <span>Tue</span>
@@ -427,8 +427,8 @@ const DashContent = () => {
                     {/* Calendar Day Grid (September 2026 starts on Tuesday = index 2) */}
                     <div className="grid grid-cols-7 gap-y-1 text-center text-[13px]">
                         {/* Empty padding days for Aug */}
-                        <span className="py-2 text-gray-300">30</span>
-                        <span className="py-2 text-gray-300">31</span>
+                        <span className="py-2 text-gray-400">30</span>
+                        <span className="py-2 text-gray-400">31</span>
 
                         {Array.from({ length: 30 }, (_, i) => i + 1).map((day) => {
                             const isSelected = selectedDate === day;
@@ -458,9 +458,9 @@ const DashContent = () => {
                         })}
 
                         {/* Trailing days for Oct */}
-                        <span className="py-2 text-gray-300">1</span>
-                        <span className="py-2 text-gray-300">2</span>
-                        <span className="py-2 text-gray-300">3</span>
+                        <span className="py-2 text-gray-400">1</span>
+                        <span className="py-2 text-gray-400">2</span>
+                        <span className="py-2 text-gray-400">3</span>
                     </div>
 
                     <div className="mt-5 pt-4 border-t border-[#F3F4F6] flex items-center justify-between text-[11px] text-[#6B7280]">

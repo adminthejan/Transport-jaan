@@ -165,7 +165,7 @@ const CashflowChart = ({ points = [] }) => {
 
     if (!points.length) {
         return (
-            <div className="w-full h-full flex items-center justify-center text-[#7B7B7A]">
+            <div className="w-full h-full flex items-center justify-center text-[#6B6B6A]">
                 No cashflow data yet.
             </div>
         );
@@ -180,7 +180,7 @@ const CashflowChart = ({ points = [] }) => {
                     <div className="flex justify-between mt-2">
                         <div className="flex flex-col">
                             <span className="text-sm text-gray-600">Income</span>
-                            <span className="text-xl font-bold text-green-600">LKR {incomeData[index].toLocaleString()}</span>
+                            <span className="text-xl font-bold text-green-700">LKR {incomeData[index].toLocaleString()}</span>
                         </div>
                         <div className="flex flex-col">
                             <span className="text-sm text-gray-600">Expenses</span>
@@ -198,7 +198,7 @@ const CashflowChart = ({ points = [] }) => {
             <div className="flex flex-row gap-8 items-center mt-7 mb-2 ml-2 px-12">
                 <h1 className="figtree text-[24px] font-[700]">Cashflow</h1>
                 <div className="ml-auto">
-                    <span className="bg-[#F6F8FA] rounded-[8px] px-5 py-2 text-[12px] font-[600] text-[#00000080]">
+                    <span className="bg-[#F6F8FA] rounded-[8px] px-5 py-2 text-[12px] font-[600] text-[#595959]">
                         Last 12 months
                     </span>
                 </div>
@@ -206,11 +206,11 @@ const CashflowChart = ({ points = [] }) => {
             <div className="flex flex-row gap-6 items-center xl:ml-20 mb-2 px-10">
                 <div className="flex flex-row gap-2 items-center">
                     <div className="w-[22px] h-[4px] bg-[#0A56AD]" />
-                    <span className="figtree text-[20px] font-[600] text-[#00000080]">Income</span>
+                    <span className="figtree text-[20px] font-[600] text-[#595959]">Income</span>
                 </div>
                 <div className="flex flex-row gap-2 items-center">
                     <div className="w-[22px] h-[4px] bg-[#000000]" />
-                    <span className="figtree text-[20px] font-[600] text-[#00000080]">Expenses</span>
+                    <span className="figtree text-[20px] font-[600] text-[#595959]">Expenses</span>
                 </div>
             </div>
             <div className="w-full h-[300px] bg-transparent px-10 pb-10 mt-5 overflow-auto xl:overflow-visible" ref={chartDivRef}>

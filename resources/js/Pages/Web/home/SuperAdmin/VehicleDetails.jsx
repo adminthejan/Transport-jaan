@@ -62,7 +62,7 @@ const VehicleDetails = ({ vehicle, auth }) => {
                         <div className="flex flex-row justify-center items-center gap-6">
                             <Link
                                 href={route('superadmin.Vehicles')}
-                                className="flex items-center gap-2 text-[#0E43FB] hover:text-[#0E43FB]/80"
+                                className="flex items-center gap-2 text-[#6EA8FF] hover:text-[#6EA8FF]/80"
                             >
                                 <img src={ArrowLeftB} alt="Back" className="w-4 h-4" />
                                 <span className="text-[14px]">Back to Vehicles</span>

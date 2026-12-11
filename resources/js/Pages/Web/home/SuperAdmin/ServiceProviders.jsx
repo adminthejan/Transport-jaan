@@ -113,7 +113,7 @@ const ServiceProviders = ({ users, counts, filters, pagination, serviceCategorie
                         initial={{ opacity: 0, y: -20 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -20 }}
-                        className="fixed top-4 right-4 bg-green-600 text-white px-4 py-2 rounded-md shadow-lg z-50"
+                        className="fixed top-4 right-4 bg-green-700 text-white px-4 py-2 rounded-md shadow-lg z-50"
                     >
                         {flash.success}
                     </motion.div>
@@ -349,7 +349,7 @@ const ServiceProviders = ({ users, counts, filters, pagination, serviceCategorie
                                 <button
                                     onClick={() => handlePageChange(pagination.current_page - 1)}
                                     disabled={pagination.current_page <= 1}
-                                    className={`px-3 py-1 rounded text-[12px] ${pagination.current_page <= 1 ? 'text-gray-600 cursor-not-allowed' : 'text-white bg-[#0B1739] border border-[#343B4F] hover:bg-[#0F1A3A]'}`}
+                                    className={`px-3 py-1 rounded text-[12px] ${pagination.current_page <= 1 ? 'text-gray-500 cursor-not-allowed' : 'text-white bg-[#0B1739] border border-[#343B4F] hover:bg-[#0F1A3A]'}`}
                                 >
                                     Prev
                                 </button>
@@ -381,7 +381,7 @@ const ServiceProviders = ({ users, counts, filters, pagination, serviceCategorie
                                 <button
                                     onClick={() => handlePageChange(pagination.current_page + 1)}
                                     disabled={pagination.current_page >= pagination.last_page}
-                                    className={`px-3 py-1 rounded text-[12px] ${pagination.current_page >= pagination.last_page ? 'text-gray-600 cursor-not-allowed' : 'text-white bg-[#0B1739] border border-[#343B4F] hover:bg-[#0F1A3A]'}`}
+                                    className={`px-3 py-1 rounded text-[12px] ${pagination.current_page >= pagination.last_page ? 'text-gray-500 cursor-not-allowed' : 'text-white bg-[#0B1739] border border-[#343B4F] hover:bg-[#0F1A3A]'}`}
                                 >
                                     Next
                                 </button>

@@ -85,7 +85,7 @@ const UserDropdown = ({ settingsRoute }) => {
         className="flex items-center gap-3 px-3 py-2 rounded-lg cursor-pointer transition-all duration-200 max-w-full"
         onClick={handleToggle}
       >
-        <div className="w-[38px] h-[38px] lg:w-[32px] lg:h-[32px] rounded-full lg:rounded-[6px] bg-[#E8E8EF] flex justify-center items-center overflow-hidden text-xl font-bold text-[#7B7B7A]">
+        <div className="w-[38px] h-[38px] lg:w-[32px] lg:h-[32px] rounded-full lg:rounded-[6px] bg-[#E8E8EF] flex justify-center items-center overflow-hidden text-xl font-bold text-[#6B6B6A]">
           {user?.image ? (
             <img
               src={user.image}
@@ -106,13 +106,13 @@ const UserDropdown = ({ settingsRoute }) => {
           <h1 className="text-[14px] sm:text-[16px] md:text-[20px] font-[700] truncate">
             {user?.name || "User"}
           </h1>
-          <h1 className="text-[12px] sm:text-[14px] md:text-[16px] font-[600] text-[#7B7B7A] truncate">
+          <h1 className="text-[12px] sm:text-[14px] md:text-[16px] font-[600] text-[#6B6B6A] truncate">
             {roleLabel}
           </h1>
         </div>
 
         <ChevronDown
-          className={`hidden xl:block w-4 h-4 sm:w-5 sm:h-5 text-[#7B7B7A] transition-transform duration-200 shrink-0 ${isOpen ? "rotate-180" : ""
+          className={`hidden xl:block w-4 h-4 sm:w-5 sm:h-5 text-[#6B6B6A] transition-transform duration-200 shrink-0 ${isOpen ? "rotate-180" : ""
             }`}
         />
       </div>

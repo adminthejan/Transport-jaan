@@ -435,6 +435,7 @@ class ClientCourierController extends Controller
         $result = null;
         $notFound = false;
         $needsVerification = false;
+        $paymentRequired = null;
 
         if ($reference !== '') {
             $shipment = CourierShipment::with([
@@ -457,8 +458,21 @@ class ClientCourierController extends Controller
                 $emailMatches = $email !== '' && in_array(mb_strtolower($email), array_filter([$senderEmail, $recipientEmail]), true);
                 $pinMatches = $pin !== '' && hash_equals((string) $shipment->tracking_pin, $pin);
 
-                if ($emailMatches && $pinMatches) {
-                    $result = app(ClientCourierShipmentTransformer::class)->forPublicTracking($shipment);
+                // The signed-in booker needs no email/PIN; everyone else does.
+                $isOwner = Auth::check() && (int) $shipment->requested_by_user_id === (int) Auth::id();
+
+                if ($isOwner || ($emailMatches && $pinMatches)) {
+                    if ($shipment->isAwaitingCardPayment()) {
+                        $paymentRequired = [
+                            'reference' => $shipment->reference,
+                            'awaitingVendor' => $shipment->isVendorApprovalBlocking(),
+                            'checkoutUrl' => $isOwner && !$shipment->isVendorApprovalBlocking()
+                                ? route('couriers.payments.checkout', ['shipment' => $shipment->id])
+                                : null,
+                        ];
+                    } else {
+                        $result = app(ClientCourierShipmentTransformer::class)->forPublicTracking($shipment);
+                    }
                 } else {
                     $needsVerification = true;
                 }
@@ -471,6 +485,7 @@ class ClientCourierController extends Controller
             'result' => $result,
             'notFound' => $notFound,
             'needsVerification' => $needsVerification,
+            'paymentRequired' => $paymentRequired,
         ]);
     }
 

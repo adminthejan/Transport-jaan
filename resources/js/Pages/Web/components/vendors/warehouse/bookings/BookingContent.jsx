@@ -210,7 +210,7 @@ const BookingContent = () => {
                     <img src={card.icon} alt={card.label} />
                   </div>
                   <div>
-                    <h1 className="text-[12px] md:text-[16px] font-[500] text-[#7B7B7A]">{card.label} Bookings</h1>
+                    <h1 className="text-[12px] md:text-[16px] font-[500] text-[#6B6B6A]">{card.label} Bookings</h1>
                     <h1 className="text-[22px] md:text-[26px] font-[700]">{card.value}</h1>
                   </div>
                 </div>
@@ -219,7 +219,7 @@ const BookingContent = () => {
                     <img src={upArrow} alt="Increase" className="w-[19px] h-[19px]" />
                     <h1>+2.86%</h1>
                   </div>
-                  <h1 className="text-[#7B7B7A]">from last week</h1>
+                  <h1 className="text-[#6B6B6A]">from last week</h1>
                 </div>
               </div>
             ))}
@@ -238,7 +238,7 @@ const BookingContent = () => {
                     <img src={card.icon} alt={card.label} />
                   </div>
                   <div>
-                    <h1 className="text-[12px] md:text-[16px] font-[500] text-[#7B7B7A]">{card.label} Bookings</h1>
+                    <h1 className="text-[12px] md:text-[16px] font-[500] text-[#6B6B6A]">{card.label} Bookings</h1>
                     <h1 className="text-[22px] md:text-[26px] font-[700]">{card.value}</h1>
                   </div>
                 </div>
@@ -247,7 +247,7 @@ const BookingContent = () => {
                     <img src={upArrow} alt="Increase" className="w-[19px] h-[19px]" />
                     <h1>+2.86%</h1>
                   </div>
-                  <h1 className="text-[#7B7B7A]">from last week</h1>
+                  <h1 className="text-[#6B6B6A]">from last week</h1>
                 </div>
               </div>
             ))}

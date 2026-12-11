@@ -59,7 +59,7 @@ const MobilePaymentCards = ({ transactions, handleEdit, handleDelete }) => {
               Edit
             </button>
             <button
-              className="flex-1 h-[30px] border border-[#FF0000] rounded-[4px] text-[12px] text-[#FF0000] font-[500]"
+              className="flex-1 h-[30px] border border-[#FF0000] rounded-[4px] text-[12px] text-[#DC2626] font-[500]"
               onClick={() => handleDelete(txn.id)}
             >
               Delete

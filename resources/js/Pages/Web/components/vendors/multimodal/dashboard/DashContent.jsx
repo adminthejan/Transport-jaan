@@ -58,7 +58,7 @@ const DashContent = () => {
     }, []);
 
     return (
-        <div className="w-full max-w-full px-4 sm:px-6 lg:px-8 xl:pr-8 xl:pl-6 pt-6 pb-12">
+        <div className="w-full max-w-full px-4 sm:px-6 lg:px-8 xl:pr-8 xl:pl-6 pt-6 pb-6">
             {/* Header section */}
             <div className="flex xl:flex-row flex-col gap-5 justify-between items-center mb-6">
                 <h1 className="figtree text-[24px] md:text-[35px] font-[700]">
@@ -80,7 +80,7 @@ const DashContent = () => {
 
                     <div className="figtree flex flex-col justify-center items-start">
                         <h1 className="text-[20px] font-[700]">{user?.name || 'Service Provider'}</h1>
-                        <h1 className="text-[16px] font-[600] text-[#7B7B7A]">
+                        <h1 className="text-[16px] font-[600] text-[#6B6B6A]">
                             Service Provider
                         </h1>
                     </div>
@@ -92,7 +92,7 @@ const DashContent = () => {
             </div>
             {/* end of header section */}
 
-            <div className="flex flex-col gap-5 py-10">
+            <div className="flex flex-col gap-5 py-6">
                 <div className="flex flex-col xl:flex-row gap-5">
                     {/* mini left section */}
                     <div className="flex flex-col gap-5 w-full">
@@ -111,7 +111,7 @@ const DashContent = () => {
                                             <img src={dollarIcon} />
                                         </div>
                                         <div>
-                                            <h1 className="text-[14px] font-[500] text-[#7B7B7A]">
+                                            <h1 className="text-[14px] font-[500] text-[#6B6B6A]">
                                                 Total Revenue
                                             </h1>
                                             <h1 className="text-[20px] font-[700]">
@@ -127,7 +127,7 @@ const DashContent = () => {
                                             />
                                             <h1 className="">+2.86%</h1>
                                         </div>
-                                        <h1 className="text-[#7B7B7A]">
+                                        <h1 className="text-[#6B6B6A]">
                                             from last week
                                         </h1>
                                     </div>
@@ -146,7 +146,7 @@ const DashContent = () => {
                                             <img src={bookingIcon} />
                                         </div>
                                         <div>
-                                            <h1 className="text-[14px] font-[500] text-[#7B7B7A]">
+                                            <h1 className="text-[14px] font-[500] text-[#6B6B6A]">
                                                 New Bookings
                                             </h1>
                                             <h1 className="text-[20px] font-[700]">
@@ -162,7 +162,7 @@ const DashContent = () => {
                                             />
                                             <h1 className="">+1.73%</h1>
                                         </div>
-                                        <h1 className="text-[#7B7B7A]">
+                                        <h1 className="text-[#6B6B6A]">
                                             from last week
                                         </h1>
                                     </div>
@@ -182,7 +182,7 @@ const DashContent = () => {
                                             <img src={wheelIcon} />
                                         </div>
                                         <div>
-                                            <h1 className="text-[14px] font-[500] text-[#7B7B7A]">
+                                            <h1 className="text-[14px] font-[500] text-[#6B6B6A]">
                                                 Rented Cars
                                             </h1>
                                             <h1 className="text-[20px] font-[700]">
@@ -198,7 +198,7 @@ const DashContent = () => {
                                             />
                                             <h1 className="">+2.86%</h1>
                                         </div>
-                                        <h1 className="text-[#7B7B7A]">
+                                        <h1 className="text-[#6B6B6A]">
                                             from last week
                                         </h1>
                                     </div>
@@ -216,7 +216,7 @@ const DashContent = () => {
                                             <img src={carIcon} />
                                         </div>
                                         <div>
-                                            <h1 className="text-[14px] font-[500] text-[#7B7B7A]">
+                                            <h1 className="text-[14px] font-[500] text-[#6B6B6A]">
                                                 Total Revenue
                                             </h1>
                                             <h1 className="text-[20px] font-[700]">
@@ -232,7 +232,7 @@ const DashContent = () => {
                                             />
                                             <h1 className="">+2.86%</h1>
                                         </div>
-                                        <h1 className="text-[#7B7B7A]">
+                                        <h1 className="text-[#6B6B6A]">
                                             from last week
                                         </h1>
                                     </div>
@@ -253,7 +253,7 @@ const DashContent = () => {
                                     Booking Overview
                                 </h1>
                                 <div className="xl:w-[113px] xl:h-[33px] bg-[#D9D9D94F] rounded-[6px] flex flex-row justify-center items-center gap-3 p-2">
-                                    <h1 className="text-[#00000080] font-[600] text-[14px]">
+                                    <h1 className="text-[#595959] font-[600] text-[14px]">
                                         This Year
                                     </h1>
                                     <img src={miniDownArrow} />
@@ -296,7 +296,7 @@ const DashContent = () => {
                                     Earning Summary
                                 </h1>
                                 <div className="xl:w-[132px] xl:h-[33px] bg-[#D9D9D94F] rounded-[6px] flex flex-row justify-center items-center gap-3 p-2">
-                                    <h1 className="text-[#00000080] font-[600] text-[14px]">
+                                    <h1 className="text-[#595959] font-[600] text-[14px]">
                                         Last 8 monts
                                     </h1>
                                     <img src={miniDownArrow} />
@@ -320,7 +320,7 @@ const DashContent = () => {
                                     ].map((item, index) => (
                                         <div key={index} className="flex justify-between items-center py-2 px-4 bg-gray-50 rounded-md">
                                             <span className="font-medium text-gray-700">{item.name}</span>
-                                            <span className="font-bold text-green-600">${Number(item.value).toLocaleString()}</span>
+                                            <span className="font-bold text-green-700">${Number(item.value).toLocaleString()}</span>
                                         </div>
                                     ))}
                                 </div>
@@ -340,7 +340,7 @@ const DashContent = () => {
                             </h1>
 
                             <div className="flex flex-col gap-3">
-                                <div className="2xl:w-[283px] h-[35px] flex flex-row justify-center items-center gap-2 rounded-[6px] px-3 py-2 bg-[#FFFFFF] placeholder:text-[#7B7B7ACC] placeholder:text-[14px] placeholder:font-[500]">
+                                <div className="2xl:w-[283px] h-[35px] flex flex-row justify-center items-center gap-2 rounded-[6px] px-3 py-2 bg-[#FFFFFF] placeholder:text-[#737372] placeholder:text-[14px] placeholder:font-[500]">
                                     <img src={car} className="size-[20px]" />
                                     <input
                                         type="text"
@@ -390,7 +390,7 @@ const DashContent = () => {
                                     Real Status
                                 </h1>
                                 <div className="w-[110px] h-[33px] bg-[#D9D9D94F] rounded-[6px] flex flex-row justify-center items-center gap-3 p-2">
-                                    <h1 className="text-[#00000080] font-[600] text-[12px]">
+                                    <h1 className="text-[#595959] font-[600] text-[12px]">
                                         This Week
                                     </h1>
                                     <img src={miniDownArrow} />
@@ -430,13 +430,13 @@ const DashContent = () => {
                                 <h1 className="text-[24px] font-[700]">
                                     Reminders
                                 </h1>
-                                <div className="w-[39px] h-[33px] bg-[#D9D9D94F] rounded-[6px] flex justify-center items-center gap-3 text-[#00000080] font-[600] text-[30px]">
+                                <div className="w-[39px] h-[33px] bg-[#D9D9D94F] rounded-[6px] flex justify-center items-center gap-3 text-[#595959] font-[600] text-[30px]">
                                     +
                                 </div>
                             </div>
-                            <div className="py-10 flex flex-col justify-center items-center gap-2">
+                            <div className="py-6 flex flex-col justify-center items-center gap-2">
                                 <div className="w-full h-[68px] bg-[#D8E4F2] rounded-[10px] flex flex-row justify-center items-center gap-5 px-3 py-2">
-                                    <div className="size-[24px] border-[1px] border-[#FF0000] rounded-full bg-[#FFFFFF] flex justify-center items-center text-[18px] font-[600] text-[#FF0000]">
+                                    <div className="size-[24px] border-[1px] border-[#FF0000] rounded-full bg-[#FFFFFF] flex justify-center items-center text-[18px] font-[600] text-[#DC2626]">
                                         !
                                     </div>
                                     <h1 className="text-[14px] font-[500] 2xl:w-[199px]">
@@ -445,7 +445,7 @@ const DashContent = () => {
                                     </h1>
                                 </div>
                                 <div className="w-full h-[68px] bg-[#D8E4F2] rounded-[10px] flex flex-row justify-center items-center gap-5 px-3 py-2">
-                                    <div className="size-[24px] border-[1px] border-[#FF0000] rounded-full bg-[#FFFFFF] flex justify-center items-center text-[18px] font-[600] text-[#FF0000]">
+                                    <div className="size-[24px] border-[1px] border-[#FF0000] rounded-full bg-[#FFFFFF] flex justify-center items-center text-[18px] font-[600] text-[#DC2626]">
                                         !
                                     </div>
                                     <h1 className="text-[14px] font-[500] 2xl:w-[199px]">
@@ -454,7 +454,7 @@ const DashContent = () => {
                                     </h1>
                                 </div>
                                 <div className="w-full h-[68px] bg-[#D8E4F2] rounded-[10px] flex flex-row justify-center items-center gap-5 px-3 py-2">
-                                    <div className="size-[24px] border-[1px] border-[#FF0000] rounded-full bg-[#FFFFFF] flex justify-center items-center text-[18px] font-[600] text-[#FF0000]">
+                                    <div className="size-[24px] border-[1px] border-[#FF0000] rounded-full bg-[#FFFFFF] flex justify-center items-center text-[18px] font-[600] text-[#DC2626]">
                                         !
                                     </div>
                                     <h1 className="text-[14px] font-[500] 2xl:w-[199px]">
@@ -481,7 +481,7 @@ const DashContent = () => {
                                 <img src={miniSearchIcon} />
                                 <input
                                     type="text"
-                                    className="w-full outline-none bg-transparent shadow-none focus:ring-0 border-none placeholder:text-[#7B7B7ACC]"
+                                    className="w-full outline-none bg-transparent shadow-none focus:ring-0 border-none placeholder:text-[#737372]"
                                     placeholder="Search client name, car, etc."
                                 />
                             </div>
@@ -501,7 +501,7 @@ const DashContent = () => {
 
                 <div className="flex flex-col xl:flex-row gap-5 justify-between">
                     <div
-                        className="w-full min-h-[858px] bg-[#FFFFFF] rounded-[10px] px-4 md:px-10 py-10"
+                        className="w-full min-h-[858px] bg-[#FFFFFF] rounded-[10px] px-4 md:px-10 py-6"
                         style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)" }}
                     >
                         <div className="flex flex-row justify-between items-center">
@@ -511,7 +511,7 @@ const DashContent = () => {
                             <h1 className="text-[24px] font-[700]">...</h1>
                         </div>
 
-                        <div className="mt-10 flex flex-col gap-5">
+                        <div className="mt-5 flex flex-col gap-5">
                             {carTypes.map((type, idx) => (
                                 <div
                                     key={idx}
@@ -523,7 +523,7 @@ const DashContent = () => {
                                     />
                                     <div className="flex flex-col justify-center gap-3 w-full px-5">
                                         <div className="flex flex-row justify-between items-center text-[15px] font-[500]">
-                                            <h1 className="text-[#00000080]">
+                                            <h1 className="text-[#595959]">
                                                 {type.name}
                                             </h1>
                                             <h1 className="pr-0 md:pr-5">

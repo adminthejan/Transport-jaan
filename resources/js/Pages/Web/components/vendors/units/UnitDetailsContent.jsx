@@ -50,7 +50,7 @@ const UnitDetailsContent = ({ vehicle }) => {
           </div>
           <div className="figtree flex flex-col justify-center items-start">
             <h1 className="text-[20px] font-[700]">{user?.name || 'Service Provider'}</h1>
-            <h1 className="text-[16px] font-[600] text-[#7B7B7A]">Service Provider</h1>
+            <h1 className="text-[16px] font-[600] text-[#6B6B6A]">Service Provider</h1>
           </div>
         </div>
       </div>
@@ -62,7 +62,7 @@ const UnitDetailsContent = ({ vehicle }) => {
           onClick={() => window.history.back()}
         >
           <img src={backArrow} alt="Back" />
-          <h1 className="text-[22px] font-[500] text-[#00000080]">
+          <h1 className="text-[22px] font-[500] text-[#595959]">
             Units / Unit Details
           </h1>
         </div>

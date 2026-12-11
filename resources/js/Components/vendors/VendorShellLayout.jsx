@@ -19,6 +19,7 @@ import {
     UserCog,
     Users,
     Wallet,
+    Lock,
 } from "lucide-react";
 import useChatUnread from "../chat/useChatUnread";
 import CompanyLogo from "../../Pages/Web/components/CompanyLogo";
@@ -386,7 +387,7 @@ const VendorShellLayout = ({
         }`;
 
     const iconCls = (active) =>
-        `w-[18px] h-[18px] shrink-0 transition-colors ${active ? "text-white" : "text-slate-400 group-hover:text-[#0955AC]"}`;
+        `w-[18px] h-[18px] shrink-0 transition-colors ${active ? "text-white" : "text-slate-500 group-hover:text-[#0955AC]"}`;
 
     const handleUnverified = (serviceName) => {
         if (!isVerified) {
@@ -506,14 +507,14 @@ const VendorShellLayout = ({
 
                         {/* Active service badge on mobile */}
                         <div className="lg:hidden mb-3 px-3 py-2 bg-[#0955AC0D] rounded-lg border border-[#0955AC29]">
-                            <p className="text-[11px] text-gray-400 uppercase tracking-wide font-[500] mb-0.5">Current service</p>
+                            <p className="text-[11px] text-gray-500 uppercase tracking-wide font-[500] mb-0.5">Current service</p>
                             <p className="text-[14px] text-[#0955AC] font-[700]">{activeService}</p>
                         </div>
 
                         {/* Scrollable menu */}
                         <div className="flex-1 overflow-y-auto overflow-x-hidden w-full pr-1 sidebar-scroll pb-4">
                             <div className="figtree flex flex-col items-start gap-1">
-                                <p className="px-3 pt-1 pb-1.5 text-[10px] font-[700] uppercase tracking-wider text-slate-400">
+                                <p className="px-3 pt-1 pb-1.5 text-[10px] font-[700] uppercase tracking-wider text-slate-500">
                                     Overview
                                 </p>
 
@@ -538,7 +539,7 @@ const VendorShellLayout = ({
                                     </div>
                                 )}
 
-                                <p className="px-3 pt-4 pb-1.5 text-[10px] font-[700] uppercase tracking-wider text-slate-400">
+                                <p className="px-3 pt-4 pb-1.5 text-[10px] font-[700] uppercase tracking-wider text-slate-500">
                                     Operations
                                 </p>
 
@@ -595,7 +596,7 @@ const VendorShellLayout = ({
                                     <MessageCircle className={iconCls(isActive(() => chatRoute("chat.page")))} />
                                     <span>Messages</span>
                                     {chatUnread > 0 && (
-                                        <span className="ml-auto min-w-[20px] h-[20px] px-1.5 rounded-full bg-rose-500 text-white text-[10px] font-[700] flex items-center justify-center">
+                                        <span className="ml-auto min-w-[20px] h-[20px] px-1.5 rounded-full bg-rose-700 text-white text-[10px] font-[700] flex items-center justify-center">
                                             {chatUnread > 99 ? "99+" : chatUnread}
                                         </span>
                                     )}
@@ -604,7 +605,7 @@ const VendorShellLayout = ({
                                 {((cfg.payment && hasCourierPermission("courier.finance.view")) ||
                                     (cfg.expenses && hasCourierPermission("courier.finance.view"))) && (
                                     <>
-                                        <p className="px-3 pt-4 pb-1.5 text-[10px] font-[700] uppercase tracking-wider text-slate-400">
+                                        <p className="px-3 pt-4 pb-1.5 text-[10px] font-[700] uppercase tracking-wider text-slate-500">
                                             Finance
                                         </p>
                                         <div
@@ -617,10 +618,10 @@ const VendorShellLayout = ({
                                             }`}
                                             onClick={() => setShowFinancial((v) => !v)}
                                         >
-                                            <Wallet className="w-[18px] h-[18px] shrink-0 text-slate-400 group-hover:text-[#0955AC]" />
+                                            <Wallet className="w-[18px] h-[18px] shrink-0 text-slate-500 group-hover:text-[#0955AC]" />
                                             <span>Financial</span>
                                             <ChevronDown
-                                                className={`ml-auto w-4 h-4 text-slate-400 transition-transform ${showFinancial ? "rotate-180" : ""}`}
+                                                className={`ml-auto w-4 h-4 text-slate-500 transition-transform ${showFinancial ? "rotate-180" : ""}`}
                                             />
                                         </div>
 
@@ -664,7 +665,7 @@ const VendorShellLayout = ({
                                     </>
                                 )}
 
-                                <p className="px-3 pt-4 pb-1.5 text-[10px] font-[700] uppercase tracking-wider text-slate-400">
+                                <p className="px-3 pt-4 pb-1.5 text-[10px] font-[700] uppercase tracking-wider text-slate-500">
                                     Account
                                 </p>
 
@@ -679,10 +680,10 @@ const VendorShellLayout = ({
                                                 }`}
                                                 onClick={() => setShowSettingsMenu((prev) => !prev)}
                                             >
-                                                <SettingsIcon className="w-[18px] h-[18px] shrink-0 text-slate-400 group-hover:text-[#0955AC]" />
+                                                <SettingsIcon className="w-[18px] h-[18px] shrink-0 text-slate-500 group-hover:text-[#0955AC]" />
                                                 <span>Settings</span>
                                                 <ChevronDown
-                                                    className={`ml-auto w-4 h-4 text-slate-400 transition-transform ${showSettingsMenu ? "rotate-180" : ""}`}
+                                                    className={`ml-auto w-4 h-4 text-slate-500 transition-transform ${showSettingsMenu ? "rotate-180" : ""}`}
                                                 />
                                             </div>
 
@@ -784,8 +785,8 @@ const VendorShellLayout = ({
                                             {tab.name}
                                         </Link>
                                     ) : (
-                                        <button key={idx} onClick={() => handleUnverified(tab.name)} className={`${pillCls(activeService === tab.name)} cursor-not-allowed opacity-60`}>
-                                            {tab.name}
+                                        <button key={idx} onClick={() => handleUnverified(tab.name)} className={`${pillCls(activeService === tab.name)} inline-flex items-center justify-center gap-1.5 cursor-not-allowed`} title="Register this service to unlock it">
+                                            <Lock className="h-3 w-3 shrink-0" aria-hidden="true" />{tab.name}
                                         </button>
                                     )
                                 )}
@@ -811,8 +812,8 @@ const VendorShellLayout = ({
                                         {tab.name}
                                     </Link>
                                 ) : (
-                                    <button key={idx} onClick={() => handleUnverified(tab.name)} className={`${tabLinkCls(activeService === tab.name)} cursor-not-allowed opacity-60`}>
-                                        {tab.name}
+                                    <button key={idx} onClick={() => handleUnverified(tab.name)} className={`${tabLinkCls(activeService === tab.name)} inline-flex items-center gap-1.5 cursor-not-allowed`} title="Register this service to unlock it">
+                                        <Lock className="h-3 w-3 shrink-0" aria-hidden="true" />{tab.name}
                                     </button>
                                 )
                             )}
@@ -897,7 +898,7 @@ const VendorShellLayout = ({
                         </div>
                         <button
                             onClick={() => setShellFlash(null)}
-                            className="text-[12px] font-[700] opacity-70 hover:opacity-100 transition"
+                            className="text-[12px] font-[700] underline-offset-2 hover:underline transition"
                             aria-label="Close message"
                         >
                             Close

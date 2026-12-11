@@ -246,14 +246,14 @@ const DashContent = ({ mode = "dashboard" }) => {
     );
 
     return (
-        <div className="w-full h-auto px-4 lg:px-6 pt-6 pb-10">
+        <div className="w-full h-auto px-4 lg:px-6 pt-6 pb-6">
             <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4 mb-5">
                 <div>
                     <h1 className="figtree text-[30px] lg:text-[34px] font-[700] text-[#0F2A52] leading-tight">{heading}</h1>
                     <p className="text-[14px] text-[#6B7280] mt-1">
                         Real-time overview of your courier operations, shipments and performance.
                     </p>
-                    <p className="text-[12px] text-[#9CA3AF] mt-1">
+                    <p className="text-[12px] text-[#6B7280] mt-1">
                         Last refreshed: {dashboard.generatedAt || "-"}
                     </p>
                 </div>
@@ -707,7 +707,7 @@ const DashContent = ({ mode = "dashboard" }) => {
                                 ))
                             ) : (
                                 <tr>
-                                    <td colSpan={8} className="px-4 py-10 text-center text-[#6B7280]">
+                                    <td colSpan={8} className="px-4 py-6 text-center text-[#6B7280]">
                                         No courier bookings found for the selected filters.
                                     </td>
                                 </tr>

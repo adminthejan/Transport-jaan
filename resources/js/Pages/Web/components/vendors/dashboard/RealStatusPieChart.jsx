@@ -71,14 +71,14 @@ const RealStatusPieChart = ({ data = [], rangeLabel = "This Week", showHeader = 
         <div className="flex items-center justify-between w-full mb-4">
           <h1 className="text-[20px] md:text-[24px] font-[700]">Real Status</h1>
           <div className="w-[113px] h-[33px] bg-[#D9D9D94F] rounded-[6px] flex flex-row justify-center items-center gap-3">
-            <h1 className="text-[#00000080] font-[600] text-[12px] md:text-[14px]">{rangeLabel}</h1>
+            <h1 className="text-[#595959] font-[600] text-[12px] md:text-[14px]">{rangeLabel}</h1>
             <span className="text-xs">▼</span>
           </div>
         </div>
       )}
 
       {total <= 0 ? (
-        <div className="text-sm text-gray-500 py-10">No status data yet.</div>
+        <div className="text-sm text-gray-500 py-6">No status data yet.</div>
       ) : (
         <>
           <svg width={size} height={size} role="img" aria-label="Real status" className="max-w-full h-auto">
@@ -100,11 +100,11 @@ const RealStatusPieChart = ({ data = [], rangeLabel = "This Week", showHeader = 
                 <div key={idx} className="flex flex-row items-center justify-between w-full mb-1">
                   <div className="flex flex-row items-center gap-2">
                     <span className={`${isMobile ? 'w-4 h-4' : isTablet ? 'w-4.5 h-4.5' : 'w-5 h-5'} rounded`} style={{ backgroundColor: entry.color }} />
-                    <span className={`${isMobile ? 'text-[14px]' : isTablet ? 'text-[18px]' : 'text-[20px]'} font-[600] text-[#00000080]`}>{entry.name}</span>
+                    <span className={`${isMobile ? 'text-[14px]' : isTablet ? 'text-[18px]' : 'text-[20px]'} font-[600] text-[#595959]`}>{entry.name}</span>
                   </div>
                   <div className="flex flex-row items-center gap-2">
                     <span className={`${isMobile ? 'text-[14px]' : isTablet ? 'text-[16px]' : 'text-[20px]'} font-[600] text-[#000000]`}>{percent}%</span>
-                    {entry.change === "up" && <span className={`text-green-600 ${isMobile ? 'text-xs' : 'text-sm'}`}>▲</span>}
+                    {entry.change === "up" && <span className={`text-green-700 ${isMobile ? 'text-xs' : 'text-sm'}`}>▲</span>}
                     {entry.change === "down" && <span className={`text-red-600 ${isMobile ? 'text-xs' : 'text-sm'}`}>▼</span>}
                   </div>
                 </div>

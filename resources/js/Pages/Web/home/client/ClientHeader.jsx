@@ -75,7 +75,7 @@ const SidebarAccordion = ({ icon: Icon, label, isOpen, onToggle, panelId, childr
             <Icon className="w-[18px] h-[18px] shrink-0 text-[#0955AC]" />
             <span className="flex-1 text-left truncate">{label}</span>
             <ChevronDown
-                className={`w-4 h-4 text-gray-400 transition-transform duration-200 ${
+                className={`w-4 h-4 text-gray-500 transition-transform duration-200 ${
                     isOpen ? "rotate-180 text-[#0955AC]" : ""
                 }`}
             />
@@ -543,7 +543,7 @@ const ClientHeader = () => {
                                 <span className="text-[13px] font-[600] flex-1 text-left">
                                     Search dashboard
                                 </span>
-                                <span className="text-[10px] font-[700] text-gray-400 bg-gray-100 px-1.5 py-[2px] rounded">
+                                <span className="text-[10px] font-[700] text-gray-500 bg-gray-100 px-1.5 py-[2px] rounded">
                                     ⌘K
                                 </span>
                             </button>
@@ -657,7 +657,7 @@ const ClientHeader = () => {
 
                             {/* ---------- Scroll-to-section links (Home, About Us, …) ---------- */}
                             <div className="mt-4 pt-4 border-t border-gray-100">
-                                <p className="px-3 mb-1 text-[11px] font-[700] text-gray-400 uppercase tracking-wide">
+                                <p className="px-3 mb-1 text-[11px] font-[700] text-gray-500 uppercase tracking-wide">
                                     Explore
                                 </p>
                                 <button
@@ -665,7 +665,7 @@ const ClientHeader = () => {
                                     onClick={() => handleScrollTo("home")}
                                     className="w-full flex items-center gap-3 h-10 px-3 rounded-[10px] text-[13px] font-[600] text-gray-600 hover:bg-[#EEF3FA] hover:text-[#0955AC] transition-colors"
                                 >
-                                    <Home className="w-4 h-4 text-gray-400" />
+                                    <Home className="w-4 h-4 text-gray-500" />
                                     Home
                                 </button>
                                 <button
@@ -673,7 +673,7 @@ const ClientHeader = () => {
                                     onClick={() => handleScrollTo("about")}
                                     className="w-full flex items-center gap-3 h-10 px-3 rounded-[10px] text-[13px] font-[600] text-gray-600 hover:bg-[#EEF3FA] hover:text-[#0955AC] transition-colors"
                                 >
-                                    <Info className="w-4 h-4 text-gray-400" />
+                                    <Info className="w-4 h-4 text-gray-500" />
                                     About Us
                                 </button>
                                 <button
@@ -681,7 +681,7 @@ const ClientHeader = () => {
                                     onClick={() => handleScrollTo("services")}
                                     className="w-full flex items-center gap-3 h-10 px-3 rounded-[10px] text-[13px] font-[600] text-gray-600 hover:bg-[#EEF3FA] hover:text-[#0955AC] transition-colors"
                                 >
-                                    <LayoutGrid className="w-4 h-4 text-gray-400" />
+                                    <LayoutGrid className="w-4 h-4 text-gray-500" />
                                     Our Services
                                 </button>
                                 <button
@@ -689,7 +689,7 @@ const ClientHeader = () => {
                                     onClick={() => handleScrollTo("blog")}
                                     className="w-full flex items-center gap-3 h-10 px-3 rounded-[10px] text-[13px] font-[600] text-gray-600 hover:bg-[#EEF3FA] hover:text-[#0955AC] transition-colors"
                                 >
-                                    <Newspaper className="w-4 h-4 text-gray-400" />
+                                    <Newspaper className="w-4 h-4 text-gray-500" />
                                     Blog
                                 </button>
                                 <button
@@ -697,7 +697,7 @@ const ClientHeader = () => {
                                     onClick={() => handleScrollTo("contact")}
                                     className="w-full flex items-center gap-3 h-10 px-3 rounded-[10px] text-[13px] font-[600] text-gray-600 hover:bg-[#EEF3FA] hover:text-[#0955AC] transition-colors"
                                 >
-                                    <Mail className="w-4 h-4 text-gray-400" />
+                                    <Mail className="w-4 h-4 text-gray-500" />
                                     Contact Us
                                 </button>
                             </div>

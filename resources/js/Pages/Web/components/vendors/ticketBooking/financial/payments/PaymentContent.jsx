@@ -175,7 +175,7 @@ const PaymentContent = () => {
                             512 Payments recorded
                         </span>
                     </div>
-                    <div className="w-12 h-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                    <div className="w-12 h-12 rounded-full bg-emerald-50 text-emerald-700 flex items-center justify-center">
                         <CheckCircle2 size={24} />
                     </div>
                 </div>
@@ -189,7 +189,7 @@ const PaymentContent = () => {
                             9 Payments pending
                         </span>
                     </div>
-                    <div className="w-12 h-12 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center">
+                    <div className="w-12 h-12 rounded-full bg-amber-50 text-amber-700 flex items-center justify-center">
                         <Clock size={24} />
                     </div>
                 </div>
@@ -206,7 +206,7 @@ const PaymentContent = () => {
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                             placeholder="Search client name, unit, invoice ID..."
-                            className="w-full bg-transparent border-none text-[12px] outline-none focus:ring-0 placeholder:text-[#9CA3AF]"
+                            className="w-full bg-transparent border-none text-[12px] outline-none focus:ring-0 placeholder:text-[#6B7280]"
                         />
                     </div>
 

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useLayoutEffect, useMemo, useRef } from "react";
+import QuickActionsBar from "@/Components/common/QuickActionsBar";
 import {
     Calendar,
     Car,
@@ -335,7 +336,7 @@ const DashContent = ({
             positive: true,
             sub: "vs. last week",
             icon: Car,
-            iconBg: "bg-emerald-50 text-emerald-600",
+            iconBg: "bg-emerald-50 text-emerald-700",
         },
         {
             label: "Available Vehicles",
@@ -344,7 +345,7 @@ const DashContent = ({
             positive: true,
             sub: `Total fleet: ${totalVehicles}`,
             icon: CheckCircle2,
-            iconBg: "bg-sky-50 text-sky-600",
+            iconBg: "bg-sky-50 text-sky-700",
         },
         {
             label: "Pending Pickups",
@@ -353,7 +354,7 @@ const DashContent = ({
             positive: true,
             sub: "Scheduled handovers",
             icon: Clock,
-            iconBg: "bg-amber-50 text-amber-600",
+            iconBg: "bg-amber-50 text-amber-700",
         },
         {
             label: "Pending Returns",
@@ -362,7 +363,7 @@ const DashContent = ({
             positive: false,
             sub: "Awaiting return",
             icon: Clock,
-            iconBg: "bg-rose-50 text-rose-600",
+            iconBg: "bg-rose-50 text-rose-700",
         },
     ];
 
@@ -377,8 +378,16 @@ const DashContent = ({
         return "bg-amber-50 text-amber-700 border-amber-200";
     };
 
+    const quickActions = [
+        { label: "Add Vehicle", href: route("vendors.addUnit"), icon: Car, tint: "bg-blue-50 text-[#0955AC]" },
+        { label: "Create Booking", href: route("vendors.bookings"), icon: Calendar, tint: "bg-indigo-50 text-indigo-600" },
+        { label: "Add Driver", href: route("vendors.drivers"), icon: UserPlus, tint: "bg-emerald-50 text-emerald-700" },
+        { label: "View Calendar", href: route("vendors.calendar"), icon: Clock, tint: "bg-amber-50 text-amber-700" },
+        { label: "My Vehicles", href: route("vendors.units"), icon: Car, tint: "bg-sky-50 text-sky-700" },
+    ];
+
     return (
-        <div className="w-full max-w-full px-4 sm:px-6 lg:px-8 pt-6 pb-12 space-y-6">
+        <div className="w-full max-w-full px-4 sm:px-6 lg:px-8 pt-5 pb-6 space-y-4">
             {/* Header */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
@@ -404,10 +413,13 @@ const DashContent = ({
                 </div>
             </div>
 
+            {/* Quick actions sit in the hero so they are visible without scrolling. */}
+            <QuickActionsBar actions={quickActions} />
+
             {/* License Expired Alert */}
             {expiredDrivers.length > 0 && (
                 <div className="rounded-2xl border border-rose-200 bg-rose-50/90 p-4 flex items-start gap-3">
-                    <ShieldAlert className="size-5 text-rose-600 shrink-0 mt-0.5" />
+                    <ShieldAlert className="size-5 text-rose-700 shrink-0 mt-0.5" />
                     <div className="flex-1">
                         <p className="font-[600] text-rose-900 text-[14px]">License Expired — Action Required</p>
                         <p className="text-rose-700 text-[13px] mt-0.5">
@@ -451,60 +463,24 @@ const DashContent = ({
                             <div className="flex items-center gap-1.5 text-[11px]">
                                 <span
                                     className={`inline-flex items-center gap-0.5 font-[600] ${
-                                        item.positive ? "text-emerald-600" : "text-rose-600"
+                                        item.positive ? "text-emerald-700" : "text-rose-700"
                                     }`}
                                 >
                                     {item.positive ? <ArrowUpRight className="size-3" /> : <ArrowDownRight className="size-3" />}
                                     {item.trend}
                                 </span>
-                                <span className="text-slate-400 truncate">{item.sub}</span>
+                                <span className="text-slate-500 truncate">{item.sub}</span>
                             </div>
                         </div>
                     );
                 })}
             </div>
 
-            {/* Row 2: Quick Actions + Upcoming Pickups & Returns + Fleet Availability */}
-            <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
-                {/* Quick Actions */}
-                <div className={`${cardCls} xl:col-span-3 p-5 flex flex-col justify-between`}>
-                    <div className="flex items-center justify-between mb-4">
-                        <h2 className="text-[16px] font-[700] text-slate-900">Quick Actions</h2>
-                        <Link href={route("vendors.units")} className="text-[12px] font-[600] text-[#0955AC] hover:underline">
-                            View All
-                        </Link>
-                    </div>
-                    <div className="space-y-2.5">
-                        {[
-                            { title: "Add Vehicle", desc: "Register a new vehicle to your fleet", href: route("vendors.addUnit"), icon: Car, tone: "bg-blue-50 text-[#0955AC]" },
-                            { title: "Create Booking", desc: "Manage or review vehicle rentals", href: route("vendors.bookings"), icon: Calendar, tone: "bg-indigo-50 text-indigo-600" },
-                            { title: "Add Driver", desc: "Register a driver for your vehicles", href: route("vendors.drivers"), icon: UserPlus, tone: "bg-emerald-50 text-emerald-600" },
-                            { title: "View Calendar", desc: "Check bookings and availability", href: route("vendors.calendar"), icon: Clock, tone: "bg-amber-50 text-amber-600" },
-                        ].map((act) => {
-                            const Icon = act.icon;
-                            return (
-                                <Link
-                                    key={act.title}
-                                    href={act.href}
-                                    className="flex items-center gap-3 p-2.5 rounded-xl border border-slate-100 hover:border-blue-200 hover:bg-blue-50/40 transition-all group"
-                                >
-                                    <div className={`size-9 rounded-lg flex items-center justify-center shrink-0 ${act.tone}`}>
-                                        <Icon className="size-4" />
-                                    </div>
-                                    <div className="min-w-0 flex-1">
-                                        <p className="text-[13px] font-[600] text-slate-800 group-hover:text-[#0955AC] truncate">
-                                            {act.title}
-                                        </p>
-                                        <p className="text-[11px] text-slate-500 truncate">{act.desc}</p>
-                                    </div>
-                                </Link>
-                            );
-                        })}
-                    </div>
-                </div>
+            {/* Row 2: Upcoming Pickups & Returns + Fleet Availability */}
+            <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
 
                 {/* Upcoming Pickups & Returns */}
-                <div className={`${cardCls} xl:col-span-6 p-5 flex flex-col`}>
+                <div className={`${cardCls} xl:col-span-8 p-5 flex flex-col`}>
                     <div className="flex items-center justify-between mb-4">
                         <h2 className="text-[16px] font-[700] text-slate-900">Upcoming Pickups & Returns</h2>
                         <Link href={route("vendors.bookings")} className="text-[12px] font-[600] text-[#0955AC] hover:underline">
@@ -541,7 +517,7 @@ const DashContent = ({
                                     ))
                                 ) : (
                                     <tr>
-                                        <td colSpan="6" className="py-10 text-center text-slate-400 text-[13px]">
+                                        <td colSpan="6" className="py-6 text-center text-slate-500 text-[13px]">
                                             No upcoming pickups or returns scheduled.
                                         </td>
                                     </tr>
@@ -552,7 +528,7 @@ const DashContent = ({
                 </div>
 
                 {/* Fleet Availability */}
-                <div className={`${cardCls} xl:col-span-3 p-5 flex flex-col justify-between`}>
+                <div className={`${cardCls} xl:col-span-4 p-5 flex flex-col justify-between`}>
                     <div className="flex items-center justify-between mb-3">
                         <h2 className="text-[16px] font-[700] text-slate-900">Fleet Availability</h2>
                         <Link href={route("vendors.units")} className="text-[12px] font-[600] text-[#0955AC] hover:underline">
@@ -609,7 +585,7 @@ const DashContent = ({
             </div>
 
             {/* Row 3: Booking Overview + Revenue Summary + Maintenance & Document Alerts */}
-            <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
+            <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
                 <div className={`${cardCls} xl:col-span-4 p-5 flex flex-col`}>
                     <div className="flex items-center justify-between gap-2 mb-4">
                         <h2 className="text-[16px] font-[700] text-slate-900">Booking Overview</h2>
@@ -660,7 +636,7 @@ const DashContent = ({
                                 {earningSummaryDisplay.map((item, index) => (
                                     <div key={index} className="flex justify-between items-center py-2 px-3 bg-slate-50 rounded-lg text-[13px]">
                                         <span className="font-[500] text-slate-700">{item.name}</span>
-                                        <span className="font-[700] text-emerald-600">${Number(item.value || 0).toLocaleString()}</span>
+                                        <span className="font-[700] text-emerald-700">${Number(item.value || 0).toLocaleString()}</span>
                                     </div>
                                 ))}
                             </div>
@@ -679,10 +655,10 @@ const DashContent = ({
                     </div>
                     <div className="space-y-3 my-auto">
                         {[
-                            { label: "Vehicles Due for Service", desc: "Service due within 7 days (not tracked yet)", count: null, icon: Wrench, tone: "bg-amber-50 text-amber-600", badge: "bg-amber-100 text-amber-800" },
+                            { label: "Vehicles Due for Service", desc: "Service due within 7 days (not tracked yet)", count: null, icon: Wrench, tone: "bg-amber-50 text-amber-700", badge: "bg-amber-100 text-amber-800" },
                             { label: "Insurance Expiry", desc: "Insurance expiring within 30 days (not tracked yet)", count: null, icon: ShieldAlert, tone: "bg-blue-50 text-[#0955AC]", badge: "bg-blue-100 text-[#0955AC]" },
                             { label: "Revenue License Expiry", desc: "Expiring within 30 days (not tracked yet)", count: null, icon: FileWarning, tone: "bg-indigo-50 text-indigo-600", badge: "bg-indigo-100 text-indigo-700" },
-                            { label: "Driver License Expiry", desc: "Expired driver licenses", count: expiredDrivers.length, icon: ShieldAlert, tone: "bg-rose-50 text-rose-600", badge: "bg-rose-100 text-rose-700" },
+                            { label: "Driver License Expiry", desc: "Expired driver licenses", count: expiredDrivers.length, icon: ShieldAlert, tone: "bg-rose-50 text-rose-700", badge: "bg-rose-100 text-rose-700" },
                         ].map((alertItem) => {
                             const Icon = alertItem.icon;
                             return (
@@ -707,7 +683,7 @@ const DashContent = ({
             </div>
 
             {/* Row 4: Top Performing Vehicles + Recent Activity */}
-            <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
+            <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
                 <div className={`${cardCls} xl:col-span-6 p-5 flex flex-col`}>
                     <div className="flex items-center justify-between mb-4">
                         <h2 className="text-[16px] font-[700] text-slate-900 flex items-center gap-2">
@@ -742,7 +718,7 @@ const DashContent = ({
                             ))}
                         </div>
                     ) : (
-                        <p className="text-center text-slate-400 text-[13px] py-10">No vehicle performance data yet.</p>
+                        <p className="text-center text-slate-500 text-[13px] py-6">No vehicle performance data yet.</p>
                     )}
                 </div>
 
@@ -750,7 +726,7 @@ const DashContent = ({
                     <div className="flex items-center justify-between mb-4">
                         <h2 className="text-[16px] font-[700] text-slate-900">Recent Activity</h2>
                         {unreadNotifications > 0 && (
-                            <span className="bg-rose-500 text-white text-[11px] font-[700] px-2.5 py-0.5 rounded-full">
+                            <span className="bg-rose-700 text-white text-[11px] font-[700] px-2.5 py-0.5 rounded-full">
                                 {unreadNotifications} new
                             </span>
                         )}
@@ -772,7 +748,7 @@ const DashContent = ({
                     </div>
                     <div className="flex flex-wrap items-center gap-2.5">
                         <div className="relative flex-1 sm:flex-initial sm:w-64">
-                            <Search className="size-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                            <Search className="size-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
                             <input
                                 type="text"
                                 value={searchQuery}

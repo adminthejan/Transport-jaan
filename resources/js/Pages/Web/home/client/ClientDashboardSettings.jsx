@@ -1,6 +1,5 @@
 import React from 'react';
-import Header from "./ClientHeader";
-import BackToDashboard from "./BackToDashboard";
+import ClientShell from "./ClientShell";
 import Settings from '../../components/client/Settings';
 import { Head, usePage } from '@inertiajs/react';
 
@@ -11,9 +10,9 @@ const ClientDashboardSettings = ({ user }) => {
   return (
     <div>
      <Head title="Account Settings" />
-     <Header />
-     <BackToDashboard />
+     <ClientShell>
      <Settings user={fullUser} />
+     </ClientShell>
     </div>
   )
 }

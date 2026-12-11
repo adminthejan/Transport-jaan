@@ -20,7 +20,7 @@ const UnverifiedBanner = ({ className = "" }) => {
     const configs = {
         unverified: {
             wrapper: "bg-amber-50 border-amber-300 text-amber-800",
-            icon: <AlertTriangle className="w-5 h-5 flex-shrink-0 mt-0.5 text-amber-500" />,
+            icon: <AlertTriangle className="w-5 h-5 flex-shrink-0 mt-0.5 text-amber-700" />,
             title: "Account Not Verified",
             body: (
                 <div>
@@ -30,7 +30,7 @@ const UnverifiedBanner = ({ className = "" }) => {
                     </p>
                     <Link
                         href="/vendor/profile"
-                        className="inline-flex items-center gap-1.5 mt-2 px-4 py-1.5 bg-amber-600 text-white text-xs font-semibold rounded-lg hover:bg-amber-700 transition-colors"
+                        className="inline-flex items-center gap-1.5 mt-2 px-4 py-1.5 bg-amber-700 text-white text-xs font-semibold rounded-lg hover:bg-amber-700 transition-colors"
                     >
                         Complete Your Profile
                         <ArrowRight className="w-3 h-3" />
@@ -40,7 +40,7 @@ const UnverifiedBanner = ({ className = "" }) => {
         },
         inreview: {
             wrapper: "bg-blue-50 border-blue-300 text-blue-800",
-            icon: <Clock className="w-5 h-5 flex-shrink-0 mt-0.5 text-blue-500" />,
+            icon: <Clock className="w-5 h-5 flex-shrink-0 mt-0.5 text-blue-600" />,
             title: "Application Under Review",
             body: (
                 <p className="text-blue-700 text-xs mt-0.5">
@@ -52,7 +52,7 @@ const UnverifiedBanner = ({ className = "" }) => {
         },
         rejected: {
             wrapper: "bg-red-50 border-red-300 text-red-800",
-            icon: <XCircle className="w-5 h-5 flex-shrink-0 mt-0.5 text-red-500" />,
+            icon: <XCircle className="w-5 h-5 flex-shrink-0 mt-0.5 text-red-600" />,
             title: "Account Rejected",
             body: (
                 <div className="text-xs mt-0.5 text-red-700">

@@ -333,7 +333,7 @@ const MaintenanceActionModal = ({
                             disabled={notifying || !overlaps.length}
                             className={`px-4 py-2 rounded-lg font-semibold ${
                                 overlaps.length
-                                    ? "bg-green-600 text-white hover:bg-green-700"
+                                    ? "bg-green-700 text-white hover:bg-green-700"
                                     : "bg-gray-200 text-gray-600 cursor-not-allowed"
                             }`}
                             title={
@@ -799,7 +799,7 @@ const UnitContent = () => {
                     {/* Pagination */}
                     <div className="flex flex-wrap justify-between items-center gap-4 mt-12">
                         <div className="flex items-center">
-                            <span className="mr-3 text-[#00000080] text-[14px] whitespace-nowrap">
+                            <span className="mr-3 text-[#595959] text-[14px] whitespace-nowrap">
                                 Results per page
                             </span>
                             <select

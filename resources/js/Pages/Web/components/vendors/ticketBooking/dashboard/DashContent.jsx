@@ -257,10 +257,10 @@ const DashContent = () => {
 
     const kpiCards = [
         { label: "Total Revenue", value: `$${grossRevenue.toLocaleString()}`, trend: "+12.5%", positive: true, sub: "from last month", icon: DollarSign, tone: "bg-blue-50 text-[#0955AC]" },
-        { label: "New Bookings", value: stats.newBookings ?? stats.totalBookings ?? 186, trend: "+18.3%", positive: true, sub: "from last week", icon: Ticket, tone: "bg-emerald-50 text-emerald-600" },
-        { label: "Confirmed Bookings", value: stats.confirmedBookings ?? 142, trend: "+10.1%", positive: true, sub: "from last week", icon: CheckCircle2, tone: "bg-sky-50 text-sky-600" },
-        { label: "Pending Bookings", value: stats.pendingBookings ?? 28, trend: "+4.7%", positive: true, sub: "from last week", icon: Clock, tone: "bg-amber-50 text-amber-600" },
-        { label: "Cancelled Bookings", value: stats.cancelledBookings ?? 12, trend: "-14.3%", positive: false, sub: "from last week", icon: XCircle, tone: "bg-rose-50 text-rose-600" },
+        { label: "New Bookings", value: stats.newBookings ?? stats.totalBookings ?? 186, trend: "+18.3%", positive: true, sub: "from last week", icon: Ticket, tone: "bg-emerald-50 text-emerald-700" },
+        { label: "Confirmed Bookings", value: stats.confirmedBookings ?? 142, trend: "+10.1%", positive: true, sub: "from last week", icon: CheckCircle2, tone: "bg-sky-50 text-sky-700" },
+        { label: "Pending Bookings", value: stats.pendingBookings ?? 28, trend: "+4.7%", positive: true, sub: "from last week", icon: Clock, tone: "bg-amber-50 text-amber-700" },
+        { label: "Cancelled Bookings", value: stats.cancelledBookings ?? 12, trend: "-14.3%", positive: false, sub: "from last week", icon: XCircle, tone: "bg-rose-50 text-rose-700" },
         { label: "Available Seats", value: stats.totalPassengers ?? 240, trend: "+8.2%", positive: true, sub: "from last week", icon: Users, tone: "bg-indigo-50 text-indigo-600" },
     ];
 
@@ -273,7 +273,7 @@ const DashContent = () => {
     ];
 
     return (
-        <div className="w-full max-w-full px-4 sm:px-6 lg:px-8 pt-6 pb-12 space-y-6">
+        <div className="w-full max-w-full px-4 sm:px-6 lg:px-8 pt-6 pb-6 space-y-4">
             {/* Header */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
@@ -312,11 +312,11 @@ const DashContent = () => {
                                 </div>
                             </div>
                             <div className="flex items-center gap-1.5 text-[11px]">
-                                <span className={`inline-flex items-center gap-0.5 font-[600] ${c.positive ? "text-emerald-600" : "text-rose-600"}`}>
+                                <span className={`inline-flex items-center gap-0.5 font-[600] ${c.positive ? "text-emerald-700" : "text-rose-700"}`}>
                                     {c.positive ? <ArrowUpRight className="size-3" /> : <ArrowDownRight className="size-3" />}
                                     {c.trend}
                                 </span>
-                                <span className="text-slate-400 truncate">{c.sub}</span>
+                                <span className="text-slate-500 truncate">{c.sub}</span>
                             </div>
                         </div>
                     );
@@ -406,7 +406,7 @@ const DashContent = () => {
                             <div key={r.route} className="space-y-1">
                                 <div className="flex justify-between items-center text-[12px]">
                                     <span className="font-[600] text-slate-800 flex items-center gap-1.5">
-                                        <MapPin className="size-3.5 text-slate-400" /> {r.route}
+                                        <MapPin className="size-3.5 text-slate-500" /> {r.route}
                                     </span>
                                     <span className="text-slate-600 font-[600]">
                                         {r.sold} sold · {r.revenue} ({r.occupancy}%)
@@ -427,7 +427,7 @@ const DashContent = () => {
                 <div className={`${cardCls} xl:col-span-5 p-5 flex flex-col justify-between`}>
                     <div className="flex items-center justify-between mb-4">
                         <h2 className="text-[16px] font-[700] text-slate-900">Earnings Summary</h2>
-                        <span className="text-[11px] font-[500] text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full">This Month</span>
+                        <span className="text-[11px] font-[500] text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full">This Month</span>
                     </div>
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-4">
                         <div className="p-3 rounded-xl bg-slate-50/80 border border-slate-100">
@@ -440,11 +440,11 @@ const DashContent = () => {
                         </div>
                         <div className="p-3 rounded-xl bg-slate-50/80 border border-slate-100">
                             <p className="text-[11px] text-slate-500">Vendor Earnings</p>
-                            <p className="text-[16px] font-[700] text-emerald-600 mt-0.5">${vendorEarnings.toLocaleString()}</p>
+                            <p className="text-[16px] font-[700] text-emerald-700 mt-0.5">${vendorEarnings.toLocaleString()}</p>
                         </div>
                         <div className="p-3 rounded-xl bg-slate-50/80 border border-slate-100">
                             <p className="text-[11px] text-slate-500">Refunds</p>
-                            <p className="text-[16px] font-[700] text-rose-600 mt-0.5">${refunds.toLocaleString()}</p>
+                            <p className="text-[16px] font-[700] text-rose-700 mt-0.5">${refunds.toLocaleString()}</p>
                         </div>
                         <div className="p-3 rounded-xl bg-blue-50/60 border border-blue-100 col-span-2 sm:col-span-2">
                             <p className="text-[11px] text-[#0955AC] font-[600]">Net Earnings</p>
@@ -453,15 +453,15 @@ const DashContent = () => {
                     </div>
                     <div className="grid grid-cols-3 gap-2 pt-3 border-t border-slate-100 text-[12px]">
                         <div>
-                            <span className="text-slate-400 block text-[11px]">Pending Payouts</span>
+                            <span className="text-slate-500 block text-[11px]">Pending Payouts</span>
                             <span className="font-[700] text-slate-800">$2,180</span>
                         </div>
                         <div>
-                            <span className="text-slate-400 block text-[11px]">Last Payout</span>
+                            <span className="text-slate-500 block text-[11px]">Last Payout</span>
                             <span className="font-[700] text-slate-800">$8,420</span>
                         </div>
                         <div>
-                            <span className="text-slate-400 block text-[11px]">Next Payout</span>
+                            <span className="text-slate-500 block text-[11px]">Next Payout</span>
                             <span className="font-[700] text-[#0955AC]">Monthly</span>
                         </div>
                     </div>
@@ -492,7 +492,7 @@ const DashContent = () => {
                                     {row.label}
                                 </span>
                                 <span className="font-[600] text-slate-800">
-                                    <span className="text-slate-400 font-[500] mr-2">{row.pct}</span>
+                                    <span className="text-slate-500 font-[500] mr-2">{row.pct}</span>
                                     {row.val}
                                 </span>
                             </div>
@@ -504,7 +504,7 @@ const DashContent = () => {
                 <div className={`${cardCls} xl:col-span-3 p-5 flex flex-col justify-between`}>
                     <div className="flex items-center justify-between mb-2">
                         <h2 className="text-[16px] font-[700] text-slate-900">Booking Status</h2>
-                        <span className="text-[11px] font-[500] text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full">Realtime</span>
+                        <span className="text-[11px] font-[500] text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full">Realtime</span>
                     </div>
                     <RealStatusPieChart data={statusBreakdown} />
                 </div>
@@ -521,7 +521,7 @@ const DashContent = () => {
                     </div>
                     <div className="flex flex-wrap items-center gap-2.5">
                         <div className="relative flex-1 sm:flex-initial sm:w-64">
-                            <Search className="size-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                            <Search className="size-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
                             <input
                                 type="text"
                                 value={flightSearchQuery}

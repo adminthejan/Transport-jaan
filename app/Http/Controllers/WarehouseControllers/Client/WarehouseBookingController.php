@@ -48,6 +48,11 @@ class WarehouseBookingController extends Controller
 
         $activeStatuses = ['pending', 'confirmed', 'active'];
 
+        // Money is owed only on a live booking whose payment hasn't gone through.
+        $unpaid = fn () => (clone $baseQuery)
+            ->whereIn('status', $activeStatuses)
+            ->where(fn ($q) => $q->whereNull('payment_status')->orWhereIn('payment_status', ['pending', 'failed']));
+
         $stats = [
             'activeBookings' => (clone $baseQuery)->whereIn('status', $activeStatuses)->count(),
             'upcomingMoveIns' => (clone $baseQuery)
@@ -55,18 +60,15 @@ class WarehouseBookingController extends Controller
                 ->whereDate('start_date', '>=', $now->toDateString())
                 ->count(),
             'expiringSoon' => (clone $baseQuery)
+                ->whereIn('status', $activeStatuses)
                 ->whereNotNull('end_date')
                 ->whereBetween('end_date', [$now->toDateString(), $now->copy()->addDays(30)->toDateString()])
                 ->count(),
-            'pendingPayments' => (clone $baseQuery)
-                ->whereIn('status', $activeStatuses)
-                ->where(function ($pending) {
-                    $pending->whereNull('payment_status')->orWhere('payment_status', 'pending');
-                })
-                ->count(),
+            'pendingPayments' => $unpaid()->count(),
             'completedBookings' => (clone $baseQuery)->whereIn('status', ['completed', 'closed'])->count(),
             'totalSpend' => (clone $baseQuery)
-                ->whereIn('status', ['confirmed', 'active', 'paid', 'completed'])
+                ->where('payment_status', 'paid')
+                ->where('status', '!=', 'cancelled')
                 ->sum('final_amount'),
             'likedWarehouses' => WarehouseLike::where('user_id', $user->id)->count(),
         ];
@@ -84,6 +86,7 @@ class WarehouseBookingController extends Controller
                     'id' => $booking->id,
                     'reference' => $booking->booking_reference,
                     'status' => $booking->status,
+                    'payment_status' => $booking->payment_status ?: 'pending',
                     'start_date' => optional($booking->start_date)?->toDateString(),
                     'end_date' => optional($booking->end_date)?->toDateString(),
                     'amount' => $booking->final_amount ?? $booking->total_amount,
@@ -111,6 +114,7 @@ class WarehouseBookingController extends Controller
                     'id' => $booking->id,
                     'reference' => $booking->booking_reference,
                     'status' => $booking->status,
+                    'payment_status' => $booking->payment_status ?: 'pending',
                     'start_date' => optional($booking->start_date)?->toDateTimeString(),
                     'end_date' => optional($booking->end_date)?->toDateTimeString(),
                     'created_at' => optional($booking->created_at)?->toDateTimeString(),
@@ -217,21 +221,12 @@ class WarehouseBookingController extends Controller
         ];
 
         $billing = [
-            'outstanding' => (clone $baseQuery)
-                ->where(function ($q) {
-                    $q->whereNull('payment_status')->orWhere('payment_status', 'pending');
-                })
-                ->sum('final_amount'),
+            'outstanding' => $unpaid()->sum('final_amount'),
             'paidThisYear' => (clone $baseQuery)
                 ->whereYear('payment_date', $now->year)
                 ->where('payment_status', 'paid')
                 ->sum('final_amount'),
-            'nextInvoiceDate' => (clone $baseQuery)
-                ->where(function ($q) {
-                    $q->whereNull('payment_status')->orWhere('payment_status', 'pending');
-                })
-                ->orderBy('start_date')
-                ->value('start_date'),
+            'nextInvoiceDate' => $unpaid()->orderBy('start_date')->value('start_date'),
         ];
 
         $documents = (clone $baseQuery)
@@ -951,6 +946,10 @@ class WarehouseBookingController extends Controller
             $booking->forceFill(['gateway_order_id' => $this->generateWarehousePaymentOrderId()])->save();
         }
 
+        if ($booking->isCancelled() && !$booking->isPaymentPaid()) {
+            return redirect()->route('warehouse-bookings.list')->with('error', 'This booking was cancelled and can no longer be paid.');
+        }
+
         $checkout = $this->buildWarehouseCheckout($gateway, $booking, Auth::user());
 
         $payload = [
@@ -1001,6 +1000,10 @@ class WarehouseBookingController extends Controller
                 'message' => 'This booking is already paid.',
                 'redirect' => route('warehouse-bookings.paymentslk.checkout', ['booking' => $booking->id]),
             ]);
+        }
+
+        if ($booking->isCancelled()) {
+            return response()->json(['success' => false, 'message' => 'This booking was cancelled and can no longer be paid.'], 422);
         }
 
         $booking->forceFill([
@@ -1100,10 +1103,13 @@ class WarehouseBookingController extends Controller
 
             if ($result['status'] === PaymentsLkGatewayService::STATUS_PAID) {
                 $locked->markPaymentPaid($result['paymentId'] ?: null, null, $result['status']);
-                $locked->forceFill([
-                    'status' => 'confirmed',
-                    'confirmed_at' => now(),
-                ])->save();
+                // A late payment must not revive a cancelled or finished booking.
+                if ($locked->status === 'pending') {
+                    $locked->forceFill([
+                        'status' => 'confirmed',
+                        'confirmed_at' => now(),
+                    ])->save();
+                }
             } elseif (in_array($result['status'], [PaymentsLkGatewayService::STATUS_FAILED, PaymentsLkGatewayService::STATUS_EXPIRED], true)) {
                 $locked->markPaymentFailed(
                     $result['message'] !== '' ? $result['message'] : "Payments.lk status: {$result['status']}",

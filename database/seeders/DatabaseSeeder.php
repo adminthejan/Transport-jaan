@@ -88,6 +88,10 @@ class DatabaseSeeder extends Seeder
             // ownership of every dummy data set with the vendor accounts.
             VendorDataTallySeeder::class ,
             VendorBookingTallySeeder::class ,
+
+            // Curated history for client@gmail.com across every client
+            // dashboard (vehicle, tickets, warehouse, courier, wallet).
+            ClientDashboardDemoSeeder::class ,
         ]);
 
         // Safety net for fresh installs: BusSeeder/TrainSeeder run before the

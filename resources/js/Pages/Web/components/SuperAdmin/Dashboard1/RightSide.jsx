@@ -149,11 +149,11 @@ const RightSide = ({ userStats, landBookings = [], airBookings = [], seaBookings
     
     const getStatusBadge = (status) => {
         const statusConfig = {
-            confirmed: 'bg-green-600 text-white',
-            pending: 'bg-yellow-600 text-white',
+            confirmed: 'bg-green-700 text-white',
+            pending: 'bg-yellow-700 text-white',
             cancelled: 'bg-red-600 text-white',
             completed: 'bg-blue-600 text-white',
-            active: 'bg-green-600 text-white',
+            active: 'bg-green-700 text-white',
             inactive: 'bg-gray-600 text-white'
         };
         return statusConfig[status?.toLowerCase()] || 'bg-gray-600 text-white';
@@ -161,8 +161,8 @@ const RightSide = ({ userStats, landBookings = [], airBookings = [], seaBookings
 
     const getPaymentStatusBadge = (status) => {
         const statusConfig = {
-            paid: 'bg-green-600 text-white',
-            pending: 'bg-yellow-600 text-white',
+            paid: 'bg-green-700 text-white',
+            pending: 'bg-yellow-700 text-white',
             failed: 'bg-red-600 text-white',
             refunded: 'bg-blue-600 text-white'
         };
@@ -1654,7 +1654,7 @@ const RightSide = ({ userStats, landBookings = [], airBookings = [], seaBookings
                                             <span className="text-[#AEB9E1] text-[11px]">{sub.submitted_at}</span>
                                             <a
                                                 href={`/superadmin/users/service-providers/${sub.id}/review`}
-                                                className="text-[#5B8DEF] text-[11px] hover:text-[#0E43FB] transition-colors"
+                                                className="text-[#5B8DEF] text-[11px] hover:text-[#6EA8FF] transition-colors"
                                             >
                                                 Review →
                                             </a>

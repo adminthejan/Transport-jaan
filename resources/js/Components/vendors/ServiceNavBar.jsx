@@ -225,7 +225,7 @@ const ServiceNavBar = ({
                             <button
                                 key={idx}
                                 onClick={(e) => handleNavbarClick(e, service.name, !isVerified)}
-                                className={`flex-1 lg:flex-none px-6 py-4 lg:px-8 lg:py-4 text-center font-[500] text-[14px] whitespace-nowrap border-b-4 transition-all rounded-t-lg cursor-not-allowed opacity-60 ${
+                                className={`flex-1 lg:flex-none px-6 py-4 lg:px-8 lg:py-4 text-center font-[500] text-[14px] whitespace-nowrap border-b-4 transition-all rounded-t-lg cursor-not-allowed ${
                                     currentActiveService === service.name 
                                         ? 'border-b-4 border-[#0955AC] bg-[#0955AC29] text-[#0955AC] font-[600]'
                                         : 'border-b-4 border-transparent text-[#666666]'

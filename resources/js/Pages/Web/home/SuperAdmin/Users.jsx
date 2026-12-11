@@ -46,7 +46,7 @@ const Users = ({ users, counts, filters, pagination }) => {
     return (
         <div className="flex flex-row bg-[#081028] min-h-screen sm:flex-col md:flex-row lg:flex-row poppins">
             {flash?.success && (
-                <div className="fixed top-4 right-4 bg-green-600 text-white px-4 py-2 rounded-md shadow-lg z-50">
+                <div className="fixed top-4 right-4 bg-green-700 text-white px-4 py-2 rounded-md shadow-lg z-50">
                     {flash.success}
                 </div>
             )}

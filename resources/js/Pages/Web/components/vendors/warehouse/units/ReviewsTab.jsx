@@ -19,7 +19,7 @@ const ReviewsTab = ({ warehouseData = {} }) => {
                 <div>
                     <h1 className="text-[50px] font-[700]">{averageRating}</h1>
                     <img src={starSec} alt="Rating stars" />
-                    <h1 className="text-[#90A3BF] mt-2">{reviewCount} reviews</h1>
+                    <h1 className="text-[#6B7280] mt-2">{reviewCount} reviews</h1>
                 </div>
                 <div className="flex flex-col gap-2 mt-5">
                     <div className="flex flex-row justify-center items-center gap-3">
@@ -55,7 +55,7 @@ const ReviewsTab = ({ warehouseData = {} }) => {
                         <div>
                             <h3 className="font-semibold">John Doe</h3>
                             <div className="flex items-center gap-2">
-                                <span className="text-yellow-500">★★★★★</span>
+                                <span className="text-yellow-700">★★★★★</span>
                                 <span className="text-sm text-gray-500">2 months ago</span>
                             </div>
                         </div>
@@ -74,7 +74,7 @@ const ReviewsTab = ({ warehouseData = {} }) => {
                         <div>
                             <h3 className="font-semibold">Sarah Miller</h3>
                             <div className="flex items-center gap-2">
-                                <span className="text-yellow-500">★★★★☆</span>
+                                <span className="text-yellow-700">★★★★☆</span>
                                 <span className="text-sm text-gray-500">1 month ago</span>
                             </div>
                         </div>

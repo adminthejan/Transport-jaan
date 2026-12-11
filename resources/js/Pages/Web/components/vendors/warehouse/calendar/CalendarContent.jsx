@@ -119,7 +119,7 @@ const INITIAL_TIMELINE_EVENTS = [
         pallets: "250 Pallets",
         status: "Reserved",
         colorBg: "bg-amber-100 border-amber-400 text-amber-900",
-        badgeBg: "bg-amber-600 text-white",
+        badgeBg: "bg-amber-700 text-white",
     },
     {
         id: 7,
@@ -143,7 +143,7 @@ const INITIAL_TIMELINE_EVENTS = [
         pallets: "All Units",
         status: "Maintenance",
         colorBg: "bg-rose-100 border-rose-400 text-rose-900",
-        badgeBg: "bg-rose-600 text-white",
+        badgeBg: "bg-rose-700 text-white",
     },
 ];
 
@@ -451,7 +451,7 @@ const CalendarContent = () => {
                                     day === 22 ? "bg-blue-50/60 text-[#0955AC] font-[800]" : ""
                                 }`}
                             >
-                                <span className="block text-[11px] text-[#9CA3AF] uppercase">
+                                <span className="block text-[11px] text-[#6B7280] uppercase">
                                     {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][(day - 19) % 7]}
                                 </span>
                                 <span>{day}</span>

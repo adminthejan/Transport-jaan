@@ -90,7 +90,7 @@ const CarBookingTable = ({ rows = [] }) => {
                     </div>
                 ))}
                 {safe.length === 0 && (
-                    <p className="text-center text-slate-400 text-[13px] py-8">No bookings yet.</p>
+                    <p className="text-center text-slate-500 text-[13px] py-8">No bookings yet.</p>
                 )}
             </div>
         );
@@ -147,7 +147,7 @@ const CarBookingTable = ({ rows = [] }) => {
                             ))
                         ) : (
                             <tr>
-                                <td colSpan="8" className="py-12 text-center text-slate-400 text-[13px]">
+                                <td colSpan="8" className="py-6 text-center text-slate-500 text-[13px]">
                                     No bookings yet.
                                 </td>
                             </tr>

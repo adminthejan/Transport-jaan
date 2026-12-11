@@ -137,11 +137,11 @@ const ServiceContent = ({ activeService, activeMode, services, landVehicles = []
                                             </div>
                                             <div className='bebas-neue text-[24px] leading-6'>
                                                 ${Number(vehicle.rental_price_per_day ?? 0).toFixed(0)}
-                                                <span className='figtree text-[#00000080] text-[14px] font-[600]'>/day</span>
+                                                <span className='figtree text-[#595959] text-[14px] font-[600]'>/day</span>
                                             </div>
                                             <div className='poppins flex items-center gap-2 mt-1 text-[13px] font-[600]'>
                                                 <img src={availableIcon} className='w-[16px] h-[16px]' alt='status' />
-                                                <span className='text-[#3C9A34]'>
+                                                <span className='text-[#2F7D27]'>
                                                     {(vehicle.status || 'active').toString().toLowerCase() === 'active' ? 'Available' : vehicle.status}
                                                 </span>
                                             </div>
@@ -243,7 +243,7 @@ const ServiceContent = ({ activeService, activeMode, services, landVehicles = []
                                             className='w-full h-full object-contain'
                                         />
                                     ) : (
-                                        <div className='w-full h-full flex items-center justify-center text-center text-gray-400'>
+                                        <div className='w-full h-full flex items-center justify-center text-center text-gray-500'>
                                             <div>
                                                 <div className='text-4xl mb-1'>🏢</div>
                                                 <div className='text-xs'>No Image</div>
@@ -262,11 +262,11 @@ const ServiceContent = ({ activeService, activeMode, services, landVehicles = []
                                             </div>
                                             <div className='bebas-neue text-[24px] leading-6'>
                                                 ${Number(warehouse.monthly_rate ?? 0).toFixed(0)}
-                                                <span className='figtree text-[#00000080] text-[14px] font-[600]'>/month</span>
+                                                <span className='figtree text-[#595959] text-[14px] font-[600]'>/month</span>
                                             </div>
                                             <div className='poppins flex items-center gap-2 mt-1 text-[13px] font-[600]'>
                                                 <img src={availableIcon} className='w-[16px] h-[16px]' alt='status' />
-                                                <span className='text-[#3C9A34]'>
+                                                <span className='text-[#2F7D27]'>
                                                     {warehouse.is_available ? 'Available' : 'Not Available'}
                                                 </span>
                                             </div>

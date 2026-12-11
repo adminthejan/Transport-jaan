@@ -46,7 +46,7 @@ function BookingOverviewBarChart({ data = [] }) {
                 className="w-full absolute flex items-center"
                 style={{ bottom: `${percentFromBottom}%` }}
               >
-                <span className="text-[14px] text-gray-400 absolute -left-12 -top-7 w-8 text-left" style={{transform: 'translateY(50%)'}}>{v === 1000 ? '1K' : v}</span>
+                <span className="text-[14px] text-gray-500 absolute -left-12 -top-7 w-8 text-left" style={{transform: 'translateY(50%)'}}>{v === 1000 ? '1K' : v}</span>
 
                 <div className={`w-full border-t`}></div>
               </div>
@@ -79,7 +79,7 @@ function BookingOverviewBarChart({ data = [] }) {
       <div className="flex flex-row items-end w-full z-10 relative" style={{ marginTop: '8px' }}>
         {bookingData.map((d) => (
           <div key={d.name} className="flex-1 flex justify-center" style={{minWidth: '36px'}}>
-            <div className="text-[14px] font-[500] text-[#7B7B7A]">{d.name}</div>
+            <div className="text-[14px] font-[500] text-[#6B6B6A]">{d.name}</div>
           </div>
         ))}
       </div>

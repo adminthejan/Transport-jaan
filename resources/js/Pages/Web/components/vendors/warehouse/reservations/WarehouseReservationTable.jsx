@@ -247,7 +247,7 @@ const WarehouseReservationTable = ({ reservations = [], setReservations, statusC
 
             {/* Table rows */}
             {currentReservations.length === 0 ? (
-                <div className="flex justify-center items-center py-20 text-[#7B7B7A]">
+                <div className="flex justify-center items-center py-20 text-[#6B6B6A]">
                     No reservations found
                 </div>
             ) : (
@@ -273,7 +273,7 @@ const WarehouseReservationTable = ({ reservations = [], setReservations, statusC
                         {/* Warehouse */}
                         <div className="flex flex-col">
                             <div className="truncate">{reservation.warehouseName}</div>
-                            <div className="text-[12px] text-[#7B7B7A] truncate">
+                            <div className="text-[12px] text-[#6B6B6A] truncate">
                                 {reservation.warehouseUnit}
                             </div>
                         </div>
@@ -283,13 +283,13 @@ const WarehouseReservationTable = ({ reservations = [], setReservations, statusC
                             <div className="text-[13px] font-[600] truncate">
                                 {reservation.unitType || "N/A"}
                             </div>
-                            <div className="text-[11px] text-[#7B7B7A] truncate">
+                            <div className="text-[11px] text-[#6B6B6A] truncate">
                                 {reservation.unitSize || "N/A"}
                             </div>
                         </div>
 
                         {/* Date Range */}
-                        <div className="text-[14px] font-[500] text-[#939392]">
+                        <div className="text-[14px] font-[500] text-[#6B7280]">
                             <div className="flex gap-2 items-center">
                                 <span>Start</span>
                                 <div className="w-[92px] h-[22px] bg-[#D9D9D957] border-[0.5px] border-[#0000004D] text-[11px] text-[#00000099] flex justify-center items-center rounded-[4px]">
@@ -345,7 +345,7 @@ const WarehouseReservationTable = ({ reservations = [], setReservations, statusC
                         <div className="space-y-3 mb-6">
                             <div className="grid grid-cols-2 gap-4">
                                 <div>
-                                    <label className="text-[12px] font-[500] text-[#7B7B7A]">
+                                    <label className="text-[12px] font-[500] text-[#6B6B6A]">
                                         Reservation Reference
                                     </label>
                                     <div className="text-[14px] font-[600]">
@@ -353,7 +353,7 @@ const WarehouseReservationTable = ({ reservations = [], setReservations, statusC
                                     </div>
                                 </div>
                                 <div>
-                                    <label className="text-[12px] font-[500] text-[#7B7B7A]">
+                                    <label className="text-[12px] font-[500] text-[#6B6B6A]">
                                         Reserved Date
                                     </label>
                                     <div className="text-[14px] font-[600]">
@@ -363,7 +363,7 @@ const WarehouseReservationTable = ({ reservations = [], setReservations, statusC
                             </div>
 
                             <div>
-                                <label className="text-[12px] font-[500] text-[#7B7B7A]">
+                                <label className="text-[12px] font-[500] text-[#6B6B6A]">
                                     Client Name
                                 </label>
                                 <div className="text-[14px] font-[600]">
@@ -373,7 +373,7 @@ const WarehouseReservationTable = ({ reservations = [], setReservations, statusC
 
                             {selectedReservation.contactPerson && (
                                 <div>
-                                    <label className="text-[12px] font-[500] text-[#7B7B7A]">
+                                    <label className="text-[12px] font-[500] text-[#6B6B6A]">
                                         Contact Person
                                     </label>
                                     <div className="text-[14px] font-[600]">
@@ -385,7 +385,7 @@ const WarehouseReservationTable = ({ reservations = [], setReservations, statusC
                             <div className="grid grid-cols-2 gap-4">
                                 {selectedReservation.email && (
                                     <div>
-                                        <label className="text-[12px] font-[500] text-[#7B7B7A]">
+                                        <label className="text-[12px] font-[500] text-[#6B6B6A]">
                                             Email
                                         </label>
                                         <div className="text-[14px] font-[600]">
@@ -395,7 +395,7 @@ const WarehouseReservationTable = ({ reservations = [], setReservations, statusC
                                 )}
                                 {selectedReservation.phone && (
                                     <div>
-                                        <label className="text-[12px] font-[500] text-[#7B7B7A]">
+                                        <label className="text-[12px] font-[500] text-[#6B6B6A]">
                                             Phone
                                         </label>
                                         <div className="text-[14px] font-[600]">
@@ -406,7 +406,7 @@ const WarehouseReservationTable = ({ reservations = [], setReservations, statusC
                             </div>
 
                             <div>
-                                <label className="text-[12px] font-[500] text-[#7B7B7A]">
+                                <label className="text-[12px] font-[500] text-[#6B6B6A]">
                                     Warehouse
                                 </label>
                                 <div className="text-[14px] font-[600]">
@@ -417,7 +417,7 @@ const WarehouseReservationTable = ({ reservations = [], setReservations, statusC
 
                             <div className="grid grid-cols-2 gap-4">
                                 <div>
-                                    <label className="text-[12px] font-[500] text-[#7B7B7A]">
+                                    <label className="text-[12px] font-[500] text-[#6B6B6A]">
                                         Unit Type
                                     </label>
                                     <div className="text-[14px] font-[600]">
@@ -425,7 +425,7 @@ const WarehouseReservationTable = ({ reservations = [], setReservations, statusC
                                     </div>
                                 </div>
                                 <div>
-                                    <label className="text-[12px] font-[500] text-[#7B7B7A]">
+                                    <label className="text-[12px] font-[500] text-[#6B6B6A]">
                                         Unit Size
                                     </label>
                                     <div className="text-[14px] font-[600]">
@@ -436,7 +436,7 @@ const WarehouseReservationTable = ({ reservations = [], setReservations, statusC
 
                             {selectedReservation.purpose && (
                                 <div>
-                                    <label className="text-[12px] font-[500] text-[#7B7B7A]">
+                                    <label className="text-[12px] font-[500] text-[#6B6B6A]">
                                         Purpose / Goods Type
                                     </label>
                                     <div className="text-[14px] font-[600]">
@@ -447,7 +447,7 @@ const WarehouseReservationTable = ({ reservations = [], setReservations, statusC
 
                             {selectedReservation.specialRequirements && (
                                 <div>
-                                    <label className="text-[12px] font-[500] text-[#7B7B7A]">
+                                    <label className="text-[12px] font-[500] text-[#6B6B6A]">
                                         Special Requirements
                                     </label>
                                     <div className="text-[14px] font-[600]">
@@ -458,7 +458,7 @@ const WarehouseReservationTable = ({ reservations = [], setReservations, statusC
 
                             <div className="grid grid-cols-2 gap-4">
                                 <div>
-                                    <label className="text-[12px] font-[500] text-[#7B7B7A]">
+                                    <label className="text-[12px] font-[500] text-[#6B6B6A]">
                                         Start Date
                                     </label>
                                     <div className="text-[14px] font-[600]">
@@ -466,7 +466,7 @@ const WarehouseReservationTable = ({ reservations = [], setReservations, statusC
                                     </div>
                                 </div>
                                 <div>
-                                    <label className="text-[12px] font-[500] text-[#7B7B7A]">
+                                    <label className="text-[12px] font-[500] text-[#6B6B6A]">
                                         End Date
                                     </label>
                                     <div className="text-[14px] font-[600]">
@@ -477,7 +477,7 @@ const WarehouseReservationTable = ({ reservations = [], setReservations, statusC
 
                             {selectedReservation.durationValue && (
                                 <div>
-                                    <label className="text-[12px] font-[500] text-[#7B7B7A]">
+                                    <label className="text-[12px] font-[500] text-[#6B6B6A]">
                                         Duration
                                     </label>
                                     <div className="text-[14px] font-[600]">
@@ -489,7 +489,7 @@ const WarehouseReservationTable = ({ reservations = [], setReservations, statusC
 
                             {selectedReservation.quantity && (
                                 <div>
-                                    <label className="text-[12px] font-[500] text-[#7B7B7A]">
+                                    <label className="text-[12px] font-[500] text-[#6B6B6A]">
                                         Required Space
                                     </label>
                                     <div className="text-[14px] font-[600]">
@@ -499,7 +499,7 @@ const WarehouseReservationTable = ({ reservations = [], setReservations, statusC
                             )}
 
                             <div>
-                                <label className="text-[12px] font-[500] text-[#7B7B7A]">
+                                <label className="text-[12px] font-[500] text-[#6B6B6A]">
                                     Total Amount
                                 </label>
                                 <div className="text-[16px] font-[700]">
@@ -509,7 +509,7 @@ const WarehouseReservationTable = ({ reservations = [], setReservations, statusC
 
                             {selectedReservation.notes && (
                                 <div>
-                                    <label className="text-[12px] font-[500] text-[#7B7B7A]">
+                                    <label className="text-[12px] font-[500] text-[#6B6B6A]">
                                         Notes
                                     </label>
                                     <div className="text-[14px] font-[600]">
@@ -576,7 +576,7 @@ const WarehouseReservationTable = ({ reservations = [], setReservations, statusC
                             {selectedReservation.status?.toLowerCase() === "pending" && (
                                 <button
                                     onClick={handleConfirm}
-                                    className="px-4 py-2 bg-green-600 text-white rounded-[5px] text-[14px] font-[700]"
+                                    className="px-4 py-2 bg-green-700 text-white rounded-[5px] text-[14px] font-[700]"
                                 >
                                     Confirm
                                 </button>
@@ -607,7 +607,7 @@ const WarehouseReservationTable = ({ reservations = [], setReservations, statusC
             {/* Pagination */}
             <div className="flex justify-between items-center gap-2 mt-10">
                 <div className="flex items-center">
-                    <span className="mr-3 text-[#00000080] text-[15px]">
+                    <span className="mr-3 text-[#595959] text-[15px]">
                         Results per page
                     </span>
                     <select

@@ -313,7 +313,7 @@ const WarehouseDashboardRightSide = ({
                                     <h3 className="text-white text-sm font-medium">Revenue Trend</h3>
                                     <p className="text-[#AEB9E1] text-xs mt-0.5">Last 12 months</p>
                                 </div>
-                                <div className="flex items-center gap-1 text-xs px-2 py-1 rounded bg-[#0E43FB20] text-[#0E43FB]">
+                                <div className="flex items-center gap-1 text-xs px-2 py-1 rounded bg-[#0E43FB20] text-[#6EA8FF]">
                                     <TrendingUp size={12} />
                                     Revenue
                                 </div>
@@ -632,7 +632,7 @@ const WarehouseDashboardRightSide = ({
                                                             <p className="text-[#AEB9E1] text-[9px] capitalize">{wh.type?.replace(/_/g, ' ')}</p>
                                                         </div>
                                                     </td>
-                                                    <td className="text-[#0955AC] text-[10px] py-2.5">{wh.owner}</td>
+                                                    <td className="text-[#5B8DEF] text-[10px] py-2.5">{wh.owner}</td>
                                                     <td className="text-white text-[11px] text-right py-2.5">{wh.bookings}</td>
                                                     <td className="text-[#14CA74] text-[11px] text-right py-2.5">{formatCurrency(wh.revenue)}</td>
                                                     <td className="text-right py-2.5">
@@ -700,7 +700,7 @@ const WarehouseDashboardRightSide = ({
                             <h3 className="text-white text-sm font-medium">Recent Bookings</h3>
                             <button
                                 onClick={() => setActiveTab("warehouses")}
-                                className="text-[#0E43FB] text-xs hover:text-[#00C2FF] transition-colors flex items-center gap-1"
+                                className="text-[#6EA8FF] text-xs hover:text-[#00C2FF] transition-colors flex items-center gap-1"
                             >
                                 View All <ArrowUpRight size={12} />
                             </button>
@@ -724,7 +724,7 @@ const WarehouseDashboardRightSide = ({
                                         {recentBookings.map((booking) => (
                                             <tr key={booking.id} className="border-b border-[#343B4F]/30 hover:bg-[#081028] transition-colors">
                                                 <td className="py-2.5">
-                                                    <span className="text-[#0955AC] text-[11px] font-medium">{booking.reference || `#${booking.id}`}</span>
+                                                    <span className="text-[#5B8DEF] text-[11px] font-medium">{booking.reference || `#${booking.id}`}</span>
                                                 </td>
                                                 <td className="py-2.5">
                                                     <div>

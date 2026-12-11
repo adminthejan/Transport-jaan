@@ -454,7 +454,7 @@ const UserReportTemplate = ({
           <div className='bg-white rounded-lg shadow-xl w-[420px] p-6'>
             <div className='flex justify-between items-center mb-4'>
               <h2 className='text-xl font-semibold text-gray-900'>Export Report</h2>
-              <button onClick={() => setShowExportModal(false)} className='text-gray-400 hover:text-gray-600'>×</button>
+              <button onClick={() => setShowExportModal(false)} className='text-gray-500 hover:text-gray-700'>×</button>
             </div>
             <p className='text-sm text-gray-600 mb-6'>Export all {filteredRows.length} filtered records</p>
             <div className='space-y-3'>

@@ -94,7 +94,7 @@ const AddUnit = () => {
                   <option value="">Select type</option>
                   {vehicleTypeOptions.map((t) => (<option key={t} value={t}>{t.charAt(0).toUpperCase() + t.slice(1)}</option>))}
                 </select>
-                {errors.vehicleType && (<div className="text-red-500 text-xs mt-1">{errors.vehicleType}</div>)}
+                {errors.vehicleType && (<div className="text-red-600 text-xs mt-1">{errors.vehicleType}</div>)}
               </div>
               <div className="space-y-2">
                 <label htmlFor="brand" className="block text-[14px] font-medium text-gray-700">Brand</label>
@@ -174,11 +174,11 @@ const AddUnit = () => {
                 <label className="block text-[14px] font-medium text-gray-700">Vehicle Images</label>
                 <div className="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-lg hover:border-blue-500 transition-colors duration-150">
                   <div className="space-y-1 text-center">
-                    <svg className="mx-auto h-12 w-12 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48" aria-hidden="true">
+                    <svg className="mx-auto h-12 w-12 text-gray-500" stroke="currentColor" fill="none" viewBox="0 0 48 48" aria-hidden="true">
                       <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
                     <div className="flex text-sm text-gray-600">
-                      <label htmlFor="images" className="relative cursor-pointer bg-white rounded-md font-medium text-blue-600 hover:text-blue-500">
+                      <label htmlFor="images" className="relative cursor-pointer bg-white rounded-md font-medium text-blue-600 hover:text-blue-600">
                         <span>Upload images</span>
                         <input id="images" name="images" type="file" multiple accept="image/*" onChange={handleChange} className="sr-only" />
                       </label>
@@ -195,11 +195,11 @@ const AddUnit = () => {
                   <label className="block text-[14px] font-medium text-gray-700">Insurance Documents</label>
                   <div className="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-lg hover:border-blue-500 transition-colors duration-150">
                     <div className="space-y-1 text-center">
-                      <svg className="mx-auto h-12 w-12 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48" aria-hidden="true">
+                      <svg className="mx-auto h-12 w-12 text-gray-500" stroke="currentColor" fill="none" viewBox="0 0 48 48" aria-hidden="true">
                         <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
                       <div className="flex text-sm text-gray-600">
-                        <label htmlFor="insuranceDocs" className="relative cursor-pointer bg-white rounded-md font-medium text-blue-600 hover:text-blue-500">
+                        <label htmlFor="insuranceDocs" className="relative cursor-pointer bg-white rounded-md font-medium text-blue-600 hover:text-blue-600">
                           <span>Upload documents</span>
                           <input id="insuranceDocs" name="insuranceDocs" type="file" multiple onChange={handleChange} className="sr-only" />
                         </label>

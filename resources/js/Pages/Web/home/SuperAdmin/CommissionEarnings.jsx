@@ -178,7 +178,7 @@ const CommissionEarnings = ({ earnings = [], adminSummary = {}, breakdown = [] }
                                     </button>
                                     <button
                                         onClick={downloadReport}
-                                        className='flex items-center gap-2 px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-md transition-colors'
+                                        className='flex items-center gap-2 px-4 py-2 bg-green-700 hover:bg-green-800 text-white rounded-md transition-colors'
                                     >
                                         <Download size={18} />
                                         Export CSV

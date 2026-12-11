@@ -1274,6 +1274,14 @@ const SideMenu = () => {
                     )}
                 </Link>
 
+                <Link
+                    href="/superadmin/chat-monitoring"
+                    className="w-full h-[42px] flex flex-row items-center gap-2 px-4 mt-[8px] rounded-md text-[#AEB9E1] hover:bg-[#181A2A] hover:text-white"
+                >
+                    <Headset className="size-[16px]" />
+                    <span className="font-[500] text-[18px]">Chat Monitoring</span>
+                </Link>
+
                 {/* Settings */}
                 <div
                     className={`w-full h-[42px] flex flex-row justify-between items-center px-4 my-[15px] cursor-pointer rounded-md ${activeSubsection === "Settings"

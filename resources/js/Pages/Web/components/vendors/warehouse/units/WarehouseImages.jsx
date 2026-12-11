@@ -73,7 +73,7 @@ const WarehouseImages = ({ images = [] }) => {
             
             {images.length > 5 && (
                 <div className="text-center mt-4">
-                    <span className="text-[#7B7B7A] text-sm">
+                    <span className="text-[#6B6B6A] text-sm">
                         +{images.length - 5} more images
                     </span>
                 </div>

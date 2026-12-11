@@ -1,4 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import QuickActionsBar from "@/Components/common/QuickActionsBar";
+import { useSeeAll, SeeAllButton } from "@/Components/common/SeeAll";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link, router } from '@inertiajs/react';
 import { route } from "ziggy-js";
@@ -128,6 +130,12 @@ const Hero = ({ shipments = [], statistics = {}, monthlyData = [], leftColumnSlo
     const [paymentLaunchStateByShipment, setPaymentLaunchStateByShipment] = useState({});
     const [paymentErrorByShipment, setPaymentErrorByShipment] = useState({});
     const listRef = useRef(null);
+    const [flow, setFlow] = useState("all"); // all | domestic | international
+
+    const flowShipments = useMemo(
+        () => (flow === "all" ? shipments : shipments.filter((s) => Boolean(s.isInternational) === (flow === "international"))),
+        [shipments, flow]
+    );
 
     const scrollToList = () => listRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
 
@@ -177,18 +185,22 @@ const Hero = ({ shipments = [], statistics = {}, monthlyData = [], leftColumnSlo
         }
     };
 
-    // Calculate statistics from props or use defaults
+    // Package mix comes from the server; status counts follow the domestic/international switch.
+    const countStatus = (status) => flowShipments.filter((x) => x.status === status).length;
     const stats = {
         document: statistics.document || 0,
         parcel: statistics.parcel || 0,
         freight: statistics.freight || 0,
-        total: statistics.total || 0,
-        confirmed: statistics.confirmed || 0,
-        inTransit: statistics.inTransit || 0,
-        outForDelivery: statistics.outForDelivery || 0,
-        delivered: statistics.delivered || 0,
-        pending: statistics.pending || 0,
-        cancelled: statistics.cancelled || 0,
+        total: flowShipments.length,
+        inTransit: countStatus("in_transit"),
+        outForDelivery: countStatus("out_for_delivery"),
+        delivered: countStatus("delivered"),
+        pending: countStatus("pending"),
+        cancelled: countStatus("cancelled"),
+    };
+    const flowSplit = (rows) => {
+        const international = rows.filter((x) => x.isInternational).length;
+        return `Domestic ${rows.length - international} • Intl ${international}`;
     };
 
     const totalPackages = stats.document + stats.parcel + stats.freight;
@@ -218,20 +230,20 @@ const Hero = ({ shipments = [], statistics = {}, monthlyData = [], leftColumnSlo
     );
     const pieColors = { Document: "#3b82f6", Parcel: "#0955AC", Freight: "#8b5cf6" };
 
-    const totalTrend = useMemo(() => buildMonthlyTrend(shipments, () => true), [shipments]);
-    const inTransitTrend = useMemo(() => buildMonthlyTrend(shipments, (s) => s.status === "in_transit"), [shipments]);
-    const outForDeliveryTrend = useMemo(() => buildMonthlyTrend(shipments, (s) => s.status === "out_for_delivery"), [shipments]);
-    const pendingTrend = useMemo(() => buildMonthlyTrend(shipments, (s) => s.status === "pending"), [shipments]);
-    const deliveredTrend = useMemo(() => buildMonthlyTrend(shipments, (s) => s.status === "delivered"), [shipments]);
-    const cancelledTrend = useMemo(() => buildMonthlyTrend(shipments, (s) => s.status === "cancelled"), [shipments]);
+    const totalTrend = useMemo(() => buildMonthlyTrend(flowShipments, () => true), [flowShipments]);
+    const inTransitTrend = useMemo(() => buildMonthlyTrend(flowShipments, (s) => s.status === "in_transit"), [flowShipments]);
+    const outForDeliveryTrend = useMemo(() => buildMonthlyTrend(flowShipments, (s) => s.status === "out_for_delivery"), [flowShipments]);
+    const pendingTrend = useMemo(() => buildMonthlyTrend(flowShipments, (s) => s.status === "pending"), [flowShipments]);
+    const deliveredTrend = useMemo(() => buildMonthlyTrend(flowShipments, (s) => s.status === "delivered"), [flowShipments]);
+    const cancelledTrend = useMemo(() => buildMonthlyTrend(flowShipments, (s) => s.status === "cancelled"), [flowShipments]);
 
     const kpiCards = [
-        { id: "total", label: "Total Shipments", sub: "Documents • Parcels • Freight", value: stats.total, icon: Package, tint: "bg-blue-50 text-blue-600", color: "#3b82f6", trend: totalTrend },
-        { id: "transit", label: "In Transit", sub: "Shipments on the way", value: stats.inTransit, icon: Truck, tint: "bg-indigo-50 text-indigo-600", color: "#6366f1", trend: inTransitTrend },
-        { id: "pending", label: "Pending", sub: "Awaiting pickup/payment", value: stats.pending, icon: Clock, tint: "bg-amber-50 text-amber-600", color: "#f59e0b", trend: pendingTrend },
+        { id: "total", label: "Total Shipments", sub: flowSplit(flowShipments), value: stats.total, icon: Package, tint: "bg-blue-50 text-blue-600", color: "#3b82f6", trend: totalTrend },
+        { id: "transit", label: "In Transit", sub: flowSplit(flowShipments.filter((x) => x.status === "in_transit")), value: stats.inTransit, icon: Truck, tint: "bg-indigo-50 text-indigo-600", color: "#6366f1", trend: inTransitTrend },
+        { id: "pending", label: "Pending", sub: "Awaiting pickup/payment", value: stats.pending, icon: Clock, tint: "bg-amber-50 text-amber-700", color: "#f59e0b", trend: pendingTrend },
         { id: "out", label: "Out for Delivery", sub: "On delivery", value: stats.outForDelivery, icon: Truck, tint: "bg-violet-50 text-violet-600", color: "#8b5cf6", trend: outForDeliveryTrend },
-        { id: "delivered", label: "Delivered", sub: "Successfully delivered", value: stats.delivered, icon: FileText, tint: "bg-emerald-50 text-emerald-600", color: "#10b981", trend: deliveredTrend },
-        { id: "cancelled", label: "Cancelled", sub: "Cancelled shipments", value: stats.cancelled, icon: X, tint: "bg-rose-50 text-rose-600", color: "#f43f5e", trend: cancelledTrend },
+        { id: "delivered", label: "Delivered", sub: "Successfully delivered", value: stats.delivered, icon: FileText, tint: "bg-emerald-50 text-emerald-700", color: "#10b981", trend: deliveredTrend },
+        { id: "cancelled", label: "Cancelled", sub: "Cancelled shipments", value: stats.cancelled, icon: X, tint: "bg-rose-50 text-rose-700", color: "#f43f5e", trend: cancelledTrend },
     ];
 
     const typeOptions = useMemo(() => {
@@ -251,17 +263,17 @@ const Hero = ({ shipments = [], statistics = {}, monthlyData = [], leftColumnSlo
     }, [shipments]);
 
     const attentionItems = useMemo(() => {
-        const paymentNeeded = shipments.filter((s) => s.requiresCardPayment && s.paymentStatus !== "paid").length;
-        const awaitingPickup = shipments.filter((s) => s.status === "pending").length;
+        const paymentNeeded = flowShipments.filter((s) => s.awaitingCardPayment).length;
+        const awaitingPickup = flowShipments.filter((s) => s.status === "pending").length;
         return [
-            { key: "payment", label: "Payment required", count: paymentNeeded, icon: CreditCard, tone: "text-rose-600 bg-rose-50" },
-            { key: "pickup", label: "Awaiting pickup", count: awaitingPickup, icon: Clock, tone: "text-amber-600 bg-amber-50" },
+            { key: "payment", label: "Payment required", count: paymentNeeded, icon: CreditCard, tone: "text-rose-700 bg-rose-50" },
+            { key: "pickup", label: "Awaiting pickup", count: awaitingPickup, icon: Clock, tone: "text-amber-700 bg-amber-50" },
         ].filter((i) => i.count > 0);
-    }, [shipments]);
+    }, [flowShipments]);
 
     // Filter and sort shipments
     const filteredShipments = useMemo(() => {
-        let filtered = [...shipments];
+        let filtered = [...flowShipments];
 
         if (q) {
             const query = q.toLowerCase();
@@ -298,10 +310,10 @@ const Hero = ({ shipments = [], statistics = {}, monthlyData = [], leftColumnSlo
         });
 
         return filtered;
-    }, [shipments, q, statusFilter, typeFilter, paymentFilter, sort, startDate, endDate]);
+    }, [flowShipments, q, statusFilter, typeFilter, paymentFilter, sort, startDate, endDate]);
 
-    // Upcoming deliveries (confirmed or in transit)
-    const upcoming = useMemo(() => filteredShipments.filter((s) => ["confirmed", "in_transit", "pending"].includes(s.status)).slice(0, 3), [filteredShipments]);
+    // Unpaid card bookings plus cash-on-delivery amounts not yet collected.
+    const pendingPayments = useMemo(() => flowShipments.filter((s) => s.awaitingCardPayment || s.codPaymentPending), [flowShipments]);
 
     const handleNewBooking = () => router.visit('/couriers/create');
 
@@ -452,17 +464,20 @@ const Hero = ({ shipments = [], statistics = {}, monthlyData = [], leftColumnSlo
     const quickActionTiles = [
         { icon: Plus, label: "New Shipment", tint: "bg-blue-50 text-blue-600", onClick: handleNewBooking },
         { icon: Truck, label: "Track Shipments", tint: "bg-indigo-50 text-indigo-600", onClick: () => { setStatusFilter("in_transit"); scrollToList(); } },
-        { icon: Wallet, label: "Payments", tint: "bg-teal-50 text-teal-600", onClick: () => router.visit(route("client.wallet.dashboard")) },
-        { icon: FileText, label: "Invoices", tint: "bg-emerald-50 text-emerald-600", onClick: handleExport },
-        { icon: Clock, label: "View History", tint: "bg-amber-50 text-amber-600", onClick: () => { setStatusFilter("delivered"); scrollToList(); } },
-        { icon: PhoneCall, label: "Contact Support", tint: "bg-rose-50 text-rose-600", onClick: () => (window.location.href = "mailto:support@transport-jaan.com") },
+        { icon: Wallet, label: "Payments", tint: "bg-teal-50 text-teal-700", onClick: () => router.visit(route("client.wallet.dashboard")) },
+        { icon: FileText, label: "Invoices", tint: "bg-emerald-50 text-emerald-700", onClick: handleExport },
+        { icon: Clock, label: "View History", tint: "bg-amber-50 text-amber-700", onClick: () => { setStatusFilter("delivered"); scrollToList(); } },
+        { icon: PhoneCall, label: "Contact Support", tint: "bg-rose-50 text-rose-700", onClick: () => (window.location.href = "mailto:support@transport-jaan.com") },
     ];
+    // Long lists show a few rows, with "See all" to expand.
+    const shipmentList = useSeeAll(filteredShipments, 8);
+    const paymentList = useSeeAll(pendingPayments, 3);
 
     return (
         <div className="min-h-screen w-full bg-gradient-to-b from-[#F5F8FF] via-[#F8FAFC] to-[#F8FAFC] poppins">
-            <div className="mx-auto w-full max-w-[1500px] px-4 sm:px-6 lg:px-8 py-6">
+            <div className="mx-auto w-full max-w-[1500px] px-4 sm:px-6 lg:px-8 py-5">
                 {/* Header */}
-                <div className="mb-5 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+                <div className="mb-3 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
                     <div>
                         <h1 className="text-2xl md:text-[26px] font-[700] text-slate-900">
                             <span className="text-[#0955AC]">Courier Booking</span> Dashboard
@@ -477,8 +492,24 @@ const Hero = ({ shipments = [], statistics = {}, monthlyData = [], leftColumnSlo
                     </button>
                 </div>
 
+                <QuickActionsBar actions={quickActionTiles} className="mb-3" />
+
+                <div className="mb-3 flex w-fit rounded-xl border border-slate-200 bg-white p-1 shadow-sm">
+                    {[["all", "All"], ["domestic", "Domestic"], ["international", "International"]].map(([key, label]) => (
+                        <button
+                            key={key}
+                            type="button"
+                            aria-pressed={flow === key}
+                            onClick={() => setFlow(key)}
+                            className={`rounded-lg px-5 py-1.5 text-[13px] font-[600] transition-colors ${flow === key ? "bg-[#0955AC] text-white" : "text-slate-600 hover:bg-slate-50"}`}
+                        >
+                            {label}
+                        </button>
+                    ))}
+                </div>
+
                 {/* KPI cards */}
-                <div className="grid grid-cols-2 lg:grid-cols-6 gap-3 md:gap-4 mb-5">
+                <div className="grid grid-cols-2 md:grid-cols-3 2xl:grid-cols-6 gap-3 mb-4">
                     {kpiCards.map((card) => (
                         <div key={card.label} className="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex items-center justify-between gap-2">
                             <div className="min-w-0">
@@ -487,7 +518,7 @@ const Hero = ({ shipments = [], statistics = {}, monthlyData = [], leftColumnSlo
                                 </span>
                                 <p className="text-[19px] font-[700] text-slate-900 leading-tight truncate">{card.value}</p>
                                 <p className="text-[11.5px] font-[600] text-slate-600 mt-0.5">{card.label}</p>
-                                <p className="text-[10.5px] text-slate-400 truncate">{card.sub}</p>
+                                <p className="text-[10.5px] text-slate-500 truncate">{card.sub}</p>
                             </div>
                             <Sparkline data={card.trend} color={card.color} id={card.id} />
                         </div>
@@ -495,18 +526,18 @@ const Hero = ({ shipments = [], statistics = {}, monthlyData = [], leftColumnSlo
                 </div>
 
                 {/* Search & Filters */}
-                <div ref={listRef} className="mb-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+                <div ref={listRef} className="mb-3 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
                     <div className="flex flex-wrap items-center gap-2.5">
                         <div className="relative flex-1 min-w-[220px]">
-                            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
                             <input
                                 value={q}
                                 onChange={(e) => setQ(e.target.value)}
                                 placeholder="Search shipments, locations, tracking ID..."
-                                className="h-10 w-full rounded-lg border border-slate-300 bg-white pl-10 pr-9 text-[13px] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0955AC] focus:border-transparent"
+                                className="h-10 w-full rounded-lg border border-slate-300 bg-white pl-10 pr-9 text-[13px] placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#0955AC] focus:border-transparent"
                             />
                             {q && (
-                                <button onClick={() => setQ("")} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+                                <button onClick={() => setQ("")} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-600">
                                     <X className="h-4 w-4" />
                                 </button>
                             )}
@@ -606,179 +637,134 @@ const Hero = ({ shipments = [], statistics = {}, monthlyData = [], leftColumnSlo
                                 </div>
                                 <div className="mt-3 flex items-center gap-2 text-[11.5px] text-slate-500">
                                     <Info className="h-3.5 w-3.5" />
-                                    <span>Showing {filteredShipments.length} of {shipments.length} shipments</span>
+                                    <span>Showing {filteredShipments.length} of {flowShipments.length} shipments</span>
                                 </div>
                             </motion.div>
                         )}
                     </AnimatePresence>
                 </div>
 
-                {/* Shipments & Upcoming */}
-                <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
-                    <div className="lg:col-span-2">
-                        <div className="mb-3 flex items-center justify-between">
-                            <h2 className="text-[15px] font-[700] text-slate-800">Your Shipments ({filteredShipments.length})</h2>
-                        </div>
-
-                        {filteredShipments.length > 0 ? (
-                            <div className="space-y-4">
-                                {filteredShipments.map((shipment) => (
-                                    <motion.div key={shipment.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }}>
-                                        <div className="group rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
-                                            <div className="px-5 sm:px-6 pt-5 pb-4">
-                                                <div className="flex items-start justify-between gap-3 mb-3.5">
-                                                    <div className="flex items-start gap-2.5">
-                                                        <span className="w-9 h-9 rounded-lg bg-[#EAF1FE] flex items-center justify-center shrink-0">
-                                                            <ModeIcon mode={shipment.packageTypes?.toLowerCase().includes("document") ? "document" : shipment.packageTypes?.toLowerCase().includes("freight") ? "freight" : "parcel"} className="w-4 h-4 text-[#0955AC]" />
-                                                        </span>
-                                                        <div>
-                                                            <h3 className="text-[15px] font-[700] text-slate-900 leading-tight">{shipment.code}</h3>
-                                                            <p className="mt-1 flex items-center gap-1.5 text-[12px] text-slate-500">
-                                                                <MapPin className="h-3.5 w-3.5 shrink-0" />
-                                                                {shipment.from?.full || "N/A"} → {shipment.to?.full || "N/A"}
-                                                            </p>
-                                                        </div>
-                                                    </div>
-                                                    <span className={`inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap ${statusMap[shipment.status]?.tone || "bg-slate-50 text-slate-700"}`}>
-                                                        {statusMap[shipment.status]?.label || shipment.status}
-                                                    </span>
-                                                </div>
-
-                                                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-3.5 text-[12.5px]">
-                                                    <div className="flex items-center gap-1.5 text-slate-600">
-                                                        <Package className="h-3.5 w-3.5" />
-                                                        <span>{shipment.packages?.length || 0} pkg(s)</span>
-                                                    </div>
-                                                    <div className="flex items-center gap-1.5 text-slate-600">
-                                                        <Weight className="h-3.5 w-3.5" />
-                                                        <span>{Number(shipment.totalWeight || 0).toFixed(2)} kg</span>
-                                                    </div>
-                                                    <div className="flex items-center gap-1.5 text-slate-600">
-                                                        <Calendar className="h-3.5 w-3.5" />
-                                                        <span>{shipment.pickupDate || "Not scheduled"}</span>
-                                                    </div>
-                                                    <div className="flex items-center gap-1.5 text-slate-800 font-[700]">
-                                                        <CreditCard className="h-3.5 w-3.5" />
-                                                        <span>{formatAmountWithCurrency(shipment.displayAmount ?? shipment.totalCost, shipment.displayCurrency || shipment.currencyCode || "USD")}</span>
-                                                    </div>
-                                                </div>
-
-                                                {shipment.latestTracking && (
-                                                    <div className="mb-3.5 text-[12px] text-slate-500 flex items-center gap-1.5">
-                                                        <Truck className="h-3.5 w-3.5" />
-                                                        Latest update: {shipment.latestTracking.description || shipment.latestTracking.status}
-                                                        {shipment.latestTracking.location ? ` • ${shipment.latestTracking.location}` : ""}
-                                                    </div>
+                {/* Shipments table (filters above) */}
+                <div className="mb-4 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+                    <div className="flex items-center justify-between px-5 py-3.5 border-b border-slate-100">
+                        <h2 className="text-[15px] font-[700] text-slate-800">Your Shipments ({filteredShipments.length})</h2>
+                    </div>
+                    {filteredShipments.length > 0 ? (
+                        <>
+                        <div className={`overflow-x-auto ${shipmentList.scrollClass}`}>
+                            <table className="w-full min-w-[900px] text-left text-[12.5px] text-slate-600">
+                                <thead className="bg-slate-50 text-[11px] uppercase tracking-wide text-slate-500">
+                                    <tr>
+                                        {["Shipment", "Route", "Packages", "Pickup", "Amount", "Payment", "Status", "Actions"].map((h) => (
+                                            <th key={h} scope="col" className={`px-4 py-3 font-[700] ${h === "Actions" ? "text-right" : ""}`}>{h}</th>
+                                        ))}
+                                    </tr>
+                                </thead>
+                                <tbody className="divide-y divide-slate-100">
+                                    {shipmentList.visible.map((shipment) => (
+                                        <tr key={shipment.id} className="align-top hover:bg-slate-50/60">
+                                            <td className="px-4 py-3">
+                                                <p className="font-[700] text-slate-900 whitespace-nowrap">{shipment.code}</p>
+                                                <p className="text-[11px] text-slate-500">{shipment.isInternational ? "International" : "Domestic"} • {new Date(shipment.createdAt).toLocaleDateString()}</p>
+                                            </td>
+                                            <td className="px-4 py-3" title={`${shipment.from?.full || "N/A"} → ${shipment.to?.full || "N/A"}`}>
+                                                {shipment.from?.city || "N/A"} → {shipment.to?.city || "N/A"}
+                                            </td>
+                                            <td className="px-4 py-3 whitespace-nowrap">{shipment.packages?.length || 0} • {Number(shipment.totalWeight || 0).toFixed(2)} kg</td>
+                                            <td className="px-4 py-3 whitespace-nowrap">{shipment.pickupDate || "Not scheduled"}</td>
+                                            <td className="px-4 py-3 whitespace-nowrap font-[700] text-slate-800">
+                                                {formatAmountWithCurrency(shipment.displayAmount ?? shipment.totalCost, shipment.displayCurrency || shipment.currencyCode || "USD")}
+                                            </td>
+                                            <td className="px-4 py-3">
+                                                <span className={`inline-block whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-[600] ${shipment.paymentStatus === "paid" ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-700"}`}>
+                                                    {shipment.paymentStatusLabel || shipment.paymentStatus}
+                                                </span>
+                                                {shipment.codEnabled && (
+                                                    <p className="mt-1 text-[11px] text-slate-500 whitespace-nowrap">COD • {formatCodAmount(shipment.codAmount, shipment.currencyCode || "LKR")}</p>
                                                 )}
-
-                                                <div className="flex flex-wrap items-center gap-2">
-                                                    {shipment.serviceLevel && (
-                                                        <span className="text-[11px] text-slate-500 bg-slate-50 rounded-full px-2.5 py-1">Service: {shipment.serviceLevel}</span>
+                                            </td>
+                                            <td className="px-4 py-3">
+                                                <span className={`inline-block whitespace-nowrap rounded-full border px-2.5 py-1 text-[11px] font-semibold ${statusMap[shipment.status]?.tone || "bg-slate-50 text-slate-700"}`}>
+                                                    {statusMap[shipment.status]?.label || shipment.status}
+                                                </span>
+                                                {shipment.vendorApprovalStatus === "pending" && <p className="mt-1 text-[11px] text-amber-700">Awaiting vendor approval</p>}
+                                                {shipment.vendorApprovalStatus === "rejected" && <p className="mt-1 text-[11px] text-rose-700">Not approved by vendor</p>}
+                                            </td>
+                                            <td className="px-4 py-3">
+                                                <div className="flex justify-end gap-1.5 whitespace-nowrap">
+                                                    {shipment.awaitingCardPayment ? (
+                                                        shipment.paymentCheckoutUrl && (
+                                                            <button type="button" onClick={() => handleContinuePayment(shipment)} disabled={Boolean(paymentLaunchStateByShipment[shipment.id])} className="h-8 px-3 rounded-lg border border-[#0955AC] text-[#0955AC] font-[600] hover:bg-[#EAF2FD] disabled:opacity-60">
+                                                                {paymentLaunchStateByShipment[shipment.id] ? "Opening..." : "Pay to track"}
+                                                            </button>
+                                                        )
+                                                    ) : (
+                                                        shipment.status !== "cancelled" && (
+                                                            <Link href={`/track-shipment?reference=${encodeURIComponent(shipment.code)}`} className="inline-flex items-center h-8 px-3 rounded-lg border border-slate-200 text-slate-700 font-[600] hover:bg-slate-100">
+                                                                Track
+                                                            </Link>
+                                                        )
                                                     )}
-                                                    {shipment.vendorApprovalStatus === "pending" && (
-                                                        <span className="text-[11px] rounded-full px-2.5 py-1 font-[600] bg-amber-50 text-amber-700">
-                                                            Awaiting vendor approval
-                                                        </span>
-                                                    )}
-                                                    {shipment.vendorApprovalStatus === "rejected" && (
-                                                        <span className="text-[11px] rounded-full px-2.5 py-1 font-[600] bg-rose-50 text-rose-700">
-                                                            Not approved by vendor
-                                                        </span>
-                                                    )}
-                                                    {shipment.paymentStatus && (
-                                                        <span className={`text-[11px] rounded-full px-2.5 py-1 font-[600] capitalize ${shipment.paymentStatus === "paid" ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-700"}`}>
-                                                            Payment: {shipment.paymentStatusLabel || shipment.paymentStatus}
-                                                        </span>
-                                                    )}
-                                                    {shipment.codEnabled && (
-                                                        <span className="inline-flex flex-wrap items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-[600] text-emerald-700">
-                                                            COD
-                                                            {shipment.codAmount !== null && shipment.codAmount !== undefined && <span>• {formatCodAmount(shipment.codAmount, shipment.currencyCode || "LKR")}</span>}
-                                                            {shipment.codPaymentMethod && <span className="capitalize">• {formatCodMethod(shipment.codPaymentMethod)}</span>}
-                                                        </span>
-                                                    )}
-                                                </div>
-                                            </div>
-
-                                            <div className="px-5 sm:px-6 pb-5 flex items-center justify-between gap-2 border-t border-slate-100 pt-3.5">
-                                                <div className="text-[11.5px] text-slate-400">Created: {new Date(shipment.createdAt).toLocaleDateString()}</div>
-                                                <div className="flex items-center gap-2">
-                                                    {shipment.requiresCardPayment && shipment.paymentStatus !== "paid" && shipment.paymentCheckoutUrl && (
-                                                        <button
-                                                            type="button"
-                                                            onClick={() => handleContinuePayment(shipment)}
-                                                            disabled={Boolean(paymentLaunchStateByShipment[shipment.id])}
-                                                            className="h-9 px-3.5 rounded-lg border border-[#0955AC] text-[#0955AC] text-[12.5px] font-[600] hover:bg-[#EAF2FD] inline-flex items-center gap-1.5 disabled:cursor-not-allowed disabled:opacity-60"
-                                                        >
-                                                            <CreditCard className="h-3.5 w-3.5" />
-                                                            {Boolean(paymentLaunchStateByShipment[shipment.id]) ? "Opening..." : shipment.paymentStatus === "pending" ? "Continue Payment" : "Pay Now"}
-                                                        </button>
-                                                    )}
-                                                    <button
-                                                        onClick={() => handleViewShipment(shipment.id)}
-                                                        className="h-9 px-3.5 rounded-lg bg-[#0955AC] text-white text-[12.5px] font-[600] hover:bg-[#0744a0] inline-flex items-center gap-1.5"
-                                                    >
-                                                        <Eye className="h-3.5 w-3.5" />
-                                                        View Details
+                                                    <button onClick={() => handleViewShipment(shipment.id)} className="h-8 px-3 rounded-lg bg-[#0955AC] text-white font-[600] hover:bg-[#0744a0]">
+                                                        View
                                                     </button>
                                                 </div>
-                                            </div>
-                                            {paymentErrorByShipment[shipment.id] && <div className="px-5 sm:px-6 pb-4 text-[12px] font-medium text-rose-600">{paymentErrorByShipment[shipment.id]}</div>}
-                                        </div>
-                                    </motion.div>
-                                ))}
-                            </div>
-                        ) : (
-                            <div className="rounded-2xl border-dashed border-2 border-slate-200 bg-white">
-                                <div className="px-4 py-16 text-center text-slate-500">
-                                    <Package className="h-12 w-12 mx-auto mb-4 opacity-20" />
-                                    <p className="text-[15px] font-[600] mb-1">No shipments found</p>
-                                    <p className="text-[13px] mb-4">{q || statusFilter !== "all" ? "Try adjusting your filters" : "Create your first courier booking to get started"}</p>
-                                    {!q && statusFilter === "all" && (
-                                        <button onClick={handleNewBooking} className="mt-2 px-6 py-2 rounded-xl bg-[#0955AC] text-white hover:bg-[#0744a0]">
-                                            Create Booking
-                                        </button>
-                                    )}
-                                </div>
-                            </div>
-                        )}
-                        {leftColumnSlot && <div className="mt-6">{leftColumnSlot}</div>}
-                    </div>
+                                                {paymentErrorByShipment[shipment.id] && <p className="mt-1 text-right text-[11px] text-rose-700">{paymentErrorByShipment[shipment.id]}</p>}
+                                            </td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
+                        <div className="pb-3"><SeeAllButton {...shipmentList} label="See all shipments" /></div>
+                        </>
+                    ) : (
+                        <div className="px-4 py-12 text-center text-slate-500">
+                            <Package className="h-12 w-12 mx-auto mb-4 opacity-20" />
+                            <p className="text-[15px] font-[600] mb-1">No shipments found</p>
+                            <p className="text-[13px] mb-4">{shipments.length ? "Try adjusting your filters" : "Create your first courier booking to get started"}</p>
+                            {!shipments.length && (
+                                <button onClick={handleNewBooking} className="mt-2 px-6 py-2 rounded-xl bg-[#0955AC] text-white hover:bg-[#0744a0]">
+                                    Create Booking
+                                </button>
+                            )}
+                        </div>
+                    )}
+                </div>
 
-                    {/* Sidebar: Upcoming + Attention + Quick Actions */}
-                    <div className="space-y-5">
+                <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-3">
+                    <div className="xl:col-span-2">{leftColumnSlot}</div>
+
+                    <div className="space-y-4">
                         <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
-                            <h3 className="text-[14px] font-[700] text-slate-800 mb-1">Upcoming Deliveries</h3>
-                            <p className="text-[11.5px] text-slate-400 mb-3.5">Active shipments</p>
-                            {upcoming.length > 0 ? (
-                                <div className="space-y-3">
-                                    {upcoming.map((shipment) => (
+                            <h3 className="text-[14px] font-[700] text-slate-800 mb-1">Pending Payments ({pendingPayments.length})</h3>
+                            <p className="text-[11.5px] text-slate-500 mb-3.5">Card payments due and cash on delivery</p>
+                            {pendingPayments.length > 0 ? (
+                                <>
+                                <div className={`space-y-2.5 ${paymentList.scrollClass}`}>
+                                    {paymentList.visible.map((shipment) => (
                                         <div key={shipment.id} className="rounded-xl border border-slate-200 p-3.5">
-                                            <div className="flex items-center justify-between gap-2">
-                                                <div className="flex items-center gap-2 text-slate-700 min-w-0">
-                                                    <Package className="h-4 w-4 shrink-0" />
-                                                    <span className="font-[600] text-[12.5px] truncate">
-                                                        {shipment.from?.city || "N/A"} → {shipment.to?.city || "N/A"}
-                                                    </span>
-                                                </div>
-                                                <span className={`rounded-full border px-2 py-0.5 text-[10px] whitespace-nowrap ${statusMap[shipment.status]?.tone}`}>{statusMap[shipment.status]?.label}</span>
-                                            </div>
-                                            <div className="mt-2 flex items-center gap-1.5 text-[11.5px] text-slate-500">
-                                                <Calendar className="h-3.5 w-3.5" />
-                                                <span>{shipment.pickupDate || "TBD"}</span>
-                                            </div>
-                                            <div className="mt-1 text-[12px] font-[700] text-slate-800">
-                                                {formatAmountWithCurrency(shipment.displayAmount ?? shipment.totalCost, shipment.displayCurrency || shipment.currencyCode || "USD")}
+                                            <div className="flex items-center justify-between gap-2 text-[12.5px] font-[600] text-slate-700">
+                                                <span className="truncate">{shipment.from?.city || "N/A"} → {shipment.to?.city || "N/A"}</span>
+                                                <span className="whitespace-nowrap text-slate-900 font-[700]">
+                                                    {shipment.codPaymentPending && !shipment.awaitingCardPayment && shipment.codAmount != null
+                                                        ? formatAmountWithCurrency(shipment.codAmount, shipment.currencyCode || "LKR")
+                                                        : formatAmountWithCurrency(shipment.displayAmount ?? shipment.totalCost, shipment.displayCurrency || shipment.currencyCode || "USD")}
+                                                </span>
                                             </div>
                                             <div className="mt-2 flex items-center justify-between text-[11.5px]">
-                                                <span className="text-slate-400">Ref: {shipment.code}</span>
+                                                <span className="text-slate-500">Ref: {shipment.code}</span>
                                                 <div className="flex items-center gap-1.5">
-                                                    {shipment.requiresCardPayment && shipment.paymentStatus !== "paid" && shipment.paymentCheckoutUrl && (
-                                                        <Link href={shipment.paymentCheckoutUrl} className="h-7 px-2.5 rounded-lg border border-[#0955AC] text-[#0955AC] hover:bg-[#EAF2FD] text-[11.5px] font-[600] inline-flex items-center">
+                                                    {!shipment.awaitingCardPayment ? (
+                                                        <span className="rounded-full bg-amber-50 px-2 py-0.5 font-[600] text-amber-700">Pay on delivery</span>
+                                                    ) : shipment.paymentCheckoutUrl ? (
+                                                        <button type="button" onClick={() => handleContinuePayment(shipment)} disabled={Boolean(paymentLaunchStateByShipment[shipment.id])} className="h-7 px-2.5 rounded-lg border border-[#0955AC] text-[#0955AC] font-[600] hover:bg-[#EAF2FD] disabled:opacity-60">
                                                             Pay
-                                                        </Link>
+                                                        </button>
+                                                    ) : (
+                                                        <span className="rounded-full bg-slate-100 px-2 py-0.5 font-[600] text-slate-600">Awaiting vendor</span>
                                                     )}
-                                                    <button onClick={() => handleViewShipment(shipment.id)} className="h-7 px-2.5 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100 text-[11.5px] font-[600]">
+                                                    <button onClick={() => handleViewShipment(shipment.id)} className="h-7 px-2.5 rounded-lg border border-slate-200 text-slate-700 font-[600] hover:bg-slate-100">
                                                         View
                                                     </button>
                                                 </div>
@@ -786,24 +772,13 @@ const Hero = ({ shipments = [], statistics = {}, monthlyData = [], leftColumnSlo
                                         </div>
                                     ))}
                                 </div>
+                                <SeeAllButton {...paymentList} />
+                                </>
                             ) : (
-                                <p className="text-[12.5px] text-slate-400 text-center py-6">No active shipments</p>
+                                <p className="text-[12.5px] text-slate-500 text-center py-4">No pending payments</p>
                             )}
                         </div>
 
-                        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
-                            <h3 className="text-[14px] font-[700] text-slate-800 mb-3.5">Quick Actions</h3>
-                            <div className="grid grid-cols-2 gap-2.5">
-                                {quickActionTiles.map((a) => (
-                                    <button key={a.label} onClick={a.onClick} className="flex flex-col items-center justify-center gap-2 py-4 px-2 rounded-xl border border-slate-200 hover:bg-slate-50 transition-colors text-center">
-                                        <span className={`w-9 h-9 rounded-full flex items-center justify-center ${a.tint}`}>
-                                            <a.icon className="w-4 h-4" />
-                                        </span>
-                                        <span className="text-[11.5px] font-[600] text-slate-700 leading-tight">{a.label}</span>
-                                    </button>
-                                ))}
-                            </div>
-                        </div>
 
                         {attentionItems.length > 0 && (
                             <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
@@ -815,7 +790,7 @@ const Hero = ({ shipments = [], statistics = {}, monthlyData = [], leftColumnSlo
                                                 <item.icon className="w-4 h-4" />
                                             </span>
                                             <span className="flex-1 text-[12.5px] font-[600] text-slate-700">{item.label}</span>
-                                            <span className="text-[11px] font-[700] text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">{item.count}</span>
+                                            <span className="text-[11px] font-[700] text-slate-600 bg-slate-100 px-2 py-0.5 rounded-full">{item.count}</span>
                                         </button>
                                     ))}
                                 </div>
@@ -825,10 +800,10 @@ const Hero = ({ shipments = [], statistics = {}, monthlyData = [], leftColumnSlo
                 </div>
 
                 {/* Charts */}
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 mt-5 mb-6">
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mt-4 mb-4">
                     <div className="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
                         <h3 className="text-[15px] font-[700] text-slate-800">Booking Trends</h3>
-                        <p className="text-[12px] text-slate-400 mb-2">Documents • Parcels • Freight (last 6 months)</p>
+                        <p className="text-[12px] text-slate-500 mb-2">Documents • Parcels • Freight (last 6 months)</p>
                         <div className="h-[240px] w-full">
                             <ResponsiveContainer width="100%" height="100%">
                                 <AreaChart data={chartMonthlyData} margin={{ left: -20, right: 10, top: 10 }}>
@@ -860,7 +835,7 @@ const Hero = ({ shipments = [], statistics = {}, monthlyData = [], leftColumnSlo
 
                     <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
                         <h3 className="text-[15px] font-[700] text-slate-800">Category Mix</h3>
-                        <p className="text-[12px] text-slate-400 mb-2">Share of total packages</p>
+                        <p className="text-[12px] text-slate-500 mb-2">Share of total packages</p>
                         <div className="relative h-[180px] w-full">
                             <ResponsiveContainer width="100%" height="100%">
                                 <PieChart>
@@ -874,12 +849,12 @@ const Hero = ({ shipments = [], statistics = {}, monthlyData = [], leftColumnSlo
                             </ResponsiveContainer>
                             <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
                                 <p className="text-[20px] font-[700] text-slate-900">{totalPackages}</p>
-                                <p className="text-[10px] text-slate-400">Total Packages</p>
+                                <p className="text-[10px] text-slate-500">Total Packages</p>
                             </div>
                         </div>
                         <div className="mt-3 space-y-1.5">
                             {pieData.length === 0 ? (
-                                <p className="text-[12px] text-slate-400 text-center">No packages yet.</p>
+                                <p className="text-[12px] text-slate-500 text-center">No packages yet.</p>
                             ) : (
                                 pieData.map((d) => (
                                     <div key={d.name} className="flex items-center justify-between text-[12px]">
@@ -910,7 +885,7 @@ const Hero = ({ shipments = [], statistics = {}, monthlyData = [], leftColumnSlo
                             <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }} onClick={(e) => e.stopPropagation()} className="bg-white rounded-2xl shadow-xl max-w-md w-full">
                                 <div className="px-6 py-5 border-b border-slate-200 flex items-center justify-between">
                                     <h2 className="text-[18px] font-semibold text-slate-900">Export Shipments</h2>
-                                    <button onClick={() => setShowExportModal(false)} className="text-slate-400 hover:text-slate-600 transition">
+                                    <button onClick={() => setShowExportModal(false)} className="text-slate-500 hover:text-slate-600 transition">
                                         <X className="h-5 w-5" />
                                     </button>
                                 </div>
@@ -929,20 +904,20 @@ const Hero = ({ shipments = [], statistics = {}, monthlyData = [], leftColumnSlo
                                                     <p className="text-[12px] text-slate-500">Printable document format</p>
                                                 </div>
                                             </div>
-                                            <ChevronRightIcon className="h-5 w-5 text-slate-400 group-hover:text-[#0955AC]" />
+                                            <ChevronRightIcon className="h-5 w-5 text-slate-500 group-hover:text-[#0955AC]" />
                                         </button>
 
                                         <button onClick={() => handleExportFormat("Excel")} className="w-full flex items-center justify-between p-4 rounded-xl border border-slate-200 hover:bg-slate-50 hover:border-[#0955AC] transition group">
                                             <div className="flex items-center gap-3">
                                                 <div className="w-10 h-10 rounded-lg bg-green-50 flex items-center justify-center">
-                                                    <File className="h-5 w-5 text-green-600" />
+                                                    <File className="h-5 w-5 text-green-700" />
                                                 </div>
                                                 <div className="text-left">
                                                     <p className="text-[14px] font-medium text-slate-900">Export as Excel</p>
                                                     <p className="text-[12px] text-slate-500">Spreadsheet format (.xlsx)</p>
                                                 </div>
                                             </div>
-                                            <ChevronRightIcon className="h-5 w-5 text-slate-400 group-hover:text-[#0955AC]" />
+                                            <ChevronRightIcon className="h-5 w-5 text-slate-500 group-hover:text-[#0955AC]" />
                                         </button>
 
                                         <button onClick={() => handleExportFormat("CSV")} className="w-full flex items-center justify-between p-4 rounded-xl border border-slate-200 hover:bg-slate-50 hover:border-[#0955AC] transition group">
@@ -955,7 +930,7 @@ const Hero = ({ shipments = [], statistics = {}, monthlyData = [], leftColumnSlo
                                                     <p className="text-[12px] text-slate-500">Comma-separated values</p>
                                                 </div>
                                             </div>
-                                            <ChevronRightIcon className="h-5 w-5 text-slate-400 group-hover:text-[#0955AC]" />
+                                            <ChevronRightIcon className="h-5 w-5 text-slate-500 group-hover:text-[#0955AC]" />
                                         </button>
                                     </div>
                                 </div>
@@ -965,7 +940,7 @@ const Hero = ({ shipments = [], statistics = {}, monthlyData = [], leftColumnSlo
                 </AnimatePresence>
 
                 {/* Footer */}
-                <div className="text-center text-xs text-slate-400 pb-2">© {new Date().getFullYear()} Courier Portal · Manage your shipments with ease</div>
+                <div className="text-center text-xs text-slate-500 pb-2">© {new Date().getFullYear()} Courier Portal · Manage your shipments with ease</div>
             </div>
         </div>
     );

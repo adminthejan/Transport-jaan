@@ -266,7 +266,7 @@ const PaymentContent = () => {
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                             placeholder="Search by Company, Client, Unit, Invoice ID"
-                            className="w-full bg-transparent border-none text-[12px] outline-none focus:ring-0 placeholder:text-[#9CA3AF]"
+                            className="w-full bg-transparent border-none text-[12px] outline-none focus:ring-0 placeholder:text-[#6B7280]"
                         />
                     </div>
 

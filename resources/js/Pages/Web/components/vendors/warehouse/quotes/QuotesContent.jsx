@@ -159,7 +159,7 @@ const QuotesContent = () => {
             <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3">
                 <div>
                     <h1 className="text-[24px] font-[700]">Quote Requests</h1>
-                    <p className="text-[13px] text-[#00000080]">
+                    <p className="text-[13px] text-[#595959]">
                         Customers ask for a quote on your warehouses. Once you have agreed the details with them, post your final charges here.
                     </p>
                 </div>
@@ -184,10 +184,10 @@ const QuotesContent = () => {
             </div>
 
             {error && <p className="mt-6 text-[13px] text-red-600">{error}</p>}
-            {loading && <p className="mt-6 text-[13px] text-[#00000080]">Loading quote requests...</p>}
+            {loading && <p className="mt-6 text-[13px] text-[#595959]">Loading quote requests...</p>}
 
             {!loading && !error && visibleQuotes.length === 0 && (
-                <div className="mt-8 rounded-[12px] border border-dashed border-[#0000002B] p-10 text-center text-[13px] text-[#00000080]">
+                <div className="mt-8 rounded-[12px] border border-dashed border-[#0000002B] p-10 text-center text-[13px] text-[#595959]">
                     No {filter === "all" ? "" : filter} quote requests yet.
                 </div>
             )}
@@ -206,7 +206,7 @@ const QuotesContent = () => {
                             <div className="flex items-start justify-between gap-3">
                                 <div>
                                     <p className="text-[14px] font-[700]">{quote.warehouseName}</p>
-                                    <p className="text-[12px] text-[#00000080]">
+                                    <p className="text-[12px] text-[#595959]">
                                         {quote.customerName} &middot; {quote.reference}
                                     </p>
                                 </div>
@@ -234,7 +234,7 @@ const QuotesContent = () => {
                 {activeQuote && (
                     <div className="rounded-[12px] border border-[#0000001A] bg-white p-5 h-fit">
                         <h2 className="text-[16px] font-[700]">{activeQuote.warehouseName}</h2>
-                        <p className="text-[12px] text-[#00000080]">{activeQuote.reference}</p>
+                        <p className="text-[12px] text-[#595959]">{activeQuote.reference}</p>
 
                         <div className="mt-4 rounded-[8px] bg-[#F4F3F3] p-4 text-[12px] space-y-1">
                             <p><strong>{activeQuote.customerName}</strong></p>
@@ -300,7 +300,7 @@ const QuotesContent = () => {
                                             <button
                                                 type="button"
                                                 onClick={() => setCharges((previous) => ({ ...previous, other_charges: previous.other_charges.filter((_, rowIndex) => rowIndex !== index) }))}
-                                                className="text-red-500"
+                                                className="text-red-600"
                                                 aria-label="Remove charge"
                                             >
                                                 <Trash2 className="w-4 h-4" />

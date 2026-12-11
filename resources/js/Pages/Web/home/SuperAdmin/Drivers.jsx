@@ -85,7 +85,7 @@ const Drivers = ({ drivers, counts, filters, pagination, vehicleTypes }) => {
                         initial={{ opacity: 0, y: -20 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -20 }}
-                        className="fixed top-4 right-4 bg-green-600 text-white px-4 py-2 rounded-md shadow-lg z-50"
+                        className="fixed top-4 right-4 bg-green-700 text-white px-4 py-2 rounded-md shadow-lg z-50"
                     >
                         {flash.success}
                     </motion.div>
@@ -214,7 +214,7 @@ const Drivers = ({ drivers, counts, filters, pagination, vehicleTypes }) => {
                                         {driver.vendor_id ? (
                                             <Link
                                                 href={`/superadmin/users/service-providers/${driver.vendor_id}/review`}
-                                                className="text-[#5B8DEF] text-[12px] hover:text-[#0E43FB] transition-colors"
+                                                className="text-[#5B8DEF] text-[12px] hover:text-[#6EA8FF] transition-colors"
                                             >
                                                 {driver.vendor_name}
                                             </Link>
@@ -266,7 +266,7 @@ const Drivers = ({ drivers, counts, filters, pagination, vehicleTypes }) => {
                                         {driver.status === 'Inactive' && !driver.driver_approved_at && (
                                             <button
                                                 onClick={() => router.post(`/superadmin/users/drivers/${driver.id}/approve`)}
-                                                className="bg-green-600 text-white text-[12px] px-3 py-1.5 rounded-[5px] hover:bg-green-700 transition-colors"
+                                                className="bg-green-700 text-white text-[12px] px-3 py-1.5 rounded-[5px] hover:bg-green-700 transition-colors"
                                             >
                                                 Approve
                                             </button>
@@ -305,7 +305,7 @@ const Drivers = ({ drivers, counts, filters, pagination, vehicleTypes }) => {
                                 <button
                                     onClick={() => handlePageChange(pagination.current_page - 1)}
                                     disabled={pagination.current_page <= 1}
-                                    className={`px-3 py-1 rounded text-[12px] ${pagination.current_page <= 1 ? 'text-gray-600 cursor-not-allowed' : 'text-white bg-[#0B1739] border border-[#343B4F] hover:bg-[#0F1A3A]'}`}
+                                    className={`px-3 py-1 rounded text-[12px] ${pagination.current_page <= 1 ? 'text-gray-500 cursor-not-allowed' : 'text-white bg-[#0B1739] border border-[#343B4F] hover:bg-[#0F1A3A]'}`}
                                 >
                                     Prev
                                 </button>
@@ -337,7 +337,7 @@ const Drivers = ({ drivers, counts, filters, pagination, vehicleTypes }) => {
                                 <button
                                     onClick={() => handlePageChange(pagination.current_page + 1)}
                                     disabled={pagination.current_page >= pagination.last_page}
-                                    className={`px-3 py-1 rounded text-[12px] ${pagination.current_page >= pagination.last_page ? 'text-gray-600 cursor-not-allowed' : 'text-white bg-[#0B1739] border border-[#343B4F] hover:bg-[#0F1A3A]'}`}
+                                    className={`px-3 py-1 rounded text-[12px] ${pagination.current_page >= pagination.last_page ? 'text-gray-500 cursor-not-allowed' : 'text-white bg-[#0B1739] border border-[#343B4F] hover:bg-[#0F1A3A]'}`}
                                 >
                                     Next
                                 </button>

@@ -28,7 +28,7 @@ const ClientCard = ({ title, description, icon, route, subOptions }) => {
                             key={idx}
                             className={`rounded-lg py-2 px-3 text-sm font-semibold transition ${
                                 option.disabled
-                                    ? 'bg-gray-200 text-gray-400 cursor-not-allowed opacity-60'
+                                    ? 'bg-gray-200 text-gray-500 cursor-not-allowed opacity-60'
                                     : 'bg-[#F5F5F5] text-[#0955AC] hover:bg-[#0955AC] hover:text-white cursor-pointer group-hover:bg-white/20 group-hover:text-white'
                             }`}
                             onClick={(e) => {

@@ -117,11 +117,11 @@ const PaymentContent = () => {
 
     const kpiCards = [
         { label: "Total Booking Value", value: stats?.total_booking_value ?? stats?.total_revenue ?? 0, icon: DollarSign, tone: "bg-blue-50 text-[#0955AC]" },
-        { label: "Amount Collected", value: stats?.total_completed ?? 0, icon: CheckCircle2, tone: "bg-emerald-50 text-emerald-600" },
-        { label: "Pending Payments", value: stats?.total_pending ?? 0, icon: Clock, tone: "bg-amber-50 text-amber-600" },
-        { label: "Refunds", value: stats?.total_refunds ?? 0, icon: RotateCcw, tone: "bg-rose-50 text-rose-600" },
+        { label: "Amount Collected", value: stats?.total_completed ?? 0, icon: CheckCircle2, tone: "bg-emerald-50 text-emerald-700" },
+        { label: "Pending Payments", value: stats?.total_pending ?? 0, icon: Clock, tone: "bg-amber-50 text-amber-700" },
+        { label: "Refunds", value: stats?.total_refunds ?? 0, icon: RotateCcw, tone: "bg-rose-50 text-rose-700" },
         { label: "Platform Commission", value: stats?.platform_commission ?? 0, icon: Percent, tone: "bg-indigo-50 text-indigo-600" },
-        { label: "Vendor Earnings", value: stats?.vendor_earnings ?? stats?.total_completed ?? 0, icon: Wallet, tone: "bg-sky-50 text-sky-600" },
+        { label: "Vendor Earnings", value: stats?.vendor_earnings ?? stats?.total_completed ?? 0, icon: Wallet, tone: "bg-sky-50 text-sky-700" },
     ];
 
     const statusBadge = (status) => {
@@ -192,7 +192,7 @@ const PaymentContent = () => {
                     </div>
                     <div className="flex flex-wrap items-center gap-2.5">
                         <div className="relative w-64">
-                            <Search className="size-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                            <Search className="size-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
                             <input
                                 type="text"
                                 value={searchTerm}
@@ -281,7 +281,7 @@ const PaymentContent = () => {
                                 ))
                             ) : (
                                 <tr>
-                                    <td colSpan="10" className="py-12 text-center text-slate-400 text-[13px]">
+                                    <td colSpan="10" className="py-12 text-center text-slate-500 text-[13px]">
                                         No payment transactions found.
                                     </td>
                                 </tr>
@@ -315,7 +315,7 @@ const PaymentContent = () => {
                         </button>
                         {getPageNumbers().map((num, idx) =>
                             num === "..." ? (
-                                <span key={idx} className="px-2 text-slate-400">...</span>
+                                <span key={idx} className="px-2 text-slate-500">...</span>
                             ) : (
                                 <button
                                     key={num}

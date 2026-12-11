@@ -8,13 +8,13 @@ const Notifications = ({ notifications, unreadCount }) => {
         switch (type) {
             case "warehouse_approval":
             case "approved":
-                return <CheckCircle size={32} className="text-green-500" />;
+                return <CheckCircle size={32} className="text-green-700" />;
             case "warehouse_rejection":
             case "rejected":
-                return <AlertCircle size={32} className="text-red-500" />;
+                return <AlertCircle size={32} className="text-red-600" />;
             case "warehouse_new_booking":
             case "new_booking":
-                return <Package size={32} className="text-blue-500" />;
+                return <Package size={32} className="text-blue-600" />;
             default:
                 return <Info size={32} className="text-gray-500" />;
         }
@@ -130,7 +130,7 @@ const Notifications = ({ notifications, unreadCount }) => {
                             </div>
                         ) : (
                             <div className="bg-white rounded-lg shadow-sm p-12 text-center">
-                                <Bell size={64} className="text-gray-300 mx-auto mb-4" />
+                                <Bell size={64} className="text-gray-400 mx-auto mb-4" />
                                 <h3 className="text-xl font-semibold text-gray-700 mb-2">No Notifications</h3>
                                 <p className="text-gray-500">
                                     You don`t have any notifications yet. When you receive notifications about your warehouse bookings, they`ll appear here.

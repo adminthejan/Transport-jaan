@@ -97,7 +97,7 @@ const CarDetailsTab = ({ warehouseData = {} }) => {
                             </div>
                         ))
                     ) : (
-                        <div className="col-span-full text-center text-[#7B7B7A] py-4">
+                        <div className="col-span-full text-center text-[#6B6B6A] py-4">
                             No amenities listed
                         </div>
                     )}
@@ -186,7 +186,7 @@ const CarDetailsTab = ({ warehouseData = {} }) => {
                     ) : (
                         // Show default message if neither provided
                         <div className="text-center py-8">
-                            <div className="text-[#7B7B7A] text-[14px]">
+                            <div className="text-[#6B6B6A] text-[14px]">
                                 <div className="text-4xl mb-4">📄</div>
                                 <h3 className="font-semibold mb-2">No Terms & Conditions Available</h3>
                                 <p>The service provider hasn't provided terms and conditions for this warehouse unit yet.</p>
@@ -211,9 +211,9 @@ const CarDetailsTab = ({ warehouseData = {} }) => {
                                 <div className="flex flex-row gap-3 justify-center items-center">
                                     <img src={star} className="w-[16px]" />
                                     <h1 className="text-[14px] font-[400]">4.8</h1>
-                                    <h1 className="text-[12px] font-[500] text-[#949699]">(44 Reviews)</h1>
+                                    <h1 className="text-[12px] font-[500] text-[#6B7280]">(44 Reviews)</h1>
                                 </div>
-                                <h1 className="text-[14px] font-[400] text-[#949699]">Warehouse Owner • Joined 2 years ago</h1>
+                                <h1 className="text-[14px] font-[400] text-[#6B7280]">Warehouse Owner • Joined 2 years ago</h1>
                             </div>
                         </div>
                     </div>

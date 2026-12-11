@@ -26,9 +26,9 @@ const ClientContent = () => {
 
     const statCards = [
         { label: "Total Clients", value: kpis.total, sub: "All registered customers", icon: Users, tone: "bg-blue-50 text-[#0955AC]" },
-        { label: "Active Clients", value: kpis.active, sub: "With recent bookings", icon: UserCheck, tone: "bg-emerald-50 text-emerald-600" },
-        { label: "New Clients", value: kpis.newCount, sub: "Recently onboarded", icon: UserPlus, tone: "bg-amber-50 text-amber-600" },
-        { label: "Inactive Clients", value: kpis.inactive, sub: "No recent activity", icon: UserX, tone: "bg-rose-50 text-rose-600" },
+        { label: "Active Clients", value: kpis.active, sub: "With recent bookings", icon: UserCheck, tone: "bg-emerald-50 text-emerald-700" },
+        { label: "New Clients", value: kpis.newCount, sub: "Recently onboarded", icon: UserPlus, tone: "bg-amber-50 text-amber-700" },
+        { label: "Inactive Clients", value: kpis.inactive, sub: "No recent activity", icon: UserX, tone: "bg-rose-50 text-rose-700" },
     ];
 
     return (
@@ -54,7 +54,7 @@ const ClientContent = () => {
                             <div className="min-w-0">
                                 <p className="text-[12px] font-[500] text-slate-500 truncate">{c.label}</p>
                                 <p className="text-[24px] font-[700] text-slate-900 mt-1 leading-tight">{c.value}</p>
-                                <p className="text-[11px] text-slate-400 mt-1 truncate">{c.sub}</p>
+                                <p className="text-[11px] text-slate-500 mt-1 truncate">{c.sub}</p>
                             </div>
                             <div className={`size-10 rounded-xl flex items-center justify-center shrink-0 ${c.tone}`}>
                                 <Icon className="size-5" />

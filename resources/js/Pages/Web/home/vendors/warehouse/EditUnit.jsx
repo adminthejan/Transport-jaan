@@ -853,7 +853,7 @@ const EditUnit = () => {
             onClick={() => (window.location.href = "/vendors/warehouse/units")}
           >
             <img src={backArrow} alt="Back" />
-            <h1 className="text-[22px] font-[500] text-[#00000080]">
+            <h1 className="text-[22px] font-[500] text-[#595959]">
               Warehouse Units / Edit Unit
             </h1>
           </div>
@@ -863,7 +863,7 @@ const EditUnit = () => {
         {changedFields.length > 0 && (
           <div className="mt-6 mb-6 p-4 bg-amber-50 border border-amber-200 rounded-lg">
             <div className="flex items-center">
-              <svg className="w-5 h-5 text-amber-600 mr-2" fill="currentColor" viewBox="0 0 20 20">
+              <svg className="w-5 h-5 text-amber-700 mr-2" fill="currentColor" viewBox="0 0 20 20">
                 <path fillRule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clipRule="evenodd"></path>
               </svg>
               <span className="text-amber-800 font-medium">Changes detected:</span>
@@ -876,7 +876,7 @@ const EditUnit = () => {
         <div className="flex justify-end gap-3 mt-6 mb-6">
           <button
             type="button"
-            className="w-[100px] h-[40px] border border-[#7B7B7A] text-[#7B7B7A] font-[600] rounded-[6px] text-[14px] hover:bg-gray-50"
+            className="w-[100px] h-[40px] border border-[#7B7B7A] text-[#6B6B6A] font-[600] rounded-[6px] text-[14px] hover:bg-gray-50"
             onClick={() => (window.location.href = '/vendors/warehouse/units')}
           >
             Cancel
@@ -977,7 +977,7 @@ const EditUnit = () => {
                       max="60"
                       className="w-full border border-[#D1D5DB] rounded-[6px] px-4 py-3 focus:ring-2 focus:ring-[#0955AC] focus:border-[#0955AC] bg-white text-[14px]"
                     />
-                    <span className="text-gray-400">to</span>
+                    <span className="text-gray-500">to</span>
                     <input
                       type="number"
                       name="temperature_max_c"
@@ -1441,7 +1441,7 @@ const EditUnit = () => {
                           <img src={imageUrl} alt={`existing-${idx}`} className="w-full h-28 object-cover rounded-lg border" />
                           <div className="absolute top-1 right-1 flex gap-1">
                             {isRemoved ? (
-                              <button type="button" onClick={() => restoreExistingImage(imageUrl)} className="bg-green-600 text-white text-xs px-2 py-1 rounded opacity-90 hover:opacity-100">Restore</button>
+                              <button type="button" onClick={() => restoreExistingImage(imageUrl)} className="bg-green-700 text-white text-xs px-2 py-1 rounded opacity-90 hover:opacity-100">Restore</button>
                             ) : (
                               <button type="button" onClick={() => removeExistingImage(imageUrl)} className="bg-red-600 text-white text-xs px-2 py-1 rounded opacity-90 hover:opacity-100">Remove</button>
                             )}
@@ -1459,11 +1459,11 @@ const EditUnit = () => {
                   <label className="block text-[14px] font-medium text-gray-700">Add New Warehouse Images</label>
                   <div className="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-lg hover:border-blue-500 transition-colors duration-150">
                     <div className="space-y-1 text-center">
-                      <svg className="mx-auto h-12 w-12 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48" aria-hidden="true">
+                      <svg className="mx-auto h-12 w-12 text-gray-500" stroke="currentColor" fill="none" viewBox="0 0 48 48" aria-hidden="true">
                         <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
                       <div className="flex text-sm text-gray-600">
-                        <label htmlFor="images" className="relative cursor-pointer bg-white rounded-md font-medium text-blue-600 hover:text-blue-500 focus-within:outline-none focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-blue-500">
+                        <label htmlFor="images" className="relative cursor-pointer bg-white rounded-md font-medium text-blue-600 hover:text-blue-600 focus-within:outline-none focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-blue-500">
                           <span>Upload images</span>
                           <input id="images" name="images" type="file" multiple accept="image/jpeg,image/jpg,image/png,image/gif,image/webp,image/svg+xml" onChange={handleChange} className="sr-only" />
                         </label>
@@ -1480,7 +1480,7 @@ const EditUnit = () => {
                       {newImagePreviews.map((src, idx) => (
                         <div key={src} className="relative group">
                           <img src={src} alt={`new-preview-${idx}`} className="w-full h-28 object-cover rounded-lg border border-green-200" />
-                          <div className="absolute top-1 left-1 bg-green-600 text-white text-xs px-1 py-0.5 rounded">New</div>
+                          <div className="absolute top-1 left-1 bg-green-700 text-white text-xs px-1 py-0.5 rounded">New</div>
                           <button type="button" onClick={() => removeNewImageAt(idx)} className="absolute top-1 right-1 bg-red-600 text-white text-xs px-2 py-1 rounded opacity-90 hover:opacity-100">Remove</button>
                         </div>
                       ))}
@@ -1508,7 +1508,7 @@ const EditUnit = () => {
                               <div className="flex gap-2">
                                 <a href={docUrl} target="_blank" rel="noopener noreferrer" className="text-blue-600 text-sm hover:underline">View</a>
                                 {isRemoved ? (
-                                  <button type="button" onClick={() => restoreExistingDocument(docUrl)} className="text-green-600 text-sm hover:underline">Restore</button>
+                                  <button type="button" onClick={() => restoreExistingDocument(docUrl)} className="text-green-700 text-sm hover:underline">Restore</button>
                                 ) : (
                                   <button type="button" onClick={() => removeExistingDocument(docUrl)} className="text-red-600 text-sm hover:underline">Remove</button>
                                 )}
@@ -1524,11 +1524,11 @@ const EditUnit = () => {
                   <label className="block text-[14px] font-medium text-gray-700">Add New Legal Documents</label>
                   <div className="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-lg hover:border-blue-500 transition-colors duration-150">
                     <div className="space-y-1 text-center">
-                      <svg className="mx-auto h-12 w-12 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48" aria-hidden="true">
+                      <svg className="mx-auto h-12 w-12 text-gray-500" stroke="currentColor" fill="none" viewBox="0 0 48 48" aria-hidden="true">
                         <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
                       <div className="flex text-sm text-gray-600">
-                        <label htmlFor="documents" className="relative cursor-pointer bg-white rounded-md font-medium text-blue-600 hover:text-blue-500">
+                        <label htmlFor="documents" className="relative cursor-pointer bg-white rounded-md font-medium text-blue-600 hover:text-blue-600">
                           <span>Upload documents</span>
                           <input id="documents" name="documents" type="file" multiple accept="application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" onChange={handleChange} className="sr-only" />
                         </label>
@@ -1546,7 +1546,7 @@ const EditUnit = () => {
                         {newDocumentFiles.map((f, idx) => (
                           <li key={`${f.name}-${idx}`} className="flex items-center justify-between">
                             <span>{f.name}</span>
-                            <span className="text-green-600 text-xs">New</span>
+                            <span className="text-green-700 text-xs">New</span>
                           </li>
                         ))}
                       </ul>
@@ -1679,7 +1679,7 @@ const EditUnit = () => {
               <div className="mt-6 flex gap-3">
                 <button
                   onClick={() => setShowConfirmModal(false)}
-                  className="figtree w-[120px] h-[44px] border border-[#7B7B7A] text-[#7B7B7A] text-[14px] font-[700] rounded-[12px] hover:bg-gray-50 transition-colors"
+                  className="figtree w-[120px] h-[44px] border border-[#7B7B7A] text-[#6B6B6A] text-[14px] font-[700] rounded-[12px] hover:bg-gray-50 transition-colors"
                 >
                   Cancel
                 </button>

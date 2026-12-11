@@ -48,7 +48,7 @@ const approvalFilterOptions = [
 
 const getTypeStyles = (type) => {
     const map = {
-        land: { border: "border-[#0E43FB80]", bg: "bg-[#0E43FB33]", dot: "bg-[#0E43FB]", text: "text-[#0E43FB]" },
+        land: { border: "border-[#0E43FB80]", bg: "bg-[#0E43FB33]", dot: "bg-[#0E43FB]", text: "text-[#6EA8FF]" },
         air: { border: "border-[#AB47BC80]", bg: "bg-[#AB47BC33]", dot: "bg-[#AB47BC]", text: "text-[#AB47BC]" },
         sea: { border: "border-[#00C2FF80]", bg: "bg-[#00C2FF33]", dot: "bg-[#00C2FF]", text: "text-[#00C2FF]" },
     };
@@ -77,7 +77,7 @@ const getActionColors = (action) => {
     const map = {
         approve: { bg: "bg-[#05C16833]", hover: "hover:bg-[#05C1684D]", text: "text-[#14CA74]", border: "border-[#05C16880]" },
         reject: { bg: "bg-[#FF572233]", hover: "hover:bg-[#FF57224D]", text: "text-[#FF5722]", border: "border-[#FF572280]" },
-        activate: { bg: "bg-[#0E43FB33]", hover: "hover:bg-[#0E43FB4D]", text: "text-[#0E43FB]", border: "border-[#0E43FB80]" },
+        activate: { bg: "bg-[#0E43FB33]", hover: "hover:bg-[#0E43FB4D]", text: "text-[#6EA8FF]", border: "border-[#0E43FB80]" },
         deactivate: { bg: "bg-[#FF5A6533]", hover: "hover:bg-[#FF5A654D]", text: "text-[#FF5A65]", border: "border-[#FF5A6580]" },
     };
     return map[action] || { bg: "bg-[#0955AC]", hover: "hover:bg-[#074a92]", text: "text-white", border: "border-[#0955AC]" };
@@ -324,7 +324,7 @@ const VehicleListTab = ({ vehicles = {}, filters = {}, stats = {} }) => {
                                             </td>
                                             <td className="px-4 py-3">
                                                 <div>
-                                                    <p className="text-[#0955AC] text-[10px] font-medium">{vehicle.provider?.name}</p>
+                                                    <p className="text-[#5B8DEF] text-[10px] font-medium">{vehicle.provider?.name}</p>
                                                     <p className="text-[#AEB9E1] text-[9px]">{vehicle.provider?.email}</p>
                                                 </div>
                                             </td>
@@ -348,7 +348,7 @@ const VehicleListTab = ({ vehicles = {}, filters = {}, stats = {} }) => {
                                                     onClick={() => { setSelectedVehicle(vehicle); setIsModalOpen(true); }}
                                                     className="p-1.5 rounded hover:bg-[#0E43FB20] transition-colors"
                                                 >
-                                                    <Eye size={14} className="text-[#0E43FB]" />
+                                                    <Eye size={14} className="text-[#6EA8FF]" />
                                                 </button>
                                             </td>
                                         </tr>
@@ -418,7 +418,7 @@ const VehicleListTab = ({ vehicles = {}, filters = {}, stats = {} }) => {
                     >
                         <div className="flex items-center justify-between mb-6">
                             <h2 className="text-lg font-semibold flex items-center gap-2">
-                                <Truck size={20} className="text-[#0E43FB]" />
+                                <Truck size={20} className="text-[#6EA8FF]" />
                                 Vehicle Details
                             </h2>
                             <button
@@ -496,7 +496,7 @@ const VehicleListTab = ({ vehicles = {}, filters = {}, stats = {} }) => {
                             <h4 className="text-xs font-medium text-[#AEB9E1] mb-2">Features</h4>
                             <div className="flex flex-wrap gap-2">
                                 {selectedVehicle.gps && (
-                                    <span className="text-[10px] px-2 py-0.5 bg-[#0E43FB33] text-[#0E43FB] rounded border border-[#0E43FB80]">GPS</span>
+                                    <span className="text-[10px] px-2 py-0.5 bg-[#0E43FB33] text-[#6EA8FF] rounded border border-[#0E43FB80]">GPS</span>
                                 )}
                                 {selectedVehicle.wifi && (
                                     <span className="text-[10px] px-2 py-0.5 bg-[#14CA7433] text-[#14CA74] rounded border border-[#14CA7480]">WiFi</span>
@@ -573,9 +573,9 @@ const VehicleListTab = ({ vehicles = {}, filters = {}, stats = {} }) => {
                                             title: "Activate Vehicle",
                                             message: `Are you sure you want to activate ${selectedVehicle.manufacturer || ""} ${selectedVehicle.model || "this vehicle"}?`,
                                             confirmLabel: "Activate",
-                                            confirmStyle: "border border-[#0E43FB80] bg-[#0E43FB20] text-[#0E43FB] hover:bg-[#0E43FB40]",
+                                            confirmStyle: "border border-[#0E43FB80] bg-[#0E43FB20] text-[#6EA8FF] hover:bg-[#0E43FB40]",
                                             iconBg: "bg-[#0E43FB20]",
-                                            icon: <CheckCircle size={16} className="text-[#0E43FB]" />,
+                                            icon: <CheckCircle size={16} className="text-[#6EA8FF]" />,
                                             onConfirm: () => handleStatusChange(selectedVehicle.id, "active"),
                                         })
                                     }
@@ -624,7 +624,7 @@ const DetailItem = ({ icon: Icon, label, value, highlight }) => (
         <span className="text-[#AEB9E1] text-[10px] flex items-center gap-1 mb-1">
             <Icon size={10} /> {label}
         </span>
-        <span className={`text-xs ${highlight ? "text-[#0955AC] font-medium" : "text-white"}`}>{value || "N/A"}</span>
+        <span className={`text-xs ${highlight ? "text-[#5B8DEF] font-medium" : "text-white"}`}>{value || "N/A"}</span>
     </div>
 );
 

@@ -29,7 +29,7 @@ const Section = ({ title, description, children, editBtn }) => (
 const Field = ({ label, htmlFor, children, required, help }) => (
   <label className="block" htmlFor={htmlFor}>
     <span className="block text-[14px] font-[700] text-gray-700">
-      {label} {required && <span className="text-red-500">*</span>}
+      {label} {required && <span className="text-red-600">*</span>}
     </span>
     <div className="mt-1">{children}</div>
     {help && <p className="mt-1 text-[10px] text-gray-500">{help}</p>}
@@ -286,7 +286,7 @@ const Settings = ({ user = {} }) => {
                     {photoPreview ? (
                       <img src={photoPreview} alt="Profile preview" className="h-full w-full object-cover" />
                     ) : (
-                      <div className="h-full w-full flex items-center justify-center text-gray-400 sm:text-[14px] text-[10px]">
+                      <div className="h-full w-full flex items-center justify-center text-gray-500 sm:text-[14px] text-[10px]">
                         No photo
                       </div>
                     )}

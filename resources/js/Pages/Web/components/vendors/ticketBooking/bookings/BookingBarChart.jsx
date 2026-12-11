@@ -257,16 +257,16 @@ function BookingBarChart({ bookings = [] }) {
           <div className="flex flex-row items-center gap-6 mt-1">
             <div className="flex flex-row items-center gap-2">
               <span className="inline-block w-6 h-6 rounded bg-[#0955AC]"></span>
-              <span className="text-[20px] font-[600] text-[#7B7B7A]">Done</span>
+              <span className="text-[20px] font-[600] text-[#6B6B6A]">Done</span>
             </div>
             <div className="flex flex-row items-center gap-2">
               <span className="inline-block w-6 h-6 rounded bg-black"></span>
-              <span className="text-[20px] font-[600] text-[#7B7B7A]">Cancelled</span>
+              <span className="text-[20px] font-[600] text-[#6B6B6A]">Cancelled</span>
             </div>
           </div>
         </div>
         <div className="ml-8 mt-5 xl:mt-0">
-          <button className="bg-[#F3F3F3] rounded-lg px-4 py-2 flex flex-row items-center gap-2 text-[16px] font-[500] text-[#7B7B7A] shadow-none border-none outline-none">
+          <button className="bg-[#F3F3F3] rounded-lg px-4 py-2 flex flex-row items-center gap-2 text-[16px] font-[500] text-[#6B6B6A] shadow-none border-none outline-none">
             Last {entries.length || 8} months
             <img src={miniDownArrow} alt="dropdown" />
           </button>
@@ -274,7 +274,7 @@ function BookingBarChart({ bookings = [] }) {
       </div>
       {/* Chart */}
       {entries.length === 0 ? (
-        <div className="flex-1 flex items-center justify-center text-[#7B7B7A] text-[16px] min-h-[200px]">
+        <div className="flex-1 flex items-center justify-center text-[#6B6B6A] text-[16px] min-h-[200px]">
           No booking data yet.
         </div>
       ) : (

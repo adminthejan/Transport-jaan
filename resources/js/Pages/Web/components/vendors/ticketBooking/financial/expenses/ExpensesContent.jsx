@@ -54,7 +54,7 @@ const ExpensesContent = () => {
         label: "Completed",
         border: "#50AE31",
         bg: "#6DB4464D",
-        text: "#50AE31",
+        text: "#2F7D27",
       },
     },
     {
@@ -69,7 +69,7 @@ const ExpensesContent = () => {
         label: "Completed",
         border: "#50AE31",
         bg: "#6DB4464D",
-        text: "#50AE31",
+        text: "#2F7D27",
       },
     },
     {
@@ -84,7 +84,7 @@ const ExpensesContent = () => {
         label: "Pending",
         border: "#F0BB0D",
         bg: "#FFCD294D",
-        text: "#F0BB0D",
+        text: "#8A6A00",
       },
     },
     {
@@ -99,7 +99,7 @@ const ExpensesContent = () => {
         label: "Completed",
         border: "#50AE31",
         bg: "#6DB4464D",
-        text: "#50AE31",
+        text: "#2F7D27",
       },
     },
     {
@@ -114,7 +114,7 @@ const ExpensesContent = () => {
         label: "Completed",
         border: "#50AE31",
         bg: "#6DB4464D",
-        text: "#50AE31",
+        text: "#2F7D27",
       },
     },
     {
@@ -129,7 +129,7 @@ const ExpensesContent = () => {
         label: "Pending",
         border: "#F0BB0D",
         bg: "#FFCD294D",
-        text: "#F0BB0D",
+        text: "#8A6A00",
       },
     },
     {
@@ -144,7 +144,7 @@ const ExpensesContent = () => {
         label: "Pending",
         border: "#F0BB0D",
         bg: "#FFCD294D",
-        text: "#F0BB0D",
+        text: "#8A6A00",
       },
     },
     {
@@ -159,7 +159,7 @@ const ExpensesContent = () => {
         label: "Completed",
         border: "#50AE31",
         bg: "#6DB4464D",
-        text: "#50AE31",
+        text: "#2F7D27",
       },
     },
     {
@@ -174,7 +174,7 @@ const ExpensesContent = () => {
         label: "Completed",
         border: "#50AE31",
         bg: "#6DB4464D",
-        text: "#50AE31",
+        text: "#2F7D27",
       },
     },
     {
@@ -189,7 +189,7 @@ const ExpensesContent = () => {
         label: "Completed",
         border: "#50AE31",
         bg: "#6DB4464D",
-        text: "#50AE31",
+        text: "#2F7D27",
       },
     },
   ];
@@ -358,7 +358,7 @@ const ExpensesContent = () => {
               <img src={wallet} alt="Wallet" />
             </div>
             <div>
-              <h1 className="text-[14px] font-[500] text-[#7B7B7A]">
+              <h1 className="text-[14px] font-[500] text-[#6B6B6A]">
                 Balance
               </h1>
               <h1 className="text-[20px] font-[700]">$8,450</h1>
@@ -369,7 +369,7 @@ const ExpensesContent = () => {
               <img src={upArrow} className="size-[19px] rotate-180" alt="Decrease" />
               <h1 className="text-[#8A1F1F] font-[600]">-2.06%</h1>
             </div>
-            <h1 className="text-[#7B7B7A]">from last week</h1>
+            <h1 className="text-[#6B6B6A]">from last week</h1>
           </div>
         </div>
 
@@ -383,7 +383,7 @@ const ExpensesContent = () => {
               <img src={income} alt="Income" />
             </div>
             <div>
-              <h1 className="text-[14px] font-[500] text-[#7B7B7A]">
+              <h1 className="text-[14px] font-[500] text-[#6B6B6A]">
                 Income
               </h1>
               <h1 className="text-[20px] font-[700]">$25,700</h1>
@@ -394,7 +394,7 @@ const ExpensesContent = () => {
               <img src={upArrow} className="size-[19px]" alt="Increase" />
               <h1 className="text-[#0955AC] font-[600]">+1.73%</h1>
             </div>
-            <h1 className="text-[#7B7B7A]">from last week</h1>
+            <h1 className="text-[#6B6B6A]">from last week</h1>
           </div>
         </div>
 
@@ -409,7 +409,7 @@ const ExpensesContent = () => {
                 <img src={expenses} alt="Expenses" />
               </div>
               <div>
-                <h1 className="text-[14px] font-[500] text-[#7B7B7A]">
+                <h1 className="text-[14px] font-[500] text-[#6B6B6A]">
                   Expenses
                 </h1>
                 <h1 className="text-[20px] font-[700]">$14,756</h1>
@@ -424,7 +424,7 @@ const ExpensesContent = () => {
                 />
                 <h1 className="text-[#8A1F1F] font-[600]">-2.86%</h1>
               </div>
-              <h1 className="text-[#7B7B7A]">from last week</h1>
+              <h1 className="text-[#6B6B6A]">from last week</h1>
             </div>
           </div>
         </div>
@@ -467,7 +467,7 @@ const ExpensesContent = () => {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full outline-none bg-transparent shadow-none focus:ring-0 border-none placeholder:text-[#7B7B7ACC] text-[13px]"
+                className="w-full outline-none bg-transparent shadow-none focus:ring-0 border-none placeholder:text-[#737372] text-[13px]"
                 placeholder="Search expense or category..."
               />
             </div>
@@ -489,7 +489,7 @@ const ExpensesContent = () => {
                 type="text"
                 value={dateFilter}
                 onChange={(e) => setDateFilter(e.target.value)}
-                className="w-full outline-none bg-transparent shadow-none focus:ring-0 border-none placeholder:text-[#7B7B7ACC] text-[13px]"
+                className="w-full outline-none bg-transparent shadow-none focus:ring-0 border-none placeholder:text-[#737372] text-[13px]"
                 placeholder="Filter date..."
               />
             </div>
@@ -617,7 +617,7 @@ const ExpensesContent = () => {
                 </button>
                 <button
                   onClick={() => handleDeleteExpense(expense.id)}
-                  className="w-[54px] h-[22px] border-[1px] border-[#FF0000] rounded-[4px] text-[11px] text-[#FF0000] font-[600] flex justify-center items-center cursor-pointer hover:bg-red-500 hover:text-white transition"
+                  className="w-[54px] h-[22px] border-[1px] border-[#FF0000] rounded-[4px] text-[11px] text-[#DC2626] font-[600] flex justify-center items-center cursor-pointer hover:bg-red-500 hover:text-white transition"
                 >
                   Delete
                 </button>
@@ -641,7 +641,7 @@ const ExpensesContent = () => {
                     className="size-[20px] rounded-[4px] bg-[#CCCCCC73]"
                   />
                   <div>
-                    <span className="block text-[12px] font-[600] text-[#00000080]">
+                    <span className="block text-[12px] font-[600] text-[#595959]">
                       Expenses
                     </span>
                     <span className="text-[14px] font-[600]">
@@ -653,7 +653,7 @@ const ExpensesContent = () => {
 
               {/* Category */}
               <div className="mb-2">
-                <span className="block text-[12px] font-[600] text-[#00000080]">
+                <span className="block text-[12px] font-[600] text-[#595959]">
                   Category
                 </span>
                 <div
@@ -670,13 +670,13 @@ const ExpensesContent = () => {
               {/* Quantity / Amount */}
               <div className="flex justify-between gap-4 mb-2">
                 <div>
-                  <span className="block text-[12px] font-[600] text-[#00000080]">
+                  <span className="block text-[12px] font-[600] text-[#595959]">
                     Quantity
                   </span>
                   <span className="text-[13px]">{expense.quantity}</span>
                 </div>
                 <div className="text-right">
-                  <span className="block text-[12px] font-[600] text-[#00000080]">
+                  <span className="block text-[12px] font-[600] text-[#595959]">
                     Amount
                   </span>
                   <span className="text-[13px]">{expense.amount}</span>
@@ -686,13 +686,13 @@ const ExpensesContent = () => {
               {/* Date / Status */}
               <div className="flex justify-between gap-4 mb-3">
                 <div>
-                  <span className="block text-[12px] font-[600] text-[#00000080]">
+                  <span className="block text-[12px] font-[600] text-[#595959]">
                     Date
                   </span>
                   <span className="text-[13px]">{expense.date}</span>
                 </div>
                 <div className="text-right">
-                  <span className="block text-[12px] font-[600] text-[#00000080] mb-1">
+                  <span className="block text-[12px] font-[600] text-[#595959] mb-1">
                     Status
                   </span>
                   <div
@@ -713,7 +713,7 @@ const ExpensesContent = () => {
                 <button className="px-3 py-1 border border-[#0955AC] rounded-[4px] text-[11px] text-[#0955AC] font-[600]">
                   Edit
                 </button>
-                <button className="px-3 py-1 border border-[#FF0000] rounded-[4px] text-[11px] text-[#FF0000] font-[600]">
+                <button className="px-3 py-1 border border-[#FF0000] rounded-[4px] text-[11px] text-[#DC2626] font-[600]">
                   Delete
                 </button>
               </div>
@@ -724,7 +724,7 @@ const ExpensesContent = () => {
         {/* Pagination Controls */}
         <div className="flex flex-col lg:flex-row justify-between items-center gap-2 mt-20">
           <div className="flex items-center">
-            <span className="mr-3 text-[#00000080] text-[15px]">
+            <span className="mr-3 text-[#595959] text-[15px]">
               Results per page
             </span>
             <select

@@ -147,7 +147,7 @@ const Field = ({ label, children, help }) => (
     <label className="block">
         <span className="text-[13px] font-[700] text-[#374151]">{label}</span>
         <div className="mt-1">{children}</div>
-        {help && <p className="text-[11px] text-[#6B7280] mt-1">{help}</p>}
+        {help && <p className="text-[11px] text-[#4B5563] mt-1">{help}</p>}
     </label>
 );
 
@@ -854,7 +854,7 @@ const ProfileContent = () => {
                                                 </button>
                                             )}
                                         </div>
-                                        <p className="text-[11px] text-[#6B7280] mt-1">{isTeamUser ? "JPG, PNG, WEBP profile picture up to 3MB." : "JPG, PNG, WEBP up to 3MB."}</p>
+                                        <p className="text-[11px] text-[#4B5563] mt-1">{isTeamUser ? "JPG, PNG, WEBP profile picture up to 3MB." : "JPG, PNG, WEBP up to 3MB."}</p>
                                         <ErrorText>{clientErrors.logo || errors.logo}</ErrorText>
                                     </div>
                                 </div>
@@ -900,7 +900,7 @@ const ProfileContent = () => {
                                             </button>
                                         )}
                                     </div>
-                                    <p className="text-[11px] text-[#6B7280] mt-1">JPG, PNG, WEBP profile picture up to 3MB.</p>
+                                    <p className="text-[11px] text-[#4B5563] mt-1">JPG, PNG, WEBP profile picture up to 3MB.</p>
                                     <ErrorText>{clientErrors.ownerImage || errors.ownerImage}</ErrorText>
                                 </div>
                             </div>
@@ -1137,7 +1137,7 @@ const ProfileContent = () => {
                                 {activityRows.length > 0 ? activityRows.map((item) => (
                                     <div key={item.id} className="border border-[#E5E7EB] rounded-[8px] px-3 py-3">
                                         <p className="text-[13px] font-[700]">{item.description}</p>
-                                        <p className="text-[11px] text-[#6B7280] mt-1">{titleCase(item.action)} • {item.createdAt || "-"}</p>
+                                        <p className="text-[11px] text-[#4B5563] mt-1">{titleCase(item.action)} • {item.createdAt || "-"}</p>
                                     </div>
                                 )) : (
                                     <p className="text-[13px] text-[#6B7280]">No recent activity records.</p>

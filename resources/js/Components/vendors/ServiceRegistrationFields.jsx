@@ -129,7 +129,7 @@ const ServiceRegistrationFields = ({
     if (!requiredFields || requiredFields.length === 0) {
         return (
             <div className="text-center py-6 text-gray-500 text-sm">
-                <Check className="w-8 h-8 mx-auto mb-2 text-green-500" />
+                <Check className="w-8 h-8 mx-auto mb-2 text-green-700" />
                 <p>No documents or requirements needed for this sub-category.</p>
             </div>
         );
@@ -151,20 +151,20 @@ const ServiceRegistrationFields = ({
                         <div className="flex items-start gap-2 mb-2">
                             <label className="text-sm font-semibold text-gray-700 flex-1">
                                 {field.label}
-                                {field.required && field.type !== "checkbox" && <span className="text-red-500 ml-1">*</span>}
+                                {field.required && field.type !== "checkbox" && <span className="text-red-600 ml-1">*</span>}
                             </label>
                             {field.type === "checkbox" && (
-                                <span className="text-xs text-gray-400 bg-gray-200 px-2 py-0.5 rounded">
+                                <span className="text-xs text-gray-500 bg-gray-200 px-2 py-0.5 rounded">
                                     Optional
                                 </span>
                             )}
                             {(field.type === "file" || field.type === "file_with_dates") && (
-                                <span className="text-xs text-gray-400 bg-gray-200 px-2 py-0.5 rounded">
+                                <span className="text-xs text-gray-500 bg-gray-200 px-2 py-0.5 rounded">
                                     Upload document
                                 </span>
                             )}
                             {field.type === "file_optional" && (
-                                <span className="text-xs text-gray-400 bg-gray-200 px-2 py-0.5 rounded">
+                                <span className="text-xs text-gray-500 bg-gray-200 px-2 py-0.5 rounded">
                                     Optional
                                 </span>
                             )}
@@ -212,13 +212,13 @@ const ServiceRegistrationFields = ({
                                             onClick={() => removeFile(key, field.type)}
                                             className="p-1 hover:bg-red-100 rounded-full transition-colors"
                                         >
-                                            <X className="w-4 h-4 text-red-500" />
+                                            <X className="w-4 h-4 text-red-600" />
                                         </button>
                                     </div>
                                 ) : (
                                     <label className="flex flex-col items-center justify-center w-full h-24 border-2 border-dashed border-gray-300 rounded-lg cursor-pointer hover:bg-white hover:border-[#0955AC] transition-colors">
                                         <div className="flex flex-col items-center justify-center pt-1 pb-2">
-                                            <Upload className="w-6 h-6 text-gray-400 mb-1" />
+                                            <Upload className="w-6 h-6 text-gray-500 mb-1" />
                                             <p className="text-xs text-gray-500">
                                                 Click to upload (PDF, JPG, PNG - Max 5MB)
                                             </p>
@@ -257,13 +257,13 @@ const ServiceRegistrationFields = ({
                                             onClick={() => removeFile(key, field.type)}
                                             className="p-1 hover:bg-red-100 rounded-full transition-colors"
                                         >
-                                            <X className="w-4 h-4 text-red-500" />
+                                            <X className="w-4 h-4 text-red-600" />
                                         </button>
                                     </div>
                                 ) : (
                                     <label className="flex flex-col items-center justify-center w-full h-24 border-2 border-dashed border-gray-300 rounded-lg cursor-pointer hover:bg-white hover:border-[#0955AC] transition-colors">
                                         <div className="flex flex-col items-center justify-center pt-1 pb-2">
-                                            <Upload className="w-6 h-6 text-gray-400 mb-1" />
+                                            <Upload className="w-6 h-6 text-gray-500 mb-1" />
                                             <p className="text-xs text-gray-500">
                                                 Click to upload (PDF, JPG, PNG - Max 5MB)
                                             </p>
@@ -328,7 +328,7 @@ const ServiceRegistrationFields = ({
                         )}
 
                         {error && (
-                            <p className="text-xs text-red-500 mt-1 flex items-center gap-1">
+                            <p className="text-xs text-red-600 mt-1 flex items-center gap-1">
                                 <AlertCircle className="w-3 h-3" />
                                 {error}
                             </p>

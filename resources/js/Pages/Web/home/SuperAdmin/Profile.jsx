@@ -129,7 +129,7 @@ const Profile = ({ auth, adminProfile, errors }) => {
                                         <p className="text-[#AEB9E1] text-sm">
                                             {adminProfile?.email || auth.user.email}
                                         </p>
-                                        <span className="inline-block mt-2 px-3 py-1 bg-[#0E43FB]/20 text-[#0E43FB] text-xs rounded-full">
+                                        <span className="inline-block mt-2 px-3 py-1 bg-[#0E43FB]/20 text-[#6EA8FF] text-xs rounded-full">
                                             Super Admin
                                         </span>
                                         {isEditing && (

@@ -551,7 +551,7 @@ const BookingContent = () => {
                                             {(row.allowedActions || []).map((action) => (
                                                 <button key={action} type="button" onClick={() => runAction(row, action)} className="px-2 py-1 rounded-[5px] bg-[#F3F4F6] text-[11px] font-[700]">{actionLabels[action] || titleCase(action)}</button>
                                             ))}
-                                            {row.allowedActions.length === 0 && <span className="text-[11px] text-[#9CA3AF]">No actions</span>}
+                                            {row.allowedActions.length === 0 && <span className="text-[11px] text-[#6B7280]">No actions</span>}
                                         </div>
                                     </td>
                                 </tr>

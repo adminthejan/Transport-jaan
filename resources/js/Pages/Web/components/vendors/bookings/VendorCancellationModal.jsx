@@ -110,7 +110,7 @@ const VendorCancellationModal = ({ booking, isOpen, onClose, onSuccess }) => {
                                 <button
                                     onClick={handleClose}
                                     disabled={loading}
-                                    className="text-slate-400 hover:text-slate-600 disabled:opacity-50"
+                                    className="text-slate-500 hover:text-slate-600 disabled:opacity-50"
                                 >
                                     <X className="h-5 w-5" />
                                 </button>
@@ -150,13 +150,13 @@ const VendorCancellationModal = ({ booking, isOpen, onClose, onSuccess }) => {
                                                     </div>
                                                     <div className="flex justify-between items-center">
                                                         <span className="text-slate-600">Refund Percentage:</span>
-                                                        <span className="font-semibold text-green-600">
+                                                        <span className="font-semibold text-green-700">
                                                             {policyData.refund_details?.refund_percentage}%
                                                         </span>
                                                     </div>
                                                     <div className="flex justify-between items-center pt-3 border-t border-slate-200">
                                                         <span className="font-semibold text-slate-900">Customer Will Receive:</span>
-                                                        <span className="text-2xl font-bold text-green-600">
+                                                        <span className="text-2xl font-bold text-green-700">
                                                             Rs {policyData.refund_details?.refund_amount?.toFixed(2) || "0.00"}
                                                         </span>
                                                     </div>
@@ -216,12 +216,12 @@ const VendorCancellationModal = ({ booking, isOpen, onClose, onSuccess }) => {
                                 {/* Success Step */}
                                 {step === "success" && (
                                     <div className="flex flex-col items-center justify-center py-8">
-                                        <CheckCircle className="h-12 w-12 text-green-600 mb-4" />
+                                        <CheckCircle className="h-12 w-12 text-green-700 mb-4" />
                                         <p className="text-slate-900 font-semibold text-center mb-2">
                                             Booking Cancelled
                                         </p>
                                         <p className="text-slate-600 text-center text-sm mb-4">
-                                            Refund of <strong className="text-green-600">
+                                            Refund of <strong className="text-green-700">
                                                 Rs {policyData?.refund_details?.refund_amount?.toFixed(2) || "0.00"}
                                             </strong> will be processed to the customer.
                                         </p>

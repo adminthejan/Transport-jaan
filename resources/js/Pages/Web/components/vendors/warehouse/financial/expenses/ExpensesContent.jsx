@@ -246,7 +246,7 @@ const ExpensesContent = () => {
                 <div className="bg-white rounded-[10px] p-4 border border-[#E5E7EB] shadow-sm">
                     <p className="text-[12px] font-[600] text-[#6B7280]">Pending Expenses</p>
                     <p className="text-[22px] font-[700] text-[#111827] mt-1">LKR 320,000</p>
-                    <div className="flex items-center gap-1 mt-1 text-[11px] font-[600] text-amber-600">
+                    <div className="flex items-center gap-1 mt-1 text-[11px] font-[600] text-amber-700">
                         <span>8 due</span>
                     </div>
                 </div>
@@ -291,7 +291,7 @@ const ExpensesContent = () => {
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                             placeholder="Search by expense ID, vendor..."
-                            className="w-full bg-transparent border-none text-[12px] outline-none focus:ring-0 placeholder:text-[#9CA3AF]"
+                            className="w-full bg-transparent border-none text-[12px] outline-none focus:ring-0 placeholder:text-[#6B7280]"
                         />
                     </div>
 
@@ -443,7 +443,7 @@ const ExpensesContent = () => {
                                                             <Paperclip size={15} className="inline" />
                                                         </span>
                                                     ) : (
-                                                        <span className="text-gray-300">—</span>
+                                                        <span className="text-gray-400">—</span>
                                                     )}
                                                 </td>
                                                 <td className="px-3.5 py-3 text-center" onClick={(e) => e.stopPropagation()}>

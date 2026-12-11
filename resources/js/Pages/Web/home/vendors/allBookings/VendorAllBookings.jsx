@@ -391,9 +391,9 @@ const VendorAllBookings = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
                 {[
                     { label: "Total Bookings", value: displayStatistics.total_bookings || 0, pct: pctTotalBookings, icon: bookingIcon, tone: "bg-blue-50" },
-                    { label: "Active Bookings", value: displayStatistics.active_bookings || 0, pct: pctActiveBookings, lucide: Zap, tone: "bg-emerald-50 text-emerald-600" },
+                    { label: "Active Bookings", value: displayStatistics.active_bookings || 0, pct: pctActiveBookings, lucide: Zap, tone: "bg-emerald-50 text-emerald-700" },
                     { label: "Total Earned", value: `Rs. ${(displayStatistics.total_earned || 0).toLocaleString()}`, pct: pctTotalEarned, icon: dollarIcon, tone: "bg-indigo-50" },
-                    { label: "This Month", value: displayStatistics.this_month || 0, pct: pctThisMonth, lucide: Calendar, tone: "bg-amber-50 text-amber-600" },
+                    { label: "This Month", value: displayStatistics.this_month || 0, pct: pctThisMonth, lucide: Calendar, tone: "bg-amber-50 text-amber-700" },
                 ].map((c) => {
                     const LucideIcon = c.lucide;
                     return (
@@ -419,7 +419,7 @@ const VendorAllBookings = ({
                                     <img src={upArrow} className={`size-3 ${c.pct < 0 ? "rotate-180" : ""}`} alt="trend" />
                                     {c.pct >= 0 ? "+" : ""}{c.pct}%
                                 </span>
-                                <span className="text-[11px] text-slate-400">from last week</span>
+                                <span className="text-[11px] text-slate-500">from last week</span>
                             </div>
                         </div>
                     );
@@ -438,12 +438,12 @@ const VendorAllBookings = ({
 
                         <div className="flex flex-wrap items-center gap-2.5">
                             <div className="relative w-full sm:w-64">
-                                <SearchIcon className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                                <SearchIcon className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                                 <input
                                     type="text"
                                     value={searchQuery}
                                     onChange={(e) => setSearchQuery(e.target.value)}
-                                    className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0955AC]/20 focus:border-[#0955AC]"
+                                    className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-700 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#0955AC]/20 focus:border-[#0955AC]"
                                     placeholder="Search client name, service..."
                                 />
                             </div>
@@ -467,7 +467,7 @@ const VendorAllBookings = ({
                                 >
                                     <Download className="w-4 h-4" />
                                     <span>Export</span>
-                                    <DropdownIcon className="w-3.5 h-3.5 text-slate-400" />
+                                    <DropdownIcon className="w-3.5 h-3.5 text-slate-500" />
                                 </button>
                                 {showExportMenu && (
                                     <div className="absolute right-0 mt-2 w-44 bg-white border border-slate-200 rounded-xl shadow-lg py-1 z-50">
@@ -509,7 +509,7 @@ const VendorAllBookings = ({
                                     </button>
                                     <button
                                         onClick={() => setShowFilters(false)}
-                                        className="p-1 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-200/50"
+                                        className="p-1 text-slate-500 hover:text-slate-600 rounded-lg hover:bg-slate-200/50"
                                         aria-label="Close filters"
                                     >
                                         <X className="w-4 h-4" />
@@ -603,7 +603,7 @@ const VendorAllBookings = ({
 
                                 {getPageNumbers().map((num, i) =>
                                     num === "..." ? (
-                                        <span key={`dots-${i}`} className="px-1.5 text-xs text-slate-400">...</span>
+                                        <span key={`dots-${i}`} className="px-1.5 text-xs text-slate-500">...</span>
                                     ) : (
                                         <button
                                             key={`p-${num}`}

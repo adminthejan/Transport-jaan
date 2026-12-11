@@ -213,7 +213,7 @@ const Warehouse = ({ typeFilter, warehouses: initialWarehouses = [] }) => {
         <div className="poppins flex flex-col items-center min-h-screen w-full gap-1">
             <div className="w-[962px] flex flex-row justify-between items-center text-white text-[16px] font-500 pt-6">
                 <h1>Warehouses</h1>
-                <h1 className="text-[#0955AC] text-[14px] font-400">
+                <h1 className="text-[#5B8DEF] text-[14px] font-400">
                     {filteredWarehouses.length > 0 ? `1 - ${filteredWarehouses.length}` : '0'}{" "}
                     <span className="text-[#AEB9E1]">
                         of {warehouses.length}
@@ -329,7 +329,7 @@ const Warehouse = ({ typeFilter, warehouses: initialWarehouses = [] }) => {
                                 </div>
                             </div>
                             <div>
-                                <h1 className="text-[#0955AC] text-[10px] font-500 w-[150px]">
+                                <h1 className="text-[#5B8DEF] text-[10px] font-500 w-[150px]">
                                     {warehouse.owner_name || 'N/A'}
                                 </h1>
                             </div>

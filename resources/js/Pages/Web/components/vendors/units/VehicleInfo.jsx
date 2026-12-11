@@ -19,7 +19,7 @@ const VehicleInfo = ({ vehicle }) => {
 
   return (
     <div className="poppins w-full h-auto">
-      <h1 className="text-[12px] font-[600] text-[#00000080]">
+      <h1 className="text-[12px] font-[600] text-[#595959]">
         {make || "—"}
       </h1>
 
@@ -33,7 +33,7 @@ const VehicleInfo = ({ vehicle }) => {
           {!!vehicle && (
             <div className="flex flex-row items-center gap-2">
               <div className="w-[10px] h-[10px] rounded-full bg-[#3C9A34]" />
-              <h1 className="text-[#3C9A34] text-[10px]">Available</h1>
+              <h1 className="text-[#2F7D27] text-[10px]">Available</h1>
             </div>
           )}
         </div>
@@ -48,7 +48,7 @@ const VehicleInfo = ({ vehicle }) => {
       </div>
 
       <div className="py-5 md:py-10">
-        <div className="flex flex-col md:flex-row md:gap-20 px-5 md:px-20 text-[12px] font-[600] text-[#00000080] border-b-[2px] border-[#0000001F]">
+        <div className="flex flex-col md:flex-row md:gap-20 px-5 md:px-20 text-[12px] font-[600] text-[#595959] border-b-[2px] border-[#0000001F]">
           <h1
             className={`border-b-[2px] pb-5 w-[92px] flex justify-center items-center cursor-pointer ${
               selectedTab === "car-details"

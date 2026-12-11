@@ -228,16 +228,16 @@ function BookingBarChart() {
           <div className="flex flex-row items-center gap-4 md:gap-6 mt-1">
             <div className="flex flex-row items-center gap-2">
               <span className="inline-block w-4 h-4 md:w-6 md:h-6 rounded bg-[#0955AC]"></span>
-              <span className="text-[16px] md:text-[20px] font-[600] text-[#7B7B7A]">Done</span>
+              <span className="text-[16px] md:text-[20px] font-[600] text-[#6B6B6A]">Done</span>
             </div>
             <div className="flex flex-row items-center gap-2">
               <span className="inline-block w-4 h-4 md:w-6 md:h-6 rounded bg-black"></span>
-              <span className="text-[16px] md:text-[20px] font-[600] text-[#7B7B7A]">Cancelled</span>
+              <span className="text-[16px] md:text-[20px] font-[600] text-[#6B6B6A]">Cancelled</span>
             </div>
           </div>
         </div>
         <div className="ml-8">
-          <button className="bg-[#F3F3F3] rounded-lg px-3 md:px-4 py-2 flex flex-row items-center gap-2 text-[14px] md:text-[16px] font-[500] text-[#7B7B7A] shadow-none border-none outline-none">
+          <button className="bg-[#F3F3F3] rounded-lg px-3 md:px-4 py-2 flex flex-row items-center gap-2 text-[14px] md:text-[16px] font-[500] text-[#6B6B6A] shadow-none border-none outline-none">
             Last 8 months
             <img src={miniDownArrow} alt="dropdown" />
           </button>

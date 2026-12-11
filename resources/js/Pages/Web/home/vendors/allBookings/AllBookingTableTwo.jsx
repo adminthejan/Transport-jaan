@@ -148,7 +148,7 @@ const AllBookingTableTwo = ({ bookings: bookingsProp = [], setBookings, statusCo
                     <tbody className="divide-y divide-slate-100 text-[13px]">
                         {currentBookings.length === 0 ? (
                             <tr>
-                                <td colSpan="7" className="py-12 text-center text-slate-400 text-[13px]">
+                                <td colSpan="7" className="py-12 text-center text-slate-500 text-[13px]">
                                     No bookings matching your current filters.
                                 </td>
                             </tr>
@@ -187,7 +187,7 @@ const AllBookingTableTwo = ({ bookings: bookingsProp = [], setBookings, statusCo
             {/* Mobile Card View */}
             <div className="lg:hidden space-y-3">
                 {currentBookings.length === 0 ? (
-                    <p className="text-center text-slate-400 text-[13px] py-10">No bookings matching your current filters.</p>
+                    <p className="text-center text-slate-500 text-[13px] py-10">No bookings matching your current filters.</p>
                 ) : (
                     currentBookings.map((booking, idx) => (
                         <div
@@ -297,7 +297,7 @@ const AllBookingTableTwo = ({ bookings: bookingsProp = [], setBookings, statusCo
                         </button>
                         {getPageNumbers().map((num, i) =>
                             num === "..." ? (
-                                <span key={`dots-${i}`} className="px-2 text-slate-400">...</span>
+                                <span key={`dots-${i}`} className="px-2 text-slate-500">...</span>
                             ) : (
                                 <button
                                     key={`p-${num}`}

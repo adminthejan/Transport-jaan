@@ -181,7 +181,7 @@ const CarBookingTableTwo = ({ bookings = [], setBookings, statusColors = {}, pay
                             <div className="cursor-pointer" onClick={() => handleRowClick(booking, idx)}>
                                 <div>{booking.clientName}</div>
                                 {booking.clientPhone && (
-                                    <div className="text-[11px] text-[#7B7B7A]">{booking.clientPhone}</div>
+                                    <div className="text-[11px] text-[#6B6B6A]">{booking.clientPhone}</div>
                                 )}
                             </div>
 
@@ -201,7 +201,7 @@ const CarBookingTableTwo = ({ bookings = [], setBookings, statusColors = {}, pay
                             </div>
 
                             <div
-                                className="text-[12px] sm:text-[13px] font-[500] text-[#939392] cursor-pointer"
+                                className="text-[12px] sm:text-[13px] font-[500] text-[#6B7280] cursor-pointer"
                                 onClick={() => handleRowClick(booking, idx)}
                             >
                                 <div className="w-fit px-2 h-[22px] bg-[#D9D9D957] border-[0.5px] border-[#0000004D] text-[10px] sm:text-[11px] text-[#00000099] flex justify-center items-center rounded-[4px]">
@@ -253,14 +253,14 @@ const CarBookingTableTwo = ({ bookings = [], setBookings, statusColors = {}, pay
                                         <Trash2 className="h-5 w-5" />
                                     </button>
                                 ) : (
-                                    <span className="text-[11px] text-[#7B7B7A]">Cancelled</span>
+                                    <span className="text-[11px] text-[#6B6B6A]">Cancelled</span>
                                 )}
                             </div>
                         </div>
                     ))}
 
                     {bookings.length === 0 && (
-                        <div className="py-10 text-center text-[#7B7B7A] text-[14px]">No bookings found.</div>
+                        <div className="py-10 text-center text-[#6B6B6A] text-[14px]">No bookings found.</div>
                     )}
                 </div>
             </div>
@@ -276,7 +276,7 @@ const CarBookingTableTwo = ({ bookings = [], setBookings, statusColors = {}, pay
                     >
                         <div className="flex justify-between items-start mb-3">
                             <div>
-                                <div className="text-[10px] text-[#7B7B7A] font-[500]">Book ID</div>
+                                <div className="text-[10px] text-[#6B6B6A] font-[500]">Book ID</div>
                                 <div className="text-[16px] font-[700] text-[#0955AC]">{booking.id}</div>
                             </div>
                             <div
@@ -289,43 +289,43 @@ const CarBookingTableTwo = ({ bookings = [], setBookings, statusColors = {}, pay
 
                         <div className="space-y-2 mb-3">
                             <div className="flex justify-between">
-                                <span className="text-[12px] text-[#7B7B7A]">Client:</span>
+                                <span className="text-[12px] text-[#6B6B6A]">Client:</span>
                                 <span className="text-[13px] font-[600]">{booking.clientName}</span>
                             </div>
                             <div className="flex justify-between">
-                                <span className="text-[12px] text-[#7B7B7A]">Booking Date:</span>
+                                <span className="text-[12px] text-[#6B6B6A]">Booking Date:</span>
                                 <span className="text-[13px] font-[500]">{booking.bookingDate || "—"}</span>
                             </div>
                         </div>
 
                         <div className="bg-[#F9FAFB] rounded-md p-3 mb-3">
                             <div className="flex justify-between items-center mb-2">
-                                <span className="text-[12px] text-[#7B7B7A] flex items-center gap-1">
+                                <span className="text-[12px] text-[#6B6B6A] flex items-center gap-1">
                                     <UnitIcon type={booking.bookingType} /> Unit:
                                 </span>
                                 <span className="text-[13px] font-[600]">{booking.unitName}</span>
                             </div>
                             <div className="flex justify-between items-center mb-2">
-                                <span className="text-[12px] text-[#7B7B7A]">Number:</span>
+                                <span className="text-[12px] text-[#6B6B6A]">Number:</span>
                                 <div className="px-2 py-1 rounded-[4px] bg-[#D9D9D957] border border-[#0000004D] text-[11px] text-[#00000099]">
                                     {booking.unitNumber}
                                 </div>
                             </div>
                             <div className="flex justify-between items-center">
-                                <span className="text-[12px] text-[#7B7B7A]">Route:</span>
+                                <span className="text-[12px] text-[#6B6B6A]">Route:</span>
                                 <span className="text-[13px] font-[600]">{booking.route || "—"}</span>
                             </div>
                         </div>
 
                         <div className="grid grid-cols-2 gap-3 mb-3">
                             <div>
-                                <div className="text-[11px] text-[#7B7B7A] mb-1">Travel Date</div>
+                                <div className="text-[11px] text-[#6B6B6A] mb-1">Travel Date</div>
                                 <div className="px-2 py-1 bg-[#D9D9D957] border-[0.5px] border-[#0000004D] text-[11px] text-[#00000099] rounded-[4px] text-center">
                                     {booking.travelDate || "—"}
                                 </div>
                             </div>
                             <div>
-                                <div className="text-[11px] text-[#7B7B7A] mb-1">Passengers</div>
+                                <div className="text-[11px] text-[#6B6B6A] mb-1">Passengers</div>
                                 <div className="px-2 py-1 bg-[#D9D9D957] border-[0.5px] border-[#0000004D] text-[11px] text-[#00000099] rounded-[4px] text-center">
                                     {booking.passengerCount ?? 0}
                                     {booking.seats && booking.seats.length > 0 ? ` (${booking.seats.join(", ")})` : ""}
@@ -335,7 +335,7 @@ const CarBookingTableTwo = ({ bookings = [], setBookings, statusColors = {}, pay
 
                         <div className="flex justify-between items-center pt-3 border-t border-gray-200">
                             <div>
-                                <div className="text-[11px] text-[#7B7B7A]">Payment</div>
+                                <div className="text-[11px] text-[#6B6B6A]">Payment</div>
                                 <div className="text-[16px] font-[700]">{formatAmount(booking.amount)}</div>
                             </div>
                             <div
@@ -365,7 +365,7 @@ const CarBookingTableTwo = ({ bookings = [], setBookings, statusColors = {}, pay
                 ))}
 
                 {bookings.length === 0 && (
-                    <div className="py-10 text-center text-[#7B7B7A] text-[14px]">No bookings found.</div>
+                    <div className="py-10 text-center text-[#6B6B6A] text-[14px]">No bookings found.</div>
                 )}
             </div>
 
@@ -382,14 +382,14 @@ const CarBookingTableTwo = ({ bookings = [], setBookings, statusColors = {}, pay
                                     <span className="font-[500]">Reason:</span> {selectedBooking.cancellationReason}
                                 </div>
                                 {selectedBooking.cancelledAt && (
-                                    <div className="text-[11px] text-red-500 mt-1">
+                                    <div className="text-[11px] text-red-600 mt-1">
                                         Cancelled at: {selectedBooking.cancelledAt}
                                     </div>
                                 )}
                             </div>
                         )}
 
-                        <div className="mb-4 text-[13px] text-[#7B7B7A]">
+                        <div className="mb-4 text-[13px] text-[#6B6B6A]">
                             <div>
                                 <span className="font-[600] text-black">{selectedBooking?.unitName}</span>{" "}
                                 ({selectedBooking?.unitNumber}) — {selectedBooking?.route}
@@ -450,7 +450,7 @@ const CarBookingTableTwo = ({ bookings = [], setBookings, statusColors = {}, pay
             {/* Pagination Controls */}
             <div className="flex flex-col sm:flex-row justify-between items-center gap-4 sm:gap-2 mt-6 sm:mt-10">
                 <div className="flex items-center">
-                    <span className="mr-2 sm:mr-3 text-[#00000080] text-[13px] sm:text-[15px]">Results per page</span>
+                    <span className="mr-2 sm:mr-3 text-[#595959] text-[13px] sm:text-[15px]">Results per page</span>
                     <select
                         className="rounded px-2 sm:px-3 py-2 font-[600] text-[14px] sm:text-[16px] bg-[#F4F3F3] border border-[#BEBEBE] w-[70px] sm:w-[90px] h-[36px] sm:h-[40px] focus:outline-none"
                         value={itemsPerPage}

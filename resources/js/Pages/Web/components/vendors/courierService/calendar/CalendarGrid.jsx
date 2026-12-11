@@ -74,11 +74,11 @@ const CalendarGrid = ({ times, events: initialEvents, proPicTwo, currentMonth, c
   return (
     <>
       {/* Header Row */}
-      <div className="border-b border-r border-[#00000026] bg-white flex justify-center items-center text-[#00000080] text-[14px] font-[500]">UTC +1</div>
+      <div className="border-b border-r border-[#00000026] bg-white flex justify-center items-center text-[#595959] text-[14px] font-[500]">UTC +1</div>
       {days.map((day) => (
         <div key={day.date} className="border-b border-r border-[#00000026] flex flex-col items-center py-2">
           <span className="font-[700] text-[24px]">{day.date}</span>
-          <span className="text-[14px] font-[500] text-[#00000080]">{day.label}</span>
+          <span className="text-[14px] font-[500] text-[#595959]">{day.label}</span>
         </div>
       ))}
 
@@ -86,7 +86,7 @@ const CalendarGrid = ({ times, events: initialEvents, proPicTwo, currentMonth, c
       {times.map((time, rowIdx) => (
         <React.Fragment key={time}>
           {/* Time column */}
-          <div className="relative border-[#00000026] bg-[#FFFFFF] h-[80px] text-[14px] text-[#7B7B7A] font-[500]">
+          <div className="relative border-[#00000026] bg-[#FFFFFF] h-[80px] text-[14px] text-[#6B6B6A] font-[500]">
             <div className="absolute bottom-[0px] left-1/2 -translate-x-1/2 mb-1">
               {time}
             </div>

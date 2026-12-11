@@ -91,7 +91,7 @@ const ScheduleModal = ({ unit, stations, schedule, onClose }) => {
                                 </option>
                             ))}
                         </select>
-                        {errors.departure_station_id && <p className="text-red-500 text-[12px] mt-1">{errors.departure_station_id}</p>}
+                        {errors.departure_station_id && <p className="text-red-600 text-[12px] mt-1">{errors.departure_station_id}</p>}
                     </div>
                     <div>
                         <label className="block text-[13px] font-[500] mb-1">Arrival Station</label>
@@ -108,13 +108,13 @@ const ScheduleModal = ({ unit, stations, schedule, onClose }) => {
                                 </option>
                             ))}
                         </select>
-                        {errors.arrival_station_id && <p className="text-red-500 text-[12px] mt-1">{errors.arrival_station_id}</p>}
+                        {errors.arrival_station_id && <p className="text-red-600 text-[12px] mt-1">{errors.arrival_station_id}</p>}
                     </div>
 
                     <div>
                         <label className="block text-[13px] font-[500] mb-1">Date</label>
                         <input type="date" name="date" value={form.date} onChange={handleChange} className="w-full p-2.5 bg-[#F7F7F7] rounded-[6px] outline-none text-[14px]" />
-                        {errors.date && <p className="text-red-500 text-[12px] mt-1">{errors.date}</p>}
+                        {errors.date && <p className="text-red-600 text-[12px] mt-1">{errors.date}</p>}
                     </div>
                     <div>
                         <label className="block text-[13px] font-[500] mb-1">Status</label>
@@ -130,29 +130,29 @@ const ScheduleModal = ({ unit, stations, schedule, onClose }) => {
                     <div>
                         <label className="block text-[13px] font-[500] mb-1">Departure Time</label>
                         <input type="time" name="departure_time" value={form.departure_time} onChange={handleChange} className="w-full p-2.5 bg-[#F7F7F7] rounded-[6px] outline-none text-[14px]" />
-                        {errors.departure_time && <p className="text-red-500 text-[12px] mt-1">{errors.departure_time}</p>}
+                        {errors.departure_time && <p className="text-red-600 text-[12px] mt-1">{errors.departure_time}</p>}
                     </div>
                     <div>
                         <label className="block text-[13px] font-[500] mb-1">Arrival Time</label>
                         <input type="time" name="arrival_time" value={form.arrival_time} onChange={handleChange} className="w-full p-2.5 bg-[#F7F7F7] rounded-[6px] outline-none text-[14px]" />
-                        {errors.arrival_time && <p className="text-red-500 text-[12px] mt-1">{errors.arrival_time}</p>}
+                        {errors.arrival_time && <p className="text-red-600 text-[12px] mt-1">{errors.arrival_time}</p>}
                     </div>
 
                     <div>
                         <label className="block text-[13px] font-[500] mb-1">Duration (minutes)</label>
                         <input type="number" min="1" name="duration_minutes" value={form.duration_minutes} onChange={handleChange} className="w-full p-2.5 bg-[#F7F7F7] rounded-[6px] outline-none text-[14px]" />
-                        {errors.duration_minutes && <p className="text-red-500 text-[12px] mt-1">{errors.duration_minutes}</p>}
+                        {errors.duration_minutes && <p className="text-red-600 text-[12px] mt-1">{errors.duration_minutes}</p>}
                     </div>
                     <div>
                         <label className="block text-[13px] font-[500] mb-1">Price</label>
                         <input type="number" min="0" step="0.01" name="price" value={form.price} onChange={handleChange} className="w-full p-2.5 bg-[#F7F7F7] rounded-[6px] outline-none text-[14px]" />
-                        {errors.price && <p className="text-red-500 text-[12px] mt-1">{errors.price}</p>}
+                        {errors.price && <p className="text-red-600 text-[12px] mt-1">{errors.price}</p>}
                     </div>
 
                     <div>
                         <label className="block text-[13px] font-[500] mb-1">Available Seats (max {unit.capacity})</label>
                         <input type="number" min="0" max={unit.capacity} name="available_seats" value={form.available_seats} onChange={handleChange} className="w-full p-2.5 bg-[#F7F7F7] rounded-[6px] outline-none text-[14px]" />
-                        {errors.available_seats && <p className="text-red-500 text-[12px] mt-1">{errors.available_seats}</p>}
+                        {errors.available_seats && <p className="text-red-600 text-[12px] mt-1">{errors.available_seats}</p>}
                     </div>
 
                     {unit.type === "bus" && (
@@ -213,7 +213,7 @@ const UnitDetailsContent = () => {
 
     return (
         <div className="flex flex-col gap-8 w-full px-4 sm:px-6 lg:px-8 pt-6 pb-16">
-            <div className="flex items-center gap-2 text-[13px] text-[#7B7B7A]">
+            <div className="flex items-center gap-2 text-[13px] text-[#6B6B6A]">
                 <Link href={route("ticketBooking.units")} className="hover:underline">
                     My Fleet
                 </Link>
@@ -228,7 +228,7 @@ const UnitDetailsContent = () => {
                     </div>
                     <div>
                         <h1 className="text-[20px] font-[700]">{unit.name}</h1>
-                        <p className="text-[13px] text-[#7B7B7A]">
+                        <p className="text-[13px] text-[#6B6B6A]">
                             {unit.number} · {unit.subType} · Route {unit.routeNumber} · {unit.capacity} seats
                         </p>
                     </div>
@@ -246,7 +246,7 @@ const UnitDetailsContent = () => {
             </div>
 
             {!unit.schedules?.length ? (
-                <div className="bg-white rounded-[10px] p-16 text-center text-[#7B7B7A]" style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)" }}>
+                <div className="bg-white rounded-[10px] p-16 text-center text-[#6B6B6A]" style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)" }}>
                     No schedules yet. Add one so customers can search and book this {unit.type}.
                 </div>
             ) : (

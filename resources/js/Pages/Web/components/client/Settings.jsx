@@ -37,7 +37,7 @@ const Section = ({ title, description, children, editBtn }) => (
 const Field = ({ label, htmlFor, children, required, help }) => (
     <label className="block" htmlFor={htmlFor}>
         <span className="block text-[14px] font-[700] text-gray-700 mb-1">
-            {label} {required && <span className="text-red-500">*</span>}
+            {label} {required && <span className="text-red-600">*</span>}
         </span>
         <div className="relative transition-all duration-300">{children}</div>
         {help && <p className="mt-1 text-[10px] text-gray-500">{help}</p>}
@@ -110,7 +110,7 @@ const EditableSection = ({
           </div>
         }
       >
-        <div className={`transition-opacity duration-300 ${isEditing ? 'opacity-100' : 'opacity-90'}`}>
+        <div>
           {children}
         </div>
       </Section>
@@ -332,7 +332,7 @@ const Settings = ({ user = {} }) => {
     /* ---------- Render helpers for read-only values ---------- */
     const ReadOnly = ({ value }) => (
         <div className="h-12 flex items-center text-gray-900 border border-transparent px-3 bg-gray-50 rounded-[10px] whitespace-nowrap overflow-hidden text-ellipsis">
-            {value && value !== "" ? value : <span className="text-gray-400 italic text-[13px]">Not provided</span>}
+            {value && value !== "" ? value : <span className="text-gray-500 italic text-[13px]">Not provided</span>}
         </div>
     );
 
@@ -393,7 +393,7 @@ const Settings = ({ user = {} }) => {
                                                 : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900 border-b-2 md:border-b-0 md:border-l-4 border-transparent'
                                             }`}
                                         >
-                                            <span className={`${activeTab === item.id ? 'text-[#0955AC]' : 'text-gray-400'}`}>
+                                            <span className={`${activeTab === item.id ? 'text-[#0955AC]' : 'text-gray-500'}`}>
                                                 {item.icon}
                                             </span>
                                             <span className="font-[600] text-[14px]">{item.label}</span>
@@ -428,7 +428,7 @@ const Settings = ({ user = {} }) => {
                                                     className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                                                 />
                                             ) : (
-                                                <div className="h-full w-full flex flex-col items-center justify-center text-gray-400 gap-1">
+                                                <div className="h-full w-full flex flex-col items-center justify-center text-gray-500 gap-1">
                                                     <FiUser className="w-8 h-8 opacity-50" />
                                                     <span className="text-[10px] font-medium">No Photo</span>
                                                 </div>
@@ -526,9 +526,9 @@ const Settings = ({ user = {} }) => {
                                                         {data.email.length > 0 && (
                                                             <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
                                                                 {validateEmail(data.email) ? (
-                                                                    <FiCheckCircle className="text-green-500 h-5 w-5" />
+                                                                    <FiCheckCircle className="text-green-700 h-5 w-5" />
                                                                 ) : (
-                                                                    <FiXCircle className="text-red-500 h-5 w-5" />
+                                                                    <FiXCircle className="text-red-600 h-5 w-5" />
                                                                 )}
                                                             </div>
                                                         )}
@@ -858,18 +858,18 @@ const Settings = ({ user = {} }) => {
                                                             {f.id === "new_password" && data.new_password.length > 0 && (
                                                                 <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
                                                                     {data.new_password.length >= 8 ? (
-                                                                        <FiCheckCircle className="text-green-500 h-5 w-5" />
+                                                                        <FiCheckCircle className="text-green-700 h-5 w-5" />
                                                                     ) : (
-                                                                        <FiXCircle className="text-red-500 h-5 w-5" />
+                                                                        <FiXCircle className="text-red-600 h-5 w-5" />
                                                                     )}
                                                                 </div>
                                                             )}
                                                             {f.id === "confirm_password" && data.confirm_password.length > 0 && (
                                                                 <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
                                                                     {data.new_password === data.confirm_password ? (
-                                                                        <FiCheckCircle className="text-green-500 h-5 w-5" />
+                                                                        <FiCheckCircle className="text-green-700 h-5 w-5" />
                                                                     ) : (
-                                                                        <FiXCircle className="text-red-500 h-5 w-5" />
+                                                                        <FiXCircle className="text-red-600 h-5 w-5" />
                                                                     )}
                                                                 </div>
                                                             )}
@@ -879,10 +879,10 @@ const Settings = ({ user = {} }) => {
                                                     )}
                                                     <ErrorText>{clientErrors[f.id] || errors[f.id]}</ErrorText>
                                                     {f.id === "new_password" && editing.security && data.new_password.length > 0 && data.new_password.length < 8 && (
-                                                        <p className="mt-1 text-[11px] text-red-500 font-medium">Too short. Use at least 8 characters.</p>
+                                                        <p className="mt-1 text-[11px] text-red-600 font-medium">Too short. Use at least 8 characters.</p>
                                                     )}
                                                     {f.id === "confirm_password" && editing.security && data.confirm_password.length > 0 && data.new_password !== data.confirm_password && (
-                                                        <p className="mt-1 text-[11px] text-red-500 font-medium">Passwords do not match.</p>
+                                                        <p className="mt-1 text-[11px] text-red-600 font-medium">Passwords do not match.</p>
                                                     )}
                                                 </Field>
                                             </div>
@@ -1078,7 +1078,7 @@ const Settings = ({ user = {} }) => {
                                 <FiAlertTriangle className="w-5 h-5 text-red-600" />
                                 Delete Account
                             </h3>
-                            <button onClick={() => setShowDeleteModal(false)} className="text-gray-400 hover:text-gray-600 transition-colors">
+                            <button onClick={() => setShowDeleteModal(false)} className="text-gray-500 hover:text-gray-600 transition-colors">
                                 <FiXCircle className="w-6 h-6" />
                             </button>
                         </div>

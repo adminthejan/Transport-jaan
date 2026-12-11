@@ -114,7 +114,7 @@ const CalendarMonthPicker = ({ month, year, eventDates = [], onMonthChange }) =>
             onClick={() => setShowYearDropdown((v) => !v)}
           >
             {year}
-            <span className="ml-1 text-gray-400"><img src={dropdown} /></span>
+            <span className="ml-1 text-gray-500"><img src={dropdown} /></span>
           </button>
           {showYearDropdown && (
             <div className="absolute z-10 bg-white border rounded shadow w-[80px] max-h-[180px] overflow-y-auto mt-1">
@@ -185,7 +185,7 @@ const CalendarMonthPicker = ({ month, year, eventDates = [], onMonthChange }) =>
           <div
             key={key}
             className={`relative flex items-center justify-center text-[12px] font-[400] h-10 w-10 m-auto my-1 rounded-full cursor-pointer
-              ${current ? "text-[#424242]" : "text-gray-300"}
+              ${current ? "text-[#424242]" : "text-gray-400"}
               ${current && day === selectedDay ? "bg-[#0955AC] text-[#FFFFFF] font-[700]" : ""}
               ${current && day !== selectedDay ? "hover:bg-[#E5EFFF]" : ""}
             `}

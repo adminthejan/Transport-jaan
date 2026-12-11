@@ -803,7 +803,7 @@ const UnitContent = () => {
                                                     <p>Status: {row.codCollectionStatus ? titleCase(row.codCollectionStatus) : "Pending"}</p>
                                                 </div>
                                             ) : (
-                                                <span className="text-[11px] text-[#9CA3AF]">No COD</span>
+                                                <span className="text-[11px] text-[#6B7280]">No COD</span>
                                             )}
                                         </td>
                                         <td className="px-3 py-3">
@@ -857,7 +857,7 @@ const UnitContent = () => {
                                                     </button>
                                                 ))}
                                                 {rowActions.length === 0 && (
-                                                    <span className="text-[11px] text-[#9CA3AF]">No actions</span>
+                                                    <span className="text-[11px] text-[#6B7280]">No actions</span>
                                                 )}
                                             </div>
                                         </td>

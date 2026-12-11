@@ -1,4 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import QuickActionsBar from "@/Components/common/QuickActionsBar";
+import { useSeeAll, SeeAllButton } from "@/Components/common/SeeAll";
 import { motion, AnimatePresence } from "framer-motion";
 import { router } from "@inertiajs/react";
 import { route } from "ziggy-js";
@@ -254,8 +256,8 @@ const Hero = ({ bookings = [], monthlyData = [] }) => {
 
   const kpiCards = [
     { id: "total", label: "Total Bookings", sub: `+${kpi.addedThisMonth} this month`, value: kpi.totalBookings, icon: Ticket, tint: "bg-blue-50 text-blue-600", color: "#3b82f6", trend: bookingTrend },
-    { id: "upcoming", label: "Upcoming Trips", sub: kpi.nextTrip ? `Next: ${formatDate(kpi.nextTrip.departureDate)}` : "No upcoming trips", value: kpi.upcomingCount, icon: Calendar, tint: "bg-emerald-50 text-emerald-600", color: "#10b981", trend: upcomingTrend },
-    { id: "pending", label: "Pending Payments", sub: kpi.pendingPayments > 0 ? "Action Required" : "All settled", value: kpi.pendingPayments, icon: Clock, tint: "bg-amber-50 text-amber-600", color: "#f59e0b", trend: pendingTrend },
+    { id: "upcoming", label: "Upcoming Trips", sub: kpi.nextTrip ? `Next: ${formatDate(kpi.nextTrip.departureDate)}` : "No upcoming trips", value: kpi.upcomingCount, icon: Calendar, tint: "bg-emerald-50 text-emerald-700", color: "#10b981", trend: upcomingTrend },
+    { id: "pending", label: "Pending Payments", sub: kpi.pendingPayments > 0 ? "Action Required" : "All settled", value: kpi.pendingPayments, icon: Clock, tint: "bg-amber-50 text-amber-700", color: "#f59e0b", trend: pendingTrend },
     { id: "spend", label: "Total Spent", sub: "This year", value: formatMoney(kpi.totalSpentThisYear), icon: Wallet, tint: "bg-purple-50 text-purple-600", color: "#8b5cf6", trend: spendingTrend },
   ];
 
@@ -266,7 +268,7 @@ const Hero = ({ bookings = [], monthlyData = [] }) => {
     rows.filter(isUpcomingRow).forEach((r) => {
       const d = new Date(r.departureDate);
       if (d.toDateString() === now.toDateString()) {
-        alerts.push({ id: `checkin-${r.type}-${r.id}`, tone: "bg-amber-50 text-amber-600", icon: AlertCircle, text: `Check-in may be open today for ${r.name} (${r.reference})`, time: r.bookingDate });
+        alerts.push({ id: `checkin-${r.type}-${r.id}`, tone: "bg-amber-50 text-amber-700", icon: AlertCircle, text: `Check-in may be open today for ${r.name} (${r.reference})`, time: r.bookingDate });
       }
     });
 
@@ -276,7 +278,7 @@ const Hero = ({ bookings = [], monthlyData = [] }) => {
         const d = new Date(r.bookingDate);
         const diffDays = (now - d) / 86400000;
         if (diffDays >= 0 && diffDays <= 2) {
-          alerts.push({ id: `paid-${r.type}-${r.id}`, tone: "bg-emerald-50 text-emerald-600", icon: CheckCircle, text: `Payment received for ${r.reference}`, time: r.bookingDate });
+          alerts.push({ id: `paid-${r.type}-${r.id}`, tone: "bg-emerald-50 text-emerald-700", icon: CheckCircle, text: `Payment received for ${r.reference}`, time: r.bookingDate });
         }
       });
 
@@ -286,7 +288,7 @@ const Hero = ({ bookings = [], monthlyData = [] }) => {
         const d = new Date(r.cancelledAt);
         const diffDays = (now - d) / 86400000;
         if (diffDays >= 0 && diffDays <= 3) {
-          alerts.push({ id: `cancel-${r.type}-${r.id}`, tone: "bg-rose-50 text-rose-600", icon: XCircle, text: `Booking ${r.reference} was cancelled${r.refundAmount ? ` • Refund ${formatMoney(r.refundAmount)}` : ""}`, time: r.cancelledAt });
+          alerts.push({ id: `cancel-${r.type}-${r.id}`, tone: "bg-rose-50 text-rose-700", icon: XCircle, text: `Booking ${r.reference} was cancelled${r.refundAmount ? ` • Refund ${formatMoney(r.refundAmount)}` : ""}`, time: r.cancelledAt });
         }
       });
 
@@ -562,18 +564,19 @@ const Hero = ({ bookings = [], monthlyData = [] }) => {
 
   const quickActionTiles = [
     { icon: Plane, label: "Book Flight", tint: "bg-blue-50 text-blue-600", onClick: () => router.visit("/ticketBooking?type=flight") },
-    { icon: TrainFront, label: "Book Train", tint: "bg-emerald-50 text-emerald-600", onClick: () => router.visit("/trainTicketBookingDetails") },
+    { icon: TrainFront, label: "Book Train", tint: "bg-emerald-50 text-emerald-700", onClick: () => router.visit("/trainTicketBookingDetails") },
     { icon: Bus, label: "Book Bus", tint: "bg-indigo-50 text-indigo-600", onClick: () => router.visit("/busTicketBookingDetails") },
-    { icon: Ticket, label: "My Tickets", tint: "bg-amber-50 text-amber-600", onClick: () => { setActiveTab("all"); scrollToTable(); } },
-    { icon: Wallet, label: "Payments", tint: "bg-teal-50 text-teal-600", onClick: () => router.visit(route("client.wallet.dashboard")) },
-    { icon: RefreshCw, label: "Refunds", tint: "bg-rose-50 text-rose-600", onClick: () => { setActiveTab("cancelled"); scrollToTable(); } },
+    { icon: Ticket, label: "My Tickets", tint: "bg-amber-50 text-amber-700", onClick: () => { setActiveTab("all"); scrollToTable(); } },
+    { icon: Wallet, label: "Payments", tint: "bg-teal-50 text-teal-700", onClick: () => router.visit(route("client.wallet.dashboard")) },
+    { icon: RefreshCw, label: "Refunds", tint: "bg-rose-50 text-rose-700", onClick: () => { setActiveTab("cancelled"); scrollToTable(); } },
   ];
+  const alertsSee = useSeeAll(travelAlerts, 3);
 
   return (
     <div className="min-h-screen w-full bg-gradient-to-b from-[#F5F8FF] via-[#F8FAFC] to-[#F8FAFC] poppins">
-      <div className="mx-auto w-full max-w-[1500px] px-4 sm:px-6 lg:px-8 py-6">
+      <div className="mx-auto w-full max-w-[1500px] px-4 sm:px-6 lg:px-8 py-5">
         {/* Header */}
-        <div className="mb-5 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        <div className="mb-3 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <div>
             <h1 className="text-2xl md:text-[26px] font-[700] text-slate-900">
               <span className="text-[#0955AC]">Ticket Booking</span> Dashboard
@@ -588,8 +591,10 @@ const Hero = ({ bookings = [], monthlyData = [] }) => {
           </button>
         </div>
 
+        <QuickActionsBar actions={quickActionTiles} className="mb-4" />
+
         {/* Quick Booking */}
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 mb-5">
+        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 mb-4">
           <h3 className="text-[15px] font-[700] text-slate-800 mb-3.5">Quick Booking</h3>
           <div className="flex flex-wrap items-center gap-2 mb-4">
             {[
@@ -655,7 +660,7 @@ const Hero = ({ bookings = [], monthlyData = [] }) => {
         </div>
 
         {/* KPI cards */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 mb-5">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
           {kpiCards.map((card) => (
             <div key={card.label} className="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex items-center justify-between gap-2">
               <div className="min-w-0">
@@ -664,7 +669,7 @@ const Hero = ({ bookings = [], monthlyData = [] }) => {
                 </span>
                 <p className="text-[19px] font-[700] text-slate-900 leading-tight truncate">{card.value}</p>
                 <p className="text-[11.5px] font-[600] text-slate-600 mt-0.5">{card.label}</p>
-                <p className="text-[10.5px] text-slate-400 truncate">{card.sub}</p>
+                <p className="text-[10.5px] text-slate-500 truncate">{card.sub}</p>
               </div>
               <Sparkline data={card.trend} color={card.color} id={card.id} />
             </div>
@@ -672,7 +677,7 @@ const Hero = ({ bookings = [], monthlyData = [] }) => {
         </div>
 
         {/* Next Trip + Travel Alerts */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-5">
+        <div className="grid grid-cols-1 lg:grid-cols-2 items-start gap-4 mb-4">
           <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
             <h3 className="text-[14px] font-[700] text-slate-800 mb-3.5">Next Trip</h3>
             {kpi.nextTrip ? (
@@ -684,9 +689,9 @@ const Hero = ({ bookings = [], monthlyData = [] }) => {
                     </span>
                     <div>
                       <p className="text-[14px] font-[700] text-slate-900">
-                        {kpi.nextTrip.from} <ArrowLeftRight className="inline w-3.5 h-3.5 mx-1 text-slate-400" /> {kpi.nextTrip.to}
+                        {kpi.nextTrip.from} <ArrowLeftRight className="inline w-3.5 h-3.5 mx-1 text-slate-500" /> {kpi.nextTrip.to}
                       </p>
-                      <p className="text-[11.5px] text-slate-400">
+                      <p className="text-[11.5px] text-slate-500">
                         {formatDate(kpi.nextTrip.departureDate)}
                         {kpi.nextTrip.departureTime ? ` • ${kpi.nextTrip.departureTime}` : ""}
                       </p>
@@ -698,19 +703,19 @@ const Hero = ({ bookings = [], monthlyData = [] }) => {
                 </div>
                 <div className="grid grid-cols-2 gap-3 text-[12.5px] text-slate-600 mb-4">
                   <p>
-                    <span className="text-slate-400">Service:</span> {kpi.nextTrip.name}
+                    <span className="text-slate-500">Service:</span> {kpi.nextTrip.name}
                   </p>
                   <p>
-                    <span className="text-slate-400">Reference:</span> {kpi.nextTrip.reference}
+                    <span className="text-slate-500">Reference:</span> {kpi.nextTrip.reference}
                   </p>
                   {kpi.nextTrip.seats && (
                     <p>
-                      <span className="text-slate-400">Seats:</span> {kpi.nextTrip.seats}
+                      <span className="text-slate-500">Seats:</span> {kpi.nextTrip.seats}
                     </p>
                   )}
                   {kpi.nextTrip.passengerCount && (
                     <p>
-                      <span className="text-slate-400">Passengers:</span> {kpi.nextTrip.passengerCount}
+                      <span className="text-slate-500">Passengers:</span> {kpi.nextTrip.passengerCount}
                     </p>
                   )}
                 </div>
@@ -738,34 +743,37 @@ const Hero = ({ bookings = [], monthlyData = [] }) => {
                 </div>
               </div>
             ) : (
-              <p className="text-[12.5px] text-slate-400 text-center py-10">No upcoming trips booked.</p>
+              <p className="text-[12.5px] text-slate-500 text-center py-6">No upcoming trips booked.</p>
             )}
           </div>
 
           <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
             <h3 className="text-[14px] font-[700] text-slate-800 mb-3.5">Travel Alerts</h3>
             {travelAlerts.length === 0 ? (
-              <p className="text-[12.5px] text-slate-400 text-center py-10">No alerts right now.</p>
+              <p className="text-[12.5px] text-slate-500 text-center py-6">No alerts right now.</p>
             ) : (
-              <div className="space-y-3">
-                {travelAlerts.map((a) => (
+              <>
+              <div className={`space-y-3 ${alertsSee.scrollClass}`}>
+                {alertsSee.visible.map((a) => (
                   <div key={a.id} className="flex items-start gap-2.5">
                     <span className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${a.tone}`}>
                       <a.icon className="w-4 h-4" />
                     </span>
                     <div className="min-w-0">
                       <p className="text-[12.5px] font-[600] text-slate-700">{a.text}</p>
-                      <p className="text-[11px] text-slate-400">{formatDate(a.time)}</p>
+                      <p className="text-[11px] text-slate-500">{formatDate(a.time)}</p>
                     </div>
                   </div>
                 ))}
               </div>
+              <SeeAllButton {...alertsSee} />
+              </>
             )}
           </div>
         </div>
 
         {/* Your Bookings */}
-        <div ref={tableRef} className="space-y-4 mb-6">
+        <div ref={tableRef} className="space-y-4 mb-4">
           <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
             <div className="flex flex-wrap items-center gap-2 mb-3.5">
               {TABS.map((t) => (
@@ -782,15 +790,15 @@ const Hero = ({ bookings = [], monthlyData = [] }) => {
             </div>
             <div className="flex flex-wrap items-center gap-2.5">
               <div className="relative flex-1 min-w-[220px]">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
                 <input
                   value={q}
                   onChange={(e) => setQ(e.target.value)}
                   placeholder="Search booking, route, or reference..."
-                  className="h-10 w-full rounded-lg border border-slate-300 bg-white pl-10 pr-9 text-[13px] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0955AC] focus:border-transparent"
+                  className="h-10 w-full rounded-lg border border-slate-300 bg-white pl-10 pr-9 text-[13px] placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#0955AC] focus:border-transparent"
                 />
                 {q && (
-                  <button onClick={() => setQ("")} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+                  <button onClick={() => setQ("")} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-600">
                     <X className="h-4 w-4" />
                   </button>
                 )}
@@ -878,15 +886,15 @@ const Hero = ({ bookings = [], monthlyData = [] }) => {
             </div>
             {pagedRows.length === 0 ? (
               <div className="px-4 py-16 text-center">
-                <Ticket className="h-10 w-10 text-slate-300 mx-auto mb-3" />
+                <Ticket className="h-10 w-10 text-slate-400 mx-auto mb-3" />
                 <p className="text-slate-500 text-[14px] font-medium">No bookings found</p>
-                <p className="text-slate-400 text-[12.5px] mt-1">Try adjusting your filters or book your first ticket</p>
+                <p className="text-slate-500 text-[12.5px] mt-1">Try adjusting your filters or book your first ticket</p>
               </div>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="bg-slate-50/70 text-[11px] uppercase tracking-wide text-slate-400">
+                    <tr className="bg-slate-50/70 text-[11px] uppercase tracking-wide text-slate-500">
                       <th className="px-4 py-2.5 font-[600]">Type</th>
                       <th className="px-2 py-2.5 font-[600]">Route / Service</th>
                       <th className="px-2 py-2.5 font-[600] hidden md:table-cell">Date &amp; Time</th>
@@ -906,7 +914,7 @@ const Hero = ({ bookings = [], monthlyData = [] }) => {
                         </td>
                         <td className="px-2 py-3">
                           <p className="text-[13px] font-[600] text-slate-800 truncate max-w-[200px]">{r.name}</p>
-                          <p className="text-[11px] text-slate-400 truncate max-w-[200px]">
+                          <p className="text-[11px] text-slate-500 truncate max-w-[200px]">
                             {r.from} → {r.to} • {r.reference}
                           </p>
                         </td>
@@ -922,7 +930,7 @@ const Hero = ({ bookings = [], monthlyData = [] }) => {
                           <span className={`inline-block rounded-full border px-2 py-0.5 text-[11px] font-medium whitespace-nowrap ${statusMap[r.status]?.tone || statusMap.pending.tone}`}>
                             {statusMap[r.status]?.label || r.status}
                           </span>
-                          {r.status === "cancelled" && r.refundAmount ? <p className="text-[10px] text-slate-400 mt-0.5">Refund {formatMoney(r.refundAmount)}</p> : null}
+                          {r.status === "cancelled" && r.refundAmount ? <p className="text-[10px] text-slate-500 mt-0.5">Refund {formatMoney(r.refundAmount)}</p> : null}
                         </td>
                         <td className="px-4 py-3">
                           <div className="flex items-center justify-end gap-1.5 flex-wrap">
@@ -984,10 +992,10 @@ const Hero = ({ bookings = [], monthlyData = [] }) => {
         </div>
 
         {/* Charts */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-6">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-4">
           <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
             <h3 className="text-[15px] font-[700] text-slate-800">Travel Spending</h3>
-            <p className="text-[12px] text-slate-400 mb-2">Last 6 months</p>
+            <p className="text-[12px] text-slate-500 mb-2">Last 6 months</p>
             <div className="h-[220px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={spendingTrend} margin={{ left: -20, right: 10, top: 10 }}>
@@ -1009,7 +1017,7 @@ const Hero = ({ bookings = [], monthlyData = [] }) => {
 
           <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
             <h3 className="text-[15px] font-[700] text-slate-800">Booking Activity</h3>
-            <p className="text-[12px] text-slate-400 mb-2">By ticket type</p>
+            <p className="text-[12px] text-slate-500 mb-2">By ticket type</p>
             <div className="h-[220px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={activityData} layout="vertical" margin={{ left: 10, right: 20, top: 10 }}>
@@ -1028,15 +1036,15 @@ const Hero = ({ bookings = [], monthlyData = [] }) => {
             <div className="space-y-3 flex-1">
               <div className="flex items-center justify-between">
                 <span className="text-[12.5px] text-slate-500">Pending Payments</span>
-                <span className="text-[13px] font-[700] text-amber-600">{formatMoney(paymentSummary.pendingAmount)}</span>
+                <span className="text-[13px] font-[700] text-amber-700">{formatMoney(paymentSummary.pendingAmount)}</span>
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-[12.5px] text-slate-500">Completed Payments</span>
-                <span className="text-[13px] font-[700] text-emerald-600">{formatMoney(paymentSummary.completedAmount)}</span>
+                <span className="text-[13px] font-[700] text-emerald-700">{formatMoney(paymentSummary.completedAmount)}</span>
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-[12.5px] text-slate-500">Refunds Due</span>
-                <span className="text-[13px] font-[700] text-rose-600">{formatMoney(paymentSummary.refundsDue)}</span>
+                <span className="text-[13px] font-[700] text-rose-700">{formatMoney(paymentSummary.refundsDue)}</span>
               </div>
             </div>
             <button
@@ -1048,23 +1056,9 @@ const Hero = ({ bookings = [], monthlyData = [] }) => {
           </div>
         </div>
 
-        {/* Quick Actions */}
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 mb-6">
-          <h3 className="text-[14px] font-[700] text-slate-800 mb-3.5">Quick Actions</h3>
-          <div className="grid grid-cols-3 sm:grid-cols-6 gap-2.5">
-            {quickActionTiles.map((a) => (
-              <button key={a.label} onClick={a.onClick} className="flex flex-col items-center justify-center gap-2 py-4 px-2 rounded-xl border border-slate-200 hover:bg-slate-50 transition-colors text-center">
-                <span className={`w-9 h-9 rounded-full flex items-center justify-center ${a.tint}`}>
-                  <a.icon className="w-4 h-4" />
-                </span>
-                <span className="text-[11.5px] font-[600] text-slate-700 leading-tight">{a.label}</span>
-              </button>
-            ))}
-          </div>
-        </div>
 
         {/* Footer */}
-        <div className="text-center text-xs text-slate-400 pb-2">© {new Date().getFullYear()} Transport Jaan · Flight • Train • Bus</div>
+        <div className="text-center text-xs text-slate-500 pb-2">© {new Date().getFullYear()} Transport Jaan · Flight • Train • Bus</div>
       </div>
 
       {/* Cancellation Modal */}
@@ -1081,7 +1075,7 @@ const Hero = ({ bookings = [], monthlyData = [] }) => {
                     setCancelReason("");
                     setPolicyDetails(null);
                   }}
-                  className="text-slate-400 hover:text-slate-600"
+                  className="text-slate-500 hover:text-slate-600"
                 >
                   <XCircle className="h-6 w-6" />
                 </button>
@@ -1091,7 +1085,7 @@ const Hero = ({ bookings = [], monthlyData = [] }) => {
             <div className="px-6 py-4">
               <div className="mb-4 p-4 bg-amber-50 border border-amber-200 rounded-lg">
                 <div className="flex items-start gap-3">
-                  <AlertCircle className="h-5 w-5 text-amber-600 flex-shrink-0 mt-0.5" />
+                  <AlertCircle className="h-5 w-5 text-amber-700 flex-shrink-0 mt-0.5" />
                   <div>
                     <p className="text-sm font-medium text-amber-900">Are you sure you want to cancel this booking?</p>
                     <p className="text-xs text-amber-700 mt-1">Ref: {selectedBooking.reference}</p>
@@ -1109,11 +1103,11 @@ const Hero = ({ bookings = [], monthlyData = [] }) => {
                     </div>
                     <div className="flex justify-between">
                       <span className="text-blue-700">Refund Amount ({policyDetails.refund_percentage}%):</span>
-                      <span className="font-medium text-green-600">LKR {Number(policyDetails.refund_amount || 0).toFixed(2)}</span>
+                      <span className="font-medium text-green-700">LKR {Number(policyDetails.refund_amount || 0).toFixed(2)}</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-blue-700">Cancellation Fee:</span>
-                      <span className="font-medium text-rose-600">LKR {Number(policyDetails.cancellation_fee || 0).toFixed(2)}</span>
+                      <span className="font-medium text-rose-700">LKR {Number(policyDetails.cancellation_fee || 0).toFixed(2)}</span>
                     </div>
                   </div>
                   <p className="text-xs text-blue-600 mt-2">{policyDetails.policy_message}</p>
@@ -1149,7 +1143,7 @@ const Hero = ({ bookings = [], monthlyData = [] }) => {
               <button
                 onClick={handleConfirmCancel}
                 disabled={cancelling}
-                className="flex-1 h-10 px-4 rounded-lg bg-rose-600 text-white font-medium hover:bg-rose-700 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="flex-1 h-10 px-4 rounded-lg bg-rose-700 text-white font-medium hover:bg-rose-700 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {cancelling ? "Cancelling..." : "Confirm Cancellation"}
               </button>
@@ -1171,7 +1165,7 @@ const Hero = ({ bookings = [], monthlyData = [] }) => {
             <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }} onClick={(e) => e.stopPropagation()} className="bg-white rounded-2xl shadow-xl max-w-md w-full">
               <div className="px-6 py-5 border-b border-slate-200 flex items-center justify-between">
                 <h2 className="text-[18px] font-semibold text-slate-900">Export Bookings</h2>
-                <button onClick={() => setShowExportModal(false)} className="text-slate-400 hover:text-slate-600 transition">
+                <button onClick={() => setShowExportModal(false)} className="text-slate-500 hover:text-slate-600 transition">
                   <X className="h-5 w-5" />
                 </button>
               </div>
@@ -1190,20 +1184,20 @@ const Hero = ({ bookings = [], monthlyData = [] }) => {
                         <p className="text-[12px] text-slate-500">Printable document format</p>
                       </div>
                     </div>
-                    <ChevronRightIcon className="h-5 w-5 text-slate-400 group-hover:text-[#0955AC]" />
+                    <ChevronRightIcon className="h-5 w-5 text-slate-500 group-hover:text-[#0955AC]" />
                   </button>
 
                   <button onClick={() => handleExportFormat("Excel")} className="w-full flex items-center justify-between p-4 rounded-xl border border-slate-200 hover:bg-slate-50 hover:border-[#0955AC] transition group">
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 rounded-lg bg-green-50 flex items-center justify-center">
-                        <File className="h-5 w-5 text-green-600" />
+                        <File className="h-5 w-5 text-green-700" />
                       </div>
                       <div className="text-left">
                         <p className="text-[14px] font-medium text-slate-900">Export as Excel</p>
                         <p className="text-[12px] text-slate-500">Excel-compatible (.csv)</p>
                       </div>
                     </div>
-                    <ChevronRightIcon className="h-5 w-5 text-slate-400 group-hover:text-[#0955AC]" />
+                    <ChevronRightIcon className="h-5 w-5 text-slate-500 group-hover:text-[#0955AC]" />
                   </button>
 
                   <button onClick={() => handleExportFormat("CSV")} className="w-full flex items-center justify-between p-4 rounded-xl border border-slate-200 hover:bg-slate-50 hover:border-[#0955AC] transition group">
@@ -1216,7 +1210,7 @@ const Hero = ({ bookings = [], monthlyData = [] }) => {
                         <p className="text-[12px] text-slate-500">Comma-separated values</p>
                       </div>
                     </div>
-                    <ChevronRightIcon className="h-5 w-5 text-slate-400 group-hover:text-[#0955AC]" />
+                    <ChevronRightIcon className="h-5 w-5 text-slate-500 group-hover:text-[#0955AC]" />
                   </button>
                 </div>
               </div>

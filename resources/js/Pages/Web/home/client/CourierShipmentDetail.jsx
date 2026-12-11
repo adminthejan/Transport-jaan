@@ -22,7 +22,7 @@ import {
     AlertCircle,
     Navigation,
 } from 'lucide-react';
-import Header from "./ClientHeader";
+import ClientShell from "./ClientShell";
 import { computeVolumetricWeightKg, formatWeightKg } from "../../courier/courierPricing";
 
 const statusMap = {
@@ -201,11 +201,10 @@ const CourierShipmentDetail = () => {
     };
 
     return (
-        <div>
-            <Header />
-            <div className="min-h-screen w-full bg-gradient-to-b from-[#F5F8FF] via-[#F8FAFC] to-[#F8FAFC] md:p-20 poppins">
+        <ClientShell>
+            <div className="min-h-screen w-full bg-gradient-to-b from-[#F5F8FF] via-[#F8FAFC] to-[#F8FAFC] p-4 md:p-8 poppins">
                 {successNotice && (
-                    <div role="status" className="fixed top-6 right-6 z-50 flex max-w-sm items-start gap-3 rounded-xl bg-green-600 px-5 py-4 text-white shadow-lg">
+                    <div role="status" className="fixed top-6 right-6 z-50 flex max-w-sm items-start gap-3 rounded-xl bg-green-700 px-5 py-4 text-white shadow-lg">
                         <div className="flex-1 text-sm">
                             <p className="font-semibold">Order placed successfully</p>
                             <p className="mt-1 opacity-90">{successNotice}</p>
@@ -217,7 +216,7 @@ const CourierShipmentDetail = () => {
                 {showOrderPopup && trackingCode && (
                     <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/50 p-4" role="dialog" aria-modal="true" aria-label="Order confirmed">
                         <div className="w-full max-w-md rounded-2xl bg-white p-6 text-center shadow-2xl">
-                            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-green-100 text-green-600">
+                            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-green-100 text-green-700">
                                 <svg className="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
                                 </svg>
@@ -237,7 +236,7 @@ const CourierShipmentDetail = () => {
                                     Tracking PIN: <strong>{trackingPin}</strong>
                                 </p>
                             )}
-                            <p className="mt-2 text-xs text-gray-400">Keep these to track your shipment.</p>
+                            <p className="mt-2 text-xs text-gray-500">Saved with this shipment. You only need them to track without logging in.</p>
 
                             <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:justify-center">
                                 <a href={trackingUrl} className="rounded-lg border border-[#0955AC] px-4 py-2 text-sm font-semibold text-[#0955AC] hover:bg-[#0955AC] hover:text-white">Track this shipment</a>
@@ -323,14 +322,14 @@ const CourierShipmentDetail = () => {
                                     )}
                                 </div>
                                 {paymentActionError && (
-                                    <p className="text-[12px] font-medium text-rose-600">{paymentActionError}</p>
+                                    <p className="text-[12px] font-medium text-rose-700">{paymentActionError}</p>
                                 )}
                         </div>
                     </div>
 
                     {vendorApprovalStatus === 'rejected' && (
                         <div className="mb-6 rounded-2xl border border-rose-200 bg-rose-50 p-5 flex items-start gap-3">
-                            <AlertCircle className="h-5 w-5 text-rose-600 mt-0.5 shrink-0" />
+                            <AlertCircle className="h-5 w-5 text-rose-700 mt-0.5 shrink-0" />
                             <div>
                                 <p className="font-semibold text-rose-800">
                                     The courier vendor rejected this shipment
@@ -338,7 +337,7 @@ const CourierShipmentDetail = () => {
                                 {vendorApprovalNotes && (
                                     <p className="text-[14px] text-rose-700 mt-1">Reason: {vendorApprovalNotes}</p>
                                 )}
-                                <p className="text-[13px] text-rose-600 mt-1">
+                                <p className="text-[13px] text-rose-700 mt-1">
                                     Payment is disabled for this shipment. Please contact support or create a new shipment.
                                 </p>
                             </div>
@@ -347,7 +346,7 @@ const CourierShipmentDetail = () => {
 
                     {vendorApprovalStatus === 'pending' && (
                         <div className="mb-6 rounded-2xl border border-amber-200 bg-amber-50 p-5 flex items-start gap-3">
-                            <Clock className="h-5 w-5 text-amber-600 mt-0.5 shrink-0" />
+                            <Clock className="h-5 w-5 text-amber-700 mt-0.5 shrink-0" />
                             <div>
                                 <p className="font-semibold text-amber-800">
                                     Waiting on the courier vendor to review this shipment
@@ -370,7 +369,7 @@ const CourierShipmentDetail = () => {
                                     <div>
                                         <label className="text-[12px] text-slate-500 uppercase tracking-wide">Pickup Date</label>
                                         <div className="flex items-center gap-2 mt-1">
-                                            <Calendar className="h-4 w-4 text-slate-400" />
+                                            <Calendar className="h-4 w-4 text-slate-500" />
                                             <p className="text-[16px] font-medium">{shipment.pickupDate || 'Not scheduled'}</p>
                                         </div>
                                     </div>
@@ -378,7 +377,7 @@ const CourierShipmentDetail = () => {
                                         <div>
                                             <label className="text-[12px] text-slate-500 uppercase tracking-wide">Pickup Window</label>
                                             <div className="flex items-center gap-2 mt-1">
-                                                <Clock className="h-4 w-4 text-slate-400" />
+                                                <Clock className="h-4 w-4 text-slate-500" />
                                                 <p className="text-[16px] font-medium">
                                                     {shipment.pickupWindowStart} - {shipment.pickupWindowEnd}
                                                 </p>
@@ -388,7 +387,7 @@ const CourierShipmentDetail = () => {
                                     <div>
                                         <label className="text-[12px] text-slate-500 uppercase tracking-wide">Total Packages</label>
                                         <div className="flex items-center gap-2 mt-1">
-                                            <Package className="h-4 w-4 text-slate-400" />
+                                            <Package className="h-4 w-4 text-slate-500" />
                                             <p className="text-[16px] font-medium">{shipment.packages?.length || 0}</p>
                                         </div>
                                     </div>
@@ -405,7 +404,7 @@ const CourierShipmentDetail = () => {
                                     </h3>
                                     <div className="space-y-3 text-[14px]">
                                         <div className="flex items-start gap-2">
-                                            <User className="h-4 w-4 text-slate-400 mt-0.5" />
+                                            <User className="h-4 w-4 text-slate-500 mt-0.5" />
                                             <div>
                                                 <p className="font-medium">{shipment.sender?.name}</p>
                                                 {shipment.sender?.company && (
@@ -415,19 +414,19 @@ const CourierShipmentDetail = () => {
                                         </div>
                                         {shipment.sender?.email && (
                                             <div className="flex items-center gap-2">
-                                                <Mail className="h-4 w-4 text-slate-400" />
+                                                <Mail className="h-4 w-4 text-slate-500" />
                                                 <p className="text-slate-600">{shipment.sender.email}</p>
                                             </div>
                                         )}
                                         {shipment.sender?.phone && (
                                             <div className="flex items-center gap-2">
-                                                <Phone className="h-4 w-4 text-slate-400" />
+                                                <Phone className="h-4 w-4 text-slate-500" />
                                                 <p className="text-slate-600">{shipment.sender.phone}</p>
                                             </div>
                                         )}
                                         {shipment.sender?.address && (
                                             <div className="flex items-start gap-2 pt-2 border-t">
-                                                <MapPin className="h-4 w-4 text-slate-400 mt-0.5" />
+                                                <MapPin className="h-4 w-4 text-slate-500 mt-0.5" />
                                                 <div className="text-slate-600">
                                                     <p>{shipment.sender.address.line1}</p>
                                                     {shipment.sender.address.line2 && <p>{shipment.sender.address.line2}</p>}
@@ -453,7 +452,7 @@ const CourierShipmentDetail = () => {
                                     </h3>
                                     <div className="space-y-3 text-[14px]">
                                         <div className="flex items-start gap-2">
-                                            <User className="h-4 w-4 text-slate-400 mt-0.5" />
+                                            <User className="h-4 w-4 text-slate-500 mt-0.5" />
                                             <div>
                                                 <p className="font-medium">{shipment.recipient?.name}</p>
                                                 {shipment.recipient?.company && (
@@ -463,19 +462,19 @@ const CourierShipmentDetail = () => {
                                         </div>
                                         {shipment.recipient?.email && (
                                             <div className="flex items-center gap-2">
-                                                <Mail className="h-4 w-4 text-slate-400" />
+                                                <Mail className="h-4 w-4 text-slate-500" />
                                                 <p className="text-slate-600">{shipment.recipient.email}</p>
                                             </div>
                                         )}
                                         {shipment.recipient?.phone && (
                                             <div className="flex items-center gap-2">
-                                                <Phone className="h-4 w-4 text-slate-400" />
+                                                <Phone className="h-4 w-4 text-slate-500" />
                                                 <p className="text-slate-600">{shipment.recipient.phone}</p>
                                             </div>
                                         )}
                                         {shipment.recipient?.address && (
                                             <div className="flex items-start gap-2 pt-2 border-t">
-                                                <MapPin className="h-4 w-4 text-slate-400 mt-0.5" />
+                                                <MapPin className="h-4 w-4 text-slate-500 mt-0.5" />
                                                 <div className="text-slate-600">
                                                     <p>{shipment.recipient.address.line1}</p>
                                                     {shipment.recipient.address.line2 && <p>{shipment.recipient.address.line2}</p>}
@@ -621,8 +620,8 @@ const CourierShipmentDetail = () => {
                                     )}
                                     {shipment.insuranceRequired && (
                                         <div className="flex items-center gap-2 pt-3 border-t">
-                                            <ShieldCheck className="h-4 w-4 text-emerald-600" />
-                                            <span className="text-emerald-600 font-medium">Insurance Included</span>
+                                            <ShieldCheck className="h-4 w-4 text-emerald-700" />
+                                            <span className="text-emerald-700 font-medium">Insurance Included</span>
                                         </div>
                                     )}
                                     {shipment.declaredValue && (
@@ -754,7 +753,7 @@ const CourierShipmentDetail = () => {
                     </div>
                 </div>
             </div>
-        </div>
+        </ClientShell>
     );
 };
 

@@ -213,7 +213,7 @@ const CarBookingTableTwo = ({ bookings = [], setBookings, statusColors, drivers 
                                                         <button onClick={() => handleAccept(booking)} className="p-1.5 text-emerald-700 hover:bg-emerald-50 rounded-lg" title="Accept booking">
                                                             <Check className="h-4 w-4" />
                                                         </button>
-                                                        <button onClick={() => handleReject(booking)} className="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg" title="Reject booking">
+                                                        <button onClick={() => handleReject(booking)} className="p-1.5 text-rose-700 hover:bg-rose-50 rounded-lg" title="Reject booking">
                                                             <X className="h-4 w-4" />
                                                         </button>
                                                     </>
@@ -230,7 +230,7 @@ const CarBookingTableTwo = ({ bookings = [], setBookings, statusColors, drivers 
                                                 {booking.canCancel !== false && booking.status !== "Cancelled" && (
                                                     <button
                                                         onClick={() => { setBookingToCancel(booking); setShowCancellationModal(true); }}
-                                                        className="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg"
+                                                        className="p-1.5 text-rose-700 hover:bg-rose-50 rounded-lg"
                                                         title="Cancel booking"
                                                     >
                                                         <Trash2 className="h-4 w-4" />
@@ -243,7 +243,7 @@ const CarBookingTableTwo = ({ bookings = [], setBookings, statusColors, drivers 
                             ))
                         ) : (
                             <tr>
-                                <td colSpan="9" className="py-12 text-center text-slate-400 text-[13px]">
+                                <td colSpan="9" className="py-12 text-center text-slate-500 text-[13px]">
                                     No bookings found.
                                 </td>
                             </tr>
@@ -262,7 +262,7 @@ const CarBookingTableTwo = ({ bookings = [], setBookings, statusColors, drivers 
                     >
                         <div className="flex justify-between items-start">
                             <div>
-                                <div className="text-[11px] text-slate-400 font-[500]">Book ID</div>
+                                <div className="text-[11px] text-slate-500 font-[500]">Book ID</div>
                                 <div className="text-[15px] font-[700] text-[#0955AC]">{booking.id}</div>
                             </div>
                             <span
@@ -298,7 +298,7 @@ const CarBookingTableTwo = ({ bookings = [], setBookings, statusColors, drivers 
                         {selectedBooking?.status === "Cancelled" && selectedBooking?.cancellationReason && (
                             <div className="mb-4 p-3 bg-rose-50 border border-rose-200 rounded-xl">
                                 <div className="text-[11px] font-[700] text-rose-700 mb-1">BOOKING CANCELLED</div>
-                                <div className="text-[13px] text-rose-600">
+                                <div className="text-[13px] text-rose-700">
                                     <span className="font-[600]">Reason:</span> {selectedBooking.cancellationReason}
                                 </div>
                             </div>
@@ -379,7 +379,7 @@ const CarBookingTableTwo = ({ bookings = [], setBookings, statusColors, drivers 
                     </button>
                     {getPageNumbers().map((num, i) =>
                         num === "..." ? (
-                            <span key={`dots-${i}`} className="px-2 text-slate-400">...</span>
+                            <span key={`dots-${i}`} className="px-2 text-slate-500">...</span>
                         ) : (
                             <button
                                 key={`p-${num}`}

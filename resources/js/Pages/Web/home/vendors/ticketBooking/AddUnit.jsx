@@ -318,7 +318,7 @@ const AddUnit = () => {
                             <button
                                 type="button"
                                 disabled
-                                className="flex items-center gap-2 px-4 py-2.5 rounded-[8px] font-[600] text-[13px] bg-[#F9FAFB] text-[#9CA3AF] opacity-60 cursor-not-allowed"
+                                className="flex items-center gap-2 px-4 py-2.5 rounded-[8px] font-[600] text-[13px] bg-[#F9FAFB] text-[#6B7280] opacity-60 cursor-not-allowed"
                             >
                                 <Plane size={16} />
                                 <span>Flight (Managed)</span>
@@ -353,7 +353,7 @@ const AddUnit = () => {
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                         <div>
                                             <label className="block text-[13px] font-[600] text-[#374151] mb-1.5">
-                                                Bus Name <span className="text-red-500">*</span>
+                                                Bus Name <span className="text-red-600">*</span>
                                             </label>
                                             <input
                                                 type="text"
@@ -364,12 +364,12 @@ const AddUnit = () => {
                                                 placeholder="e.g. Superline Express"
                                                 className="w-full h-[40px] px-3.5 rounded-[8px] border border-[#D1D5DB] text-[13px] focus:outline-none focus:ring-2 focus:ring-[#0955AC]"
                                             />
-                                            {errors.name && <p className="text-red-500 text-[11px] mt-1">{errors.name}</p>}
+                                            {errors.name && <p className="text-red-600 text-[11px] mt-1">{errors.name}</p>}
                                         </div>
 
                                         <div>
                                             <label className="block text-[13px] font-[600] text-[#374151] mb-1.5">
-                                                Bus Number <span className="text-red-500">*</span>
+                                                Bus Number <span className="text-red-600">*</span>
                                             </label>
                                             <input
                                                 type="text"
@@ -380,12 +380,12 @@ const AddUnit = () => {
                                                 placeholder="e.g. NB-1234"
                                                 className="w-full h-[40px] px-3.5 rounded-[8px] border border-[#D1D5DB] text-[13px] focus:outline-none focus:ring-2 focus:ring-[#0955AC]"
                                             />
-                                            {errors.bus_number && <p className="text-red-500 text-[11px] mt-1">{errors.bus_number}</p>}
+                                            {errors.bus_number && <p className="text-red-600 text-[11px] mt-1">{errors.bus_number}</p>}
                                         </div>
 
                                         <div>
                                             <label className="block text-[13px] font-[600] text-[#374151] mb-1.5">
-                                                Bus Type <span className="text-red-500">*</span>
+                                                Bus Type <span className="text-red-600">*</span>
                                             </label>
                                             <select
                                                 name="bus_type"
@@ -401,7 +401,7 @@ const AddUnit = () => {
 
                                         <div>
                                             <label className="block text-[13px] font-[600] text-[#374151] mb-1.5">
-                                                Operator / Display Name <span className="text-red-500">*</span>
+                                                Operator / Display Name <span className="text-red-600">*</span>
                                             </label>
                                             <input
                                                 type="text"
@@ -439,7 +439,7 @@ const AddUnit = () => {
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                         <div className="sm:col-span-2">
                                             <label className="block text-[13px] font-[600] text-[#374151] mb-1.5">
-                                                Route Number <span className="text-red-500">*</span>
+                                                Route Number <span className="text-red-600">*</span>
                                             </label>
                                             <input
                                                 type="text"
@@ -454,7 +454,7 @@ const AddUnit = () => {
 
                                         <div>
                                             <label className="block text-[13px] font-[600] text-[#374151] mb-1.5">
-                                                Departure Location <span className="text-red-500">*</span>
+                                                Departure Location <span className="text-red-600">*</span>
                                             </label>
                                             <input
                                                 type="text"
@@ -468,7 +468,7 @@ const AddUnit = () => {
 
                                         <div>
                                             <label className="block text-[13px] font-[600] text-[#374151] mb-1.5">
-                                                Destination <span className="text-red-500">*</span>
+                                                Destination <span className="text-red-600">*</span>
                                             </label>
                                             <input
                                                 type="text"
@@ -482,7 +482,7 @@ const AddUnit = () => {
 
                                         <div>
                                             <label className="block text-[13px] font-[600] text-[#374151] mb-1.5">
-                                                Departure Time <span className="text-red-500">*</span>
+                                                Departure Time <span className="text-red-600">*</span>
                                             </label>
                                             <div className="relative">
                                                 <input
@@ -497,7 +497,7 @@ const AddUnit = () => {
 
                                         <div>
                                             <label className="block text-[13px] font-[600] text-[#374151] mb-1.5">
-                                                Arrival Time <span className="text-red-500">*</span>
+                                                Arrival Time <span className="text-red-600">*</span>
                                             </label>
                                             <div className="relative">
                                                 <input
@@ -512,7 +512,7 @@ const AddUnit = () => {
 
                                         <div className="sm:col-span-2 mt-2">
                                             <label className="block text-[13px] font-[600] text-[#374151] mb-2">
-                                                Operating Days <span className="text-red-500">*</span>
+                                                Operating Days <span className="text-red-600">*</span>
                                             </label>
                                             <div className="flex flex-wrap gap-2">
                                                 {DAYS_OF_WEEK.map((day) => {
@@ -545,7 +545,7 @@ const AddUnit = () => {
                                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                                         <div>
                                             <label className="block text-[13px] font-[600] text-[#374151] mb-1.5">
-                                                Total Capacity (Seats) <span className="text-red-500">*</span>
+                                                Total Capacity (Seats) <span className="text-red-600">*</span>
                                             </label>
                                             <input
                                                 type="number"
@@ -561,7 +561,7 @@ const AddUnit = () => {
 
                                         <div>
                                             <label className="block text-[13px] font-[600] text-[#374151] mb-1.5">
-                                                Seat Layout <span className="text-red-500">*</span>
+                                                Seat Layout <span className="text-red-600">*</span>
                                             </label>
                                             <select
                                                 name="seat_layout"
@@ -577,7 +577,7 @@ const AddUnit = () => {
 
                                         <div>
                                             <label className="block text-[13px] font-[600] text-[#374151] mb-1.5">
-                                                Seat Numbering <span className="text-red-500">*</span>
+                                                Seat Numbering <span className="text-red-600">*</span>
                                             </label>
                                             <select
                                                 name="seat_numbering"
@@ -639,7 +639,7 @@ const AddUnit = () => {
                                     <div className="space-y-3.5">
                                         <div>
                                             <label className="block text-[13px] font-[600] text-[#374151] mb-1.5">
-                                                Base Fare (LKR) <span className="text-red-500">*</span>
+                                                Base Fare (LKR) <span className="text-red-600">*</span>
                                             </label>
                                             <div className="relative">
                                                 <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[12px] font-[700] text-[#6B7280]">LKR</span>
@@ -724,7 +724,7 @@ const AddUnit = () => {
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                         <div>
                                             <label className="block text-[13px] font-[600] text-[#374151] mb-1.5">
-                                                Train Name <span className="text-red-500">*</span>
+                                                Train Name <span className="text-red-600">*</span>
                                             </label>
                                             <input
                                                 type="text"
@@ -735,12 +735,12 @@ const AddUnit = () => {
                                                 placeholder="e.g. Podi Menike"
                                                 className="w-full h-[40px] px-3.5 rounded-[8px] border border-[#D1D5DB] text-[13px] focus:outline-none focus:ring-2 focus:ring-[#0955AC]"
                                             />
-                                            {errors.name && <p className="text-red-500 text-[11px] mt-1">{errors.name}</p>}
+                                            {errors.name && <p className="text-red-600 text-[11px] mt-1">{errors.name}</p>}
                                         </div>
 
                                         <div>
                                             <label className="block text-[13px] font-[600] text-[#374151] mb-1.5">
-                                                Train Number <span className="text-red-500">*</span>
+                                                Train Number <span className="text-red-600">*</span>
                                             </label>
                                             <input
                                                 type="text"
@@ -751,12 +751,12 @@ const AddUnit = () => {
                                                 placeholder="e.g. 1005"
                                                 className="w-full h-[40px] px-3.5 rounded-[8px] border border-[#D1D5DB] text-[13px] focus:outline-none focus:ring-2 focus:ring-[#0955AC]"
                                             />
-                                            {errors.train_number && <p className="text-red-500 text-[11px] mt-1">{errors.train_number}</p>}
+                                            {errors.train_number && <p className="text-red-600 text-[11px] mt-1">{errors.train_number}</p>}
                                         </div>
 
                                         <div>
                                             <label className="block text-[13px] font-[600] text-[#374151] mb-1.5">
-                                                Train Type <span className="text-red-500">*</span>
+                                                Train Type <span className="text-red-600">*</span>
                                             </label>
                                             <select
                                                 name="train_type"
@@ -772,7 +772,7 @@ const AddUnit = () => {
 
                                         <div>
                                             <label className="block text-[13px] font-[600] text-[#374151] mb-1.5">
-                                                Operator / Display Name <span className="text-red-500">*</span>
+                                                Operator / Display Name <span className="text-red-600">*</span>
                                             </label>
                                             <input
                                                 type="text"
@@ -796,7 +796,7 @@ const AddUnit = () => {
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                         <div className="sm:col-span-2">
                                             <label className="block text-[13px] font-[600] text-[#374151] mb-1.5">
-                                                Route Number / Line <span className="text-red-500">*</span>
+                                                Route Number / Line <span className="text-red-600">*</span>
                                             </label>
                                             <input
                                                 type="text"
@@ -811,7 +811,7 @@ const AddUnit = () => {
 
                                         <div>
                                             <label className="block text-[13px] font-[600] text-[#374151] mb-1.5">
-                                                Departure Station <span className="text-red-500">*</span>
+                                                Departure Station <span className="text-red-600">*</span>
                                             </label>
                                             <input
                                                 type="text"
@@ -825,7 +825,7 @@ const AddUnit = () => {
 
                                         <div>
                                             <label className="block text-[13px] font-[600] text-[#374151] mb-1.5">
-                                                Destination Station <span className="text-red-500">*</span>
+                                                Destination Station <span className="text-red-600">*</span>
                                             </label>
                                             <input
                                                 type="text"
@@ -839,7 +839,7 @@ const AddUnit = () => {
 
                                         <div>
                                             <label className="block text-[13px] font-[600] text-[#374151] mb-1.5">
-                                                Departure Time <span className="text-red-500">*</span>
+                                                Departure Time <span className="text-red-600">*</span>
                                             </label>
                                             <input
                                                 type="time"
@@ -852,7 +852,7 @@ const AddUnit = () => {
 
                                         <div>
                                             <label className="block text-[13px] font-[600] text-[#374151] mb-1.5">
-                                                Arrival Time <span className="text-red-500">*</span>
+                                                Arrival Time <span className="text-red-600">*</span>
                                             </label>
                                             <input
                                                 type="time"
@@ -865,7 +865,7 @@ const AddUnit = () => {
 
                                         <div className="sm:col-span-2 mt-2">
                                             <label className="block text-[13px] font-[600] text-[#374151] mb-2">
-                                                Operating Days <span className="text-red-500">*</span>
+                                                Operating Days <span className="text-red-600">*</span>
                                             </label>
                                             <div className="flex flex-wrap gap-2">
                                                 {DAYS_OF_WEEK.map((day) => {
@@ -898,7 +898,7 @@ const AddUnit = () => {
                                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                                         <div>
                                             <label className="block text-[13px] font-[600] text-[#374151] mb-1.5">
-                                                Coach Type / Class <span className="text-red-500">*</span>
+                                                Coach Type / Class <span className="text-red-600">*</span>
                                             </label>
                                             <select
                                                 name="class_type"
@@ -914,7 +914,7 @@ const AddUnit = () => {
 
                                         <div>
                                             <label className="block text-[13px] font-[600] text-[#374151] mb-1.5">
-                                                Number of Coaches <span className="text-red-500">*</span>
+                                                Number of Coaches <span className="text-red-600">*</span>
                                             </label>
                                             <input
                                                 type="number"
@@ -929,7 +929,7 @@ const AddUnit = () => {
 
                                         <div>
                                             <label className="block text-[13px] font-[600] text-[#374151] mb-1.5">
-                                                Seats per Coach <span className="text-red-500">*</span>
+                                                Seats per Coach <span className="text-red-600">*</span>
                                             </label>
                                             <input
                                                 type="number"
@@ -944,7 +944,7 @@ const AddUnit = () => {
 
                                         <div>
                                             <label className="block text-[13px] font-[600] text-[#374151] mb-1.5">
-                                                Total Capacity (Seats) <span className="text-red-500">*</span>
+                                                Total Capacity (Seats) <span className="text-red-600">*</span>
                                             </label>
                                             <input
                                                 type="number"
@@ -959,7 +959,7 @@ const AddUnit = () => {
 
                                         <div className="sm:col-span-2">
                                             <label className="block text-[13px] font-[600] text-[#374151] mb-1.5">
-                                                Seat Numbering <span className="text-red-500">*</span>
+                                                Seat Numbering <span className="text-red-600">*</span>
                                             </label>
                                             <select
                                                 name="seat_numbering"
@@ -1021,7 +1021,7 @@ const AddUnit = () => {
                                     <div className="space-y-3.5">
                                         <div>
                                             <label className="block text-[13px] font-[600] text-[#374151] mb-1.5">
-                                                First Class Fare (LKR) <span className="text-red-500">*</span>
+                                                First Class Fare (LKR) <span className="text-red-600">*</span>
                                             </label>
                                             <div className="relative">
                                                 <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[12px] font-[700] text-[#6B7280]">LKR</span>
@@ -1040,7 +1040,7 @@ const AddUnit = () => {
 
                                         <div>
                                             <label className="block text-[13px] font-[600] text-[#374151] mb-1.5">
-                                                Second Class Fare (LKR) <span className="text-red-500">*</span>
+                                                Second Class Fare (LKR) <span className="text-red-600">*</span>
                                             </label>
                                             <div className="relative">
                                                 <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[12px] font-[700] text-[#6B7280]">LKR</span>
@@ -1059,7 +1059,7 @@ const AddUnit = () => {
 
                                         <div>
                                             <label className="block text-[13px] font-[600] text-[#374151] mb-1.5">
-                                                Third Class Fare (LKR) <span className="text-red-500">*</span>
+                                                Third Class Fare (LKR) <span className="text-red-600">*</span>
                                             </label>
                                             <div className="relative">
                                                 <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[12px] font-[700] text-[#6B7280]">LKR</span>

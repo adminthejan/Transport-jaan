@@ -15,11 +15,13 @@ class ChatMessage extends Model
         'sender_id',
         'sender_side',
         'body',
+        'detected',
         'read_at',
     ];
 
     protected $casts = [
         'read_at' => 'datetime',
+        'detected' => 'array',
     ];
 
     public function conversation(): BelongsTo

@@ -377,7 +377,7 @@ const ReservationContent = () => {
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
                     {/* Search */}
                     <div>
-                        <label className="block text-[12px] font-[500] text-[#7B7B7A] mb-1">
+                        <label className="block text-[12px] font-[500] text-[#6B6B6A] mb-1">
                             Search
                         </label>
                         <input
@@ -391,7 +391,7 @@ const ReservationContent = () => {
 
                     {/* Status Filter */}
                     <div>
-                        <label className="block text-[12px] font-[500] text-[#7B7B7A] mb-1">
+                        <label className="block text-[12px] font-[500] text-[#6B6B6A] mb-1">
                             Status
                         </label>
                         <select
@@ -411,7 +411,7 @@ const ReservationContent = () => {
 
                     {/* Payment Status Filter */}
                     <div>
-                        <label className="block text-[12px] font-[500] text-[#7B7B7A] mb-1">
+                        <label className="block text-[12px] font-[500] text-[#6B6B6A] mb-1">
                             Payment Status
                         </label>
                         <select
@@ -428,7 +428,7 @@ const ReservationContent = () => {
 
                     {/* Start Date Filter */}
                     <div>
-                        <label className="block text-[12px] font-[500] text-[#7B7B7A] mb-1">
+                        <label className="block text-[12px] font-[500] text-[#6B6B6A] mb-1">
                             Start Date From
                         </label>
                         <input
@@ -441,7 +441,7 @@ const ReservationContent = () => {
 
                     {/* End Date Filter */}
                     <div>
-                        <label className="block text-[12px] font-[500] text-[#7B7B7A] mb-1">
+                        <label className="block text-[12px] font-[500] text-[#6B6B6A] mb-1">
                             End Date To
                         </label>
                         <input
@@ -455,7 +455,7 @@ const ReservationContent = () => {
 
                 {/* Filter Summary and Clear */}
                 <div className="flex justify-between items-center mt-4 pt-3 border-t border-[#00000033]">
-                    <div className="text-[14px] text-[#7B7B7A]">
+                    <div className="text-[14px] text-[#6B6B6A]">
                         Showing {currentReservations.length} of {filteredReservations.length} reservations
                         {filteredReservations.length !== reservations.length && (
                             <span className="text-[#0955AC] font-[600]"> (filtered from {reservations.length} total)</span>
@@ -482,7 +482,7 @@ const ReservationContent = () => {
             <div className="mt-10">
                 {loading ? (
                     <div className="flex justify-center items-center py-20">
-                        <div className="text-[16px] text-[#7B7B7A]">
+                        <div className="text-[16px] text-[#6B6B6A]">
                             Loading reservations...
                         </div>
                     </div>
@@ -509,7 +509,7 @@ const ReservationContent = () => {
                                 <tbody>
                                     {currentReservations.length === 0 ? (
                                         <tr>
-                                            <td colSpan="11" className="px-4 py-20 text-center text-[#7B7B7A]">
+                                            <td colSpan="11" className="px-4 py-20 text-center text-[#6B6B6A]">
                                                 No reservations found
                                             </td>
                                         </tr>
@@ -531,13 +531,13 @@ const ReservationContent = () => {
                                                 </td>
                                                 <td className="px-4 py-4 text-[14px] font-[500]">
                                                     <div>{reservation.warehouse_name || 'N/A'}</div>
-                                                    <div className="text-[12px] text-[#7B7B7A]">
+                                                    <div className="text-[12px] text-[#6B6B6A]">
                                                         {reservation.warehouse_location || ''}
                                                     </div>
                                                 </td>
                                                 <td className="px-4 py-4 text-[14px] font-[500]">
                                                     <div>{reservation.storage_type || "N/A"}</div>
-                                                    <div className="text-[12px] text-[#7B7B7A]">
+                                                    <div className="text-[12px] text-[#6B6B6A]">
                                                         {reservation.quantity ? `${reservation.quantity} units` : ""}
                                                     </div>
                                                 </td>
@@ -621,7 +621,7 @@ const ReservationContent = () => {
                             {/* Pagination */}
                             <div className="flex justify-between items-center gap-2 px-6 py-4 border-t border-[#00000033]">
                                 <div className="flex items-center">
-                                    <span className="mr-3 text-[#00000080] text-[15px]">
+                                    <span className="mr-3 text-[#595959] text-[15px]">
                                         Results per page
                                     </span>
                                     <select
@@ -679,7 +679,7 @@ const ReservationContent = () => {
                         {/* Mobile Card View */}
                         <div className="block xl:hidden space-y-4">
                             {currentReservations.length === 0 ? (
-                                <div className="bg-white rounded-lg shadow p-8 text-center text-[#7B7B7A]">
+                                <div className="bg-white rounded-lg shadow p-8 text-center text-[#6B6B6A]">
                                     No reservations found
                                 </div>
                             ) : (
@@ -694,7 +694,7 @@ const ReservationContent = () => {
                                                 <div className="text-[16px] font-[600] text-[#0955AC]">
                                                     {reservation.booking_reference || reservation.id}
                                                 </div>
-                                                <div className="text-[12px] text-[#7B7B7A]">
+                                                <div className="text-[12px] text-[#6B6B6A]">
                                                     Reserved: {reservation.reservation_date || reservation.created_at?.split('T')[0] || 'N/A'}
                                                 </div>
                                             </div>
@@ -744,23 +744,23 @@ const ReservationContent = () => {
 
                                         <div className="space-y-2">
                                             <div className="flex justify-between">
-                                                <span className="text-[12px] text-[#7B7B7A]">Client:</span>
+                                                <span className="text-[12px] text-[#6B6B6A]">Client:</span>
                                                 <span className="text-[14px] font-[500]">{reservation.company_name || 'N/A'}</span>
                                             </div>
                                             <div className="flex justify-between">
-                                                <span className="text-[12px] text-[#7B7B7A]">Warehouse:</span>
+                                                <span className="text-[12px] text-[#6B6B6A]">Warehouse:</span>
                                                 <span className="text-[14px] font-[500]">{reservation.warehouse_name || 'N/A'}</span>
                                             </div>
                                             <div className="flex justify-between">
-                                                <span className="text-[12px] text-[#7B7B7A]">Storage Type:</span>
+                                                <span className="text-[12px] text-[#6B6B6A]">Storage Type:</span>
                                                 <span className="text-[14px] font-[500]">{reservation.storage_type || "N/A"} {reservation.quantity ? `(${reservation.quantity} units)` : ""}</span>
                                             </div>
                                             <div className="flex justify-between">
-                                                <span className="text-[12px] text-[#7B7B7A]">Period:</span>
+                                                <span className="text-[12px] text-[#6B6B6A]">Period:</span>
                                                 <span className="text-[14px] font-[500]">{reservation.start_date || 'N/A'} - {reservation.end_date || 'N/A'}</span>
                                             </div>
                                             <div className="flex justify-between">
-                                                <span className="text-[12px] text-[#7B7B7A]">Amount:</span>
+                                                <span className="text-[12px] text-[#6B6B6A]">Amount:</span>
                                                 <span className="text-[14px] font-[500]">{(reservation.final_amount || reservation.total_amount) ? `Rs ${parseFloat(reservation.final_amount || reservation.total_amount).toFixed(2)}` : 'N/A'}</span>
                                             </div>
                                         </div>
@@ -792,7 +792,7 @@ const ReservationContent = () => {
                             <div className="bg-white rounded-lg shadow p-4">
                                 <div className="flex xl:flex-row flex-col justify-between items-center gap-2">
                                     <div className="flex items-center">
-                                        <span className="mr-3 text-[#00000080] text-[15px]">
+                                        <span className="mr-3 text-[#595959] text-[15px]">
                                             Results per page
                                         </span>
                                         <select
@@ -863,7 +863,7 @@ const ReservationContent = () => {
                         <div className="space-y-3 mb-6">
                             <div className="grid grid-cols-2 gap-4">
                                 <div>
-                                    <label className="text-[12px] font-[500] text-[#7B7B7A]">
+                                    <label className="text-[12px] font-[500] text-[#6B6B6A]">
                                         Reservation Reference
                                     </label>
                                     <div className="text-[14px] font-[600]">
@@ -871,7 +871,7 @@ const ReservationContent = () => {
                                     </div>
                                 </div>
                                 <div>
-                                    <label className="text-[12px] font-[500] text-[#7B7B7A]">
+                                    <label className="text-[12px] font-[500] text-[#6B6B6A]">
                                         Reserved Date
                                     </label>
                                     <div className="text-[14px] font-[600]">
@@ -881,7 +881,7 @@ const ReservationContent = () => {
                             </div>
 
                             <div>
-                                <label className="text-[12px] font-[500] text-[#7B7B7A]">
+                                <label className="text-[12px] font-[500] text-[#6B6B6A]">
                                     Client Name
                                 </label>
                                 <div className="text-[14px] font-[600]">
@@ -891,7 +891,7 @@ const ReservationContent = () => {
 
                             {selectedReservation.contact_person && (
                                 <div>
-                                    <label className="text-[12px] font-[500] text-[#7B7B7A]">
+                                    <label className="text-[12px] font-[500] text-[#6B6B6A]">
                                         Contact Person
                                     </label>
                                     <div className="text-[14px] font-[600]">
@@ -903,7 +903,7 @@ const ReservationContent = () => {
                             <div className="grid grid-cols-2 gap-4">
                                 {selectedReservation.contact_email && (
                                     <div>
-                                        <label className="text-[12px] font-[500] text-[#7B7B7A]">
+                                        <label className="text-[12px] font-[500] text-[#6B6B6A]">
                                             Email
                                         </label>
                                         <div className="text-[14px] font-[600]">
@@ -913,7 +913,7 @@ const ReservationContent = () => {
                                 )}
                                 {selectedReservation.contact_phone && (
                                     <div>
-                                        <label className="text-[12px] font-[500] text-[#7B7B7A]">
+                                        <label className="text-[12px] font-[500] text-[#6B6B6A]">
                                             Phone
                                         </label>
                                         <div className="text-[14px] font-[600]">
@@ -924,7 +924,7 @@ const ReservationContent = () => {
                             </div>
 
                             <div>
-                                <label className="text-[12px] font-[500] text-[#7B7B7A]">
+                                <label className="text-[12px] font-[500] text-[#6B6B6A]">
                                     Warehouse
                                 </label>
                                 <div className="text-[14px] font-[600]">
@@ -935,7 +935,7 @@ const ReservationContent = () => {
 
                             <div className="grid grid-cols-2 gap-4">
                                 <div>
-                                    <label className="text-[12px] font-[500] text-[#7B7B7A]">
+                                    <label className="text-[12px] font-[500] text-[#6B6B6A]">
                                         Storage Type
                                     </label>
                                     <div className="text-[14px] font-[600]">
@@ -943,7 +943,7 @@ const ReservationContent = () => {
                                     </div>
                                 </div>
                                 <div>
-                                    <label className="text-[12px] font-[500] text-[#7B7B7A]">
+                                    <label className="text-[12px] font-[500] text-[#6B6B6A]">
                                         Quantity
                                     </label>
                                     <div className="text-[14px] font-[600]">
@@ -954,7 +954,7 @@ const ReservationContent = () => {
 
                             {selectedReservation.goods_type && (
                                 <div>
-                                    <label className="text-[12px] font-[500] text-[#7B7B7A]">
+                                    <label className="text-[12px] font-[500] text-[#6B6B6A]">
                                         Goods Type
                                     </label>
                                     <div className="text-[14px] font-[600]">
@@ -965,7 +965,7 @@ const ReservationContent = () => {
 
                             {selectedReservation.special_requirements && (
                                 <div>
-                                    <label className="text-[12px] font-[500] text-[#7B7B7A]">
+                                    <label className="text-[12px] font-[500] text-[#6B6B6A]">
                                         Special Requirements
                                     </label>
                                     <div className="text-[14px] font-[600]">
@@ -976,7 +976,7 @@ const ReservationContent = () => {
 
                             <div className="grid grid-cols-2 gap-4">
                                 <div>
-                                    <label className="text-[12px] font-[500] text-[#7B7B7A]">
+                                    <label className="text-[12px] font-[500] text-[#6B6B6A]">
                                         Start Date
                                     </label>
                                     <div className="text-[14px] font-[600]">
@@ -984,7 +984,7 @@ const ReservationContent = () => {
                                     </div>
                                 </div>
                                 <div>
-                                    <label className="text-[12px] font-[500] text-[#7B7B7A]">
+                                    <label className="text-[12px] font-[500] text-[#6B6B6A]">
                                         End Date
                                     </label>
                                     <div className="text-[14px] font-[600]">
@@ -995,7 +995,7 @@ const ReservationContent = () => {
 
                             {selectedReservation.duration && (
                                 <div>
-                                    <label className="text-[12px] font-[500] text-[#7B7B7A]">
+                                    <label className="text-[12px] font-[500] text-[#6B6B6A]">
                                         Duration
                                     </label>
                                     <div className="text-[14px] font-[600]">
@@ -1005,7 +1005,7 @@ const ReservationContent = () => {
                             )}
 
                             <div>
-                                <label className="text-[12px] font-[500] text-[#7B7B7A]">
+                                <label className="text-[12px] font-[500] text-[#6B6B6A]">
                                     Total Amount
                                 </label>
                                 <div className="text-[16px] font-[700]">
@@ -1015,7 +1015,7 @@ const ReservationContent = () => {
 
                             {selectedReservation.notes && (
                                 <div>
-                                    <label className="text-[12px] font-[500] text-[#7B7B7A]">
+                                    <label className="text-[12px] font-[500] text-[#6B6B6A]">
                                         Notes
                                     </label>
                                     <div className="text-[14px] font-[600]">
@@ -1034,7 +1034,7 @@ const ReservationContent = () => {
                                     <div className="grid grid-cols-2 gap-4">
                                         {selectedReservation.cancelled_by && (
                                             <div>
-                                                <label className="text-[12px] font-[500] text-[#7B7B7A]">
+                                                <label className="text-[12px] font-[500] text-[#6B6B6A]">
                                                     Cancelled By
                                                 </label>
                                                 <div className="text-[14px] font-[600]">
@@ -1050,7 +1050,7 @@ const ReservationContent = () => {
 
                                         {selectedReservation.cancelled_at && (
                                             <div>
-                                                <label className="text-[12px] font-[500] text-[#7B7B7A]">
+                                                <label className="text-[12px] font-[500] text-[#6B6B6A]">
                                                     Cancelled At
                                                 </label>
                                                 <div className="text-[14px] font-[600]">
@@ -1063,7 +1063,7 @@ const ReservationContent = () => {
                                     {selectedReservation.refund_percentage !== undefined && (
                                         <div className="grid grid-cols-2 gap-4">
                                             <div>
-                                                <label className="text-[12px] font-[500] text-[#7B7B7A]">
+                                                <label className="text-[12px] font-[500] text-[#6B6B6A]">
                                                     Refund Percentage
                                                 </label>
                                                 <div className="text-[14px] font-[600]">
@@ -1078,10 +1078,10 @@ const ReservationContent = () => {
 
                                             {selectedReservation.refund_amount !== undefined && (
                                                 <div>
-                                                    <label className="text-[12px] font-[500] text-[#7B7B7A]">
+                                                    <label className="text-[12px] font-[500] text-[#6B6B6A]">
                                                         Refund Amount
                                                     </label>
-                                                    <div className="text-[16px] font-[700] text-green-600">
+                                                    <div className="text-[16px] font-[700] text-green-700">
                                                         Rs {parseFloat(selectedReservation.refund_amount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                                     </div>
                                                 </div>
@@ -1091,7 +1091,7 @@ const ReservationContent = () => {
 
                                     {selectedReservation.cancellation_reason && (
                                         <div>
-                                            <label className="text-[12px] font-[500] text-[#7B7B7A]">
+                                            <label className="text-[12px] font-[500] text-[#6B6B6A]">
                                                 Cancellation Reason
                                             </label>
                                             <div className="text-[14px] font-[600] bg-gray-50 p-3 rounded">
@@ -1131,7 +1131,7 @@ const ReservationContent = () => {
                             {selectedReservation.status?.toLowerCase() === "pending" && (
                                 <button
                                     onClick={handleConfirm}
-                                    className="px-4 py-2 bg-green-600 text-white rounded-[5px] text-[14px] font-[700]"
+                                    className="px-4 py-2 bg-green-700 text-white rounded-[5px] text-[14px] font-[700]"
                                 >
                                     Confirm
                                 </button>
@@ -1177,7 +1177,7 @@ const ReservationContent = () => {
                             <div className="bg-amber-50 border border-amber-200 rounded-lg p-4">
                                 <div className="flex gap-3">
                                     <div className="flex-shrink-0">
-                                        <svg className="w-6 h-6 text-amber-600" fill="currentColor" viewBox="0 0 20 20">
+                                        <svg className="w-6 h-6 text-amber-700" fill="currentColor" viewBox="0 0 20 20">
                                             <path fillRule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
                                         </svg>
                                     </div>
@@ -1215,7 +1215,7 @@ const ReservationContent = () => {
                             {/* Cancellation Reason */}
                             <div>
                                 <label className="block text-[14px] font-[600] mb-2 text-gray-700">
-                                    Cancellation Reason <span className="text-red-500">*</span>
+                                    Cancellation Reason <span className="text-red-600">*</span>
                                 </label>
                                 <textarea
                                     value={cancellationReason}
@@ -1272,7 +1272,7 @@ const ReservationContent = () => {
                                 <div className="flex items-start gap-3">
                                     <div className="flex-shrink-0">
                                         <svg className={`w-6 h-6 ${cancellationToView.cancelled_by === 'vendor'
-                                                ? 'text-orange-600'
+                                                ? 'text-orange-700'
                                                 : 'text-blue-600'
                                             }`} fill="currentColor" viewBox="0 0 20 20">
                                             <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
@@ -1357,7 +1357,7 @@ const ReservationContent = () => {
                             {/* Refund Status */}
                             <div className="bg-green-50 border border-green-200 rounded-lg p-4">
                                 <div className="flex items-center gap-2 mb-2">
-                                    <svg className="w-5 h-5 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                    <svg className="w-5 h-5 text-green-700" fill="currentColor" viewBox="0 0 20 20">
                                         <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                                     </svg>
                                     <h3 className="text-[14px] font-[700] text-green-800">Refund Information</h3>

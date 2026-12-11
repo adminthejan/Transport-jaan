@@ -8,6 +8,7 @@ use App\Models\ChatMessage;
 use App\Models\Courier\CourierShipment;
 use App\Models\TrainSchedule;
 use App\Models\User;
+use App\Support\ChatContactDetector;
 use App\Models\Vehicle;
 use App\Models\VendorUserMembership;
 use App\Models\Warehouse\WarehouseUnit;
@@ -286,6 +287,8 @@ class ChatController extends Controller
                 'sender_id' => $request->user()->id,
                 'sender_side' => $side,
                 'body' => $body,
+                // Platform staff review contact details shared between clients and vendors.
+                'detected' => $conversation->type === 'support' ? null : ChatContactDetector::detect($body),
             ]);
             $conversation->forceFill(['last_message_at' => $message->created_at])->save();
 

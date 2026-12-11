@@ -4,10 +4,10 @@ import { Car, Ticket, Package, Warehouse, Truck, Route as RouteIcon, ArrowRight 
 const SERVICE_ICON = {
     "Vehicle Rental": { icon: Car, tone: "bg-blue-50 text-blue-600" },
     "Ticket Booking": { icon: Ticket, tone: "bg-violet-50 text-violet-600" },
-    "Courier Service": { icon: Package, tone: "bg-orange-50 text-orange-600" },
-    Warehousing: { icon: Warehouse, tone: "bg-teal-50 text-teal-600" },
-    Freight: { icon: Truck, tone: "bg-sky-50 text-sky-600" },
-    Multimodal: { icon: RouteIcon, tone: "bg-rose-50 text-rose-600" },
+    "Courier Service": { icon: Package, tone: "bg-orange-50 text-orange-700" },
+    Warehousing: { icon: Warehouse, tone: "bg-teal-50 text-teal-700" },
+    Freight: { icon: Truck, tone: "bg-sky-50 text-sky-700" },
+    Multimodal: { icon: RouteIcon, tone: "bg-rose-50 text-rose-700" },
 };
 
 const Card = ({ title, description, index, subOptions, canAccess = true, onAccessDenied }) => {
@@ -44,7 +44,7 @@ const Card = ({ title, description, index, subOptions, canAccess = true, onAcces
     return (
         <div
             className={`rounded-2xl border border-slate-200/70 bg-white p-6 text-left shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.08)] transition-all duration-200 ${
-                canAccess ? "cursor-pointer hover:-translate-y-0.5 hover:shadow-lg" : "cursor-pointer opacity-80"
+                canAccess ? "cursor-pointer hover:-translate-y-0.5 hover:shadow-lg" : "cursor-pointer bg-slate-50/60"
             }`}
             onClick={() => handleNavigate()}
         >
@@ -53,7 +53,7 @@ const Card = ({ title, description, index, subOptions, canAccess = true, onAcces
                     <Icon className="h-5 w-5" />
                 </span>
                 <h2 className="poppins flex-1 text-[17px] font-[700] text-slate-900">{title}</h2>
-                {canAccess && <ArrowRight className="h-4 w-4 text-slate-300" />}
+                {canAccess && <ArrowRight className="h-4 w-4 text-slate-400" />}
             </div>
             <p className="mt-3 text-[13px] leading-relaxed text-slate-500">{description}</p>
             {!canAccess && (

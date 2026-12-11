@@ -35,7 +35,7 @@ const ServiceProviderReview = ({ vendor, vendorProfile, serviceRegistrations, ac
                         initial={{ opacity: 0, y: -20 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -20 }}
-                        className="fixed top-4 right-4 bg-green-600 text-white px-4 py-2 rounded-md shadow-lg z-50"
+                        className="fixed top-4 right-4 bg-green-700 text-white px-4 py-2 rounded-md shadow-lg z-50"
                     >
                         {flash.success}
                     </motion.div>
@@ -62,7 +62,7 @@ const ServiceProviderReview = ({ vendor, vendorProfile, serviceRegistrations, ac
                     <div className="flex items-center gap-4">
                         <Link
                             href="/superadmin/users/service-providers"
-                            className="text-[#5B8DEF] text-[14px] hover:text-[#0E43FB] transition-colors"
+                            className="text-[#5B8DEF] text-[14px] hover:text-[#6EA8FF] transition-colors"
                         >
                             ← Back to Service Providers
                         </Link>
@@ -96,11 +96,11 @@ const ServiceProviderReview = ({ vendor, vendorProfile, serviceRegistrations, ac
                                     <span className="text-[#AEB9E1] text-[12px]">{vendor?.email}</span>
                                     {vendor?.phone && (
                                         <>
-                                            <span className="text-[#343B4F]">|</span>
+                                            <span className="text-[#7E8AB2]">|</span>
                                             <span className="text-[#AEB9E1] text-[12px]">{vendor.phone}</span>
                                         </>
                                     )}
-                                    <span className="text-[#343B4F]">|</span>
+                                    <span className="text-[#7E8AB2]">|</span>
                                     <span className="text-[#AEB9E1] text-[12px] capitalize">{vendor?.vendor_type}</span>
                                 </div>
                                 <p className="text-[#AEB9E1] text-[11px] mt-1">Registered {vendor?.registered_ago}</p>
@@ -128,7 +128,7 @@ const ServiceProviderReview = ({ vendor, vendorProfile, serviceRegistrations, ac
                                     onClick={() => setActiveTab(tab.key)}
                                     className={`px-5 py-3 text-[13px] font-[500] transition-colors border-b-2 -mb-[1px] ${
                                         activeTab === tab.key
-                                            ? 'text-[#0E43FB] border-[#0E43FB]'
+                                            ? 'text-[#6EA8FF] border-[#0E43FB]'
                                             : 'text-[#AEB9E1] border-transparent hover:text-white'
                                     }`}
                                 >

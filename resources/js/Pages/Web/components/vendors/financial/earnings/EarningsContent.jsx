@@ -41,9 +41,9 @@ const EarningsContent = () => {
 
     const kpis = [
         { label: "Total Earned", value: `$${Number(stats?.total_earned ?? 0).toFixed(2)}`, sub: `${stats?.paid_count || 0} paid bookings`, icon: Wallet, tone: "bg-blue-50 text-[#0955AC]" },
-        { label: "Pending Payouts", value: `$${Number(stats?.total_pending ?? 0).toFixed(2)}`, sub: `${stats?.pending_count || 0} awaiting payout`, icon: Clock, tone: "bg-amber-50 text-amber-600" },
-        { label: "Reversed", value: `$${Number(stats?.total_reversed ?? 0).toFixed(2)}`, sub: `${stats?.reversed_count || 0} from cancellations`, icon: RotateCcw, tone: "bg-rose-50 text-rose-600" },
-        { label: "Commission Records", value: earnings.length, sub: "Total tracked entries", icon: TrendingUp, tone: "bg-emerald-50 text-emerald-600" },
+        { label: "Pending Payouts", value: `$${Number(stats?.total_pending ?? 0).toFixed(2)}`, sub: `${stats?.pending_count || 0} awaiting payout`, icon: Clock, tone: "bg-amber-50 text-amber-700" },
+        { label: "Reversed", value: `$${Number(stats?.total_reversed ?? 0).toFixed(2)}`, sub: `${stats?.reversed_count || 0} from cancellations`, icon: RotateCcw, tone: "bg-rose-50 text-rose-700" },
+        { label: "Commission Records", value: earnings.length, sub: "Total tracked entries", icon: TrendingUp, tone: "bg-emerald-50 text-emerald-700" },
     ];
 
     const statusBadge = (status) => {
@@ -62,7 +62,7 @@ const EarningsContent = () => {
                 </h1>
                 <p className="text-[13px] text-slate-500 mt-0.5">
                     Your share of the platform commission on confirmed bookings. Amounts marked{" "}
-                    <span className="font-[600] text-rose-600">Failed</span> were reversed due to cancellations.
+                    <span className="font-[600] text-rose-700">Failed</span> were reversed due to cancellations.
                 </p>
             </div>
 
@@ -81,7 +81,7 @@ const EarningsContent = () => {
                             <div className="min-w-0">
                                 <p className="text-[12px] font-[500] text-slate-500 truncate">{c.label}</p>
                                 <p className="text-[22px] font-[700] text-slate-900 mt-1 leading-tight">{c.value}</p>
-                                <p className="text-[11px] text-slate-400 mt-1 truncate">{c.sub}</p>
+                                <p className="text-[11px] text-slate-500 mt-1 truncate">{c.sub}</p>
                             </div>
                             <div className={`size-10 rounded-xl flex items-center justify-center shrink-0 ${c.tone}`}>
                                 <Icon className="size-5" />
@@ -124,7 +124,7 @@ const EarningsContent = () => {
                         </p>
                     </div>
                     <div className="relative w-full md:w-72">
-                        <Search className="size-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                        <Search className="size-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
                         <input
                             type="text"
                             value={searchTerm}
@@ -168,7 +168,7 @@ const EarningsContent = () => {
                                 ))
                             ) : (
                                 <tr>
-                                    <td colSpan="7" className="py-12 text-center text-slate-400 text-[13px]">
+                                    <td colSpan="7" className="py-12 text-center text-slate-500 text-[13px]">
                                         No commission records yet. They appear here once one of your bookings is confirmed.
                                     </td>
                                 </tr>
@@ -195,7 +195,7 @@ const EarningsContent = () => {
                                 <span>Your share ({e.commissionPercentage}%)</span>
                                 <span className="font-[700] text-slate-900">${e.vendorAmount.toFixed(2)}</span>
                             </div>
-                            <div className="text-[11px] text-slate-400">{e.paidAt ?? e.createdAt}</div>
+                            <div className="text-[11px] text-slate-500">{e.paidAt ?? e.createdAt}</div>
                         </div>
                     ))}
                 </div>

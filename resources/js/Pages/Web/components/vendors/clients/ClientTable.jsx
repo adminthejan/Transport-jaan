@@ -165,7 +165,7 @@ const ClientTable = () => {
 
                 <div className="flex flex-wrap items-center gap-2.5">
                     <div className="relative flex-1 sm:flex-initial sm:w-64">
-                        <Search className="size-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                        <Search className="size-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
                         <input
                             type="text"
                             value={searchTerm}
@@ -251,7 +251,7 @@ const ClientTable = () => {
                                 ))
                             ) : (
                                 <tr>
-                                    <td colSpan="6" className="py-12 text-center text-slate-400 text-[13px]">
+                                    <td colSpan="6" className="py-12 text-center text-slate-500 text-[13px]">
                                         No clients found for the selected filter.
                                     </td>
                                 </tr>
@@ -288,7 +288,7 @@ const ClientTable = () => {
                             </div>
                         ))
                     ) : (
-                        <p className="text-center text-slate-400 text-[13px] py-8">No clients found.</p>
+                        <p className="text-center text-slate-500 text-[13px] py-8">No clients found.</p>
                     )}
                 </div>
             )}
@@ -318,7 +318,7 @@ const ClientTable = () => {
                         </button>
                         {getPageNumbers().map((num, idx) =>
                             num === "..." ? (
-                                <span key={idx} className="px-2 text-slate-400">...</span>
+                                <span key={idx} className="px-2 text-slate-500">...</span>
                             ) : (
                                 <button
                                     key={num}

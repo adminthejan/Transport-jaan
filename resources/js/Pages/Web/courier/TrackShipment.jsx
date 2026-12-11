@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { router } from "@inertiajs/react";
+import { Link, router } from "@inertiajs/react";
 import { Search, Package, Truck, CheckCircle, Clock, MapPin, AlertCircle, Mail, KeyRound, ShieldCheck } from "lucide-react";
 import Header from "../home/client/ClientHeader";
 import Footer from "../layouts/Footer";
@@ -13,7 +13,7 @@ const STATUS_STYLES = {
     cancelled: { label: "Cancelled", color: "bg-red-50 text-red-700 border-red-200", icon: AlertCircle },
 };
 
-const TrackShipment = ({ reference: initialReference, email: initialEmail, result, notFound, needsVerification }) => {
+const TrackShipment = ({ reference: initialReference, email: initialEmail, result, notFound, needsVerification, paymentRequired }) => {
     const [reference, setReference] = useState(initialReference || "");
     const [email, setEmail] = useState(initialEmail || "");
     const [pin, setPin] = useState("");
@@ -38,7 +38,7 @@ const TrackShipment = ({ reference: initialReference, email: initialEmail, resul
                     <Package className="w-10 h-10 text-[#0955AC] mx-auto mb-3" />
                     <h1 className="text-3xl md:text-4xl font-extrabold text-[#0F172A]">Track Your Shipment</h1>
                     <p className="text-[#64748B] mt-2">
-                        Enter your reference number, the email on the shipment, and your 6-digit tracking PIN.
+                        Logged in? Just enter your reference number. Otherwise add the email on the shipment and your 6-digit tracking PIN.
                     </p>
                 </div>
 
@@ -94,6 +94,25 @@ const TrackShipment = ({ reference: initialReference, email: initialEmail, resul
                         <AlertCircle className="w-8 h-8 text-red-400 mx-auto mb-3" />
                         <p className="text-[#334155] font-[700]">We couldn't find a shipment with that reference number.</p>
                         <p className="text-[#94A3B8] text-[13px] mt-1">Double-check the reference and try again.</p>
+                    </div>
+                )}
+
+                {paymentRequired && (
+                    <div className="text-center py-10 px-4 bg-white rounded-2xl border border-[#EEF2F6] shadow-sm">
+                        <Clock className="w-8 h-8 text-amber-500 mx-auto mb-3" />
+                        <p className="text-[#334155] font-[700]">Complete your card payment to track {paymentRequired.reference}.</p>
+                        <p className="text-[#94A3B8] text-[13px] mt-1">
+                            {paymentRequired.awaitingVendor
+                                ? "You can pay once the vendor approves this shipment."
+                                : paymentRequired.checkoutUrl
+                                  ? "Tracking opens as soon as the payment goes through."
+                                  : "Log in to the account that booked this shipment to pay."}
+                        </p>
+                        {paymentRequired.checkoutUrl && (
+                            <Link href={paymentRequired.checkoutUrl} className="mt-4 inline-block rounded-[10px] bg-[#0955AC] px-6 py-2.5 text-[13px] font-[700] text-white hover:bg-[#073E82]">
+                                Pay now
+                            </Link>
+                        )}
                     </div>
                 )}
 

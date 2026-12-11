@@ -27,7 +27,7 @@ const VehicleInfo = () => {
 
     return (
         <div className="poppins w-full h-auto">
-            <h1 className="text-[12px] font-[600] text-[#00000080]">
+            <h1 className="text-[12px] font-[600] text-[#595959]">
                 {warehouseData.type}
             </h1>
             <div className="flex flex-col md:flex-row justify-between">
@@ -41,7 +41,7 @@ const VehicleInfo = () => {
                             warehouseData.availability_status === 'Available' ? 'bg-[#3C9A34]' : 'bg-[#D97706]'
                         }`} />
                         <h1 className={`text-[10px] ${
-                            warehouseData.availability_status === 'Available' ? 'text-[#3C9A34]' : 'text-[#D97706]'
+                            warehouseData.availability_status === 'Available' ? 'text-[#2F7D27]' : 'text-[#D97706]'
                         }`}>
                             {warehouseData.availability_status}
                         </h1>
@@ -50,7 +50,7 @@ const VehicleInfo = () => {
                 <div className="flex flex-col md:flex-row items-center gap-5">
                     <div className="figtree text-right">
                         <div className="text-[20px] font-[700]">${warehouseData.price}</div>
-                        <div className="text-[12px] text-[#7B7B7A]">{warehouseData.pricing_model.replace(/_/g, ' ')}</div>
+                        <div className="text-[12px] text-[#6B6B6A]">{warehouseData.pricing_model.replace(/_/g, ' ')}</div>
                     </div>
                 </div>
             </div>
@@ -64,25 +64,25 @@ const VehicleInfo = () => {
             {/* Quick Info Section */}
             <div className="py-5 grid grid-cols-2 md:grid-cols-4 gap-4 text-[12px] poppins">
                 <div>
-                    <div className="text-[#7B7B7A]">Total Area</div>
+                    <div className="text-[#6B6B6A]">Total Area</div>
                     <div className="font-[600]">{warehouseData.total_area} sqft</div>
                 </div>
                 <div>
-                    <div className="text-[#7B7B7A]">Capacity</div>
+                    <div className="text-[#6B6B6A]">Capacity</div>
                     <div className="font-[600]">{warehouseData.capacity} units</div>
                 </div>
                 <div>
-                    <div className="text-[#7B7B7A]">Type</div>
+                    <div className="text-[#6B6B6A]">Type</div>
                     <div className="font-[600]">{warehouseData.type}</div>
                 </div>
                 <div>
-                    <div className="text-[#7B7B7A]">Key Amenities</div>
+                    <div className="text-[#6B6B6A]">Key Amenities</div>
                     <div className="font-[600]">{warehouseData.amenities.slice(0, 2).join(', ')}</div>
                 </div>
             </div>
 
             <div className="py-10">
-                <div className="flex flex-col md:flex-row md:gap-20 px-20 text-[12px] font-[600] text-[#00000080] border-b-[2px] border-[#0000001F]">
+                <div className="flex flex-col md:flex-row md:gap-20 px-20 text-[12px] font-[600] text-[#595959] border-b-[2px] border-[#0000001F]">
                     <h1
                         className={`border-b-[2px] pb-5 w-[120px] flex justify-center items-center cursor-pointer ${
                             selectedTab === "warehouse-details"

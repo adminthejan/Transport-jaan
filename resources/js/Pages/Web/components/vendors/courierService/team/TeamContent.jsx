@@ -796,7 +796,7 @@ const TeamContent = () => {
                     {Array.isArray(team.activity) && team.activity.length > 0 ? team.activity.map((item) => (
                         <div key={item.id} className="border border-[#E5E7EB] rounded-[8px] px-3 py-3">
                             <p className="text-[13px] font-[700]">{item.description}</p>
-                            <p className="text-[11px] text-[#6B7280] mt-1">{titleCase(item.action)} • {item.actorName || "Unknown"} • {formatDateTime(item.createdAt)}</p>
+                            <p className="text-[11px] text-[#4B5563] mt-1">{titleCase(item.action)} • {item.actorName || "Unknown"} • {formatDateTime(item.createdAt)}</p>
                             <button type="button" onClick={() => openActivityDetail(item)} className="mt-2 h-[26px] px-2 rounded-[6px] border border-[#D1D5DB] text-[11px] font-[700]">View Details</button>
                         </div>
                     )) : (
@@ -858,11 +858,11 @@ const TeamContent = () => {
                         <div className="mt-4">
                             <div className="mb-3 border border-[#E5E7EB] rounded-[8px] p-3 bg-[#F9FAFB]">
                                 <p className="text-[12px] font-[700] text-[#374151]">New-User Wizard Preview</p>
-                                <p className="text-[11px] text-[#6B7280] mt-1">Role: {titleCase(createForm.role || "-")}</p>
-                                <p className="text-[11px] text-[#6B7280] mt-1">Effective permissions after role + defaults + explicit grants + deny rules: {createPreview?.summary?.allowedCount ?? effectiveCreatePermissions.length}</p>
-                                <p className="text-[11px] text-[#6B7280] mt-1">Data scope: {titleCase(effectiveCreateScope.scope)}</p>
-                                <p className="text-[11px] text-[#6B7280] mt-1">Region zones: {effectiveCreateScope.regionZones.length > 0 ? effectiveCreateScope.regionZones.join(", ") : "Any"}</p>
-                                <p className="text-[11px] text-[#6B7280] mt-1">Hub branches: {effectiveCreateScope.hubBranches.length > 0 ? effectiveCreateScope.hubBranches.join(", ") : "Any"}</p>
+                                <p className="text-[11px] text-[#4B5563] mt-1">Role: {titleCase(createForm.role || "-")}</p>
+                                <p className="text-[11px] text-[#4B5563] mt-1">Effective permissions after role + defaults + explicit grants + deny rules: {createPreview?.summary?.allowedCount ?? effectiveCreatePermissions.length}</p>
+                                <p className="text-[11px] text-[#4B5563] mt-1">Data scope: {titleCase(effectiveCreateScope.scope)}</p>
+                                <p className="text-[11px] text-[#4B5563] mt-1">Region zones: {effectiveCreateScope.regionZones.length > 0 ? effectiveCreateScope.regionZones.join(", ") : "Any"}</p>
+                                <p className="text-[11px] text-[#4B5563] mt-1">Hub branches: {effectiveCreateScope.hubBranches.length > 0 ? effectiveCreateScope.hubBranches.join(", ") : "Any"}</p>
                                 {selectedProvisioningBundle && (
                                     <p className="text-[11px] text-[#0F3D8A] mt-1">Bundle: {selectedProvisioningBundle.label}</p>
                                 )}
@@ -890,7 +890,7 @@ const TeamContent = () => {
                                     </select>
                                 </div>
 
-                                {previewBusy && <p className="text-[11px] text-[#6B7280] mt-1">Calculating effective access preview...</p>}
+                                {previewBusy && <p className="text-[11px] text-[#4B5563] mt-1">Calculating effective access preview...</p>}
                                 {(createPreview?.denied || []).length > 0 && (
                                     <div className="mt-2 border border-[#FECACA] bg-[#FEF2F2] rounded-[8px] p-2">
                                         <p className="text-[11px] font-[700] text-[#991B1B]">Why denied</p>
@@ -973,8 +973,8 @@ const TeamContent = () => {
 
                         <div className="mb-3 border border-[#E5E7EB] rounded-[8px] p-3">
                             <p className="text-[12px] font-[700] text-[#374151]">Role Preset Preview</p>
-                            <p className="text-[11px] text-[#6B7280] mt-1">{editForm.role || "-"} gives {selectedEditRolePermissions.length} permissions by default.</p>
-                            <p className="text-[11px] text-[#6B7280] mt-1">Effective permissions after role + defaults + explicit grants + deny rules: {editPreview?.summary?.allowedCount ?? effectiveEditPermissions.length}</p>
+                            <p className="text-[11px] text-[#4B5563] mt-1">{editForm.role || "-"} gives {selectedEditRolePermissions.length} permissions by default.</p>
+                            <p className="text-[11px] text-[#4B5563] mt-1">Effective permissions after role + defaults + explicit grants + deny rules: {editPreview?.summary?.allowedCount ?? effectiveEditPermissions.length}</p>
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-2 mt-2">
                                 <select
@@ -999,7 +999,7 @@ const TeamContent = () => {
                                 </select>
                             </div>
 
-                            {previewBusy && <p className="text-[11px] text-[#6B7280] mt-1">Calculating effective access preview...</p>}
+                            {previewBusy && <p className="text-[11px] text-[#4B5563] mt-1">Calculating effective access preview...</p>}
                             {(editPreview?.denied || []).length > 0 && (
                                 <div className="mt-2 border border-[#FECACA] bg-[#FEF2F2] rounded-[8px] p-2">
                                     <p className="text-[11px] font-[700] text-[#991B1B]">Why denied</p>

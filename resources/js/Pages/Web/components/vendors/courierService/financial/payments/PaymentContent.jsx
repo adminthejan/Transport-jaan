@@ -361,7 +361,7 @@ const PaymentContent = () => {
                             </div>
 
                             <div className="h-[40px] bg-[#F3F3F3] rounded-[6px] flex items-center px-3 gap-2">
-                                <span className="text-[13px] text-[#6c7583] whitespace-nowrap">Rows</span>
+                                <span className="text-[13px] text-[#4B5563] whitespace-nowrap">Rows</span>
                                 <select
                                     className="w-full bg-transparent border-none outline-none shadow-none focus:ring-0 text-[14px]"
                                     value={filters.perPage}
@@ -415,7 +415,7 @@ const PaymentContent = () => {
                             <tbody>
                                 {rows.length === 0 && (
                                     <tr>
-                                        <td colSpan={9} className="px-4 py-10 text-center text-[14px] text-[#6c7583]">
+                                        <td colSpan={9} className="px-4 py-10 text-center text-[14px] text-[#4B5563]">
                                             No courier payment transactions found for the current filters.
                                         </td>
                                     </tr>

@@ -103,7 +103,7 @@ const Land = ({ statusFilter, approvalFilter }) => {
         <div className="poppins flex flex-col items-center min-h-screen w-full gap-1">
             <div className="w-[962px] flex flex-row justify-between items-center text-white text-[16px] font-500 pt-6">
                 <h1>Land vehicles</h1>
-                <h1 className="text-[#0955AC] text-[14px] font-400">
+                <h1 className="text-[#5B8DEF] text-[14px] font-400">
                     1 - {filteredVehicles.length} <span className="text-[#AEB9E1]">of {vehicles.length}</span>
                 </h1>
             </div>

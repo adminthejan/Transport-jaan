@@ -1071,14 +1071,14 @@ const VendorProfile = () => {
                                                     ? "bg-[#0955AC] text-white shadow-lg shadow-blue-200"
                                                     : isCompleted
                                                         ? "bg-green-50 text-green-700 hover:bg-green-100"
-                                                        : "bg-gray-50 text-gray-400 hover:bg-gray-100"
+                                                        : "bg-gray-50 text-gray-500 hover:bg-gray-100"
                                                 } ${isStepDisabled ? "cursor-default" : "cursor-pointer"}`}
                                         >
                                             <div
                                                 className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold ${isActive
                                                         ? "bg-white text-[#0955AC]"
                                                         : isCompleted
-                                                            ? "bg-green-500 text-white"
+                                                            ? "bg-green-700 text-white"
                                                             : "bg-gray-200 text-gray-500"
                                                     }`}
                                             >
@@ -1115,7 +1115,7 @@ const VendorProfile = () => {
                 {/* Toast Messages */}
                 {successMessage && (
                     <div className="fixed top-4 right-4 z-50 animate-fade-in">
-                        <div className="bg-green-500 text-white px-5 py-3 rounded-lg shadow-lg flex items-center gap-2">
+                        <div className="bg-green-700 text-white px-5 py-3 rounded-lg shadow-lg flex items-center gap-2">
                             <Check className="w-4 h-4" />
                             <span className="text-sm font-medium">{successMessage}</span>
                             <button onClick={() => setSuccessMessage("")} className="ml-2">
@@ -1168,8 +1168,8 @@ const VendorProfile = () => {
                                             </div>
                                         ) : (
                                             <label className="w-24 h-24 rounded-xl border-2 border-dashed border-gray-300 flex flex-col items-center justify-center cursor-pointer hover:border-[#0955AC] hover:bg-blue-50 transition-colors">
-                                                <Upload className="w-6 h-6 text-gray-400" />
-                                                <span className="text-[10px] text-gray-400 mt-1">
+                                                <Upload className="w-6 h-6 text-gray-500" />
+                                                <span className="text-[10px] text-gray-500 mt-1">
                                                     Upload
                                                 </span>
                                                 <input
@@ -1200,7 +1200,7 @@ const VendorProfile = () => {
                                     {/* Company Name / Full Name */}
                                     <div className={isBusiness ? "md:col-span-2" : ""}>
                                         <label className="block text-sm font-medium text-gray-700 mb-1">
-                                            {isBusiness ? "Company Name" : "Full Name"} <span className="text-red-500">*</span>
+                                            {isBusiness ? "Company Name" : "Full Name"} <span className="text-red-600">*</span>
                                         </label>
                                         <input
                                             type="text"
@@ -1212,7 +1212,7 @@ const VendorProfile = () => {
                                             placeholder={isBusiness ? "Enter your company name" : "Enter your full name"}
                                         />
                                         {localErrors.company_name && (
-                                            <p className="text-xs text-red-500 mt-1">{localErrors.company_name}</p>
+                                            <p className="text-xs text-red-600 mt-1">{localErrors.company_name}</p>
                                         )}
                                     </div>
 
@@ -1220,7 +1220,7 @@ const VendorProfile = () => {
                                     {!isBusiness && (
                                         <div>
                                             <label className="block text-sm font-medium text-gray-700 mb-1">
-                                                NIC Number <span className="text-red-500">*</span>
+                                                NIC Number <span className="text-red-600">*</span>
                                             </label>
                                             <input
                                                 type="text"
@@ -1233,7 +1233,7 @@ const VendorProfile = () => {
                                                 placeholder="Enter your NIC number "
                                             />
                                             {localErrors.business_registration_no && (
-                                                <p className="text-xs text-red-500 mt-1">{localErrors.business_registration_no}</p>
+                                                <p className="text-xs text-red-600 mt-1">{localErrors.business_registration_no}</p>
                                             )}
                                         </div>
                                     )}
@@ -1242,7 +1242,7 @@ const VendorProfile = () => {
                                     {isBusiness && (
                                         <div>
                                             <label className="block text-sm font-medium text-gray-700 mb-1">
-                                                Business Registration No. <span className="text-red-500">*</span>
+                                                Business Registration No. <span className="text-red-600">*</span>
                                             </label>
                                             <input
                                                 type="text"
@@ -1254,7 +1254,7 @@ const VendorProfile = () => {
                                                 placeholder="e.g. PV00012345"
                                             />
                                             {localErrors.business_registration_no && (
-                                                <p className="text-xs text-red-500 mt-1">{localErrors.business_registration_no}</p>
+                                                <p className="text-xs text-red-600 mt-1">{localErrors.business_registration_no}</p>
                                             )}
                                         </div>
                                     )}
@@ -1371,7 +1371,7 @@ const VendorProfile = () => {
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <div className="md:col-span-2">
                                         <label className="block text-sm font-medium text-gray-700 mb-1">
-                                            Address Line 1 <span className="text-red-500">*</span>
+                                            Address Line 1 <span className="text-red-600">*</span>
                                         </label>
                                         <input
                                             type="text"
@@ -1383,7 +1383,7 @@ const VendorProfile = () => {
                                             placeholder="Street address"
                                         />
                                         {localErrors.address_line1 && (
-                                            <p className="text-xs text-red-500 mt-1">{localErrors.address_line1}</p>
+                                            <p className="text-xs text-red-600 mt-1">{localErrors.address_line1}</p>
                                         )}
                                     </div>
                                     <div className="md:col-span-2">
@@ -1401,7 +1401,7 @@ const VendorProfile = () => {
                                     </div>
                                     <div>
                                         <label className="block text-sm font-medium text-gray-700 mb-1">
-                                            City <span className="text-red-500">*</span>
+                                            City <span className="text-red-600">*</span>
                                         </label>
                                         <div className="relative" ref={cityDropdownRef}>
                                             <input
@@ -1424,7 +1424,7 @@ const VendorProfile = () => {
                                                             className="w-full px-3 py-2 border-b border-gray-100 last:border-b-0 text-left hover:bg-gray-50 transition-colors"
                                                         >
                                                             <div className="flex items-center gap-2">
-                                                                <MapPin className="w-4 h-4 text-gray-400 flex-shrink-0" />
+                                                                <MapPin className="w-4 h-4 text-gray-500 flex-shrink-0" />
                                                                 <span className="text-sm font-medium text-gray-800">{item.city}</span>
                                                                 <span className="text-sm text-gray-500">{item.country}</span>
                                                             </div>
@@ -1434,7 +1434,7 @@ const VendorProfile = () => {
                                             )}
                                         </div>
                                         {localErrors.city && (
-                                            <p className="text-xs text-red-500 mt-1">{localErrors.city}</p>
+                                            <p className="text-xs text-red-600 mt-1">{localErrors.city}</p>
                                         )}
                                     </div>
                                     <div>
@@ -1470,7 +1470,7 @@ const VendorProfile = () => {
                                     </div>
                                     <div>
                                         <label className="block text-sm font-medium text-gray-700 mb-1">
-                                            Country<span className="text-red-500">*</span>
+                                            Country<span className="text-red-600">*</span>
                                         </label>
                                         <div className="relative" ref={countryDropdownRef}>
                                             <input
@@ -1510,7 +1510,7 @@ const VendorProfile = () => {
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <div>
                                         <label className="block text-sm font-medium text-gray-700 mb-1">
-                                            Contact Person <span className="text-red-500">*</span>
+                                            Contact Person <span className="text-red-600">*</span>
                                         </label>
                                         <input
                                             type="text"
@@ -1522,12 +1522,12 @@ const VendorProfile = () => {
                                             placeholder="Full name"
                                         />
                                         {localErrors.contact_person && (
-                                            <p className="text-xs text-red-500 mt-1">{localErrors.contact_person}</p>
+                                            <p className="text-xs text-red-600 mt-1">{localErrors.contact_person}</p>
                                         )}
                                     </div>
                                     <div>
                                         <label className="block text-sm font-medium text-gray-700 mb-1">
-                                            Phone Number <span className="text-red-500">*</span>
+                                            Phone Number <span className="text-red-600">*</span>
                                         </label>
                                         <div className="w-full">
                                             <PhoneInput
@@ -1547,19 +1547,19 @@ const VendorProfile = () => {
                                             />
                                         </div>
                                         {phoneValidationError && (
-                                            <p className="text-xs text-red-500 mt-1">
+                                            <p className="text-xs text-red-600 mt-1">
                                                 {phoneValidationError}
                                             </p>
                                         )}
                                         {localErrors.contact_phone && (
-                                            <p className="text-xs text-red-500 mt-1">
+                                            <p className="text-xs text-red-600 mt-1">
                                                 {localErrors.contact_phone}
                                             </p>
                                         )}
                                     </div>
                                     <div>
                                         <label className="block text-sm font-medium text-gray-700 mb-1">
-                                            Email <span className="text-red-500">*</span>
+                                            Email <span className="text-red-600">*</span>
                                         </label>
                                         <input
                                             type="email"
@@ -1571,7 +1571,7 @@ const VendorProfile = () => {
                                             placeholder="contact@company.lk"
                                         />
                                         {localErrors.contact_email && (
-                                            <p className="text-xs text-red-500 mt-1">{localErrors.contact_email}</p>
+                                            <p className="text-xs text-red-600 mt-1">{localErrors.contact_email}</p>
                                         )}
                                     </div>
                                 </div>
@@ -1606,7 +1606,7 @@ const VendorProfile = () => {
                             {/* Info banner */}
                             {needsRevision ? (
                                 <div className="bg-amber-50 border-2 border-amber-400 rounded-xl p-4 flex items-start gap-3">
-                                    <AlertCircle className="w-5 h-5 text-amber-600 mt-0.5 flex-shrink-0" />
+                                    <AlertCircle className="w-5 h-5 text-amber-700 mt-0.5 flex-shrink-0" />
                                     <div>
                                         <p className="text-sm font-bold text-amber-800">
                                             Revision Mode — Only flagged services can be edited
@@ -1618,12 +1618,12 @@ const VendorProfile = () => {
                                 </div>
                             ) : canAddNewServices ? (
                                 <div className="bg-green-50 border border-green-200 rounded-xl p-4 flex items-start gap-3">
-                                    <Info className="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" />
+                                    <Info className="w-5 h-5 text-green-700 mt-0.5 flex-shrink-0" />
                                     <div>
                                         <p className="text-sm font-medium text-green-800">
                                             Add New Services
                                         </p>
-                                        <p className="text-xs text-green-600 mt-0.5">
+                                        <p className="text-xs text-green-700 mt-0.5">
                                             Your existing services are shown below (read-only). You can register for additional services —
                                             expand a category, fill in the documents, and save. Then submit only your new services for review.
                                         </p>
@@ -1675,14 +1675,14 @@ const VendorProfile = () => {
                                                     </h3>
                                                     <p className="text-xs text-gray-500">
                                                         {needsRevision ? (
-                                                            <span className="text-amber-600 font-medium">
+                                                            <span className="text-amber-700 font-medium">
                                                                 {revisionSubs.length} service(s) need revision
                                                             </span>
                                                         ) : (
                                                             <>
                                                                 {subCategories.length} sub-categories
                                                                 {registeredCount > 0 && (
-                                                                    <span className="ml-2 text-green-600 font-medium">
+                                                                    <span className="ml-2 text-green-700 font-medium">
                                                                         • {registeredCount} registered
                                                                     </span>
                                                                 )}
@@ -1702,9 +1702,9 @@ const VendorProfile = () => {
                                                     </span>
                                                 ) : null}
                                                 {isExpanded ? (
-                                                    <ChevronDown className="w-5 h-5 text-gray-400" />
+                                                    <ChevronDown className="w-5 h-5 text-gray-500" />
                                                 ) : (
-                                                    <ChevronRight className="w-5 h-5 text-gray-400" />
+                                                    <ChevronRight className="w-5 h-5 text-gray-500" />
                                                 )}
                                             </div>
                                         </button>
@@ -1821,9 +1821,9 @@ const VendorProfile = () => {
                                                                     ) : null}
                                                                     {!isGovernment && !isLockedExisting && (
                                                                         isSubExpanded ? (
-                                                                            <ChevronDown className="w-4 h-4 text-gray-400" />
+                                                                            <ChevronDown className="w-4 h-4 text-gray-500" />
                                                                         ) : (
-                                                                            <ChevronRight className="w-4 h-4 text-gray-400" />
+                                                                            <ChevronRight className="w-4 h-4 text-gray-500" />
                                                                         )
                                                                     )}
                                                                 </div>
@@ -1980,7 +1980,7 @@ const VendorProfile = () => {
                             {/* Submitted / Under Review notice */}
                             {isReadOnly && !canAddNewServices && (
                                 <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 flex items-start gap-3">
-                                    <Info className="w-5 h-5 text-blue-500 mt-0.5 flex-shrink-0" />
+                                    <Info className="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" />
                                     <div>
                                         <p className="text-sm font-medium text-blue-800">
                                             {vendorProfile?.submission_status === "submitted"
@@ -1994,20 +1994,20 @@ const VendorProfile = () => {
                             {/* Add New Services prompt for submitted/approved vendors */}
                             {canAddNewServices && (
                                 <div className="bg-green-50 border border-green-200 rounded-xl p-4 flex items-start gap-3">
-                                    <Info className="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" />
+                                    <Info className="w-5 h-5 text-green-700 mt-0.5 flex-shrink-0" />
                                     <div className="flex-1">
                                         <p className="text-sm font-medium text-green-800">
                                             {vendorProfile?.submission_status === "approved"
                                                 ? "Your profile is approved! You can add new services anytime."
                                                 : "Your profile is under review. You can still add new services independently."}
                                         </p>
-                                        <p className="text-xs text-green-600 mt-0.5">
+                                        <p className="text-xs text-green-700 mt-0.5">
                                             New services will be submitted separately for admin review without affecting your existing services.
                                         </p>
                                     </div>
                                     <button
                                         onClick={() => navigateToStep(2)}
-                                        className="flex-shrink-0 flex items-center gap-1.5 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors text-sm font-medium"
+                                        className="flex-shrink-0 flex items-center gap-1.5 px-4 py-2 bg-green-700 text-white rounded-lg hover:bg-green-700 transition-colors text-sm font-medium"
                                     >
                                         <FileText className="w-3.5 h-3.5" />
                                         Add New Service
@@ -2127,7 +2127,7 @@ const VendorProfile = () => {
                                             {/* Company/Full Name */}
                                             <div>
                                                 <label className="block text-sm font-medium text-gray-700 mb-1">
-                                                    {isBusiness ? "Company Name" : "Full Name"} <span className="text-red-500">*</span>
+                                                    {isBusiness ? "Company Name" : "Full Name"} <span className="text-red-600">*</span>
                                                 </label>
                                                 <input
                                                     type="text"
@@ -2136,7 +2136,7 @@ const VendorProfile = () => {
                                                     className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0955AC] focus:border-transparent"
                                                 />
                                                 {localErrors.company_name && (
-                                                    <p className="text-red-500 text-xs mt-1">{localErrors.company_name}</p>
+                                                    <p className="text-red-600 text-xs mt-1">{localErrors.company_name}</p>
                                                 )}
                                             </div>
 
@@ -2144,7 +2144,7 @@ const VendorProfile = () => {
                                                 {/* NIC/Registration No */}
                                                 <div>
                                                     <label className="block text-sm font-medium text-gray-700 mb-1">
-                                                        {isBusiness ? "Registration No." : "NIC Number"} <span className="text-red-500">*</span>
+                                                        {isBusiness ? "Registration No." : "NIC Number"} <span className="text-red-600">*</span>
                                                     </label>
                                                     <input
                                                         type="text"
@@ -2156,14 +2156,14 @@ const VendorProfile = () => {
                                                         className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0955AC] focus:border-transparent"
                                                     />
                                                     {localErrors.business_registration_no && (
-                                                        <p className="text-red-500 text-xs mt-1">{localErrors.business_registration_no}</p>
+                                                        <p className="text-red-600 text-xs mt-1">{localErrors.business_registration_no}</p>
                                                     )}
                                                 </div>
 
                                                 {/* Contact Person */}
                                                 <div>
                                                     <label className="block text-sm font-medium text-gray-700 mb-1">
-                                                        Contact Person <span className="text-red-500">*</span>
+                                                        Contact Person <span className="text-red-600">*</span>
                                                     </label>
                                                     <input
                                                         type="text"
@@ -2178,7 +2178,7 @@ const VendorProfile = () => {
                                                 {/* Phone */}
                                                 <div>
                                                     <label className="block text-sm font-medium text-gray-700 mb-1">
-                                                        Phone <span className="text-red-500">*</span>
+                                                        Phone <span className="text-red-600">*</span>
                                                     </label>
                                                     <PhoneInput
                                                         country={'lk'}
@@ -2188,14 +2188,14 @@ const VendorProfile = () => {
                                                         containerClass="w-full"
                                                     />
                                                     {phoneValidationError && (
-                                                        <p className="text-red-500 text-xs mt-1">{phoneValidationError}</p>
+                                                        <p className="text-red-600 text-xs mt-1">{phoneValidationError}</p>
                                                     )}
                                                 </div>
 
                                                 {/* Email */}
                                                 <div>
                                                     <label className="block text-sm font-medium text-gray-700 mb-1">
-                                                        Email <span className="text-red-500">*</span>
+                                                        Email <span className="text-red-600">*</span>
                                                     </label>
                                                     <input
                                                         type="email"
@@ -2209,7 +2209,7 @@ const VendorProfile = () => {
                                             {/* Address */}
                                             <div>
                                                 <label className="block text-sm font-medium text-gray-700 mb-1">
-                                                    Address Line 1 <span className="text-red-500">*</span>
+                                                    Address Line 1 <span className="text-red-600">*</span>
                                                 </label>
                                                 <input
                                                     type="text"
@@ -2221,7 +2221,7 @@ const VendorProfile = () => {
 
                                             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                                                 <div>
-                                                    <label className="block text-sm font-medium text-gray-700 mb-1">City <span className="text-red-500">*</span></label>
+                                                    <label className="block text-sm font-medium text-gray-700 mb-1">City <span className="text-red-600">*</span></label>
                                                     <input
                                                         type="text"
                                                         value={profileData.city}
@@ -2327,7 +2327,7 @@ const VendorProfile = () => {
                                         </div>
                                     )
                                 ) : (
-                                    <div className="text-center py-8 text-gray-400">
+                                    <div className="text-center py-8 text-gray-500">
                                         <AlertCircle className="w-8 h-8 mx-auto mb-2" />
                                         <p className="text-sm">No profile data yet. Please complete Step 1.</p>
                                     </div>
@@ -2396,7 +2396,7 @@ const VendorProfile = () => {
                                                             return (
                                                                 <div key={sub.id} className="bg-white rounded-md px-3 py-2">
                                                                     <div className="flex items-center gap-2 text-sm text-gray-700">
-                                                                        <Check className="w-4 h-4 text-green-500" />
+                                                                        <Check className="w-4 h-4 text-green-700" />
                                                                         <span className="font-medium">{sub.name}</span>
                                                                         <span className={`ml-auto px-2 py-0.5 rounded-full text-[10px] font-semibold ${statusStyle.bg} ${statusStyle.text}`}>
                                                                             {statusStyle.label}
@@ -2408,7 +2408,7 @@ const VendorProfile = () => {
                                                                             <span className="font-semibold">Admin: </span>{reg.admin_notes}
                                                                         </div>
                                                                     )}
-                                                                    <span className="text-xs text-gray-400 ml-6">
+                                                                    <span className="text-xs text-gray-500 ml-6">
                                                                         {fieldCount} field(s) completed
                                                                     </span>
                                                                 </div>
@@ -2420,7 +2420,7 @@ const VendorProfile = () => {
                                         })}
                                     </div>
                                 ) : (
-                                    <div className="text-center py-8 text-gray-400">
+                                    <div className="text-center py-8 text-gray-500">
                                         <AlertCircle className="w-8 h-8 mx-auto mb-2" />
                                         <p className="text-sm">No services registered yet. Please complete Step 2.</p>
                                     </div>

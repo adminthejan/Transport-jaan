@@ -31,7 +31,7 @@ const FlightBookingTable = ({ bookings }) => {
 
     if (tableData.length === 0) {
         return (
-            <div className="py-12 w-full flex flex-col items-center justify-center text-slate-400">
+            <div className="py-6 w-full flex flex-col items-center justify-center text-slate-500">
                 <p className="text-[15px] font-[600] text-slate-600">No bookings found</p>
                 <p className="text-[12px] mt-0.5">Try adjusting your search or filter criteria</p>
             </div>

@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { Head, useForm, usePage, Link, router } from '@inertiajs/react';
-import Header from "./ClientHeader";
-import BackToDashboard from "./BackToDashboard";
+import ClientShell from "./ClientShell";
 import HeroEnhanced from "../../components/client/courierBooking/HeroEnhanced";
 
 const FAVORITES_PAGE_SIZE = 2;
@@ -269,7 +268,7 @@ const CourierBookingDashboard = () => {
                                             <button
                                                 type="button"
                                                 onClick={() => handleRemoveFavorite(contact.id)}
-                                                className="rounded-md border border-rose-200 bg-rose-50 px-2.5 py-1 text-xs font-semibold text-rose-600 transition-colors hover:bg-rose-100 hover:text-rose-700"
+                                                className="rounded-md border border-rose-200 bg-rose-50 px-2.5 py-1 text-xs font-semibold text-rose-700 transition-colors hover:bg-rose-100 hover:text-rose-700"
                                             >
                                                 Remove
                                             </button>
@@ -315,9 +314,7 @@ const CourierBookingDashboard = () => {
     return (
         <div className="bg-gradient-to-b from-[#F5F8FF] via-[#F8FAFC] to-[#F8FAFC] min-h-screen">
             <Head title="Courier Booking Dashboard" />
-            <Header />
-
-            <BackToDashboard />
+            <ClientShell>
 
             <HeroEnhanced
                 shipments={shipments || []}
@@ -356,7 +353,7 @@ const CourierBookingDashboard = () => {
                                         required
                                     />
                                     {favoriteErrorFor('name') && (
-                                        <p className="mt-1 text-xs text-red-500">{favoriteErrorFor('name')}</p>
+                                        <p className="mt-1 text-xs text-red-600">{favoriteErrorFor('name')}</p>
                                     )}
                                 </div>
                                 <div>
@@ -369,7 +366,7 @@ const CourierBookingDashboard = () => {
                                         placeholder="+44 20 7946 0958"
                                     />
                                     {favoriteErrorFor('phone') && (
-                                        <p className="mt-1 text-xs text-red-500">{favoriteErrorFor('phone')}</p>
+                                        <p className="mt-1 text-xs text-red-600">{favoriteErrorFor('phone')}</p>
                                     )}
                                 </div>
                             </div>
@@ -385,7 +382,7 @@ const CourierBookingDashboard = () => {
                                         placeholder="michael@example.com"
                                     />
                                     {favoriteErrorFor('email') && (
-                                        <p className="mt-1 text-xs text-red-500">{favoriteErrorFor('email')}</p>
+                                        <p className="mt-1 text-xs text-red-600">{favoriteErrorFor('email')}</p>
                                     )}
                                 </div>
                                 <div>
@@ -398,7 +395,7 @@ const CourierBookingDashboard = () => {
                                         placeholder="Company Inc."
                                     />
                                     {favoriteErrorFor('company') && (
-                                        <p className="mt-1 text-xs text-red-500">{favoriteErrorFor('company')}</p>
+                                        <p className="mt-1 text-xs text-red-600">{favoriteErrorFor('company')}</p>
                                     )}
                                 </div>
                             </div>
@@ -414,7 +411,7 @@ const CourierBookingDashboard = () => {
                                     required
                                 />
                                 {favoriteErrorFor('address.line1') && (
-                                    <p className="mt-1 text-xs text-red-500">{favoriteErrorFor('address.line1')}</p>
+                                    <p className="mt-1 text-xs text-red-600">{favoriteErrorFor('address.line1')}</p>
                                 )}
                             </div>
 
@@ -428,7 +425,7 @@ const CourierBookingDashboard = () => {
                                     placeholder="Floor 2"
                                 />
                                 {favoriteErrorFor('address.line2') && (
-                                    <p className="mt-1 text-xs text-red-500">{favoriteErrorFor('address.line2')}</p>
+                                    <p className="mt-1 text-xs text-red-600">{favoriteErrorFor('address.line2')}</p>
                                 )}
                             </div>
 
@@ -442,7 +439,7 @@ const CourierBookingDashboard = () => {
                                     placeholder="Leave with reception, call on arrival, etc."
                                 />
                                 {favoriteErrorFor('address.instructions') && (
-                                    <p className="mt-1 text-xs text-red-500">{favoriteErrorFor('address.instructions')}</p>
+                                    <p className="mt-1 text-xs text-red-600">{favoriteErrorFor('address.instructions')}</p>
                                 )}
                             </div>
                         </div>
@@ -467,6 +464,7 @@ const CourierBookingDashboard = () => {
                     </div>
                 </div>
             )}
+            </ClientShell>
         </div>
     )
 }

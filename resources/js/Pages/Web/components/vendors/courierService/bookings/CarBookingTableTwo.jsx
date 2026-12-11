@@ -157,7 +157,7 @@ const CarBookingTableTwo = ({ bookings, setBookings, statusColors }) => {
                         </div>
                     </div>
                     <div>{booking.route}</div>
-                    <div className="text-[14px] font-[500] text-[#939392]">
+                    <div className="text-[14px] font-[500] text-[#6B7280]">
                         <div className="flex flex-row gap-2 justify-start items-center">
                             <h1>Date</h1>
                             <div className="w-[90px] h-[19px] border-[0.5px] bg-[#D9D9D957] border-[#0000004D] text-[10px] font-[500] text-[#00000099] flex justify-center items-center rounded-[4px]">
@@ -247,7 +247,7 @@ const CarBookingTableTwo = ({ bookings, setBookings, statusColors }) => {
             {/* Pagination Controls and Results per page inline */}
             <div className="flex justify-between items-center gap-2 mt-20">
                 <div className="flex items-center">
-                    <span className="mr-3 text-[#00000080] text-[15px]">Results per page</span>
+                    <span className="mr-3 text-[#595959] text-[15px]">Results per page</span>
                     <select
                         className="rounded px-3 py-1 font-[600] text-[16px] bg-[#F4F3F3] border-[1px] border-[#BEBEBE] w-[71px] h-[40px] focus:outline-none"
                         value={itemsPerPage}

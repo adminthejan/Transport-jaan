@@ -55,7 +55,7 @@ const CalendarGrid = ({ times, events, proPicTwo, currentMonth, currentYear, onE
               <h3 className="text-[18px] font-[700]">
                 {day.label}{day.date ? `, ${day.date}` : ''}
               </h3>
-              <span className="text-[14px] text-[#00000080]">
+              <span className="text-[14px] text-[#595959]">
                 {day.events.length} event{day.events.length !== 1 ? 's' : ''}
               </span>
             </div>
@@ -84,7 +84,7 @@ const CalendarGrid = ({ times, events, proPicTwo, currentMonth, currentYear, onE
                           <span className={`text-[12px] font-[600] px-2 py-1 rounded ${
                             event.status === "done"
                               ? "bg-white text-[#0955AC]"
-                              : "bg-white text-[#FF0000]"
+                              : "bg-white text-[#DC2626]"
                           }`}>
                             {event.status === "done" ? "Done" : "Cancelled"}
                           </span>
@@ -92,7 +92,7 @@ const CalendarGrid = ({ times, events, proPicTwo, currentMonth, currentYear, onE
                         <h4 className="text-[16px] font-[600] text-[#000000] truncate mb-1">
                           {event.title}
                         </h4>
-                        <p className="text-[14px] text-[#00000080] truncate">
+                        <p className="text-[14px] text-[#595959] truncate">
                           {event.person}
                         </p>
                       </div>
@@ -101,7 +101,7 @@ const CalendarGrid = ({ times, events, proPicTwo, currentMonth, currentYear, onE
                 ))}
               </div>
             ) : (
-              <div className="text-center py-8 text-[#00000080] text-[14px]">
+              <div className="text-center py-8 text-[#595959] text-[14px]">
                 No events scheduled
               </div>
             )}
@@ -114,11 +114,11 @@ const CalendarGrid = ({ times, events, proPicTwo, currentMonth, currentYear, onE
   return (
     <>
       {/* Header Row */}
-      <div className="border-b border-r border-[#00000026] bg-white flex justify-center items-center text-[#00000080] text-[14px] font-[500]">UTC +1</div>
+      <div className="border-b border-r border-[#00000026] bg-white flex justify-center items-center text-[#595959] text-[14px] font-[500]">UTC +1</div>
       {days.map((day, idx) => (
         <div key={idx} className="border-b border-r border-[#00000026] flex flex-col items-center py-2">
           <span className="font-[700] text-[24px]">{day.date || ''}</span>
-          <span className="text-[14px] font-[500] text-[#00000080]">{day.label}</span>
+          <span className="text-[14px] font-[500] text-[#595959]">{day.label}</span>
         </div>
       ))}
 
@@ -126,7 +126,7 @@ const CalendarGrid = ({ times, events, proPicTwo, currentMonth, currentYear, onE
       {times.map((time, rowIdx) => (
         <React.Fragment key={time}>
           {/* Time column */}
-          <div className="relative border-[#00000026] bg-[#FFFFFF] h-[80px] text-[14px] text-[#7B7B7A] font-[500]">
+          <div className="relative border-[#00000026] bg-[#FFFFFF] h-[80px] text-[14px] text-[#6B6B6A] font-[500]">
             <div className="absolute bottom-[0px] left-1/2 -translate-x-1/2 mb-1">
               {time}
             </div>

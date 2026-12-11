@@ -2,15 +2,14 @@ import React, { useMemo, useState } from "react";
 import { Head, router, usePage } from "@inertiajs/react";
 import { route } from "ziggy-js";
 import { Wallet, Plus, ArrowUpRight, ArrowDownLeft, RefreshCcw, SlidersHorizontal } from "lucide-react";
-import BackToDashboard from "./BackToDashboard";
-import ClientHeader from "./ClientHeader";
+import ClientShell from "./ClientShell";
 
 const money = (v) => Number(v ?? 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 const TYPE_META = {
-  topup: { label: "Top Up", icon: ArrowDownLeft, color: "text-emerald-600", bg: "bg-emerald-50", sign: "+" },
-  refund: { label: "Refund", icon: ArrowDownLeft, color: "text-emerald-600", bg: "bg-emerald-50", sign: "+" },
-  adjustment: { label: "Adjustment", icon: RefreshCcw, color: "text-amber-600", bg: "bg-amber-50", sign: "" },
+  topup: { label: "Top Up", icon: ArrowDownLeft, color: "text-emerald-700", bg: "bg-emerald-50", sign: "+" },
+  refund: { label: "Refund", icon: ArrowDownLeft, color: "text-emerald-700", bg: "bg-emerald-50", sign: "+" },
+  adjustment: { label: "Adjustment", icon: RefreshCcw, color: "text-amber-700", bg: "bg-amber-50", sign: "" },
   payment: { label: "Payment", icon: ArrowUpRight, color: "text-red-600", bg: "bg-red-50", sign: "-" },
 };
 
@@ -61,8 +60,7 @@ const WalletDashboard = () => {
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#F5F8FF] via-[#F8FAFC] to-[#F8FAFC]">
       <Head title="Wallet & Payments" />
-      <ClientHeader />
-      <BackToDashboard />
+      <ClientShell>
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col gap-8">
         {/* Balance card */}
@@ -102,7 +100,7 @@ const WalletDashboard = () => {
               <div>
                 <label className="text-xs font-semibold text-gray-600">Amount ({wallet.currency})</label>
                 <div className="relative mt-1">
-                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm font-medium">
+                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 text-sm font-medium">
                     {wallet.currency}
                   </span>
                   <input
@@ -115,7 +113,7 @@ const WalletDashboard = () => {
                     className="w-full h-12 pl-14 pr-4 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#0955AC]/30 focus:border-[#0955AC] text-sm font-medium"
                   />
                 </div>
-                {error && <p className="text-red-500 text-xs mt-1">{error}</p>}
+                {error && <p className="text-red-600 text-xs mt-1">{error}</p>}
               </div>
 
               <div className="flex flex-wrap gap-2">
@@ -176,7 +174,7 @@ const WalletDashboard = () => {
                         {meta.sign}
                         {wallet.currency} {money(tx.amount)}
                       </p>
-                      <p className="text-xs text-gray-400">
+                      <p className="text-xs text-gray-500">
                         Balance: {wallet.currency} {money(tx.balance_after)}
                       </p>
                     </div>
@@ -205,6 +203,7 @@ const WalletDashboard = () => {
           </div>
         </div>
       </div>
+      </ClientShell>
     </div>
   );
 };

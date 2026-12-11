@@ -271,7 +271,7 @@ const ClientTable = () => {
                         <img src={miniSearchIcon} />
                         <input
                             type="text"
-                            className="w-full outline-none bg-transparent shadow-none focus:ring-0 border-none placeholder:text-[#7B7B7ACC]"
+                            className="w-full outline-none bg-transparent shadow-none focus:ring-0 border-none placeholder:text-[#737372]"
                             placeholder="Search client name, car, etc."
                         />
                     </div>
@@ -465,7 +465,7 @@ const ClientTable = () => {
                                     Edit
                                 </button>
                                 <button
-                                    className="flex-1 h-[30px] border border-[#FF0000] rounded-[4px] text-[12px] text-[#FF0000] font-[500] flex justify-center items-center"
+                                    className="flex-1 h-[30px] border border-[#FF0000] rounded-[4px] text-[12px] text-[#DC2626] font-[500] flex justify-center items-center"
                                     onClick={() => handleDelete(client.id)}
                                 >
                                     Delete
@@ -559,7 +559,7 @@ const ClientTable = () => {
                                     Edit
                                 </div>
                                 <div
-                                    className="w-[54px] h-[20px] border-[1px] border-[#FF0000] rounded-[4px] text-[10px] text-[#FF0000] font-500 flex justify-center items-center cursor-pointer"
+                                    className="w-[54px] h-[20px] border-[1px] border-[#FF0000] rounded-[4px] text-[10px] text-[#DC2626] font-500 flex justify-center items-center cursor-pointer"
                                     onClick={() => handleDelete(client.id)}
                                 >
                                     Delete
@@ -575,7 +575,7 @@ const ClientTable = () => {
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mt-20">
                 {/* Left: Results per page */}
                 <div className="flex items-center">
-                    <span className="mr-3 text-[#00000080] text-[14px] sm:text-[15px]">
+                    <span className="mr-3 text-[#595959] text-[14px] sm:text-[15px]">
                         Results per page
                     </span>
                     <select

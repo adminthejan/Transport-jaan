@@ -209,12 +209,12 @@ const CalendarGrid = ({
         {/* DESKTOP/TABLET DAY VIEW */}
         <div className="hidden md:contents">
           {/* Header Row */}
-          <div className="border-b border-r border-[#00000026] bg-white flex justify-center items-center text-[#00000080] text-[14px] font-[500]">
+          <div className="border-b border-r border-[#00000026] bg-white flex justify-center items-center text-[#595959] text-[14px] font-[500]">
             UTC +1
           </div>
           <div className="border-b border-r border-[#00000026] flex flex-col items-center py-2 col-span-7">
             <span className="font-[700] text-[24px]">{currentDay}</span>
-            <span className="text-[14px] font-[500] text-[#00000080]">{dayName}</span>
+            <span className="text-[14px] font-[500] text-[#595959]">{dayName}</span>
           </div>
 
           {/* Time Rows */}
@@ -222,7 +222,7 @@ const CalendarGrid = ({
             const timeEvents = dayEvents.filter(e => e.time === time);
             return (
               <React.Fragment key={time}>
-                <div className="border-[#00000026] bg-[#FFFFFF] h-[120px] text-[14px] text-[#7B7B7A] font-[500] flex items-center justify-center">
+                <div className="border-[#00000026] bg-[#FFFFFF] h-[120px] text-[14px] text-[#6B6B6A] font-[500] flex items-center justify-center">
                   {time}
                 </div>
                 <div className="border-b border-r border-l border-[#00000026] relative h-[120px] flex items-center justify-center col-span-7 gap-3 p-2" style={{ background: timeEvents.length === 0 ? '#f9f9f9' : 'white' }}>
@@ -264,7 +264,7 @@ const CalendarGrid = ({
             <div className="flex items-baseline justify-between mb-2">
               <div className="flex items-baseline gap-2">
                 <span className="font-[700] text-[22px]">{currentDay}</span>
-                <span className="text-[14px] font-[500] text-[#00000080]">{dayName}</span>
+                <span className="text-[14px] font-[500] text-[#595959]">{dayName}</span>
               </div>
             </div>
             <div className="space-y-2">
@@ -273,7 +273,7 @@ const CalendarGrid = ({
                 return (
                   <div key={time} className="space-y-1">
                     <div className="flex items-center justify-between">
-                      <span className="text-[12px] font-[500] text-[#7B7B7A]">{time}</span>
+                      <span className="text-[12px] font-[500] text-[#6B6B6A]">{time}</span>
                     </div>
                     {timeEvents.length > 0 ? (
                       <div className="space-y-2">
@@ -491,7 +491,7 @@ const CalendarGrid = ({
 
                 <div className="grid grid-cols-7 gap-0.5 md:gap-1">
                   {["M", "T", "W", "T", "F", "S", "S"].map((day, idx) => (
-                    <div key={idx} className="text-center text-[8px] md:text-[10px] font-[600] text-[#00000080] pb-0.5 md:pb-1">
+                    <div key={idx} className="text-center text-[8px] md:text-[10px] font-[600] text-[#595959] pb-0.5 md:pb-1">
                       {day}
                     </div>
                   ))}
@@ -537,7 +537,7 @@ const CalendarGrid = ({
       {/* DESKTOP/TABLET GRID */}
       <div className="hidden md:contents">
         {/* Header Row */}
-        <div className="border-b border-r border-[#00000026] bg-white flex justify-center items-center text-[#00000080] text-[14px] font-[500]">
+        <div className="border-b border-r border-[#00000026] bg-white flex justify-center items-center text-[#595959] text-[14px] font-[500]">
           UTC +1
         </div>
         {days.map((day) => (
@@ -548,7 +548,7 @@ const CalendarGrid = ({
             <span className="font-[700] text-[24px]">
               {day.date !== null ? day.date : ""}
             </span>
-            <span className="text-[14px] font-[500] text-[#00000080]">
+            <span className="text-[14px] font-[500] text-[#595959]">
               {day.label}
             </span>
           </div>
@@ -558,7 +558,7 @@ const CalendarGrid = ({
         {times.map((time) => (
           <React.Fragment key={time}>
             {/* Time column – fixed row height */}
-            <div className="border-[#00000026] bg-[#FFFFFF] h-[120px] text-[14px] text-[#7B7B7A] font-[500] flex items-center justify-center">
+            <div className="border-[#00000026] bg-[#FFFFFF] h-[120px] text-[14px] text-[#6B6B6A] font-[500] flex items-center justify-center">
               {time}
             </div>
 
@@ -637,7 +637,7 @@ const CalendarGrid = ({
 
       {/* MOBILE VIEW */}
       <div className="md:hidden w-[275px] px-3">
-        <div className="mb-2 text-[14px] font-[500] text-[#00000080]">
+        <div className="mb-2 text-[14px] font-[500] text-[#595959]">
           UTC +1
         </div>
 
@@ -653,7 +653,7 @@ const CalendarGrid = ({
               <div className="flex items-baseline justify-between mb-3">
                 <div className="flex items-baseline gap-2">
                   <span className="font-[700] text-[22px]">{day.date}</span>
-                  <span className="text-[14px] font-[500] text-[#00000080]">
+                  <span className="text-[14px] font-[500] text-[#595959]">
                     {day.label}
                   </span>
                 </div>
@@ -669,7 +669,7 @@ const CalendarGrid = ({
                   return (
                     <div key={time} className="space-y-1">
                       <div className="flex items-center justify-between">
-                        <span className="text-[12px] font-[500] text-[#7B7B7A]">
+                        <span className="text-[12px] font-[500] text-[#6B6B6A]">
                           {time}
                         </span>
                         {cellEvents.length === 0 && (

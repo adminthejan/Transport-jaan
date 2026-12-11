@@ -39,7 +39,7 @@ const PaymentContent = () => {
             amount: "$100",
             dueDate: "2025.08.10",
             status: "Completed",
-            statusColor: "#50AE31",
+            statusColor: "#2F7D27",
             statusBg: "#6DB4464D",
         },
         {
@@ -51,7 +51,7 @@ const PaymentContent = () => {
             amount: "$2000",
             dueDate: "2025.08.10",
             status: "Pending",
-            statusColor: "#F0BB0D",
+            statusColor: "#8A6A00",
             statusBg: "#FFCD294D",
         },
         {
@@ -63,7 +63,7 @@ const PaymentContent = () => {
             amount: "$2000",
             dueDate: "2025.08.10",
             status: "Pending",
-            statusColor: "#F0BB0D",
+            statusColor: "#8A6A00",
             statusBg: "#FFCD294D",
         },
         {
@@ -75,7 +75,7 @@ const PaymentContent = () => {
             amount: "$100",
             dueDate: "2025.08.10",
             status: "Completed",
-            statusColor: "#50AE31",
+            statusColor: "#2F7D27",
             statusBg: "#6DB4464D",
         },
         {
@@ -87,7 +87,7 @@ const PaymentContent = () => {
             amount: "$100",
             dueDate: "2025.08.10",
             status: "Completed",
-            statusColor: "#50AE31",
+            statusColor: "#2F7D27",
             statusBg: "#6DB4464D",
         },
         {
@@ -99,7 +99,7 @@ const PaymentContent = () => {
             amount: "$100",
             dueDate: "2025.08.10",
             status: "Completed",
-            statusColor: "#50AE31",
+            statusColor: "#2F7D27",
             statusBg: "#6DB4464D",
         },
         {
@@ -111,7 +111,7 @@ const PaymentContent = () => {
             amount: "$100",
             dueDate: "2025.08.10",
             status: "Completed",
-            statusColor: "#50AE31",
+            statusColor: "#2F7D27",
             statusBg: "#6DB4464D",
         },
         {
@@ -123,7 +123,7 @@ const PaymentContent = () => {
             amount: "$100",
             dueDate: "2025.08.10",
             status: "Completed",
-            statusColor: "#50AE31",
+            statusColor: "#2F7D27",
             statusBg: "#6DB4464D",
         },
         {
@@ -135,7 +135,7 @@ const PaymentContent = () => {
             amount: "$100",
             dueDate: "2025.08.10",
             status: "Completed",
-            statusColor: "#50AE31",
+            statusColor: "#2F7D27",
             statusBg: "#6DB4464D",
         },
         {
@@ -147,7 +147,7 @@ const PaymentContent = () => {
             amount: "$100",
             dueDate: "2025.08.10",
             status: "Completed",
-            statusColor: "#50AE31",
+            statusColor: "#2F7D27",
             statusBg: "#6DB4464D",
         },
         {
@@ -159,7 +159,7 @@ const PaymentContent = () => {
             amount: "$100",
             dueDate: "2025.08.10",
             status: "Completed",
-            statusColor: "#50AE31",
+            statusColor: "#2F7D27",
             statusBg: "#6DB4464D",
         },
         {
@@ -171,7 +171,7 @@ const PaymentContent = () => {
             amount: "$100",
             dueDate: "2025.08.10",
             status: "Completed",
-            statusColor: "#50AE31",
+            statusColor: "#2F7D27",
             statusBg: "#6DB4464D",
         },
         {
@@ -183,7 +183,7 @@ const PaymentContent = () => {
             amount: "$100",
             dueDate: "2025.08.10",
             status: "Completed",
-            statusColor: "#50AE31",
+            statusColor: "#2F7D27",
             statusBg: "#6DB4464D",
         },
         {
@@ -195,7 +195,7 @@ const PaymentContent = () => {
             amount: "$100",
             dueDate: "2025.08.10",
             status: "Completed",
-            statusColor: "#50AE31",
+            statusColor: "#2F7D27",
             statusBg: "#6DB4464D",
         },
         {
@@ -207,7 +207,7 @@ const PaymentContent = () => {
             amount: "$100",
             dueDate: "2025.08.10",
             status: "Completed",
-            statusColor: "#50AE31",
+            statusColor: "#2F7D27",
             statusBg: "#6DB4464D",
         },
     ];
@@ -389,7 +389,7 @@ const PaymentContent = () => {
                         </div>
                         <div className="figtree flex flex-col justify-center items-start">
                             <h1 className="text-[20px] font-[700]">{user?.name || 'Service Provider'}</h1>
-                            <h1 className="text-[16px] font-[600] text-[#7B7B7A]">
+                            <h1 className="text-[16px] font-[600] text-[#6B6B6A]">
                                 Service Provider
                             </h1>
                         </div>
@@ -414,7 +414,7 @@ const PaymentContent = () => {
                             <img src={wallet} />
                         </div>
                         <div>
-                            <h1 className="text-[14px] font-[500] text-[#7B7B7A]">
+                            <h1 className="text-[14px] font-[500] text-[#6B6B6A]">
                                 Balance
                             </h1>
                             <h1 className="text-[20px] font-[700]">$8,450</h1>
@@ -425,7 +425,7 @@ const PaymentContent = () => {
                             <img src={upArrow} className="size-[19px]" />
                             <h1 className="">+2.86%</h1>
                         </div>
-                        <h1 className="text-[#7B7B7A]">from last week</h1>
+                        <h1 className="text-[#6B6B6A]">from last week</h1>
                     </div>
                 </div>
                 {/* end of card 1 */}
@@ -442,7 +442,7 @@ const PaymentContent = () => {
                             <img src={income} />
                         </div>
                         <div>
-                            <h1 className="text-[14px] font-[500] text-[#7B7B7A]">
+                            <h1 className="text-[14px] font-[500] text-[#6B6B6A]">
                                 Income
                             </h1>
                             <h1 className="text-[20px] font-[700]">$25,700</h1>
@@ -453,7 +453,7 @@ const PaymentContent = () => {
                             <img src={upArrow} className="size-[19px]" />
                             <h1 className="">+1.73%</h1>
                         </div>
-                        <h1 className="text-[#7B7B7A]">from last week</h1>
+                        <h1 className="text-[#6B6B6A]">from last week</h1>
                     </div>
                 </div>
                 {/* end of card 2 */}
@@ -471,7 +471,7 @@ const PaymentContent = () => {
                                 <img src={expenses} />
                             </div>
                             <div>
-                                <h1 className="text-[14px] font-[500] text-[#7B7B7A]">
+                                <h1 className="text-[14px] font-[500] text-[#6B6B6A]">
                                     Expenses
                                 </h1>
                                 <h1 className="text-[20px] font-[700]">
@@ -487,7 +487,7 @@ const PaymentContent = () => {
                                 />
                                 <h1 className="">+2.86%</h1>
                             </div>
-                            <h1 className="text-[#7B7B7A]">from last week</h1>
+                            <h1 className="text-[#6B6B6A]">from last week</h1>
                         </div>
                     </div>
                     {/* end of card 3 */}
@@ -510,7 +510,7 @@ const PaymentContent = () => {
                             <img src={miniSearchIcon} />
                             <input
                                 type="text"
-                                className="w-full outline-none bg-transparent shadow-none focus:ring-0 border-none placeholder:text-[#7B7B7ACC]"
+                                className="w-full outline-none bg-transparent shadow-none focus:ring-0 border-none placeholder:text-[#737372]"
                                 placeholder="Search client name, car, etc."
                             />
                         </div>
@@ -518,7 +518,7 @@ const PaymentContent = () => {
                             <img src={filterIcon} className="size-[12px]" />
                             <input
                                 type="text"
-                                className="w-full outline-none bg-transparent shadow-none focus:ring-0 border-none placeholder:text-[#7B7B7ACC]"
+                                className="w-full outline-none bg-transparent shadow-none focus:ring-0 border-none placeholder:text-[#737372]"
                                 placeholder="Status"
                             />
                             <img src={miniDownArrow} />
@@ -527,7 +527,7 @@ const PaymentContent = () => {
                             <img src={calendar} className="size-[17px]" />
                             <input
                                 type="text"
-                                className="w-full outline-none bg-transparent shadow-none focus:ring-0 border-none placeholder:text-[#7B7B7ACC]"
+                                className="w-full outline-none bg-transparent shadow-none focus:ring-0 border-none placeholder:text-[#737372]"
                                 placeholder="25th May"
                             />
                             <img src={miniDownArrow} />
@@ -670,7 +670,7 @@ const PaymentContent = () => {
                                 <div className="w-[54px] h-[20px] border-[1px] border-[#0955AC] rounded-[4px] text-[10px] text-[#0955AC] font-500 flex justify-center items-center cursor-pointer">
                                     Edit
                                 </div>
-                                <div className="w-[54px] h-[20px] border-[1px] border-[#FF0000] rounded-[4px] text-[10px] text-[#FF0000] font-500 flex justify-center items-center cursor-pointer">
+                                <div className="w-[54px] h-[20px] border-[1px] border-[#FF0000] rounded-[4px] text-[10px] text-[#DC2626] font-500 flex justify-center items-center cursor-pointer">
                                     Delete
                                 </div>
                             </div>
@@ -681,7 +681,7 @@ const PaymentContent = () => {
                 <div className="flex md:flex-row flex-col justify-between items-center gap-2 mt-20">
                     {/* Left: Results per page */}
                     <div className="flex items-center">
-                        <span className="mr-3 text-[#00000080] text-[15px]">
+                        <span className="mr-3 text-[#595959] text-[15px]">
                             Results per page
                         </span>
                         <select

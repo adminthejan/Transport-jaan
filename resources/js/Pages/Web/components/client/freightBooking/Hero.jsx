@@ -1,4 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import QuickActionsBar from "@/Components/common/QuickActionsBar";
+import { useSeeAll, SeeAllButton } from "@/Components/common/SeeAll";
 import { motion, AnimatePresence } from "framer-motion";
 import jsPDF from "jspdf";
 import {
@@ -135,7 +137,7 @@ const Hero = () => {
         { id: "fcl", label: "TEUs This Month", sub: "Year to date", value: totalFCL, icon: Ship, tint: "bg-blue-50 text-blue-600", color: "#3b82f6", dataKey: "fcl" },
         { id: "lcl", label: "LCL in Transit (cbm)", sub: "Year to date", value: totalLCL, icon: Boxes, tint: "bg-indigo-50 text-indigo-600", color: "#6366f1", dataKey: "lcl" },
         { id: "air", label: "Air Booked (kg)", sub: "Year to date", value: totalAir, icon: Plane, tint: "bg-purple-50 text-purple-600", color: "#8b5cf6", dataKey: "air" },
-        { id: "active", label: "Active Bookings", sub: `${bookings.length - activeBookings} cancelled`, value: activeBookings, icon: FileText, tint: "bg-emerald-50 text-emerald-600", color: "#10b981", dataKey: null },
+        { id: "active", label: "Active Bookings", sub: `${bookings.length - activeBookings} cancelled`, value: activeBookings, icon: FileText, tint: "bg-emerald-50 text-emerald-700", color: "#10b981", dataKey: null },
     ];
 
     const pieData = [
@@ -314,14 +316,15 @@ const Hero = () => {
         { icon: Ship, label: "Book FCL", tint: "bg-blue-50 text-blue-600", onClick: () => (window.location.href = "/ffreight") },
         { icon: Boxes, label: "Book LCL", tint: "bg-indigo-50 text-indigo-600", onClick: () => (window.location.href = "/ffreight") },
         { icon: Plane, label: "Book Air", tint: "bg-purple-50 text-purple-600", onClick: () => (window.location.href = "/ffreight") },
-        { icon: FileText, label: "View Bookings", tint: "bg-amber-50 text-amber-600", onClick: scrollToTable },
+        { icon: FileText, label: "View Bookings", tint: "bg-amber-50 text-amber-700", onClick: scrollToTable },
     ];
+    const upcomingSee = useSeeAll(upcoming, 3);
 
     return (
         <div className="min-h-screen w-full bg-gradient-to-b from-[#F5F8FF] via-[#F8FAFC] to-[#F8FAFC] poppins">
-            <div className="mx-auto w-full max-w-[1500px] px-4 sm:px-6 lg:px-8 py-6">
+            <div className="mx-auto w-full max-w-[1500px] px-4 sm:px-6 lg:px-8 py-5">
                 {/* Header */}
-                <div className="mb-5 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+                <div className="mb-3 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
                     <div>
                         <h1 className="text-2xl md:text-[26px] font-[700] text-slate-900">
                             <span className="text-[#0955AC]">Freight Booking</span> Dashboard
@@ -336,8 +339,10 @@ const Hero = () => {
                     </a>
                 </div>
 
+                <QuickActionsBar actions={quickActionTiles} className="mb-4" />
+
                 {/* KPI cards */}
-                <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 mb-5">
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
                     {kpiCards.map((card) => (
                         <div key={card.label} className="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex items-center justify-between gap-2">
                             <div className="min-w-0">
@@ -346,7 +351,7 @@ const Hero = () => {
                                 </span>
                                 <p className="text-[19px] font-[700] text-slate-900 leading-tight truncate">{card.value.toLocaleString()}</p>
                                 <p className="text-[11.5px] font-[600] text-slate-600 mt-0.5">{card.label}</p>
-                                <p className="text-[10.5px] text-slate-400 truncate">{card.sub}</p>
+                                <p className="text-[10.5px] text-slate-500 truncate">{card.sub}</p>
                             </div>
                             {card.dataKey && <Sparkline data={recentTrend} dataKey={card.dataKey} color={card.color} id={card.id} />}
                         </div>
@@ -354,7 +359,7 @@ const Hero = () => {
                 </div>
 
                 {/* Bookings table + right rail */}
-                <div ref={tableRef} className="grid grid-cols-1 xl:grid-cols-[1fr_320px] gap-5 items-start mb-6">
+                <div ref={tableRef} className="grid grid-cols-1 xl:grid-cols-[1fr_320px] gap-4 items-start mb-4">
                     <div className="space-y-4 min-w-0">
                         <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
                             <div className="flex flex-wrap items-center gap-2 mb-3.5">
@@ -372,15 +377,15 @@ const Hero = () => {
                             </div>
                             <div className="flex flex-wrap items-center gap-2.5">
                                 <div className="relative flex-1 min-w-[220px]">
-                                    <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                                    <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
                                     <input
                                         value={q}
                                         onChange={(e) => setQ(e.target.value)}
                                         placeholder="Search bookings, reference numbers..."
-                                        className="h-10 w-full rounded-lg border border-slate-300 bg-white pl-10 pr-9 text-[13px] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0955AC] focus:border-transparent"
+                                        className="h-10 w-full rounded-lg border border-slate-300 bg-white pl-10 pr-9 text-[13px] placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#0955AC] focus:border-transparent"
                                     />
                                     {q && (
-                                        <button onClick={() => setQ("")} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+                                        <button onClick={() => setQ("")} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-600">
                                             <X className="h-4 w-4" />
                                         </button>
                                     )}
@@ -458,15 +463,15 @@ const Hero = () => {
                             </div>
                             {pagedRows.length === 0 ? (
                                 <div className="px-4 py-16 text-center">
-                                    <FileText className="h-10 w-10 text-slate-300 mx-auto mb-3" />
+                                    <FileText className="h-10 w-10 text-slate-400 mx-auto mb-3" />
                                     <p className="text-slate-500 text-[14px] font-medium">No bookings found</p>
-                                    <p className="text-slate-400 text-[12.5px] mt-1">Try adjusting your filters or request a new quote</p>
+                                    <p className="text-slate-500 text-[12.5px] mt-1">Try adjusting your filters or request a new quote</p>
                                 </div>
                             ) : (
                                 <div className="overflow-x-auto">
                                     <table className="w-full text-left border-collapse">
                                         <thead>
-                                            <tr className="bg-slate-50/70 text-[11px] uppercase tracking-wide text-slate-400">
+                                            <tr className="bg-slate-50/70 text-[11px] uppercase tracking-wide text-slate-500">
                                                 <th className="px-4 py-2.5 font-[600]">Reference</th>
                                                 <th className="px-2 py-2.5 font-[600]">Mode</th>
                                                 <th className="px-2 py-2.5 font-[600]">Service</th>
@@ -535,15 +540,16 @@ const Hero = () => {
                     </div>
 
                     {/* Right rail */}
-                    <div className="space-y-5">
+                    <div className="space-y-4">
                         <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
                             <h3 className="text-[14px] font-[700] text-slate-800 mb-1">Upcoming Shipments</h3>
-                            <p className="text-[11.5px] text-slate-400 mb-3.5">Next sailings and flights</p>
+                            <p className="text-[11.5px] text-slate-500 mb-3.5">Next sailings and flights</p>
                             {upcoming.length === 0 ? (
-                                <p className="text-[12.5px] text-slate-400 text-center py-6">No upcoming shipments.</p>
+                                <p className="text-[12.5px] text-slate-500 text-center py-6">No upcoming shipments.</p>
                             ) : (
-                                <div className="space-y-3">
-                                    {upcoming.map((r) => (
+                                <>
+                                <div className={`space-y-2.5 ${upcomingSee.scrollClass}`}>
+                                    {upcomingSee.visible.map((r) => (
                                         <div key={r.code} className="rounded-xl border border-slate-200 p-3.5">
                                             <div className="flex items-center justify-between gap-2">
                                                 <div className="flex items-center gap-2 text-slate-700 min-w-0">
@@ -558,35 +564,24 @@ const Hero = () => {
                                                     {r.from} → {r.to}
                                                 </span>
                                             </div>
-                                            <div className="mt-1 text-[11.5px] text-slate-400">Hub: {r.hub}</div>
-                                            <div className="mt-2 text-[11.5px] text-slate-400">Ref: {r.code}</div>
+                                            <div className="mt-1 text-[11.5px] text-slate-500">Hub: {r.hub}</div>
+                                            <div className="mt-2 text-[11.5px] text-slate-500">Ref: {r.code}</div>
                                         </div>
                                     ))}
                                 </div>
+                                <SeeAllButton {...upcomingSee} />
+                                </>
                             )}
                         </div>
 
-                        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
-                            <h3 className="text-[14px] font-[700] text-slate-800 mb-3.5">Quick Actions</h3>
-                            <div className="grid grid-cols-2 gap-2.5">
-                                {quickActionTiles.map((a) => (
-                                    <button key={a.label} onClick={a.onClick} className="flex flex-col items-center justify-center gap-2 py-4 px-2 rounded-xl border border-slate-200 hover:bg-slate-50 transition-colors text-center">
-                                        <span className={`w-9 h-9 rounded-full flex items-center justify-center ${a.tint}`}>
-                                            <a.icon className="w-4 h-4" />
-                                        </span>
-                                        <span className="text-[11.5px] font-[600] text-slate-700 leading-tight">{a.label}</span>
-                                    </button>
-                                ))}
-                            </div>
-                        </div>
                     </div>
                 </div>
 
                 {/* Charts */}
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-6">
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-4">
                     <div className="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
                         <h3 className="text-[15px] font-[700] text-slate-800">Booking Trends</h3>
-                        <p className="text-[12px] text-slate-400 mb-2">FCL • LCL • Air (year to date)</p>
+                        <p className="text-[12px] text-slate-500 mb-2">FCL • LCL • Air (year to date)</p>
                         {isMobile ? (
                             <div className="space-y-2.5">
                                 <div className="flex items-center justify-between p-3.5 bg-blue-50 rounded-xl">
@@ -635,7 +630,7 @@ const Hero = () => {
 
                     <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
                         <h3 className="text-[15px] font-[700] text-slate-800">Category Mix</h3>
-                        <p className="text-[12px] text-slate-400 mb-2">Share of total volume</p>
+                        <p className="text-[12px] text-slate-500 mb-2">Share of total volume</p>
                         <div className="relative h-[180px] w-full">
                             <ResponsiveContainer width="100%" height="100%">
                                 <PieChart>
@@ -649,7 +644,7 @@ const Hero = () => {
                             </ResponsiveContainer>
                             <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
                                 <p className="text-[20px] font-[700] text-slate-900">{totalVolume.toLocaleString()}</p>
-                                <p className="text-[10px] text-slate-400">Total Volume</p>
+                                <p className="text-[10px] text-slate-500">Total Volume</p>
                             </div>
                         </div>
                         <div className="mt-3 space-y-1.5">
@@ -669,7 +664,7 @@ const Hero = () => {
                 </div>
 
                 {/* Footer */}
-                <div className="text-center text-xs text-slate-400 pb-2">© {new Date().getFullYear()} Freight Portal · FCL • LCL • Air</div>
+                <div className="text-center text-xs text-slate-500 pb-2">© {new Date().getFullYear()} Freight Portal · FCL • LCL • Air</div>
             </div>
 
             {/* Export Modal */}
@@ -685,7 +680,7 @@ const Hero = () => {
                         <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }} onClick={(e) => e.stopPropagation()} className="bg-white rounded-2xl shadow-xl max-w-md w-full">
                             <div className="px-6 py-5 border-b border-slate-200 flex items-center justify-between">
                                 <h2 className="text-[18px] font-semibold text-slate-900">Export Bookings</h2>
-                                <button onClick={() => setShowExportModal(false)} className="text-slate-400 hover:text-slate-600 transition">
+                                <button onClick={() => setShowExportModal(false)} className="text-slate-500 hover:text-slate-600 transition">
                                     <X className="h-5 w-5" />
                                 </button>
                             </div>
@@ -704,20 +699,20 @@ const Hero = () => {
                                                 <p className="text-[12px] text-slate-500">Printable document format</p>
                                             </div>
                                         </div>
-                                        <ChevronRightIcon className="h-5 w-5 text-slate-400 group-hover:text-[#0955AC]" />
+                                        <ChevronRightIcon className="h-5 w-5 text-slate-500 group-hover:text-[#0955AC]" />
                                     </button>
 
                                     <button onClick={() => handleExportFormat("Excel")} className="w-full flex items-center justify-between p-4 rounded-xl border border-slate-200 hover:bg-slate-50 hover:border-[#0955AC] transition group">
                                         <div className="flex items-center gap-3">
                                             <div className="w-10 h-10 rounded-lg bg-green-50 flex items-center justify-center">
-                                                <File className="h-5 w-5 text-green-600" />
+                                                <File className="h-5 w-5 text-green-700" />
                                             </div>
                                             <div className="text-left">
                                                 <p className="text-[14px] font-medium text-slate-900">Export as Excel</p>
                                                 <p className="text-[12px] text-slate-500">Spreadsheet format (.xlsx)</p>
                                             </div>
                                         </div>
-                                        <ChevronRightIcon className="h-5 w-5 text-slate-400 group-hover:text-[#0955AC]" />
+                                        <ChevronRightIcon className="h-5 w-5 text-slate-500 group-hover:text-[#0955AC]" />
                                     </button>
 
                                     <button onClick={() => handleExportFormat("CSV")} className="w-full flex items-center justify-between p-4 rounded-xl border border-slate-200 hover:bg-slate-50 hover:border-[#0955AC] transition group">
@@ -730,7 +725,7 @@ const Hero = () => {
                                                 <p className="text-[12px] text-slate-500">Comma-separated values</p>
                                             </div>
                                         </div>
-                                        <ChevronRightIcon className="h-5 w-5 text-slate-400 group-hover:text-[#0955AC]" />
+                                        <ChevronRightIcon className="h-5 w-5 text-slate-500 group-hover:text-[#0955AC]" />
                                     </button>
                                 </div>
                             </div>

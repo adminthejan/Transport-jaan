@@ -65,7 +65,7 @@ const RealStatusPieChart = () => {
           <div key={entry.name} className="flex flex-row items-center gap-10 justify-center xl:justify-between w-full mb-1">
             <div className="flex flex-row items-center gap-2">
               <span className=" w-5 h-5 rounded bg-[#E8EBEF] flex items-center justify-center" style={{ backgroundColor: entry.color }}></span>
-              <span className="text-[20px] font-[600] text-[#00000080]">{entry.name}</span>
+              <span className="text-[20px] font-[600] text-[#595959]">{entry.name}</span>
             </div>
             <div className="flex flex-row items-center gap-2">
               <span className="text-[20px] font-[600] text-[#000000]">{entry.value}%</span>

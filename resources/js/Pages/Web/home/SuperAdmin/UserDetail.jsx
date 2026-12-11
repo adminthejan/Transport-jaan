@@ -87,7 +87,7 @@ const UserDetail = ({ user, bookingCounts, recentBookings, activityLogs }) => {
                         initial={{ opacity: 0, y: -20 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -20 }}
-                        className="fixed top-4 right-4 bg-green-600 text-white px-4 py-2 rounded-md shadow-lg z-50"
+                        className="fixed top-4 right-4 bg-green-700 text-white px-4 py-2 rounded-md shadow-lg z-50"
                     >
                         {flash.success}
                     </motion.div>
@@ -113,7 +113,7 @@ const UserDetail = ({ user, bookingCounts, recentBookings, activityLogs }) => {
                 <div className="mb-6">
                     <Link
                         href={backRoute}
-                        className="text-[#5B8DEF] text-[14px] hover:text-[#0E43FB] transition-colors"
+                        className="text-[#5B8DEF] text-[14px] hover:text-[#6EA8FF] transition-colors"
                     >
                         {backLabel}
                     </Link>
@@ -149,11 +149,11 @@ const UserDetail = ({ user, bookingCounts, recentBookings, activityLogs }) => {
                                     <span className="text-[#AEB9E1] text-[12px]">{user.email}</span>
                                     {user.phone && (
                                         <>
-                                            <span className="text-[#343B4F]">|</span>
+                                            <span className="text-[#7E8AB2]">|</span>
                                             <span className="text-[#AEB9E1] text-[12px]">{user.phone}</span>
                                         </>
                                     )}
-                                    <span className="text-[#343B4F]">|</span>
+                                    <span className="text-[#7E8AB2]">|</span>
                                     <span className="text-[#AEB9E1] text-[12px] capitalize">{user.role}</span>
                                 </div>
                                 <p className="text-[#AEB9E1] text-[11px] mt-1">
@@ -181,7 +181,7 @@ const UserDetail = ({ user, bookingCounts, recentBookings, activityLogs }) => {
                                     onClick={() => setActiveTab(tab.key)}
                                     className={`px-5 py-3 text-[13px] font-[500] transition-colors border-b-2 -mb-[1px] ${
                                         activeTab === tab.key
-                                            ? 'text-[#0E43FB] border-[#0E43FB]'
+                                            ? 'text-[#6EA8FF] border-[#0E43FB]'
                                             : 'text-[#AEB9E1] border-transparent hover:text-white'
                                     }`}
                                 >
@@ -491,7 +491,7 @@ const InfoField = ({ label, value, capitalize = false }) => (
     <div>
         <p className="text-[#AEB9E1] text-[10px] font-[600] tracking-wider uppercase mb-1">{label}</p>
         <p className={`text-[#E0E6F7] text-[13px] ${capitalize ? 'capitalize' : ''}`}>
-            {value || <span className="text-[#343B4F]">â€”</span>}
+            {value || <span className="text-[#7E8AB2]">â€”</span>}
         </p>
     </div>
 );

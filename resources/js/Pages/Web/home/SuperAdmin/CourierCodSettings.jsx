@@ -1042,7 +1042,7 @@ const CourierCodSettings = ({
                                 <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
                                     <div>
                                         <h3 className="text-sm font-semibold uppercase tracking-wide text-gray-300">Settlement Batches</h3>
-                                        <p className="text-xs text-gray-500">Select a batch to review line-level reconciliation and dispute workflows.</p>
+                                        <p className="text-xs text-gray-400">Select a batch to review line-level reconciliation and dispute workflows.</p>
                                     </div>
                                     <div className="flex flex-wrap gap-2">
                                         <select
@@ -1096,7 +1096,7 @@ const CourierCodSettings = ({
                                                 <tr key={batch.id} className={`border-b border-gray-800 ${selectedSettlementBatch?.id === batch.id ? 'bg-cyan-900/10' : ''}`}>
                                                     <td className="py-2 pr-3 text-white">
                                                         <p className="font-semibold">{batch.batchReference}</p>
-                                                        <p className="text-xs text-gray-500">{batch.categoryLabel}</p>
+                                                        <p className="text-xs text-gray-400">{batch.categoryLabel}</p>
                                                     </td>
                                                     <td className="py-2 pr-3">
                                                         <span className="inline-flex rounded-full border border-cyan-700 bg-cyan-900/20 px-2 py-0.5 text-xs font-semibold text-cyan-200">
@@ -1106,7 +1106,7 @@ const CourierCodSettings = ({
                                                     </td>
                                                     <td className="py-2 pr-3 text-gray-300">
                                                         <p>{batch.cycleStartDate || '-'} to {batch.cycleEndDate || '-'}</p>
-                                                        <p className="text-xs text-gray-500">Generated: {batch.generatedAt || '-'}</p>
+                                                        <p className="text-xs text-gray-400">Generated: {batch.generatedAt || '-'}</p>
                                                     </td>
                                                     <td className="py-2 pr-3 text-gray-300">
                                                         <p>Total: {Number(batch.linesCount || 0)}</p>
@@ -1133,7 +1133,7 @@ const CourierCodSettings = ({
                                                                 type="button"
                                                                 onClick={() => handleExportSettlementBatch(batch)}
                                                                 disabled={batch.status !== 'ready_for_payout'}
-                                                                className="rounded-md bg-emerald-600 px-3 py-1 text-xs font-semibold text-white hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-40"
+                                                                className="rounded-md bg-emerald-700 px-3 py-1 text-xs font-semibold text-white hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-40"
                                                             >
                                                                 Export Payout
                                                             </button>
@@ -1175,7 +1175,7 @@ const CourierCodSettings = ({
                                 <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
                                     <div>
                                         <h3 className="text-sm font-semibold uppercase tracking-wide text-gray-300">Settlement Lines</h3>
-                                        <p className="text-xs text-gray-500">
+                                        <p className="text-xs text-gray-400">
                                             {selectedSettlementBatch?.batchReference
                                                 ? `Batch ${selectedSettlementBatch.batchReference}`
                                                 : 'Select a settlement batch to view reconciliation lines.'}
@@ -1232,11 +1232,11 @@ const CourierCodSettings = ({
                                                 <tr key={line.id} className="border-b border-gray-800 align-top">
                                                     <td className="py-2 pr-3 text-white">
                                                         <p className="font-semibold">{line.shipmentReference || `Shipment #${line.shipmentId}`}</p>
-                                                        <p className="text-xs text-gray-500">Status: {line.shipmentStatus || '-'}</p>
+                                                        <p className="text-xs text-gray-400">Status: {line.shipmentStatus || '-'}</p>
                                                     </td>
                                                     <td className="py-2 pr-3 text-gray-300">
                                                         <p>{line.vendorName || 'Unknown vendor'}</p>
-                                                        <p className="text-xs text-gray-500">{line.vendorEmail || '-'}</p>
+                                                        <p className="text-xs text-gray-400">{line.vendorEmail || '-'}</p>
                                                     </td>
                                                     <td className="py-2 pr-3">
                                                         <span className={`inline-flex rounded-full border px-2 py-0.5 text-xs font-semibold ${settlementLineStatusClassMap[line.lineStatus] || 'border-gray-600 bg-gray-900/20 text-gray-300'}`}>
@@ -1246,7 +1246,7 @@ const CourierCodSettings = ({
                                                             <p className="mt-1 text-xs text-amber-300">Dispute: {line.disputeStatusLabel}</p>
                                                         )}
                                                         {line.reconciledAt && (
-                                                            <p className="mt-1 text-xs text-gray-500">Reconciled: {line.reconciledAt}</p>
+                                                            <p className="mt-1 text-xs text-gray-400">Reconciled: {line.reconciledAt}</p>
                                                         )}
                                                     </td>
                                                     <td className="py-2 pr-3 text-gray-300">
@@ -1258,7 +1258,7 @@ const CourierCodSettings = ({
                                                     </td>
                                                     <td className="py-2 pr-3 text-gray-300">
                                                         <p>{line.disputeReason || '-'}</p>
-                                                        {line.disputeNote && <p className="mt-1 text-xs text-gray-500">{line.disputeNote}</p>}
+                                                        {line.disputeNote && <p className="mt-1 text-xs text-gray-400">{line.disputeNote}</p>}
                                                     </td>
                                                     <td className="py-2">
                                                         <div className="flex flex-wrap gap-2">
@@ -1272,7 +1272,7 @@ const CourierCodSettings = ({
                                                             <button
                                                                 type="button"
                                                                 onClick={() => handleOpenSettlementLineDispute(line)}
-                                                                className="rounded-md bg-amber-600 px-3 py-1 text-xs font-semibold text-white hover:bg-amber-700"
+                                                                className="rounded-md bg-amber-700 px-3 py-1 text-xs font-semibold text-white hover:bg-amber-700"
                                                             >
                                                                 Open Dispute
                                                             </button>
@@ -1280,7 +1280,7 @@ const CourierCodSettings = ({
                                                                 type="button"
                                                                 onClick={() => handleResolveSettlementLineDispute(line)}
                                                                 disabled={line.disputeStatus !== 'open'}
-                                                                className="rounded-md bg-emerald-600 px-3 py-1 text-xs font-semibold text-white hover:bg-emerald-700 disabled:opacity-40"
+                                                                className="rounded-md bg-emerald-700 px-3 py-1 text-xs font-semibold text-white hover:bg-emerald-700 disabled:opacity-40"
                                                             >
                                                                 Resolve Dispute
                                                             </button>
@@ -1402,7 +1402,7 @@ const CourierCodSettings = ({
 
                                 <div className="rounded-md border border-gray-700 bg-[#081028] p-4">
                                     <h3 className="text-sm font-semibold uppercase tracking-wide text-gray-300">Category Policy Scope</h3>
-                                    <p className="mt-1 text-xs text-gray-500">Define where COD capability approvals are enabled and whether lock overrides are allowed.</p>
+                                    <p className="mt-1 text-xs text-gray-400">Define where COD capability approvals are enabled and whether lock overrides are allowed.</p>
 
                                     <div className="mt-3 grid grid-cols-1 gap-4 md:grid-cols-2">
                                         <div className="rounded-md border border-gray-700 bg-[#03091E] p-3">
@@ -1473,7 +1473,7 @@ const CourierCodSettings = ({
 
                                 <div className="rounded-md border border-gray-700 bg-[#081028] p-4">
                                     <h3 className="text-sm font-semibold uppercase tracking-wide text-gray-300">Override Threshold Policy</h3>
-                                    <p className="mt-1 text-xs text-gray-500">Thresholds are aligned to sensitive action COD override controls.</p>
+                                    <p className="mt-1 text-xs text-gray-400">Thresholds are aligned to sensitive action COD override controls.</p>
 
                                     <div className="mt-3 grid grid-cols-1 gap-4 lg:grid-cols-2 xl:grid-cols-3">
                                         <label className="flex items-center gap-2 text-sm text-gray-300">
@@ -1692,7 +1692,7 @@ const CourierCodSettings = ({
                                                 <td className="py-10 text-center" colSpan={6}>
                                                     <div className="flex flex-col items-center gap-2 text-gray-400">
                                                         <p className="text-base font-semibold text-gray-200">No COD capability requests found.</p>
-                                                        <p className="max-w-xl text-xs text-gray-500">Try changing search terms, widening date range, or clearing active filters.</p>
+                                                        <p className="max-w-xl text-xs text-gray-400">Try changing search terms, widening date range, or clearing active filters.</p>
                                                         {hasCapabilityFilters && (
                                                             <button
                                                                 type="button"
@@ -1730,7 +1730,7 @@ const CourierCodSettings = ({
                                                     </td>
                                                     <td className="py-3 pr-4 text-gray-300">
                                                         <p>{row.requestedAt || '-'}</p>
-                                                        <p className="text-xs text-gray-500">By: {row.requestedBy || '-'}</p>
+                                                        <p className="text-xs text-gray-400">By: {row.requestedBy || '-'}</p>
                                                         {row.requestedNote && <p className="text-xs text-gray-400 mt-1">{row.requestedNote}</p>}
                                                     </td>
                                                     <td className="py-3 pr-4">
@@ -1773,7 +1773,7 @@ const CourierCodSettings = ({
                                                                 placeholder="Override exposure amount"
                                                                 className="mt-2 w-full rounded-md border border-gray-600 bg-[#081028] px-2 py-1 text-white disabled:opacity-50"
                                                             />
-                                                            <p className="mt-1 text-[10px] text-gray-500">
+                                                            <p className="mt-1 text-[10px] text-gray-400">
                                                                 Use for lock override thresholds (Level 1 / Level 2 policy).
                                                             </p>
                                                             {!lockOverrideAllowed && (
@@ -1788,11 +1788,11 @@ const CourierCodSettings = ({
                                                             onChange={(event) => setActionExpiryAt((prev) => ({ ...prev, [row.id]: event.target.value }))}
                                                             className="mt-2 w-full rounded-md border border-gray-600 bg-[#081028] px-2 py-1 text-white"
                                                         />
-                                                        <p className="mt-1 text-[10px] text-gray-500">Approval expiry (optional, defaults to +1 year)</p>
+                                                        <p className="mt-1 text-[10px] text-gray-400">Approval expiry (optional, defaults to +1 year)</p>
                                                     </td>
                                                     <td className="py-3 pr-4 text-gray-300">
                                                         <p>{row.reviewedAt || '-'}</p>
-                                                        <p className="text-xs text-gray-500">By: {row.reviewedBy || '-'}</p>
+                                                        <p className="text-xs text-gray-400">By: {row.reviewedBy || '-'}</p>
                                                         {row.decisionReason && <p className="text-xs text-gray-400 mt-1">{row.decisionReason}</p>}
                                                         {row.expiresAt && <p className="text-xs text-sky-300 mt-1">Expires: {row.expiresAt}</p>}
 
@@ -1866,7 +1866,7 @@ const CourierCodSettings = ({
                                                                 <button
                                                                     type="button"
                                                                     onClick={() => handleOpenIncident(row)}
-                                                                    className="mt-2 rounded-md bg-amber-600 px-3 py-1 text-xs font-semibold text-white hover:bg-amber-700"
+                                                                    className="mt-2 rounded-md bg-amber-700 px-3 py-1 text-xs font-semibold text-white hover:bg-amber-700"
                                                                 >
                                                                     Open Incident
                                                                 </button>
@@ -1894,7 +1894,7 @@ const CourierCodSettings = ({
                                                                     <button
                                                                         type="button"
                                                                         onClick={() => handleResolveIncident(row, 'resolved')}
-                                                                        className="rounded-md bg-green-600 px-3 py-1 text-xs font-semibold text-white hover:bg-green-700"
+                                                                        className="rounded-md bg-green-700 px-3 py-1 text-xs font-semibold text-white hover:bg-green-700"
                                                                     >
                                                                         Resolve Incident
                                                                     </button>
@@ -1915,7 +1915,7 @@ const CourierCodSettings = ({
                                                                 type="button"
                                                                 onClick={() => handleCapabilityAction(row.id, 'approve')}
                                                                 disabled={Boolean(row.isActionLocked) && !lockBypassEnabled}
-                                                                className="rounded-md bg-green-600 px-3 py-1 text-xs font-semibold text-white hover:bg-green-700 disabled:cursor-not-allowed disabled:opacity-40"
+                                                                className="rounded-md bg-green-700 px-3 py-1 text-xs font-semibold text-white hover:bg-green-700 disabled:cursor-not-allowed disabled:opacity-40"
                                                             >
                                                                 Approve
                                                             </button>
@@ -1937,7 +1937,7 @@ const CourierCodSettings = ({
                                                                     handleCapabilityAction(row.id, 'revoke');
                                                                 }}
                                                                 disabled={Boolean(row.isActionLocked) && !lockBypassEnabled}
-                                                                className="rounded-md bg-orange-600 px-3 py-1 text-xs font-semibold text-white hover:bg-orange-700 disabled:cursor-not-allowed disabled:opacity-40"
+                                                                className="rounded-md bg-orange-700 px-3 py-1 text-xs font-semibold text-white hover:bg-orange-700 disabled:cursor-not-allowed disabled:opacity-40"
                                                             >
                                                                 Revoke
                                                             </button>
@@ -2002,7 +2002,7 @@ const CourierCodSettings = ({
                                                 {historyCapability?.categoryLabel ? ` • ${historyCapability.categoryLabel}` : ''}
                                                 {historyCapability?.statusLabel ? ` • ${historyCapability.statusLabel}` : ''}
                                             </p>
-                                            <p className="mt-1 text-[11px] text-gray-500">
+                                            <p className="mt-1 text-[11px] text-gray-400">
                                                 Verified events: {Number(historyIntegrity?.verifiedEvents || 0)}
                                                 {' '}• Issues: {Number(historyIntegrity?.issueCount || 0)}
                                             </p>
@@ -2108,13 +2108,13 @@ const CourierCodSettings = ({
                                                                     >
                                                                         {event.integrityStatus === 'issue' ? 'Issue' : 'Valid'}
                                                                     </span>
-                                                                    <p className="text-xs text-gray-500">{event.createdAt || '-'}</p>
+                                                                    <p className="text-xs text-gray-400">{event.createdAt || '-'}</p>
                                                                 </div>
                                                             </div>
                                                             <p className="mt-1 text-xs text-gray-400">Actor: {event.actorName || 'System'}</p>
                                                             {event.transitionLabel && <p className="mt-1 text-xs text-gray-300">Transition: {event.transitionLabel}</p>}
                                                             {event.note && <p className="mt-1 text-xs italic text-gray-400">&quot;{event.note}&quot;</p>}
-                                                            {event.source && <p className="mt-1 text-xs text-gray-500">Source: {event.source}</p>}
+                                                            {event.source && <p className="mt-1 text-xs text-gray-400">Source: {event.source}</p>}
                                                             {event.expiresAt && <p className="mt-1 text-xs text-sky-300">Expiry: {event.expiresAt}</p>}
                                                             {event.integrityReason && (
                                                                 <p className="mt-1 text-xs text-red-300">
@@ -2182,7 +2182,7 @@ const CapabilityAuditTimeline = ({ events, totalCount, onOpenFullHistory }) => {
 
     if (timelineEvents.length === 0) {
         return (
-            <div className="mt-3 rounded-md border border-gray-700 bg-[#081028] px-3 py-2 text-[11px] text-gray-500">
+            <div className="mt-3 rounded-md border border-gray-700 bg-[#081028] px-3 py-2 text-[11px] text-gray-400">
                 No audit events yet.
             </div>
         );
@@ -2202,7 +2202,7 @@ const CapabilityAuditTimeline = ({ events, totalCount, onOpenFullHistory }) => {
                         <div key={event.id} className="relative">
                             <span className={`absolute -left-[14px] top-1 h-3 w-3 rounded-full border-2 border-[#081028] ${accentClass}`} />
                             <p className="text-xs font-semibold text-white">{event.eventLabel || 'Capability event'}</p>
-                            <p className="text-[11px] text-gray-500">{event.createdAt || '-'} • {event.actorName || 'System'}</p>
+                            <p className="text-[11px] text-gray-400">{event.createdAt || '-'} • {event.actorName || 'System'}</p>
                             {event.transitionLabel && <p className="mt-1 text-[11px] text-gray-300">{event.transitionLabel}</p>}
                             {event.note && <p className="mt-1 text-[11px] italic text-gray-400">&quot;{event.note}&quot;</p>}
                             {event.expiresAt && <p className="mt-1 text-[11px] text-sky-300">Expires: {event.expiresAt}</p>}
@@ -2212,7 +2212,7 @@ const CapabilityAuditTimeline = ({ events, totalCount, onOpenFullHistory }) => {
             </div>
 
             {Number(totalCount || 0) > timelineEvents.length && (
-                <p className="mt-2 text-[11px] text-gray-500">
+                <p className="mt-2 text-[11px] text-gray-400">
                     Showing latest {timelineEvents.length} of {Number(totalCount || 0)} events.
                 </p>
             )}

@@ -101,7 +101,7 @@ const CarBookingTable = () => {
   const user = auth?.user;
 
     return (
-        <div className="py-10">
+        <div className="py-6">
             {/* table headings */}
             <div className="hidden md:grid grid-cols-8 bg-[#D8E4F2] h-[42px] justify-center items-center rounded-[8px] text-[14px] font-[600] px-10">
                 <div className="flex flex-row gap-2 items-center">
@@ -175,7 +175,7 @@ const CarBookingTable = () => {
                         <div className="flex justify-between items-start mb-2">
                             <div>
                                 <h1 className="text-[16px] font-[600]">{row.customer}</h1>
-                                <h1 className="text-[14px] font-[500] text-[#7B7B7A]">{row.id}</h1>
+                                <h1 className="text-[14px] font-[500] text-[#6B6B6A]">{row.id}</h1>
                             </div>
                             <div className="flex gap-2">
                                 <div
@@ -193,12 +193,12 @@ const CarBookingTable = () => {
                         <div className="flex justify-between items-center mb-2">
                             <div>
                                 <h1 className="text-[14px] font-[500]">{row.car}</h1>
-                                <h1 className="text-[12px] font-[500] text-[#7B7B7A]">{row.plate}</h1>
+                                <h1 className="text-[12px] font-[500] text-[#6B6B6A]">{row.plate}</h1>
                             </div>
                             <h1 className="text-[16px] font-[600]">{row.price}</h1>
                         </div>
                         <div className="flex justify-between items-center mb-2">
-                            <h1 className="text-[14px] font-[500] text-[#7B7B7A]">Duration: {row.duration}</h1>
+                            <h1 className="text-[14px] font-[500] text-[#6B6B6A]">Duration: {row.duration}</h1>
                             <div
                                 className="w-[66px] h-[19px] rounded-[4px] text-[10px] text-[#00000099] font-[500] flex justify-center items-center"
                                 style={{
@@ -210,8 +210,8 @@ const CarBookingTable = () => {
                             </div>
                         </div>
                         <div className="flex justify-between items-center">
-                            <h1 className="text-[14px] font-[500] text-[#7B7B7A]">Date: {row.date}</h1>
-                            <h1 className="text-[14px] font-[500] text-[#7B7B7A]">{row.startDate} - {row.endDate}</h1>
+                            <h1 className="text-[14px] font-[500] text-[#6B6B6A]">Date: {row.date}</h1>
+                            <h1 className="text-[14px] font-[500] text-[#6B6B6A]">{row.startDate} - {row.endDate}</h1>
                         </div>
                     </div>
                 ))}
@@ -233,7 +233,7 @@ const CarBookingTable = () => {
                             </div>
                         </div>
                         <div>{row.duration}</div>
-                        <div className="text-[14px] font-[500] text-[#939392]">
+                        <div className="text-[14px] font-[500] text-[#6B7280]">
                             <div className="flex flex-row gap-2 justify-start items-center">
                                 <h1>Start</h1>
                                 <div className="w-[62px] h-[19px] border-[0.5px] bg-[#D9D9D957] border-[#0000004D] text-[10px] font-[500] text-[#00000099] flex justify-center items-center rounded-[4px]">

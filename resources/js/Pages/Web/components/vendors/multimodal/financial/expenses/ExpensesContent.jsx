@@ -79,7 +79,7 @@ const ExpensesContent = () => {
                 label: "Completed",
                 border: "#50AE31",
                 bg: "#6DB4464D",
-                text: "#50AE31",
+                text: "#2F7D27",
             },
         },
         {
@@ -92,7 +92,7 @@ const ExpensesContent = () => {
                 label: "Completed",
                 border: "#50AE31",
                 bg: "#6DB4464D",
-                text: "#50AE31",
+                text: "#2F7D27",
             },
         },
         {
@@ -109,7 +109,7 @@ const ExpensesContent = () => {
                 label: "Pending",
                 border: "#F0BB0D",
                 bg: "#FFCD294D",
-                text: "#F0BB0D",
+                text: "#8A6A00",
             },
         },
         {
@@ -126,7 +126,7 @@ const ExpensesContent = () => {
                 label: "Pending",
                 border: "#F0BB0D",
                 bg: "#FFCD294D",
-                text: "#F0BB0D",
+                text: "#8A6A00",
             },
         },
         {
@@ -143,7 +143,7 @@ const ExpensesContent = () => {
                 label: "Pending",
                 border: "#F0BB0D",
                 bg: "#FFCD294D",
-                text: "#F0BB0D",
+                text: "#8A6A00",
             },
         },
         {
@@ -160,7 +160,7 @@ const ExpensesContent = () => {
                 label: "Pending",
                 border: "#F0BB0D",
                 bg: "#FFCD294D",
-                text: "#F0BB0D",
+                text: "#8A6A00",
             },
         },
         {
@@ -177,7 +177,7 @@ const ExpensesContent = () => {
                 label: "Pending",
                 border: "#F0BB0D",
                 bg: "#FFCD294D",
-                text: "#F0BB0D",
+                text: "#8A6A00",
             },
         },
         {
@@ -194,7 +194,7 @@ const ExpensesContent = () => {
                 label: "Pending",
                 border: "#F0BB0D",
                 bg: "#FFCD294D",
-                text: "#F0BB0D",
+                text: "#8A6A00",
             },
         },
         {
@@ -211,7 +211,7 @@ const ExpensesContent = () => {
                 label: "Pending",
                 border: "#F0BB0D",
                 bg: "#FFCD294D",
-                text: "#F0BB0D",
+                text: "#8A6A00",
             },
         },
         {
@@ -228,7 +228,7 @@ const ExpensesContent = () => {
                 label: "Pending",
                 border: "#F0BB0D",
                 bg: "#FFCD294D",
-                text: "#F0BB0D",
+                text: "#8A6A00",
             },
         },
     ];
@@ -368,7 +368,7 @@ const ExpensesContent = () => {
                     </div>
                     <div className="figtree flex flex-col justify-center items-start">
                         <h1 className="text-[20px] font-[700]">{user?.name || 'Service Provider'}</h1>
-                        <h1 className="text-[16px] font-[600] text-[#7B7B7A]">
+                        <h1 className="text-[16px] font-[600] text-[#6B6B6A]">
                             Service Provider
                         </h1>
                     </div>
@@ -393,7 +393,7 @@ const ExpensesContent = () => {
                             <img src={wallet} />
                         </div>
                         <div>
-                            <h1 className="text-[14px] font-[500] text-[#7B7B7A]">
+                            <h1 className="text-[14px] font-[500] text-[#6B6B6A]">
                                 Balance
                             </h1>
                             <h1 className="text-[20px] font-[700]">$8,450</h1>
@@ -404,7 +404,7 @@ const ExpensesContent = () => {
                             <img src={upArrow} className="size-[19px]" />
                             <h1 className="">+2.86%</h1>
                         </div>
-                        <h1 className="text-[#7B7B7A]">from last week</h1>
+                        <h1 className="text-[#6B6B6A]">from last week</h1>
                     </div>
                 </div>
                 {/* end of card 1 */}
@@ -421,7 +421,7 @@ const ExpensesContent = () => {
                             <img src={income} />
                         </div>
                         <div>
-                            <h1 className="text-[14px] font-[500] text-[#7B7B7A]">
+                            <h1 className="text-[14px] font-[500] text-[#6B6B6A]">
                                 Income
                             </h1>
                             <h1 className="text-[20px] font-[700]">$25,700</h1>
@@ -432,7 +432,7 @@ const ExpensesContent = () => {
                             <img src={upArrow} className="size-[19px]" />
                             <h1 className="">+1.73%</h1>
                         </div>
-                        <h1 className="text-[#7B7B7A]">from last week</h1>
+                        <h1 className="text-[#6B6B6A]">from last week</h1>
                     </div>
                 </div>
                 {/* end of card 2 */}
@@ -449,7 +449,7 @@ const ExpensesContent = () => {
                             <img src={expenses} />
                         </div>
                         <div>
-                            <h1 className="text-[14px] font-[500] text-[#7B7B7A]">
+                            <h1 className="text-[14px] font-[500] text-[#6B6B6A]">
                                 Expenses
                             </h1>
                             <h1 className="text-[20px] font-[700]">
@@ -465,7 +465,7 @@ const ExpensesContent = () => {
                             />
                             <h1 className="">+2.86%</h1>
                         </div>
-                        <h1 className="text-[#7B7B7A]">from last week</h1>
+                        <h1 className="text-[#6B6B6A]">from last week</h1>
                     </div>
                 </div>
                 {/* end of card 3 */}
@@ -587,7 +587,7 @@ const ExpensesContent = () => {
                             <img src={miniSearchIcon} />
                             <input
                                 type="text"
-                                className="w-full outline-none bg-transparent shadow-none focus:ring-0 border-none placeholder:text-[#7B7B7ACC]"
+                                className="w-full outline-none bg-transparent shadow-none focus:ring-0 border-none placeholder:text-[#737372]"
                                 placeholder="Search client name, car, etc."
                             />
                         </div>
@@ -595,7 +595,7 @@ const ExpensesContent = () => {
                             <img src={filterIcon} className="size-[12px]" />
                             <input
                                 type="text"
-                                className="w-full outline-none bg-transparent shadow-none focus:ring-0 border-none placeholder:text-[#7B7B7ACC]"
+                                className="w-full outline-none bg-transparent shadow-none focus:ring-0 border-none placeholder:text-[#737372]"
                                 placeholder="Status"
                             />
                             <img src={miniDownArrow} />
@@ -604,7 +604,7 @@ const ExpensesContent = () => {
                             <img src={calendar} className="size-[17px]" />
                             <input
                                 type="text"
-                                className="w-full outline-none bg-transparent shadow-none focus:ring-0 border-none placeholder:text-[#7B7B7ACC]"
+                                className="w-full outline-none bg-transparent shadow-none focus:ring-0 border-none placeholder:text-[#737372]"
                                 placeholder="25th May"
                             />
                             <img src={miniDownArrow} />
@@ -701,7 +701,7 @@ const ExpensesContent = () => {
                                     <button className="w-[54px] h-[20px] border-[1px] border-[#0955AC] rounded-[4px] text-[10px] text-[#0955AC] font-500 flex justify-center items-center">
                                         Edit
                                     </button>
-                                    <button className="w-[54px] h-[20px] border-[1px] border-[#FF0000] rounded-[4px] text-[10px] text-[#FF0000] font-500 flex justify-center items-center">
+                                    <button className="w-[54px] h-[20px] border-[1px] border-[#FF0000] rounded-[4px] text-[10px] text-[#DC2626] font-500 flex justify-center items-center">
                                         Delete
                                     </button>
                                 </div>
@@ -719,8 +719,8 @@ const ExpensesContent = () => {
                                 <span className="text-[16px] font-[600]">{expense.amount}</span>
                             </div>
                             <div className="flex justify-between items-center">
-                                <span className="text-[14px] font-[500] text-[#7B7B7A]">Quantity: {expense.quantity}</span>
-                                <span className="text-[14px] font-[500] text-[#7B7B7A]">{expense.date}</span>
+                                <span className="text-[14px] font-[500] text-[#6B6B6A]">Quantity: {expense.quantity}</span>
+                                <span className="text-[14px] font-[500] text-[#6B6B6A]">{expense.date}</span>
                             </div>
                             <div className="flex justify-end mt-2">
                                 <div
@@ -784,7 +784,7 @@ const ExpensesContent = () => {
                                 <div className="w-[54px] h-[20px] border-[1px] border-[#0955AC] rounded-[4px] text-[10px] text-[#0955AC] font-500 flex justify-center items-center cursor-pointer">
                                     Edit
                                 </div>
-                                <div className="w-[54px] h-[20px] border-[1px] border-[#FF0000] rounded-[4px] text-[10px] text-[#FF0000] font-500 flex justify-center items-center cursor-pointer">
+                                <div className="w-[54px] h-[20px] border-[1px] border-[#FF0000] rounded-[4px] text-[10px] text-[#DC2626] font-500 flex justify-center items-center cursor-pointer">
                                     Delete
                                 </div>
                             </div>
@@ -797,7 +797,7 @@ const ExpensesContent = () => {
                 <div className="flex flex-col md:flex-row justify-between items-center gap-2 mt-20">
                     {/* Left: Results per page */}
                     <div className="flex items-center">
-                        <span className="mr-3 text-[#00000080] text-[15px]">
+                        <span className="mr-3 text-[#595959] text-[15px]">
                             Results per page
                         </span>
                         <select

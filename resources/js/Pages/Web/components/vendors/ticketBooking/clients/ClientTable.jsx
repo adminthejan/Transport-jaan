@@ -95,12 +95,12 @@ const ClientTable = () => {
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full outline-none bg-transparent shadow-none focus:ring-0 border-none placeholder:text-[#7B7B7ACC]"
+              className="w-full outline-none bg-transparent shadow-none focus:ring-0 border-none placeholder:text-[#737372]"
               placeholder="Search client name, email or phone"
             />
           </div>
         </div>
-        <div className="text-[14px] font-[600] text-[#00000080] w-full lg:w-auto text-center lg:text-right">
+        <div className="text-[14px] font-[600] text-[#595959] w-full lg:w-auto text-center lg:text-right">
           {filteredClients.length} client{filteredClients.length === 1 ? "" : "s"}
         </div>
       </div>
@@ -169,7 +169,7 @@ const ClientTable = () => {
         ))}
 
         {currentClients.length === 0 && (
-          <div className="flex justify-center items-center py-16 text-[#00000080] text-[14px] font-[600]">
+          <div className="flex justify-center items-center py-16 text-[#595959] text-[14px] font-[600]">
             No clients found.
           </div>
         )}
@@ -194,7 +194,7 @@ const ClientTable = () => {
             </div>
 
             <div className="mb-2">
-              <span className="block text-[12px] font-[600] text-[#00000080]">
+              <span className="block text-[12px] font-[600] text-[#595959]">
                 Contact No
               </span>
               <span className="text-[13px]">{client.phone || "—"}</span>
@@ -202,13 +202,13 @@ const ClientTable = () => {
 
             <div className="flex justify-between gap-4 mb-2">
               <div>
-                <span className="block text-[12px] font-[600] text-[#00000080]">
+                <span className="block text-[12px] font-[600] text-[#595959]">
                   Bookings
                 </span>
                 <span className="text-[13px]">{client.bookings_count ?? 0}</span>
               </div>
               <div className="text-right">
-                <span className="block text-[12px] font-[600] text-[#00000080]">
+                <span className="block text-[12px] font-[600] text-[#595959]">
                   Total Spent
                 </span>
                 <span className="text-[13px]">{formatCurrency(client.total_spent)}</span>
@@ -216,7 +216,7 @@ const ClientTable = () => {
             </div>
 
             <div>
-              <span className="block text-[12px] font-[600] text-[#00000080]">
+              <span className="block text-[12px] font-[600] text-[#595959]">
                 Last Booking
               </span>
               <span className="text-[13px]">{formatDate(client.last_booking_date)}</span>
@@ -225,7 +225,7 @@ const ClientTable = () => {
         ))}
 
         {currentClients.length === 0 && (
-          <div className="flex justify-center items-center py-10 text-[#00000080] text-[14px] font-[600]">
+          <div className="flex justify-center items-center py-10 text-[#595959] text-[14px] font-[600]">
             No clients found.
           </div>
         )}
@@ -235,7 +235,7 @@ const ClientTable = () => {
       <div className="flex flex-col lg:flex-row justify-between items-center gap-2 mt-20">
         {/* Left: Results per page */}
         <div className="flex items-center">
-          <span className="mr-3 text-[#00000080] text-[15px]">
+          <span className="mr-3 text-[#595959] text-[15px]">
             Results per page
           </span>
           <select

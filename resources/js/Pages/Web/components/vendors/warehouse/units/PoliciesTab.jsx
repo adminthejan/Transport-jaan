@@ -72,13 +72,13 @@ const PoliciesTab = ({ warehouseData = {} }) => (
                 </div>
             )}
 
-            <h1 className="text-[#F50505] font-[600] mb-2">Important Storage Information</h1>
+            <h1 className="text-[#DC2626] font-[600] mb-2">Important Storage Information</h1>
             <p>
                 All storage agreements are subject to our standard terms and conditions. Items must be properly packaged and labeled. 
                 We reserve the right to inspect stored goods for safety and compliance purposes. 
                 Temperature-controlled units maintain specified ranges as per your storage requirements.
             </p>
-            <p className="text-[#F23E3E] mt-10">
+            <p className="text-[#DC2626] mt-10">
                 For bookings, modifications, or issues during storage, contact our facility directly:
             </p>
             <div className="flex flex-col gap-2 py-2">
@@ -101,7 +101,7 @@ const PoliciesTab = ({ warehouseData = {} }) => (
         <div className="text-[14px] flex flex-col gap-8">
             <div>
                 <h1 className="text-[20px] font-[600] pb-8">Storage Requirements</h1>
-                <h1 className="text-[#F50505]">What items can be stored?</h1>
+                <h1 className="text-[#DC2626]">What items can be stored?</h1>
                 <p className="mt-2 mb-5">
                     {warehouseData.type === 'Cold Storage' 
                         ? 'This cold storage facility is designed for temperature-sensitive items including food products, pharmaceuticals, and chemicals requiring controlled environments.'
@@ -110,21 +110,21 @@ const PoliciesTab = ({ warehouseData = {} }) => (
                 </p>
             </div>
             <div>
-                <h1 className="text-[#F50505]">Prohibited Items</h1>
+                <h1 className="text-[#DC2626]">Prohibited Items</h1>
                 <p className="mt-2 mb-5">
                     Hazardous materials, flammable substances, perishable goods (unless specified), illegal items, 
                     and valuables without proper insurance coverage are strictly prohibited.
                 </p>
             </div>
             <div>
-                <h1 className="text-[#F50505]">Access Hours & Security</h1>
+                <h1 className="text-[#DC2626]">Access Hours & Security</h1>
                 <p className="mt-2">
                     Standard access hours are 6:00 AM to 10:00 PM daily. 24/7 access available with prior arrangement. 
                     All areas are monitored by CCTV and secured with electronic access controls.
                 </p>
             </div>
             <div>
-                <h1 className="text-[#F50505]">Insurance & Liability</h1>
+                <h1 className="text-[#DC2626]">Insurance & Liability</h1>
                 <p className="mt-2">
                     Customers are responsible for insuring their stored goods. Basic facility insurance covers structural damage only. 
                     We recommend comprehensive coverage for valuable items.
@@ -133,13 +133,13 @@ const PoliciesTab = ({ warehouseData = {} }) => (
 
             <div>
                 <h1 className="text-[20px] font-[600] mt-10 pb-8">Pricing & Payment Terms</h1>
-                <h1 className="text-[#F50505]">Pricing Model</h1>
+                <h1 className="text-[#DC2626]">Pricing Model</h1>
                 <p className="mt-2 mb-10">
                     This warehouse uses a {warehouseData.pricing_model ? warehouseData.pricing_model.replace(/_/g, ' ') : 'flexible pricing'} model 
                     at ${warehouseData.price || 'Contact for pricing'} per unit. 
                     Additional charges may apply for special handling or extended access hours.
                 </p>
-                <h1 className="text-[#F50505]">Payment Terms</h1>
+                <h1 className="text-[#DC2626]">Payment Terms</h1>
                 <p className="mt-2 mb-5">
                     Payment is due monthly in advance. Late payment fees apply after 15 days. 
                     Security deposit equivalent to one month's storage fee required for new customers.
@@ -150,19 +150,19 @@ const PoliciesTab = ({ warehouseData = {} }) => (
                 <h1 className="text-[20px] font-[600] mt-10 pb-8">Facility Specifications</h1>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-[14px]">
                     <div>
-                        <h2 className="font-[600] mb-2 text-[#F50505]">Total Area</h2>
+                        <h2 className="font-[600] mb-2 text-[#DC2626]">Total Area</h2>
                         <p>{warehouseData.total_area ? `${warehouseData.total_area} sqft` : 'Contact for details'}</p>
                     </div>
                     <div>
-                        <h2 className="font-[600] mb-2 text-[#F50505]">Storage Capacity</h2>
+                        <h2 className="font-[600] mb-2 text-[#DC2626]">Storage Capacity</h2>
                         <p>{warehouseData.capacity ? `${warehouseData.capacity} units` : 'Contact for details'}</p>
                     </div>
                     <div>
-                        <h2 className="font-[600] mb-2 text-[#F50505]">Facility Type</h2>
+                        <h2 className="font-[600] mb-2 text-[#DC2626]">Facility Type</h2>
                         <p>{warehouseData.type || 'General Storage'}</p>
                     </div>
                     <div>
-                        <h2 className="font-[600] mb-2 text-[#F50505]">Available Amenities</h2>
+                        <h2 className="font-[600] mb-2 text-[#DC2626]">Available Amenities</h2>
                         <p>{warehouseData.amenities && warehouseData.amenities.length > 0 
                             ? warehouseData.amenities.join(', ') 
                             : 'Contact for amenity details'

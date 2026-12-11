@@ -262,7 +262,7 @@ const ClientTable = () => {
                         <img src={miniSearchIcon} />
                         <input
                             type="text"
-                            className="w-full outline-none bg-transparent shadow-none focus:ring-0 border-none placeholder:text-[#7B7B7ACC]"
+                            className="w-full outline-none bg-transparent shadow-none focus:ring-0 border-none placeholder:text-[#737372]"
                             placeholder="Search client name, car, etc."
                         />
                     </div>
@@ -497,7 +497,7 @@ const ClientTable = () => {
                             Edit
                         </div>
                         <div
-                            className="w-[54px] h-[20px] border-[1px] border-[#FF0000] rounded-[4px] text-[10px] text-[#FF0000] font-500 flex justify-center items-center cursor-pointer"
+                            className="w-[54px] h-[20px] border-[1px] border-[#FF0000] rounded-[4px] text-[10px] text-[#DC2626] font-500 flex justify-center items-center cursor-pointer"
                             onClick={() => handleDelete(client.id)}
                         >
                             Delete
@@ -511,7 +511,7 @@ const ClientTable = () => {
             <div className="flex justify-between items-center gap-2 mt-20">
                 {/* Left: Results per page */}
                 <div className="flex items-center">
-                    <span className="mr-3 text-[#00000080] text-[15px]">
+                    <span className="mr-3 text-[#595959] text-[15px]">
                         Results per page
                     </span>
                     <select

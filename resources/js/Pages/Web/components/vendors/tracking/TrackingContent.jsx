@@ -116,9 +116,9 @@ const TrackingContent = () => {
 
     const kpis = [
         { label: "Total Tracked", value: INITIAL_FLEET.length, icon: Car, tone: "bg-blue-50 text-[#0955AC]" },
-        { label: "Active On Trip", value: INITIAL_FLEET.filter((f) => f.status === "On Trip").length, icon: Navigation, tone: "bg-emerald-50 text-emerald-600" },
-        { label: "Idle / Standby", value: INITIAL_FLEET.filter((f) => f.status === "Idle").length, icon: Compass, tone: "bg-sky-50 text-sky-600" },
-        { label: "In Maintenance", value: INITIAL_FLEET.filter((f) => f.status === "Maintenance").length, icon: Wrench, tone: "bg-amber-50 text-amber-600" },
+        { label: "Active On Trip", value: INITIAL_FLEET.filter((f) => f.status === "On Trip").length, icon: Navigation, tone: "bg-emerald-50 text-emerald-700" },
+        { label: "Idle / Standby", value: INITIAL_FLEET.filter((f) => f.status === "Idle").length, icon: Compass, tone: "bg-sky-50 text-sky-700" },
+        { label: "In Maintenance", value: INITIAL_FLEET.filter((f) => f.status === "Maintenance").length, icon: Wrench, tone: "bg-amber-50 text-amber-700" },
     ];
 
     return (
@@ -176,7 +176,7 @@ const TrackingContent = () => {
                     </div>
 
                     <div className="relative">
-                        <Search className="size-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                        <Search className="size-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
                         <input
                             type="text"
                             value={searchQuery}
@@ -212,7 +212,7 @@ const TrackingContent = () => {
                                             </span>
                                         </div>
                                         <p className="text-[12px] text-slate-600 font-[500] truncate mt-0.5">
-                                            {item.vehicle} · <span className="text-slate-400">{item.plate}</span>
+                                            {item.vehicle} · <span className="text-slate-500">{item.plate}</span>
                                         </p>
                                         <p className="text-[11px] text-[#0955AC] font-[500] truncate mt-1 flex items-center gap-1">
                                             <MapPin className="size-3 shrink-0" />
@@ -223,7 +223,7 @@ const TrackingContent = () => {
                             );
                         })}
                         {filteredFleet.length === 0 && (
-                            <p className="text-center text-slate-400 text-[13px] py-10">No matching vehicles found.</p>
+                            <p className="text-center text-slate-500 text-[13px] py-10">No matching vehicles found.</p>
                         )}
                     </div>
                 </div>
@@ -257,7 +257,7 @@ const TrackingContent = () => {
                             <div className="flex items-center gap-2 text-[12px]">
                                 <MapPin className="size-4 text-[#0955AC]" />
                                 <span className="font-[600] text-slate-800">{selectedVehicle.pickup}</span>
-                                <span className="text-slate-400">→</span>
+                                <span className="text-slate-500">→</span>
                                 <span className="font-[600] text-slate-800">{selectedVehicle.dropoff}</span>
                             </div>
                             <span className="text-[12px] font-[700] text-[#0955AC]">Speed: {selectedVehicle.speed}</span>

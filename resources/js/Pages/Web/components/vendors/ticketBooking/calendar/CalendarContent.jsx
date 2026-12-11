@@ -92,7 +92,7 @@ const CalendarContent = () => {
             {/* end of header section */}
 
             {server_error && (
-                <div className="mt-6 w-full rounded-[10px] border border-[#FF0000] bg-[#FF00000D] px-5 py-4 text-[14px] font-[600] text-[#FF0000]">
+                <div className="mt-6 w-full rounded-[10px] border border-[#FF0000] bg-[#FF00000D] px-5 py-4 text-[14px] font-[600] text-[#DC2626]">
                     {server_error}
                 </div>
             )}
@@ -116,7 +116,7 @@ const CalendarContent = () => {
                                 {monthNames[monthIndex0]} {currentYear} Overview
                             </h1>
                             <div className="flex flex-row md:gap-10 gap-5 text-[16px] font-[500]">
-                                <div className="flex flex-col gap-3 text-[#00000080]">
+                                <div className="flex flex-col gap-3 text-[#595959]">
                                     <h1>Total Schedules</h1>
                                     <h1>Total Bookings</h1>
                                 </div>
@@ -134,7 +134,7 @@ const CalendarContent = () => {
                         <div className="flex flex-col gap-2 items-center text-center lg:items-start lg:text-start">
                             <h1 className="text-[18px] font-[700]">Fleet Breakdown</h1>
                             <div className="flex flex-row md:gap-10 gap-5 text-[16px] font-[500]">
-                                <div className="flex flex-col gap-2 text-[#00000080]">
+                                <div className="flex flex-col gap-2 text-[#595959]">
                                     <h1>Bus Schedules</h1>
                                     <h1>Train Schedules</h1>
                                 </div>
@@ -158,7 +158,7 @@ const CalendarContent = () => {
                     </div>
                     <div className="py-5 flex flex-col justify-center items-center gap-5">
                         {attentionEvents.length === 0 && (
-                            <div className="text-[14px] text-[#00000080] font-[500] text-center">
+                            <div className="text-[14px] text-[#595959] font-[500] text-center">
                                 No cancelled or delayed schedules this month.
                             </div>
                         )}
@@ -167,7 +167,7 @@ const CalendarContent = () => {
                                 key={event.id}
                                 className="w-full xl:w-[286px] md:h-[68px] bg-[#D8E4F2] rounded-[10px] flex flex-row justify-center items-center gap-5 px-3 py-2"
                             >
-                                <div className="size-[24px] border-[1px] border-[#FF0000] rounded-full bg-[#FFFFFF] flex justify-center items-center text-[18px] font-[600] text-[#FF0000]">
+                                <div className="size-[24px] border-[1px] border-[#FF0000] rounded-full bg-[#FFFFFF] flex justify-center items-center text-[18px] font-[600] text-[#DC2626]">
                                     !
                                 </div>
                                 <h1 className="text-[14px] font-[500] xl:w-[199px]">
@@ -203,7 +203,7 @@ const CalendarContent = () => {
                 <div className="px-5 lg:px-20 flex flex-col xl:flex-row items-center justify-between">
                     <div className="flex md:flex-row flex-col justify-center items-center gap-3">
                         <div
-                            className="md:w-[75px] md:h-[35px] p-2 bg-[#F3F3F3] rounded-[6px] text-[14px] font-[500] text-[#00000080] flex justify-center items-center cursor-pointer hover:bg-[#E0E0E0] transition-colors"
+                            className="md:w-[75px] md:h-[35px] p-2 bg-[#F3F3F3] rounded-[6px] text-[14px] font-[500] text-[#595959] flex justify-center items-center cursor-pointer hover:bg-[#E0E0E0] transition-colors"
                             onClick={handleToday}
                         >
                             Today
@@ -231,25 +231,25 @@ const CalendarContent = () => {
                 <div className="flex flex-row gap-5 md:gap-10 justify-start items-center px-5 lg:px-20 py-5 flex-wrap">
                     <div className="flex flex-row justify-start items-center gap-5 ">
                         <div className="size-[16px] bg-[#C5E6F9] rounded-[4px]" />
-                        <h1 className=" text-[#00000080] font-[600] text-[16px]">
+                        <h1 className=" text-[#595959] font-[600] text-[16px]">
                             Active
                         </h1>
                     </div>
                     <div className="flex flex-row justify-start items-center gap-5">
                         <div className="size-[16px] bg-[#D6F5DD] rounded-[4px]" />
-                        <h1 className=" text-[#00000080] font-[600] text-[16px]">
+                        <h1 className=" text-[#595959] font-[600] text-[16px]">
                             Completed
                         </h1>
                     </div>
                     <div className="flex flex-row justify-start items-center gap-5">
                         <div className="size-[16px] bg-[#FFE9C2] rounded-[4px]" />
-                        <h1 className=" text-[#00000080] font-[600] text-[16px]">
+                        <h1 className=" text-[#595959] font-[600] text-[16px]">
                             Delayed
                         </h1>
                     </div>
                     <div className="flex flex-row justify-start items-center gap-5">
                         <div className="size-[16px] bg-[#FFDBDF] rounded-[4px]" />
-                        <h1 className=" text-[#00000080] font-[600] text-[16px]">
+                        <h1 className=" text-[#595959] font-[600] text-[16px]">
                             Cancelled
                         </h1>
                     </div>

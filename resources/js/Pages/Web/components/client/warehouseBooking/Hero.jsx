@@ -1,4 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
+import QuickActionsBar from "@/Components/common/QuickActionsBar";
+import { useSeeAll, SeeAllButton } from "@/Components/common/SeeAll";
 import axios from "axios";
 import { router } from "@inertiajs/react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -41,6 +43,20 @@ import {
     Pie,
     Cell,
 } from "recharts";
+
+// A paid booking the vendor hasn't accepted yet is not waiting on the client.
+const bookingStatusLabel = (b) =>
+    b.status === "pending" && b.payment_status === "paid" ? "Awaiting confirmation" : normalizeStatus(b.status);
+
+const PaymentBadge = ({ booking }) => {
+    if (!booking.payment_status || booking.status === "cancelled") return null;
+    const paid = booking.payment_status === "paid";
+    return (
+        <span className={`inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-semibold ${paid ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-700"}`}>
+            Payment {booking.payment_status}
+        </span>
+    );
+};
 
 const statusStyles = {
     confirmed: "bg-emerald-50 text-emerald-700 border-emerald-200",
@@ -564,17 +580,22 @@ const Hero = () => {
         //     onClick: () => router.visit(route("warehouse-bookings.payments")),
         // },
     ];
+    // Long lists show a few items, with "See all" to expand.
+    const bookingsSee = useSeeAll(filteredBookings, 4);
+    const wishlistSee = useSeeAll(wishlist, 4);
+    const upcomingSee = useSeeAll(upcoming, 3);
+    const activitySee = useSeeAll(recentActivity, 8);
 
     const activeBookingsTrend = useMemo(
         () => buildMonthlyTrend(recentActivity, (r) => ["confirmed", "active", "paid", "pending"].includes(r.status)),
         [recentActivity]
     );
     const pendingPaymentsTrend = useMemo(
-        () => buildMonthlyTrend(recentActivity, (r) => r.status === "pending"),
+        () => buildMonthlyTrend(recentActivity, (r) => ["pending", "failed"].includes(r.payment_status) && ["pending", "confirmed", "active"].includes(r.status)),
         [recentActivity]
     );
     const spendTrend = useMemo(
-        () => buildMonthlyTrend(recentActivity, (r) => ["confirmed", "active", "paid", "completed"].includes(r.status), (r) => Number(r.amount || 0)),
+        () => buildMonthlyTrend(recentActivity, (r) => r.payment_status === "paid" && r.status !== "cancelled", (r) => Number(r.amount || 0)),
         [recentActivity]
     );
 
@@ -605,7 +626,7 @@ const Hero = () => {
             value: stats.pendingPayments ?? 0,
             helper: "Requires attention",
             icon: Clock,
-            tint: "bg-amber-50 text-amber-600",
+            tint: "bg-amber-50 text-amber-700",
             color: "#f59e0b",
             trend: pendingPaymentsTrend,
         },
@@ -615,7 +636,7 @@ const Hero = () => {
             value: formatCurrency(stats.totalSpend ?? 0),
             helper: `${stats.completedBookings ?? 0} completed reservations`,
             icon: CreditCard,
-            tint: "bg-emerald-50 text-emerald-600",
+            tint: "bg-emerald-50 text-emerald-700",
             color: "#10b981",
             trend: spendTrend,
         },
@@ -635,7 +656,7 @@ const Hero = () => {
             value: stats.expiringSoon ?? 0,
             helper: "Prepare renewals & extensions",
             icon: Calendar,
-            tint: "bg-rose-50 text-rose-600",
+            tint: "bg-rose-50 text-rose-700",
             color: "#f43f5e",
             trend: null,
         },
@@ -669,7 +690,7 @@ const Hero = () => {
                             {normalizeStatus(warehouse.type)}
                         </div>
                         <div className={`absolute right-4 top-4 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold ${tone}`}>
-                            {normalizeStatus(booking.status)}
+                            {bookingStatusLabel(booking)}
                         </div>
                     </div>
 
@@ -683,7 +704,7 @@ const Hero = () => {
                                     <MapPin className="h-4 w-4" />
                                     {warehouse.city || warehouse.address || "N/A"}
                                 </div>
-                                <div className="mt-1 text-xs text-slate-400">
+                                <div className="mt-1 text-xs text-slate-500">
                                     Ref: #{booking.reference}
                                 </div>
                             </div>
@@ -697,6 +718,7 @@ const Hero = () => {
                                 <Calendar className="h-3.5 w-3.5" />
                                 {formatDateRange(booking.start_date, booking.end_date)}
                             </span>
+                            <PaymentBadge booking={booking} />
                         </div>
 
                         <div className="text-xs text-slate-500">
@@ -816,7 +838,7 @@ const Hero = () => {
                                     {warehouse.city}
                                 </div>
                                 {warehouse.liked_at ? (
-                                    <div className="mt-1 text-xs text-slate-400">
+                                    <div className="mt-1 text-xs text-slate-500">
                                         Saved {formatDate(warehouse.liked_at)}
                                     </div>
                                 ) : null}
@@ -824,7 +846,7 @@ const Hero = () => {
                             <div className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-700">
                                 <Star className="h-4 w-4" />
                                 {(warehouse.avg_rating ?? 0).toFixed(1)}
-                                <span className="text-amber-500">
+                                <span className="text-amber-700">
                                     ({warehouse.reviews_count ?? 0})
                                 </span>
                             </div>
@@ -858,13 +880,13 @@ const Hero = () => {
                                     </span>
                                 ))}
                                 {warehouse.amenities.length > 4 ? (
-                                    <span className="text-slate-400">
+                                    <span className="text-slate-500">
                                         +{warehouse.amenities.length - 4} more
                                     </span>
                                 ) : null}
                             </div>
                         ) : (
-                            <div className="text-xs text-slate-400">
+                            <div className="text-xs text-slate-500">
                                 Provider has not published amenities yet.
                             </div>
                         )}
@@ -907,7 +929,7 @@ const Hero = () => {
         return (
             <div className="min-h-screen w-full bg-gradient-to-b from-[#F5F8FF] via-[#F8FAFC] to-[#F8FAFC] md:p-20 poppins">
                 <div className="mx-auto flex h-full max-w-[700px] flex-col items-center justify-center gap-6 rounded-3xl bg-white p-12 text-center shadow-sm">
-                    <AlertTriangle className="h-10 w-10 text-amber-500" />
+                    <AlertTriangle className="h-10 w-10 text-amber-700" />
                     <div>
                         <h2 className="text-lg font-semibold text-slate-900">Something went wrong</h2>
                         <p className="mt-2 text-sm text-slate-500">{error}</p>
@@ -933,8 +955,8 @@ const Hero = () => {
 
     return (
         <div className="min-h-screen w-full bg-gradient-to-b from-[#F5F8FF] via-[#F8FAFC] to-[#F8FAFC] poppins">
-            <div className="mx-auto w-full max-w-[1500px] px-4 sm:px-6 lg:px-8 py-6">
-                <div className="mb-5 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+            <div className="mx-auto w-full max-w-[1500px] px-4 sm:px-6 lg:px-8 py-5">
+                <div className="mb-3 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
                     <div className="flex flex-col gap-1">
                         <h1 className="text-2xl md:text-[26px] font-[700] tracking-tight text-slate-900">
                             Warehouse Management
@@ -960,7 +982,12 @@ const Hero = () => {
                     </div>
                 </div>
 
-                <div className="mb-5 grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-5">
+                <QuickActionsBar
+                    actions={quickActions.map((a) => ({ ...a, tint: "bg-blue-50 text-[#0955AC]" }))}
+                    className="mb-4"
+                />
+
+                <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-5">
                     {statCards.map((card) => {
                         const Icon = card.icon;
                         return (
@@ -978,7 +1005,7 @@ const Hero = () => {
                                             : Number(card.value ?? 0).toLocaleString()}
                                     </p>
                                     <p className="text-[11.5px] font-[600] text-slate-600 mt-0.5">{card.label}</p>
-                                    <p className="text-[10.5px] text-slate-400 truncate">{card.helper}</p>
+                                    <p className="text-[10.5px] text-slate-500 truncate">{card.helper}</p>
                                 </div>
                                 {card.trend && <Sparkline data={card.trend} color={card.color} id={card.key} />}
                             </div>
@@ -993,7 +1020,7 @@ const Hero = () => {
                         <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-4">
                             {/* Search */}
                             <div className="relative flex-1 min-w-[250px]">
-                                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
                                 <input
                                     value={filters.search}
                                     onChange={(event) =>
@@ -1003,12 +1030,12 @@ const Hero = () => {
                                         }))
                                     }
                                     placeholder="Search warehouses, cities or types"
-                                    className="h-11 w-full rounded-lg border border-slate-200 bg-white pl-10 pr-10 text-[14px] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0955AC] focus:border-transparent"
+                                    className="h-11 w-full rounded-lg border border-slate-200 bg-white pl-10 pr-10 text-[14px] placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#0955AC] focus:border-transparent"
                                 />
                                 {filters.search && (
                                     <button
                                         onClick={() => setFilters((prev) => ({ ...prev, search: "" }))}
-                                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-600"
                                     >
                                         <X className="h-4 w-4" />
                                     </button>
@@ -1158,8 +1185,8 @@ const Hero = () => {
                     </div>
                 </div>
 
-                <div className="mb-3 md:mb-4 grid grid-cols-1 gap-6 lg:grid-cols-3 lg:items-start">
-                    <div className="lg:col-span-2 rounded-2xl bg-white p-6 shadow-sm">
+                <div className="mb-4 grid grid-cols-1 gap-4 lg:grid-cols-3 lg:items-start">
+                    <div className="lg:col-span-2 rounded-2xl bg-white p-5 shadow-sm">
                         <div className="mb-4 flex items-center justify-between">
                             <h2 className="text-xl font-semibold text-slate-900">
                                 My Booked Warehouses
@@ -1170,18 +1197,21 @@ const Hero = () => {
                         </div>
 
                         {filteredBookings.length === 0 ? (
-                            <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50 p-12 text-center text-sm text-slate-500">
+                            <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50 p-8 text-center text-sm text-slate-500">
                                 No bookings match your filters. Adjust filters or make a new booking.
                             </div>
                         ) : (
-                            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-                                {filteredBookings.slice(0, 6).map((booking) =>
+                            <>
+                            <div className={`grid grid-cols-1 gap-4 md:grid-cols-2 ${bookingsSee.scrollClass}`}>
+                                {bookingsSee.visible.map((booking) =>
                                     renderBookingCard(booking)
                                 )}
                             </div>
+                            <SeeAllButton {...bookingsSee} label="See all bookings" />
+                            </>
                         )}
 
-                        <div className="mt-10">
+                        <div className="mt-6">
                             <div className="mb-4 flex items-center justify-between">
                                 <h2 className="text-xl font-semibold text-slate-900">
                                     Saved warehouses
@@ -1196,22 +1226,25 @@ const Hero = () => {
                             </div>
 
                             {wishlist.length === 0 ? (
-                                <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50 p-12 text-center text-sm text-slate-500">
+                                <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50 p-8 text-center text-sm text-slate-500">
                                     You have not saved any warehouses yet. Use the wishlist button to keep interesting spaces handy.
                                 </div>
                             ) : (
-                                <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-                                    {wishlist.slice(0, 6).map((warehouse) =>
+                                <>
+                                <div className={`grid grid-cols-1 gap-4 md:grid-cols-2 ${wishlistSee.scrollClass}`}>
+                                    {wishlistSee.visible.map((warehouse) =>
                                         renderWarehouseCard(warehouse)
                                     )}
                                 </div>
+                                <SeeAllButton {...wishlistSee} />
+                                </>
                             )}
                         </div>
                     </div>
 
-                    <div className="flex flex-col gap-6">
-                        <div className="rounded-2xl bg-white p-6 shadow-sm">
-                            <div className="mb-5 flex items-center justify-between">
+                    <div className="flex flex-col gap-4">
+                        <div className="rounded-2xl bg-white p-5 shadow-sm">
+                            <div className="mb-4 flex items-center justify-between">
                                 <div>
                                     <h3 className="text-lg font-semibold text-slate-900">
                                         Upcoming reservations
@@ -1228,13 +1261,13 @@ const Hero = () => {
                                     <ChevronRight className="h-3 w-3" />
                                 </button> */}
                             </div>
-                            <div className="space-y-4">
+                            <div className={`space-y-3 ${upcomingSee.scrollClass}`}>
                                 {upcoming.length === 0 ? (
                                     <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50 p-6 text-center text-sm text-slate-500">
                                         You have no upcoming reservations. Browse warehouses to make a booking.
                                     </div>
                                 ) : (
-                                    upcoming.map((booking) => {
+                                    upcomingSee.visible.map((booking) => {
                                         const Icon = iconForType(booking.warehouse?.type);
                                         const tone = statusStyles[booking.status] || "bg-slate-100 text-slate-700 border-slate-200";
                                         return (
@@ -1255,7 +1288,7 @@ const Hero = () => {
                                                         </div>
                                                     </div>
                                                     <span className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold ${tone}`}>
-                                                        {normalizeStatus(booking.status)}
+                                                        {bookingStatusLabel(booking)}
                                                     </span>
                                                 </div>
                                                 <div className="mt-3 flex flex-wrap items-center gap-3 text-xs text-slate-500">
@@ -1267,6 +1300,7 @@ const Hero = () => {
                                                         <CreditCard className="h-4 w-4" />
                                                         {formatCurrency(booking.amount)}
                                                     </span>
+                                                    <PaymentBadge booking={booking} />
                                                 </div>
                                                 <div className="mt-4 flex items-center justify-between text-xs text-slate-500">
                                                     <span>Reference #{booking.reference}</span>
@@ -1304,44 +1338,9 @@ const Hero = () => {
                                     })
                                 )}
                             </div>
+                            <SeeAllButton {...upcomingSee} />
                         </div>
 
-                        <div className="rounded-2xl bg-white p-6 shadow-sm">
-                            <div className="flex items-center justify-between">
-                                <div>
-                                    <h3 className="text-lg font-semibold text-slate-900">
-                                        Quick actions
-                                    </h3>
-                                    <p className="text-xs text-slate-500">
-                                        Stay on top of key warehouse tasks
-                                    </p>
-                                </div>
-                                <Filter className="h-5 w-5 text-slate-400" />
-                            </div>
-                            <div className="mt-5 grid grid-cols-1 gap-3">
-                                {quickActions.map((action) => {
-                                    const ActionIcon = action.icon;
-                                    return (
-                                        <button
-                                            key={action.label}
-                                            onClick={action.onClick}
-                                            className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3 text-left text-sm font-semibold text-slate-700 transition hover:border-[#0955AC] hover:bg-[#F3F8FF]"
-                                        >
-                                            <span className="flex items-center gap-3">
-                                                <ActionIcon className="h-5 w-5 text-[#0955AC]" />
-                                                <span>
-                                                    {action.label}
-                                                    <span className="block text-xs font-normal text-slate-500">
-                                                        {action.description}
-                                                    </span>
-                                                </span>
-                                            </span>
-                                            <ChevronRight className="h-4 w-4" />
-                                        </button>
-                                    );
-                                })}
-                            </div>
-                        </div>
 
                         {(stats.pendingPayments > 0 || stats.expiringSoon > 0) && (
                             <div className="rounded-2xl bg-white p-6 shadow-sm">
@@ -1357,11 +1356,11 @@ const Hero = () => {
                                             onClick={() => setShowAdvancedFilters(true)}
                                             className="w-full flex items-center gap-3 py-2 px-1 rounded-xl hover:bg-slate-50 text-left transition-colors"
                                         >
-                                            <span className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-amber-50 text-amber-600">
+                                            <span className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-amber-50 text-amber-700">
                                                 <Clock className="w-4 h-4" />
                                             </span>
                                             <span className="flex-1 text-sm font-semibold text-slate-700">Payments pending</span>
-                                            <span className="text-xs font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">
+                                            <span className="text-xs font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-full">
                                                 {stats.pendingPayments}
                                             </span>
                                         </button>
@@ -1371,11 +1370,11 @@ const Hero = () => {
                                             onClick={() => setShowAdvancedFilters(true)}
                                             className="w-full flex items-center gap-3 py-2 px-1 rounded-xl hover:bg-slate-50 text-left transition-colors"
                                         >
-                                            <span className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-rose-50 text-rose-600">
+                                            <span className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-rose-50 text-rose-700">
                                                 <AlertTriangle className="w-4 h-4" />
                                             </span>
                                             <span className="flex-1 text-sm font-semibold text-slate-700">Renewals due within 30 days</span>
-                                            <span className="text-xs font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">
+                                            <span className="text-xs font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-full">
                                                 {stats.expiringSoon}
                                             </span>
                                         </button>
@@ -1453,7 +1452,7 @@ const Hero = () => {
                                                     </span>
                                                 </span>
                                             </span>
-                                            <LinkIcon className="h-4 w-4 text-slate-400" />
+                                            <LinkIcon className="h-4 w-4 text-slate-500" />
                                         </a>
                                     ))
                                 )}
@@ -1462,12 +1461,12 @@ const Hero = () => {
                     </div>
                 </div>
 
-                <div className="mb-5 grid grid-cols-1 lg:grid-cols-3 gap-5">
+                <div className="mb-4 grid grid-cols-1 lg:grid-cols-3 gap-4">
                     <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
                         <h3 className="text-[15px] font-[700] text-slate-800">Warehouse Occupancy Overview</h3>
-                        <p className="text-[12px] text-slate-400 mb-2">Space across your booked warehouses (sq ft)</p>
+                        <p className="text-[12px] text-slate-500 mb-2">Space across your booked warehouses (sq ft)</p>
                         {occupancy.capacity <= 0 ? (
-                            <p className="text-[12px] text-slate-400 text-center py-16">No booked space yet.</p>
+                            <p className="text-[12px] text-slate-500 text-center py-16">No booked space yet.</p>
                         ) : (
                             <div className="flex items-center gap-4">
                                 <div className="relative h-[150px] w-[150px] shrink-0">
@@ -1489,7 +1488,7 @@ const Hero = () => {
                                     </ResponsiveContainer>
                                     <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
                                         <span className="text-[20px] font-[700] text-slate-900">{occupancy.percent}%</span>
-                                        <span className="text-[10px] text-slate-400">Occupied</span>
+                                        <span className="text-[10px] text-slate-500">Occupied</span>
                                     </div>
                                 </div>
                                 <ul className="flex-1 space-y-1.5 text-[12px]">
@@ -1509,9 +1508,9 @@ const Hero = () => {
 
                     <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
                         <h3 className="text-[15px] font-[700] text-slate-800">Upcoming Operations</h3>
-                        <p className="text-[12px] text-slate-400 mb-3">Move-ins and move-outs in the next 30 days</p>
+                        <p className="text-[12px] text-slate-500 mb-3">Move-ins and move-outs in the next 30 days</p>
                         {operations.length === 0 ? (
-                            <p className="text-[12px] text-slate-400 text-center py-12">No operations scheduled.</p>
+                            <p className="text-[12px] text-slate-500 text-center py-12">No operations scheduled.</p>
                         ) : (
                             <ul className="space-y-2.5">
                                 {operations.slice(0, 5).map((o, i) => (
@@ -1538,7 +1537,7 @@ const Hero = () => {
                         <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
                             <h3 className="text-[15px] font-[700] text-slate-800 mb-3">Storage Types</h3>
                             {storageTypes.length === 0 ? (
-                                <p className="text-[12px] text-slate-400">No bookings yet.</p>
+                                <p className="text-[12px] text-slate-500">No bookings yet.</p>
                             ) : (
                                 <div className="flex flex-wrap gap-2">
                                     {storageTypes.map((t) => (
@@ -1553,12 +1552,12 @@ const Hero = () => {
                         <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
                             <h3 className="text-[15px] font-[700] text-slate-800 mb-3">Alerts &amp; Notifications</h3>
                             {alerts.length === 0 ? (
-                                <p className="text-[12px] text-slate-400">Nothing needs your attention.</p>
+                                <p className="text-[12px] text-slate-500">Nothing needs your attention.</p>
                             ) : (
                                 <ul className="space-y-2.5">
                                     {alerts.map((a, i) => (
                                         <li key={i} className="flex items-start gap-2.5">
-                                            <AlertTriangle className={`mt-0.5 h-4 w-4 shrink-0 ${a.level === "danger" ? "text-rose-500" : a.level === "info" ? "text-blue-500" : "text-amber-500"}`} />
+                                            <AlertTriangle className={`mt-0.5 h-4 w-4 shrink-0 ${a.level === "danger" ? "text-rose-700" : a.level === "info" ? "text-blue-600" : "text-amber-700"}`} />
                                             <span><span className="block text-[12.5px] font-[700] text-slate-800">{a.title}</span><span className="block text-[11.5px] text-slate-500">{a.detail}</span></span>
                                         </li>
                                     ))}
@@ -1568,10 +1567,10 @@ const Hero = () => {
                     </div>
                 </div>
 
-                <div className="mb-5 grid grid-cols-1 lg:grid-cols-3 gap-5">
+                <div className="mb-4 grid grid-cols-1 lg:grid-cols-3 gap-4">
                     <div className="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
                         <h3 className="text-[15px] font-[700] text-slate-800">Booking Trends</h3>
-                        <p className="text-[12px] text-slate-400 mb-2">Bookings created per month (last 6 months)</p>
+                        <p className="text-[12px] text-slate-500 mb-2">Bookings created per month (last 6 months)</p>
                         <div className="h-[240px] w-full">
                             <ResponsiveContainer width="100%" height="100%">
                                 <AreaChart data={activeBookingsTrend} margin={{ left: -20, right: 10, top: 10 }}>
@@ -1593,9 +1592,9 @@ const Hero = () => {
 
                     <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
                         <h3 className="text-[15px] font-[700] text-slate-800">Status Distribution</h3>
-                        <p className="text-[12px] text-slate-400 mb-2">Recent activity by status</p>
+                        <p className="text-[12px] text-slate-500 mb-2">Recent activity by status</p>
                         {statusDistribution.length === 0 ? (
-                            <p className="text-[12px] text-slate-400 text-center py-16">No activity yet.</p>
+                            <p className="text-[12px] text-slate-500 text-center py-16">No activity yet.</p>
                         ) : (
                             <>
                                 <div className="h-[180px] w-full">
@@ -1644,10 +1643,10 @@ const Hero = () => {
                             <Download className="h-3 w-3" />
                         </button> */}
                     </div>
-                    <div className="mt-6 overflow-x-auto">
+                    <div className={`mt-4 overflow-x-auto ${activitySee.scrollClass}`}>
                         <table className="w-full table-auto text-left text-sm">
                             <thead>
-                                <tr className="text-xs uppercase tracking-wide text-slate-400">
+                                <tr className="text-xs uppercase tracking-wide text-slate-500">
                                     <th className="py-3 pr-6 font-semibold">Booking</th>
                                     <th className="py-3 pr-6 font-semibold">Warehouse</th>
                                     <th className="py-3 pr-6 font-semibold">Start</th>
@@ -1664,7 +1663,7 @@ const Hero = () => {
                                         </td>
                                     </tr>
                                 ) : (
-                                    recentActivity.map((activity) => {
+                                    activitySee.visible.map((activity) => {
                                         const tone = statusStyles[activity.status] || "bg-slate-100 text-slate-700 border-slate-200";
                                         return (
                                             <tr key={activity.id} className="border-b border-slate-100 text-sm text-slate-600 last:border-0">
@@ -1672,7 +1671,7 @@ const Hero = () => {
                                                     <div className="font-semibold text-slate-800">
                                                         #{activity.reference}
                                                     </div>
-                                                    <div className="text-xs text-slate-400">
+                                                    <div className="text-xs text-slate-500">
                                                         {formatDateTime(activity.created_at)}
                                                     </div>
                                                 </td>
@@ -1680,7 +1679,7 @@ const Hero = () => {
                                                     <div className="font-medium text-slate-800">
                                                         {activity.warehouse?.name ?? "Warehouse"}
                                                     </div>
-                                                    <div className="text-xs text-slate-400">
+                                                    <div className="text-xs text-slate-500">
                                                         {activity.warehouse?.address}
                                                     </div>
                                                 </td>
@@ -1692,7 +1691,7 @@ const Hero = () => {
                                                 </td>
                                                 <td className="py-4 pr-6">
                                                     <span className={`inline-flex items-center rounded-full border px-3 py-1 text-xs font-semibold ${tone}`}>
-                                                        {normalizeStatus(activity.status)}
+                                                        {bookingStatusLabel(activity)}
                                                     </span>
                                                 </td>
                                                 <td className="py-4 pr-6 text-right font-semibold text-slate-800">
@@ -1705,9 +1704,10 @@ const Hero = () => {
                             </tbody>
                         </table>
                     </div>
+                    <SeeAllButton {...activitySee} />
                 </div>
 
-                <div className="mt-10 text-center text-xs text-slate-400">
+                <div className="mt-6 text-center text-xs text-slate-500">
                     © {new Date().getFullYear()} Transport Jaan · Client Warehouse Management Suite
                 </div>
             </div>
@@ -1745,7 +1745,7 @@ const Hero = () => {
                                 <span className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold ${
                                     statusStyles[selectedBooking.status] || "bg-slate-100 text-slate-700 border-slate-200"
                                 }`}>
-                                    {normalizeStatus(selectedBooking.status)}
+                                    {bookingStatusLabel(selectedBooking)}
                                 </span>
                                 <div className="text-right">
                                     <div className="text-2xl font-bold text-slate-900">
@@ -1967,7 +1967,7 @@ const Hero = () => {
                             {cancelSuccess ? (
                                 <div className="text-center py-8">
                                     <div className="inline-flex items-center justify-center w-16 h-16 bg-green-100 rounded-full mb-4">
-                                        <ShieldCheck className="h-8 w-8 text-green-600" />
+                                        <ShieldCheck className="h-8 w-8 text-green-700" />
                                     </div>
                                     <h3 className="text-xl font-semibold text-slate-900 mb-2">
                                         Booking Cancelled Successfully
@@ -1982,7 +1982,7 @@ const Hero = () => {
                                         <div className="text-2xl font-bold text-green-700">
                                             LKR {cancelSuccess.data?.refund_amount}
                                         </div>
-                                        <div className="text-xs text-green-600 mt-2">
+                                        <div className="text-xs text-green-700 mt-2">
                                             {cancelSuccess.data?.refund_info}
                                         </div>
                                     </div>
@@ -2138,7 +2138,7 @@ const Hero = () => {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: 20 }}
-                        className="bg-green-600 text-white px-6 py-4 rounded-xl shadow-lg flex items-center gap-3"
+                        className="bg-green-700 text-white px-6 py-4 rounded-xl shadow-lg flex items-center gap-3"
                     >
                         <ShieldCheck className="h-5 w-5" />
                         <div>
@@ -2197,7 +2197,7 @@ const Hero = () => {
                                     }`}>
                                         <AlertTriangle className={`h-6 w-6 ${
                                             cancellationToView.cancelled_by === 'vendor' 
-                                                ? 'text-orange-600' 
+                                                ? 'text-orange-700' 
                                                 : 'text-blue-600'
                                         }`} />
                                     </div>
@@ -2293,7 +2293,7 @@ const Hero = () => {
                             <div className="bg-gradient-to-br from-green-50 to-emerald-50 border-2 border-green-200 rounded-xl p-5">
                                 <div className="flex items-center gap-3 mb-4">
                                     <div className="p-2 bg-green-100 rounded-full">
-                                        <ShieldCheck className="h-6 w-6 text-green-600" />
+                                        <ShieldCheck className="h-6 w-6 text-green-700" />
                                     </div>
                                     <h4 className="text-lg font-bold text-green-900">Refund Information</h4>
                                 </div>
@@ -2367,7 +2367,7 @@ const Hero = () => {
                                         <div className="text-xs text-slate-500">Professional format</div>
                                     </div>
                                 </div>
-                                <ChevronRight className="h-5 w-5 text-slate-300 group-hover:text-[#0955AC]" />
+                                <ChevronRight className="h-5 w-5 text-slate-400 group-hover:text-[#0955AC]" />
                             </button>
 
                             <button
@@ -2376,14 +2376,14 @@ const Hero = () => {
                             >
                                 <div className="flex items-center gap-3">
                                     <div className="rounded-lg bg-green-50 p-3">
-                                        <FileText className="h-5 w-5 text-green-600" />
+                                        <FileText className="h-5 w-5 text-green-700" />
                                     </div>
                                     <div className="text-left">
                                         <div className="font-semibold text-slate-900">Excel Sheet</div>
                                         <div className="text-xs text-slate-500">Spreadsheet format</div>
                                     </div>
                                 </div>
-                                <ChevronRight className="h-5 w-5 text-slate-300 group-hover:text-[#0955AC]" />
+                                <ChevronRight className="h-5 w-5 text-slate-400 group-hover:text-[#0955AC]" />
                             </button>
 
                             <button
@@ -2399,7 +2399,7 @@ const Hero = () => {
                                         <div className="text-xs text-slate-500">Universal format</div>
                                     </div>
                                 </div>
-                                <ChevronRight className="h-5 w-5 text-slate-300 group-hover:text-[#0955AC]" />
+                                <ChevronRight className="h-5 w-5 text-slate-400 group-hover:text-[#0955AC]" />
                             </button>
                         </div>
                     </motion.div>

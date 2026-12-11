@@ -243,7 +243,7 @@ const CalendarContent = () => {
 
                     <div className="figtree flex flex-col justify-center items-start">
                         <h1 className="text-[20px] font-[700]">{user?.name || 'Service Provider'}</h1>
-                        <h1 className="text-[16px] font-[600] text-[#7B7B7A]">
+                        <h1 className="text-[16px] font-[600] text-[#6B6B6A]">
                             Service Provider
                         </h1>
                     </div>
@@ -273,7 +273,7 @@ const CalendarContent = () => {
                                 Steve Gibson
                             </h1>
                             <div className="flex flex-col sm:flex-row gap-3 text-[10px] md:text-[12px] font-[500]">
-                                <div className="flex flex-col gap-3 text-[#00000080]">
+                                <div className="flex flex-col gap-3 text-[#595959]">
                                     <h1>Start Date</h1>
                                     <h1>End Date</h1>
                                 </div>
@@ -298,7 +298,7 @@ const CalendarContent = () => {
                                 BMW LX3
                             </h1>
                             <div className="flex flex-col sm:flex-row gap-3 text-[10px] md:text-[12px] font-[500]">
-                                <div className="flex flex-col gap-2 text-[#00000080]">
+                                <div className="flex flex-col gap-2 text-[#595959]">
                                     <h1>Car Type</h1>
                                     <h1>Car Number</h1>
                                     <h1>Transmission</h1>
@@ -326,13 +326,13 @@ const CalendarContent = () => {
                         <h1 className="text-[20px] md:text-[24px] font-[700]">
                             Reminders
                         </h1>
-                        <div className="w-[39px] h-[33px] bg-[#D9D9D94F] rounded-[6px] flex justify-center items-center gap-3 text-[#00000080] font-[600] text-[24px] md:text-[30px]">
+                        <div className="w-[39px] h-[33px] bg-[#D9D9D94F] rounded-[6px] flex justify-center items-center gap-3 text-[#595959] font-[600] text-[24px] md:text-[30px]">
                             +
                         </div>
                     </div>
                     <div className="py-5 flex flex-col justify-center items-center gap-5">
                         <div className="w-full xl:max-w-[286px] xl:h-[68px] bg-[#D8E4F2] rounded-[10px] flex flex-row justify-center items-center gap-5 px-3 py-2">
-                            <div className="size-[24px] border-[1px] border-[#FF0000] rounded-full bg-[#FFFFFF] flex justify-center items-center text-[18px] font-[600] text-[#FF0000]">
+                            <div className="size-[24px] border-[1px] border-[#FF0000] rounded-full bg-[#FFFFFF] flex justify-center items-center text-[18px] font-[600] text-[#DC2626]">
                                 !
                             </div>
                             <h1 className="text-[12px] md:text-[14px] font-[500] xl:w-[199px]">
@@ -341,7 +341,7 @@ const CalendarContent = () => {
                             </h1>
                         </div>
                         <div className="w-full xl:max-w-[286px] xl:h-[68px] bg-[#D8E4F2] rounded-[10px] flex flex-row justify-center items-center gap-5 px-3 py-2">
-                            <div className="size-[24px] border-[1px] border-[#FF0000] rounded-full bg-[#FFFFFF] flex justify-center items-center text-[18px] font-[600] text-[#FF0000]">
+                            <div className="size-[24px] border-[1px] border-[#FF0000] rounded-full bg-[#FFFFFF] flex justify-center items-center text-[18px] font-[600] text-[#DC2626]">
                                 !
                             </div>
                             <h1 className="text-[12px] md:text-[14px] font-[500] xl:w-[199px]">
@@ -350,7 +350,7 @@ const CalendarContent = () => {
                             </h1>
                         </div>
                         <div className="w-full xl:max-w-[286px] xl:h-[68px] bg-[#D8E4F2] rounded-[10px] flex flex-row justify-center items-center gap-5 px-3 py-2">
-                            <div className="size-[24px] border-[1px] border-[#FF0000] rounded-full bg-[#FFFFFF] flex justify-center items-center text-[18px] font-[600] text-[#FF0000]">
+                            <div className="size-[24px] border-[1px] border-[#FF0000] rounded-full bg-[#FFFFFF] flex justify-center items-center text-[18px] font-[600] text-[#DC2626]">
                                 !
                             </div>
                             <h1 className="text-[12px] md:text-[14px] font-[500] xl:w-[199px]">
@@ -359,7 +359,7 @@ const CalendarContent = () => {
                             </h1>
                         </div>
                         <div className="w-full xl:max-w-[286px] xl:h-[68px] bg-[#D8E4F2] rounded-[10px] flex flex-row justify-center items-center gap-5 px-3 py-2">
-                            <div className="size-[24px] border-[1px] border-[#FF0000] rounded-full bg-[#FFFFFF] flex justify-center items-center text-[18px] font-[600] text-[#FF0000]">
+                            <div className="size-[24px] border-[1px] border-[#FF0000] rounded-full bg-[#FFFFFF] flex justify-center items-center text-[18px] font-[600] text-[#DC2626]">
                                 !
                             </div>
                             <h1 className="text-[12px] md:text-[14px] font-[500] xl:w-[199px]">
@@ -397,7 +397,7 @@ const CalendarContent = () => {
             >
                 <div className="px-5 md:px-20 flex flex-col md:flex-row items-center justify-between gap-5">
                     <div className="flex flex-col md:flex-row justify-center items-center gap-4 md:gap-6">
-                        <div className="w-[75px] h-[35px] bg-[#F3F3F3] rounded-[6px] text-[14px] font-[500] text-[#00000080] flex justify-center items-center">
+                        <div className="w-[75px] h-[35px] bg-[#F3F3F3] rounded-[6px] text-[14px] font-[500] text-[#595959] flex justify-center items-center">
                             Today
                         </div>
                         <div className="flex flex-row justify-center items-center gap-2">
@@ -430,7 +430,7 @@ const CalendarContent = () => {
                                 Return
                             </div>
                         </div>
-                        <div className="w-[80px] md:w-[96px] h-[35px] bg-[#F3F3F3] rounded-[6px] text-[12px] md:text-[14px] font-[500] text-[#00000080] flex justify-center items-center gap-3">
+                        <div className="w-[80px] md:w-[96px] h-[35px] bg-[#F3F3F3] rounded-[6px] text-[12px] md:text-[14px] font-[500] text-[#595959] flex justify-center items-center gap-3">
                             <h1>Week</h1>
                             <img src={miniDownArrow} />
                         </div>
@@ -440,13 +440,13 @@ const CalendarContent = () => {
                 <div className="flex flex-col md:flex-row gap-5 md:gap-10 justify-start items-center px-5 md:px-20 py-5">
                     <div className="flex flex-row justify-start items-center gap-5 ">
                         <div className="size-[16px] bg-[#C5E6F9] rounded-[4px]" />
-                        <h1 className=" text-[#00000080] font-[600] text-[14px] md:text-[16px]">
+                        <h1 className=" text-[#595959] font-[600] text-[14px] md:text-[16px]">
                             Done
                         </h1>
                     </div>
                     <div className="flex flex-row justify-start items-center gap-5">
                         <div className="size-[16px] bg-[#FFDBDF] rounded-[4px]" />
-                        <h1 className=" text-[#00000080] font-[600] text-[14px] md:text-[16px]">
+                        <h1 className=" text-[#595959] font-[600] text-[14px] md:text-[16px]">
                             Cancelled
                         </h1>
                     </div>

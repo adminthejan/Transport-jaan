@@ -150,7 +150,7 @@ const ClientTable = () => {
                             type="text"
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
-                            className="w-full outline-none bg-transparent shadow-none focus:ring-0 border-none placeholder:text-[#7B7B7ACC] text-sm"
+                            className="w-full outline-none bg-transparent shadow-none focus:ring-0 border-none placeholder:text-[#737372] text-sm"
                             placeholder="Search client..."
                         />
                     </div>
@@ -295,7 +295,7 @@ const ClientTable = () => {
             <div className="flex flex-row lg:flex-row justify-between items-center mt-10 lg:mt-20">
                 {/* Left: Results per page */}
                 <div className="flex items-center">
-                    <span className="mr-4 text-[#00000080] text-[13px] lg:text-[15px]">
+                    <span className="mr-4 text-[#595959] text-[13px] lg:text-[15px]">
                         Results per page
                     </span>
                     <select

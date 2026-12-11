@@ -535,7 +535,7 @@ export default function Driver() {
           />
         ) : null}
         {errors[field] && (
-          <span className="text-red-500 text-xs">{errors[field]}</span>
+          <span className="text-red-600 text-xs">{errors[field]}</span>
         )}
       </div>
     );
@@ -645,7 +645,7 @@ export default function Driver() {
           >
             {/* Approval Workflow Info */}
             <div className="mb-4 p-4 bg-blue-50 border border-blue-200 rounded-lg flex items-start gap-3">
-              <svg className="flex-shrink-0 mt-0.5 text-blue-500" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+              <svg className="flex-shrink-0 mt-0.5 text-blue-600" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
                 <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
               </svg>
               <div>
@@ -665,7 +665,7 @@ export default function Driver() {
                   onChange={(e) => setForm({ ...form, full_name: e.target.value })}
                   placeholder="John Doe"
                 />
-                {errors.full_name && <span className="text-red-500 text-xs">{errors.full_name}</span>}
+                {errors.full_name && <span className="text-red-600 text-xs">{errors.full_name}</span>}
               </div>
 
               <div className="space-y-1">
@@ -678,8 +678,8 @@ export default function Driver() {
                   placeholder="+94 77 123 4567"
                   maxLength="20"
                 />
-                {errors.phone && <span className="text-red-500 text-xs">{errors.phone}</span>}
-                {!errors.phone && warnings.phone && <span className="text-yellow-600 text-xs">Warning: {warnings.phone}</span>}
+                {errors.phone && <span className="text-red-600 text-xs">{errors.phone}</span>}
+                {!errors.phone && warnings.phone && <span className="text-yellow-700 text-xs">Warning: {warnings.phone}</span>}
                 {!errors.phone && !warnings.phone && form.phone && (
                   <span className="text-gray-500 text-xs">Format: +94 77 123 4567 or 0771234567</span>
                 )}
@@ -694,8 +694,8 @@ export default function Driver() {
                   onChange={(e) => handleEmailChange(e.target.value)}
                   placeholder="john@example.com"
                 />
-                {errors.email && <span className="text-red-500 text-xs">{errors.email}</span>}
-                {!errors.email && warnings.email && <span className="text-yellow-600 text-xs">Warning: {warnings.email}</span>}
+                {errors.email && <span className="text-red-600 text-xs">{errors.email}</span>}
+                {!errors.email && warnings.email && <span className="text-yellow-700 text-xs">Warning: {warnings.email}</span>}
               </div>
 
               <div className="space-y-1">
@@ -708,8 +708,8 @@ export default function Driver() {
                   placeholder="B1234567 or DL/2023/12345"
                   maxLength="20"
                 />
-                {errors.license_no && <span className="text-red-500 text-xs">{errors.license_no}</span>}
-                {!errors.license_no && warnings.license_no && <span className="text-yellow-600 text-xs">Warning: {warnings.license_no}</span>}
+                {errors.license_no && <span className="text-red-600 text-xs">{errors.license_no}</span>}
+                {!errors.license_no && warnings.license_no && <span className="text-yellow-700 text-xs">Warning: {warnings.license_no}</span>}
                 {!errors.license_no && !warnings.license_no && form.license_no && (
                   <span className="text-gray-500 text-xs">5-20 characters: letters, numbers, -, /, spaces</span>
                 )}
@@ -741,7 +741,7 @@ export default function Driver() {
                   <option value="Air">Air</option>
                   <option value="Sea">Sea</option>
                 </select>
-                {errors.vehicle_category && <span className="text-red-500 text-xs">{errors.vehicle_category}</span>}
+                {errors.vehicle_category && <span className="text-red-600 text-xs">{errors.vehicle_category}</span>}
               </div>
 
               <div className="space-y-1">
@@ -765,7 +765,7 @@ export default function Driver() {
                   }
                 </select>
                 {!form.vehicle_category && <span className="text-gray-500 text-xs">First select a vehicle category</span>}
-                {errors.license_type && <span className="text-red-500 text-xs">{errors.license_type}</span>}
+                {errors.license_type && <span className="text-red-600 text-xs">{errors.license_type}</span>}
               </div>
 
               {/* <div className="space-y-1">
@@ -778,8 +778,8 @@ export default function Driver() {
                   placeholder="WP ABC-1234 or CAA-1234"
                   maxLength="20"
                 />
-                {errors.vehicle_no && <span className="text-red-500 text-xs">{errors.vehicle_no}</span>}
-                {!errors.vehicle_no && warnings.vehicle_no && <span className="text-yellow-600 text-xs">Warning: {warnings.vehicle_no}</span>}
+                {errors.vehicle_no && <span className="text-red-600 text-xs">{errors.vehicle_no}</span>}
+                {!errors.vehicle_no && warnings.vehicle_no && <span className="text-yellow-700 text-xs">Warning: {warnings.vehicle_no}</span>}
                 {!errors.vehicle_no && !warnings.vehicle_no && form.vehicle_no && (
                   <span className="text-gray-500 text-xs">Format: Province Code + Letters/Numbers (e.g., WP ABC-1234)</span>
                 )}
@@ -889,7 +889,7 @@ export default function Driver() {
               {/* Expiring soon warning */}
               {expiringSoon.length > 0 && (
                 <div className="bg-amber-50 border border-amber-300 rounded-lg p-4 flex items-start gap-3">
-                  <svg className="flex-shrink-0 mt-0.5 text-amber-500" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                  <svg className="flex-shrink-0 mt-0.5 text-amber-700" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
                     <path fillRule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-3a1 1 0 00-1 1v1a1 1 0 102 0v-1a1 1 0 00-1-1z" clipRule="evenodd" />
                   </svg>
                   <div>
@@ -916,7 +916,7 @@ export default function Driver() {
               {/* Expired — action required */}
               {expiredNeedAction.length > 0 && (
                 <div className="bg-red-50 border border-red-300 rounded-lg p-4 flex items-start gap-3">
-                  <svg className="flex-shrink-0 mt-0.5 text-red-500" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                  <svg className="flex-shrink-0 mt-0.5 text-red-600" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
                     <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
                   </svg>
                   <div>
@@ -943,7 +943,7 @@ export default function Driver() {
               {/* Pending admin review */}
               {pendingReview.length > 0 && (
                 <div className="bg-blue-50 border border-blue-300 rounded-lg p-4 flex items-start gap-3">
-                  <svg className="flex-shrink-0 mt-0.5 text-blue-500" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                  <svg className="flex-shrink-0 mt-0.5 text-blue-600" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
                     <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clipRule="evenodd" />
                   </svg>
                   <div>
@@ -994,7 +994,7 @@ export default function Driver() {
                   </button>
                 </div>
 
-                <div className="hidden sm:flex items-center gap-2 text-[14px] font-[600] text-[#00000080]">
+                <div className="hidden sm:flex items-center gap-2 text-[14px] font-[600] text-[#595959]">
                   <span>Results</span>
                   <span className="text-[#0955AC]">• {meta.total}</span>
                 </div>
@@ -1056,7 +1056,7 @@ export default function Driver() {
                             <td className="px-4 sm:px-6 py-3 whitespace-nowrap">
                               {r.license_expiry ? (
                                 <div className="flex flex-col gap-0.5">
-                                  <span className={`text-[12px] font-medium ${isLicenseExpired(r.license_expiry) ? 'text-red-600' : isLicenseExpiringSoon(r.license_expiry) ? 'text-amber-600' : ''}`}>
+                                  <span className={`text-[12px] font-medium ${isLicenseExpired(r.license_expiry) ? 'text-red-600' : isLicenseExpiringSoon(r.license_expiry) ? 'text-amber-700' : ''}`}>
                                     {r.license_expiry}
                                   </span>
                                   {isLicenseExpired(r.license_expiry) && r.license_review_status === 'pending_review' && (
@@ -1072,7 +1072,7 @@ export default function Driver() {
                               ) : '-'}
                             </td>
                             <td className="px-4 sm:px-6 py-3 whitespace-nowrap">
-                              <span className={`px-2.5 py-1 rounded-md text-xs figtree ${r.status==="Active"?"bg-[#C5E6F9] text-[#0955AC]":"bg-[#FFDBDF] text-[#7B7B7A]"}`}>{r.status}</span>
+                              <span className={`px-2.5 py-1 rounded-md text-xs figtree ${r.status==="Active"?"bg-[#C5E6F9] text-[#0955AC]":"bg-[#FFDBDF] text-[#6B6B6A]"}`}>{r.status}</span>
                             </td>
                             <td className="px-4 sm:px-6 py-3 whitespace-nowrap">{r.created_at ? new Date(r.created_at).toLocaleDateString() : "-"}</td>
 
@@ -1096,7 +1096,7 @@ export default function Driver() {
                             <td className="px-4 sm:px-6 py-3 whitespace-nowrap">
                               <div className="flex items-center gap-3">
                                 <button onClick={() => onEdit(r)} className="text-[#0955AC] font-[600] hover:underline">Edit</button>
-                                <button onClick={() => onDelete(r.id)} className="text-[#FF0000] font-[600] hover:underline">Delete</button>
+                                <button onClick={() => onDelete(r.id)} className="text-[#DC2626] font-[600] hover:underline">Delete</button>
                               </div>
                             </td>
                           </tr>
@@ -1124,7 +1124,7 @@ export default function Driver() {
                                     <div className="md:col-span-3">
                                       {r.license_review_status === 'pending_review' ? (
                                         <div className="border border-blue-200 bg-blue-50 rounded-lg p-4 flex items-start gap-3">
-                                          <svg className="flex-shrink-0 mt-0.5 text-blue-500" width="18" height="18" viewBox="0 0 20 20" fill="currentColor">
+                                          <svg className="flex-shrink-0 mt-0.5 text-blue-600" width="18" height="18" viewBox="0 0 20 20" fill="currentColor">
                                             <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clipRule="evenodd" />
                                           </svg>
                                           <div>
@@ -1171,7 +1171,7 @@ export default function Driver() {
             </div>
 
             <div className="flex items-center justify-between px-4 sm:px-6 py-3 border-t border-gray-200 bg-gray-50 rounded-b-lg">
-              <span className="text-sm text-[#00000080]">
+              <span className="text-sm text-[#595959]">
                 Page {meta.current_page} of {meta.last_page} • {meta.total} result(s)
               </span>
               <div className="flex items-center gap-2">
@@ -1209,7 +1209,7 @@ export default function Driver() {
                 <button
                   type="button"
                   onClick={() => { setRenewingDriverId(null); setRenewErrors({}); }}
-                  className="text-gray-400 hover:text-gray-600"
+                  className="text-gray-500 hover:text-gray-600"
                 >
                   <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
                     <path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" />
@@ -1227,7 +1227,7 @@ export default function Driver() {
               {/* Form */}
               <form onSubmit={(e) => submitRenewLicense(renewingDriverId, e)} className="px-6 py-5 space-y-4">
                 <div>
-                  <label className="block text-[13px] font-medium text-gray-700 mb-1">New License No. <span className="text-red-500">*</span></label>
+                  <label className="block text-[13px] font-medium text-gray-700 mb-1">New License No. <span className="text-red-600">*</span></label>
                   <input
                     type="text"
                     className={`w-full rounded-lg border px-3 py-2 text-[13px] bg-white ${renewErrors.license_no ? 'border-red-400 focus:ring-red-300' : 'border-gray-300 focus:ring-blue-300'} focus:outline-none focus:ring-2`}
@@ -1236,10 +1236,10 @@ export default function Driver() {
                     placeholder="B1234567"
                     maxLength="20"
                   />
-                  {renewErrors.license_no && <p className="text-red-500 text-[11px] mt-1">{renewErrors.license_no}</p>}
+                  {renewErrors.license_no && <p className="text-red-600 text-[11px] mt-1">{renewErrors.license_no}</p>}
                 </div>
                 <div>
-                  <label className="block text-[13px] font-medium text-gray-700 mb-1">New Expiry Date <span className="text-red-500">*</span></label>
+                  <label className="block text-[13px] font-medium text-gray-700 mb-1">New Expiry Date <span className="text-red-600">*</span></label>
                   <input
                     type="date"
                     className={`w-full rounded-lg border px-3 py-2 text-[13px] bg-white ${renewErrors.license_expiry ? 'border-red-400 focus:ring-red-300' : 'border-gray-300 focus:ring-blue-300'} focus:outline-none focus:ring-2`}
@@ -1247,17 +1247,17 @@ export default function Driver() {
                     onChange={(e) => setRenewForm(f => ({ ...f, licenseExpiry: e.target.value }))}
                     min={new Date(Date.now() + 86400000).toISOString().split('T')[0]}
                   />
-                  {renewErrors.license_expiry && <p className="text-red-500 text-[11px] mt-1">{renewErrors.license_expiry}</p>}
+                  {renewErrors.license_expiry && <p className="text-red-600 text-[11px] mt-1">{renewErrors.license_expiry}</p>}
                 </div>
                 <div>
-                  <label className="block text-[13px] font-medium text-gray-700 mb-1">New License Photo <span className="text-red-500">*</span></label>
+                  <label className="block text-[13px] font-medium text-gray-700 mb-1">New License Photo <span className="text-red-600">*</span></label>
                   <input
                     type="file"
                     accept="image/*"
                     className={`w-full text-[13px] rounded-lg border px-3 py-1.5 bg-white ${renewErrors.license_photo ? 'border-red-400' : 'border-gray-300'} file:mr-3 file:py-1 file:px-3 file:rounded file:border-0 file:text-[12px] file:font-medium file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100`}
                     onChange={(e) => setRenewForm(f => ({ ...f, licensePhoto: e.target.files?.[0] || null }))}
                   />
-                  {renewErrors.license_photo && <p className="text-red-500 text-[11px] mt-1">{renewErrors.license_photo}</p>}
+                  {renewErrors.license_photo && <p className="text-red-600 text-[11px] mt-1">{renewErrors.license_photo}</p>}
                 </div>
                 <div className="flex gap-3 pt-2">
                   <button

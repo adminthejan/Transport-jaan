@@ -36,14 +36,14 @@ const MobileCalendarCard = ({ days, times, events, proPicTwo }) => {
                     />
                     <div className="flex flex-col">
                       <span className="text-[14px] font-[600]">{event.title}</span>
-                      <span className="text-[12px] text-[#00000080]">{event.person}</span>
-                      <span className="text-[12px] text-[#00000080]">{event.time}</span>
+                      <span className="text-[12px] text-[#595959]">{event.person}</span>
+                      <span className="text-[12px] text-[#595959]">{event.time}</span>
                     </div>
                   </div>
                 ))}
               </div>
             ) : (
-              <p className="text-[14px] text-[#00000080]">No events</p>
+              <p className="text-[14px] text-[#595959]">No events</p>
             )}
           </div>
         ))}
