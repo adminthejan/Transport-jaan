@@ -611,7 +611,7 @@ const TeamContent = () => {
                     </span>
                     <div>
                         <h1 className="figtree text-[30px] lg:text-[34px] font-[700] text-[#0F2A52] leading-tight">Courier Team Management</h1>
-                        <p className="text-[14px] text-[#6B7280] mt-1">
+                        <p className="text-[14px] text-[#4B5563] mt-1">
                             Manage courier team users, ownership, direct permissions, service blocking, and active sessions.
                         </p>
                     </div>
@@ -638,10 +638,10 @@ const TeamContent = () => {
                 <KpiCard label="Owners" value={stats.owners} icon={Crown} tone="purple" />
             </div>
 
-            <div className="bg-white rounded-[14px] border border-[#E5E7EB] shadow-sm p-4 lg:p-6">
+            <div className="bg-white rounded-[14px] border border-[#D5DCE6] shadow-sm p-4 lg:p-6">
                 <div className="flex items-center justify-between mb-4">
                     <h2 className="text-[22px] font-[700] text-[#111827]">Team Users</h2>
-                    <div className="inline-flex items-center gap-2 text-[12px] text-[#6B7280]">
+                    <div className="inline-flex items-center gap-2 text-[12px] text-[#4B5563]">
                         <Shield size={14} />
                         Service-scoped RBAC (Courier)
                     </div>
@@ -649,7 +649,7 @@ const TeamContent = () => {
 
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-2 mb-4">
                     <div className="md:col-span-2 h-[38px] min-w-[240px] bg-[#F3F4F6] rounded-[8px] px-3 flex items-center gap-2">
-                        <Search size={16} className="text-[#6B7280]" />
+                        <Search size={16} className="text-[#4B5563]" />
                         <input
                             type="text"
                             value={memberSearch}
@@ -658,7 +658,7 @@ const TeamContent = () => {
                             className="w-full bg-transparent border-none focus:ring-0 outline-none text-[14px]"
                         />
                     </div>
-                    <select value={memberStatus} onChange={(e) => setMemberStatus(e.target.value)} className="h-[38px] rounded-[8px] border border-[#E5E7EB] px-3 text-[14px]">
+                    <select value={memberStatus} onChange={(e) => setMemberStatus(e.target.value)} className="h-[38px] rounded-[8px] border border-[#D5DCE6] px-3 text-[14px]">
                         <option value="">All Statuses</option>
                         <option value="active">Active</option>
                         <option value="invited">Invited</option>
@@ -688,7 +688,7 @@ const TeamContent = () => {
                             </>
                         )}
                         <button type="button" onClick={() => runBulkAction("deprovision")} className="h-[32px] px-3 rounded-[8px] border border-[#DC2626] text-[#DC2626] text-[12px] font-[700]">Deprovision Selected</button>
-                        <p className="text-[12px] text-[#6B7280]">Selected: {bulkSelection.length}</p>
+                        <p className="text-[12px] text-[#4B5563]">Selected: {bulkSelection.length}</p>
                     </div>
                 )}
 
@@ -719,7 +719,7 @@ const TeamContent = () => {
                         </thead>
                         <tbody>
                             {team.members.length > 0 ? team.members.map((member) => (
-                                <tr key={member.membershipId} className="border-b border-[#E5E7EB]">
+                                <tr key={member.membershipId} className="border-b border-[#D5DCE6]">
                                     <td className="px-4 py-3">
                                         <input
                                             type="checkbox"
@@ -729,7 +729,7 @@ const TeamContent = () => {
                                     </td>
                                     <td className="px-4 py-3">
                                         <p className="font-[700]">{member.name}</p>
-                                        <p className="text-[#6B7280] text-[11px]">{member.email}</p>
+                                        <p className="text-[#4B5563] text-[11px]">{member.email}</p>
                                     </td>
                                     <td className="px-4 py-3">{titleCase(member.roles?.[0] || "-")}</td>
                                     <td className="px-4 py-3">{titleCase(member.membershipRole)}</td>
@@ -755,7 +755,7 @@ const TeamContent = () => {
                                 </tr>
                             )) : (
                                 <tr>
-                                    <td colSpan={7} className="px-4 py-10 text-center text-[#6B7280]">No courier team members found.</td>
+                                    <td colSpan={7} className="px-4 py-10 text-center text-[#4B5563]">No courier team members found.</td>
                                 </tr>
                             )}
                         </tbody>
@@ -763,7 +763,7 @@ const TeamContent = () => {
                 </div>
 
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mt-4">
-                    <p className="text-[13px] text-[#6B7280]">
+                    <p className="text-[13px] text-[#4B5563]">
                         Members page {team.memberPagination?.page || 1} of {team.memberPagination?.totalPages || 1} ({team.memberPagination?.total || 0} users)
                     </p>
                     <div className="flex items-center gap-2">
@@ -773,17 +773,17 @@ const TeamContent = () => {
                 </div>
             </div>
 
-            <div className="bg-white rounded-[14px] border border-[#E5E7EB] shadow-sm p-4 lg:p-6 mt-5">
+            <div className="bg-white rounded-[14px] border border-[#D5DCE6] shadow-sm p-4 lg:p-6 mt-5">
                 <div className="flex items-center justify-between mb-4">
                     <h2 className="text-[22px] font-[700] text-[#111827]">Team Activity Timeline</h2>
-                    <div className="inline-flex items-center gap-2 text-[12px] text-[#6B7280]">
+                    <div className="inline-flex items-center gap-2 text-[12px] text-[#4B5563]">
                         <Users size={14} />
                         Latest team-level access actions
                     </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-2 mb-3">
-                    <select value={activityAction} onChange={(e) => setActivityAction(e.target.value)} className="h-[38px] rounded-[8px] border border-[#E5E7EB] px-3 text-[14px] md:col-span-3">
+                    <select value={activityAction} onChange={(e) => setActivityAction(e.target.value)} className="h-[38px] rounded-[8px] border border-[#D5DCE6] px-3 text-[14px] md:col-span-3">
                         <option value="">All Team Actions</option>
                         {(team.activityPagination?.actions || []).map((action) => (
                             <option key={action} value={action}>{titleCase(action)}</option>
@@ -794,18 +794,18 @@ const TeamContent = () => {
 
                 <div className="space-y-2 max-h-[260px] overflow-y-auto pr-1">
                     {Array.isArray(team.activity) && team.activity.length > 0 ? team.activity.map((item) => (
-                        <div key={item.id} className="border border-[#E5E7EB] rounded-[8px] px-3 py-3">
+                        <div key={item.id} className="border border-[#D5DCE6] rounded-[8px] px-3 py-3">
                             <p className="text-[13px] font-[700]">{item.description}</p>
                             <p className="text-[11px] text-[#4B5563] mt-1">{titleCase(item.action)} • {item.actorName || "Unknown"} • {formatDateTime(item.createdAt)}</p>
                             <button type="button" onClick={() => openActivityDetail(item)} className="mt-2 h-[26px] px-2 rounded-[6px] border border-[#D1D5DB] text-[11px] font-[700]">View Details</button>
                         </div>
                     )) : (
-                        <p className="text-[13px] text-[#6B7280]">No team activity records yet.</p>
+                        <p className="text-[13px] text-[#4B5563]">No team activity records yet.</p>
                     )}
                 </div>
 
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mt-4">
-                    <p className="text-[13px] text-[#6B7280]">
+                    <p className="text-[13px] text-[#4B5563]">
                         Activity page {team.activityPagination?.page || 1} of {team.activityPagination?.totalPages || 1} ({team.activityPagination?.total || 0} records)
                     </p>
                     <div className="flex items-center gap-2">
@@ -856,7 +856,7 @@ const TeamContent = () => {
                         )}
 
                         <div className="mt-4">
-                            <div className="mb-3 border border-[#E5E7EB] rounded-[8px] p-3 bg-[#F9FAFB]">
+                            <div className="mb-3 border border-[#D5DCE6] rounded-[8px] p-3 bg-[#F1F4F9]">
                                 <p className="text-[12px] font-[700] text-[#374151]">New-User Wizard Preview</p>
                                 <p className="text-[11px] text-[#4B5563] mt-1">Role: {titleCase(createForm.role || "-")}</p>
                                 <p className="text-[11px] text-[#4B5563] mt-1">Effective permissions after role + defaults + explicit grants + deny rules: {createPreview?.summary?.allowedCount ?? effectiveCreatePermissions.length}</p>
@@ -908,10 +908,10 @@ const TeamContent = () => {
                                 value={permissionSearchCreate}
                                 onChange={(e) => setPermissionSearchCreate(e.target.value)}
                             />
-                            <div className="max-h-[220px] overflow-y-auto border border-[#E5E7EB] rounded-[8px] p-2">
+                            <div className="max-h-[220px] overflow-y-auto border border-[#D5DCE6] rounded-[8px] p-2">
                                 {Object.keys(groupedPermissions).map((group) => (
                                     <div key={group} className="mb-2">
-                                        <p className="text-[11px] font-[700] uppercase text-[#6B7280] mb-1">{titleCase(group)}</p>
+                                        <p className="text-[11px] font-[700] uppercase text-[#4B5563] mb-1">{titleCase(group)}</p>
                                         <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
                                             {groupedPermissions[group]
                                                 .filter((perm) => perm.toLowerCase().includes(permissionSearchCreate.toLowerCase()))
@@ -971,7 +971,7 @@ const TeamContent = () => {
                             <p className="text-[12px] text-[#DC2626] mb-2">{errors.role || errors.status || errors.directPermissions}</p>
                         )}
 
-                        <div className="mb-3 border border-[#E5E7EB] rounded-[8px] p-3">
+                        <div className="mb-3 border border-[#D5DCE6] rounded-[8px] p-3">
                             <p className="text-[12px] font-[700] text-[#374151]">Role Preset Preview</p>
                             <p className="text-[11px] text-[#4B5563] mt-1">{editForm.role || "-"} gives {selectedEditRolePermissions.length} permissions by default.</p>
                             <p className="text-[11px] text-[#4B5563] mt-1">Effective permissions after role + defaults + explicit grants + deny rules: {editPreview?.summary?.allowedCount ?? effectiveEditPermissions.length}</p>
@@ -1030,10 +1030,10 @@ const TeamContent = () => {
                                 value={permissionSearchEdit}
                                 onChange={(e) => setPermissionSearchEdit(e.target.value)}
                             />
-                            <div className="max-h-[220px] overflow-y-auto border border-[#E5E7EB] rounded-[8px] p-2">
+                            <div className="max-h-[220px] overflow-y-auto border border-[#D5DCE6] rounded-[8px] p-2">
                                 {Object.keys(groupedPermissions).map((group) => (
                                     <div key={group} className="mb-2">
-                                        <p className="text-[11px] font-[700] uppercase text-[#6B7280] mb-1">{titleCase(group)}</p>
+                                        <p className="text-[11px] font-[700] uppercase text-[#4B5563] mb-1">{titleCase(group)}</p>
                                         <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
                                             {groupedPermissions[group]
                                                 .filter((perm) => perm.toLowerCase().includes(permissionSearchEdit.toLowerCase()))
@@ -1076,7 +1076,7 @@ const TeamContent = () => {
                             )}
                         </div>
 
-                        <div className="overflow-x-auto border border-[#E5E7EB] rounded-[8px]">
+                        <div className="overflow-x-auto border border-[#D5DCE6] rounded-[8px]">
                             <table className="min-w-full text-left text-[12px]">
                                 <thead className="bg-[#F3F4F6]">
                                     <tr>
@@ -1088,7 +1088,7 @@ const TeamContent = () => {
                                 </thead>
                                 <tbody>
                                     {!loadingSessions && sessions.length > 0 ? sessions.map((session) => (
-                                        <tr key={session.id} className="border-b border-[#E5E7EB]">
+                                        <tr key={session.id} className="border-b border-[#D5DCE6]">
                                             <td className="px-3 py-2">{session.ipAddress || "-"}</td>
                                             <td className="px-3 py-2">{session.userAgent || "-"}</td>
                                             <td className="px-3 py-2">{session.lastActivityAt || "-"}</td>
@@ -1098,7 +1098,7 @@ const TeamContent = () => {
                                         </tr>
                                     )) : (
                                         <tr>
-                                            <td colSpan={4} className="px-3 py-8 text-center text-[#6B7280]">{loadingSessions ? "Loading sessions..." : "No active sessions."}</td>
+                                            <td colSpan={4} className="px-3 py-8 text-center text-[#4B5563]">{loadingSessions ? "Loading sessions..." : "No active sessions."}</td>
                                         </tr>
                                     )}
                                 </tbody>
@@ -1122,7 +1122,7 @@ const TeamContent = () => {
                             <p><span className="font-[700]">Description:</span> {activeActivity.description || "-"}</p>
                             <div>
                                 <p className="font-[700] mb-1">Metadata</p>
-                                <pre className="bg-[#F9FAFB] border border-[#E5E7EB] rounded-[8px] p-3 text-[11px] overflow-x-auto">{JSON.stringify(activeActivity.metadata || {}, null, 2)}</pre>
+                                <pre className="bg-[#F1F4F9] border border-[#D5DCE6] rounded-[8px] p-3 text-[11px] overflow-x-auto">{JSON.stringify(activeActivity.metadata || {}, null, 2)}</pre>
                             </div>
                         </div>
                     </div>

@@ -25,7 +25,7 @@ const RealStatusPieChart = ({ data = [] }) => {
   
   if (chartData.length === 0) {
     return (
-      <div className="flex items-center justify-center w-full h-[200px] text-gray-500">
+      <div className="flex items-center justify-center w-full h-[200px] text-gray-600">
         <span>No status data available</span>
       </div>
     );

@@ -16,7 +16,7 @@ const Notifications = ({ notifications, unreadCount }) => {
             case "new_booking":
                 return <Package size={32} className="text-blue-600" />;
             default:
-                return <Info size={32} className="text-gray-500" />;
+                return <Info size={32} className="text-gray-600" />;
         }
     };
 
@@ -32,7 +32,7 @@ const Notifications = ({ notifications, unreadCount }) => {
             case "new_booking":
                 return "border-l-blue-500 bg-blue-50";
             default:
-                return "border-l-gray-500 bg-gray-50";
+                return "border-l-gray-500 bg-[#F1F4F9]";
         }
     };
 
@@ -100,7 +100,7 @@ const Notifications = ({ notifications, unreadCount }) => {
                                                     )}
                                                 </div>
                                                 <p className="text-gray-700 mb-3">{notification.data?.message || ""}</p>
-                                                <div className="flex items-center gap-4 text-sm text-gray-500">
+                                                <div className="flex items-center gap-4 text-sm text-gray-600">
                                                     <div className="flex items-center gap-1">
                                                         <Clock size={14} />
                                                         {formatTime(notification.created_at)}
@@ -132,7 +132,7 @@ const Notifications = ({ notifications, unreadCount }) => {
                             <div className="bg-white rounded-lg shadow-sm p-12 text-center">
                                 <Bell size={64} className="text-gray-400 mx-auto mb-4" />
                                 <h3 className="text-xl font-semibold text-gray-700 mb-2">No Notifications</h3>
-                                <p className="text-gray-500">
+                                <p className="text-gray-600">
                                     You don`t have any notifications yet. When you receive notifications about your warehouse bookings, they`ll appear here.
                                 </p>
                             </div>

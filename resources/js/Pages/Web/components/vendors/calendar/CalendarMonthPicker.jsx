@@ -109,14 +109,14 @@ const CalendarMonthPicker = () => {
             onClick={() => setShowYearDropdown((v) => !v)}
           >
             {year}
-            <span className="ml-1 text-gray-500"><img src={dropdown} /></span>
+            <span className="ml-1 text-gray-600"><img src={dropdown} /></span>
           </button>
           {showYearDropdown && (
             <div className="absolute z-10 bg-white border rounded shadow w-[80px] max-h-[180px] overflow-y-auto mt-1">
               {years.map((y) => (
                 <div
                   key={y}
-                  className={`px-3 py-1 cursor-pointer hover:bg-gray-100 ${y === year ? "font-bold bg-gray-50" : ""}`}
+                  className={`px-3 py-1 cursor-pointer hover:bg-gray-100 ${y === year ? "font-bold bg-[#F1F4F9]" : ""}`}
                   onClick={() => handleYearSelect(y)}
                 >
                   {y}
@@ -146,7 +146,7 @@ const CalendarMonthPicker = () => {
                 {months.map((m, idx) => (
                   <div
                     key={m}
-                    className={`px-3 py-1 cursor-pointer hover:bg-gray-100 ${idx === month ? "font-bold bg-gray-50" : ""}`}
+                    className={`px-3 py-1 cursor-pointer hover:bg-gray-100 ${idx === month ? "font-bold bg-[#F1F4F9]" : ""}`}
                     onClick={() => handleMonthSelect(idx)}
                   >
                     {m}

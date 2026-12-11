@@ -48,7 +48,7 @@ const formatDisplayDate = (dateStr) => {
 };
 
 const cardCls =
-    "rounded-2xl border border-slate-200/70 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.08)]";
+    "rounded-2xl border border-[#D5DCE6] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.08)]";
 
 const PERIOD_OPTIONS = [
     { label: "Last 3 months", value: "3m" },
@@ -280,11 +280,11 @@ const DashContent = () => {
                     <h1 className="figtree text-[24px] sm:text-[28px] font-[700] text-slate-900 tracking-tight">
                         Ticket Booking Vendor Dashboard
                     </h1>
-                    <p className="text-[13px] text-slate-500 mt-0.5">
+                    <p className="text-[13px] text-slate-600 mt-0.5">
                         Track your bookings, earnings and performance all in one place.
                     </p>
                 </div>
-                <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200/80 bg-white text-[13px] font-[500] text-slate-600 self-start md:self-auto">
+                <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-[#D5DCE6] bg-white text-[13px] font-[500] text-slate-600 self-start md:self-auto">
                     <Calendar className="size-4 text-[#0955AC]" />
                     <span>This Month</span>
                 </div>
@@ -304,7 +304,7 @@ const DashContent = () => {
                         <div key={c.label} className={`${cardCls} p-4 flex flex-col justify-between gap-3`}>
                             <div className="flex items-start justify-between gap-2">
                                 <div className="min-w-0">
-                                    <p className="text-[12px] font-[500] text-slate-500 truncate">{c.label}</p>
+                                    <p className="text-[12px] font-[500] text-slate-600 truncate">{c.label}</p>
                                     <p className="text-[22px] font-[700] text-slate-900 mt-1 leading-tight">{c.value}</p>
                                 </div>
                                 <div className={`size-9 rounded-xl flex items-center justify-center shrink-0 ${c.tone}`}>
@@ -316,7 +316,7 @@ const DashContent = () => {
                                     {c.positive ? <ArrowUpRight className="size-3" /> : <ArrowDownRight className="size-3" />}
                                     {c.trend}
                                 </span>
-                                <span className="text-slate-500 truncate">{c.sub}</span>
+                                <span className="text-slate-600 truncate">{c.sub}</span>
                             </div>
                         </div>
                     );
@@ -331,7 +331,7 @@ const DashContent = () => {
                         <select
                             value={boPeriod}
                             onChange={(e) => setBoPeriod(e.target.value)}
-                            className="h-8 rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-[12px] font-[600] text-slate-700 cursor-pointer"
+                            className="h-8 rounded-lg border border-[#D5DCE6] bg-[#F1F4F9] px-2.5 text-[12px] font-[600] text-slate-700 cursor-pointer"
                         >
                             {PERIOD_OPTIONS.map((o) => (
                                 <option key={o.value} value={o.value}>{o.label}</option>
@@ -342,7 +342,7 @@ const DashContent = () => {
                         {isMobile ? (
                             <div className="w-full space-y-2">
                                 {filteredBookingData.map((item, idx) => (
-                                    <div key={idx} className="flex justify-between items-center py-2 px-3 bg-slate-50 rounded-lg text-[13px]">
+                                    <div key={idx} className="flex justify-between items-center py-2 px-3 bg-[#F1F4F9] rounded-lg text-[13px]">
                                         <span className="font-[500] text-slate-700">{item.name}</span>
                                         <span className="font-[700] text-[#0955AC]">{item.bookings} bookings</span>
                                     </div>
@@ -372,11 +372,11 @@ const DashContent = () => {
                             </svg>
                             <div className="absolute flex flex-col items-center">
                                 <span className="text-[22px] font-[700] text-slate-900">120</span>
-                                <span className="text-[10px] font-[500] text-slate-500">Total Seats</span>
+                                <span className="text-[10px] font-[500] text-slate-600">Total Seats</span>
                             </div>
                         </div>
                     </div>
-                    <div className="space-y-2 pt-3 border-t border-slate-100 text-[12px]">
+                    <div className="space-y-2 pt-3 border-t border-[#E3E8EF] text-[12px]">
                         <div className="flex justify-between items-center">
                             <span className="flex items-center gap-2 text-slate-600"><span className="size-2.5 rounded-full bg-[#0955AC]" /> Booked Seats</span>
                             <span className="font-[600] text-slate-800">85</span>
@@ -406,7 +406,7 @@ const DashContent = () => {
                             <div key={r.route} className="space-y-1">
                                 <div className="flex justify-between items-center text-[12px]">
                                     <span className="font-[600] text-slate-800 flex items-center gap-1.5">
-                                        <MapPin className="size-3.5 text-slate-500" /> {r.route}
+                                        <MapPin className="size-3.5 text-slate-600" /> {r.route}
                                     </span>
                                     <span className="text-slate-600 font-[600]">
                                         {r.sold} sold · {r.revenue} ({r.occupancy}%)
@@ -430,20 +430,20 @@ const DashContent = () => {
                         <span className="text-[11px] font-[500] text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full">This Month</span>
                     </div>
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-4">
-                        <div className="p-3 rounded-xl bg-slate-50/80 border border-slate-100">
-                            <p className="text-[11px] text-slate-500">Gross Revenue</p>
+                        <div className="p-3 rounded-xl bg-[#F1F4F9]/80 border border-[#E3E8EF]">
+                            <p className="text-[11px] text-slate-600">Gross Revenue</p>
                             <p className="text-[16px] font-[700] text-slate-900 mt-0.5">${grossRevenue.toLocaleString()}</p>
                         </div>
-                        <div className="p-3 rounded-xl bg-slate-50/80 border border-slate-100">
-                            <p className="text-[11px] text-slate-500">Commission (10%)</p>
+                        <div className="p-3 rounded-xl bg-[#F1F4F9]/80 border border-[#E3E8EF]">
+                            <p className="text-[11px] text-slate-600">Commission (10%)</p>
                             <p className="text-[16px] font-[700] text-slate-900 mt-0.5">${commission.toLocaleString()}</p>
                         </div>
-                        <div className="p-3 rounded-xl bg-slate-50/80 border border-slate-100">
-                            <p className="text-[11px] text-slate-500">Vendor Earnings</p>
+                        <div className="p-3 rounded-xl bg-[#F1F4F9]/80 border border-[#E3E8EF]">
+                            <p className="text-[11px] text-slate-600">Vendor Earnings</p>
                             <p className="text-[16px] font-[700] text-emerald-700 mt-0.5">${vendorEarnings.toLocaleString()}</p>
                         </div>
-                        <div className="p-3 rounded-xl bg-slate-50/80 border border-slate-100">
-                            <p className="text-[11px] text-slate-500">Refunds</p>
+                        <div className="p-3 rounded-xl bg-[#F1F4F9]/80 border border-[#E3E8EF]">
+                            <p className="text-[11px] text-slate-600">Refunds</p>
                             <p className="text-[16px] font-[700] text-rose-700 mt-0.5">${refunds.toLocaleString()}</p>
                         </div>
                         <div className="p-3 rounded-xl bg-blue-50/60 border border-blue-100 col-span-2 sm:col-span-2">
@@ -451,17 +451,17 @@ const DashContent = () => {
                             <p className="text-[18px] font-[700] text-[#0955AC] mt-0.5">${netEarnings.toLocaleString()}</p>
                         </div>
                     </div>
-                    <div className="grid grid-cols-3 gap-2 pt-3 border-t border-slate-100 text-[12px]">
+                    <div className="grid grid-cols-3 gap-2 pt-3 border-t border-[#E3E8EF] text-[12px]">
                         <div>
-                            <span className="text-slate-500 block text-[11px]">Pending Payouts</span>
+                            <span className="text-slate-600 block text-[11px]">Pending Payouts</span>
                             <span className="font-[700] text-slate-800">$2,180</span>
                         </div>
                         <div>
-                            <span className="text-slate-500 block text-[11px]">Last Payout</span>
+                            <span className="text-slate-600 block text-[11px]">Last Payout</span>
                             <span className="font-[700] text-slate-800">$8,420</span>
                         </div>
                         <div>
-                            <span className="text-slate-500 block text-[11px]">Next Payout</span>
+                            <span className="text-slate-600 block text-[11px]">Next Payout</span>
                             <span className="font-[700] text-[#0955AC]">Monthly</span>
                         </div>
                     </div>
@@ -476,10 +476,10 @@ const DashContent = () => {
                         </h2>
                     </div>
                     <div className="mb-3">
-                        <p className="text-[11px] text-slate-500">Total Collected</p>
+                        <p className="text-[11px] text-slate-600">Total Collected</p>
                         <p className="text-[22px] font-[700] text-slate-900">${grossRevenue.toLocaleString()}</p>
                     </div>
-                    <div className="space-y-2.5 text-[13px] pt-2 border-t border-slate-100">
+                    <div className="space-y-2.5 text-[13px] pt-2 border-t border-[#E3E8EF]">
                         {[
                             { label: "Online Payments", pct: "78%", val: `$${Math.round(grossRevenue * 0.78).toLocaleString()}`, color: "bg-emerald-500" },
                             { label: "Cash Payments", pct: "22%", val: `$${Math.round(grossRevenue * 0.22).toLocaleString()}`, color: "bg-[#0955AC]" },
@@ -492,7 +492,7 @@ const DashContent = () => {
                                     {row.label}
                                 </span>
                                 <span className="font-[600] text-slate-800">
-                                    <span className="text-slate-500 font-[500] mr-2">{row.pct}</span>
+                                    <span className="text-slate-600 font-[500] mr-2">{row.pct}</span>
                                     {row.val}
                                 </span>
                             </div>
@@ -515,26 +515,26 @@ const DashContent = () => {
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
                     <div>
                         <h2 className="text-[18px] font-[700] text-slate-900">Ticket Bookings</h2>
-                        <p className="text-[12px] text-slate-500 mt-0.5">
+                        <p className="text-[12px] text-slate-600 mt-0.5">
                             Showing {filteredFlightBookings.length} of {flightBookingsData.length} bookings
                         </p>
                     </div>
                     <div className="flex flex-wrap items-center gap-2.5">
                         <div className="relative flex-1 sm:flex-initial sm:w-64">
-                            <Search className="size-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                            <Search className="size-4 text-slate-600 absolute left-3 top-1/2 -translate-y-1/2" />
                             <input
                                 type="text"
                                 value={flightSearchQuery}
                                 onChange={(e) => setFlightSearchQuery(e.target.value)}
                                 placeholder="Search client, unit, route..."
-                                className="w-full h-9 pl-9 pr-3 rounded-xl border border-slate-200 bg-slate-50/70 text-[13px] focus:outline-none focus:ring-2 focus:ring-[#0955AC]/30 focus:bg-white"
+                                className="w-full h-9 pl-9 pr-3 rounded-xl border border-[#D5DCE6] bg-[#F1F4F9]/70 text-[13px] focus:outline-none focus:ring-2 focus:ring-[#0955AC]/30 focus:bg-white"
                             />
                         </div>
                         <button
                             type="button"
                             onClick={() => setShowFlightFilters(!showFlightFilters)}
                             className={`h-9 px-3.5 rounded-xl border text-[13px] font-[600] inline-flex items-center gap-1.5 cursor-pointer ${
-                                showFlightFilters ? "bg-[#0955AC] border-[#0955AC] text-white" : "bg-white border-slate-200 text-slate-700 hover:bg-slate-50"
+                                showFlightFilters ? "bg-[#0955AC] border-[#0955AC] text-white" : "bg-white border-[#D5DCE6] text-slate-700 hover:bg-slate-50"
                             }`}
                         >
                             <Filter className="size-3.5" />
@@ -544,16 +544,16 @@ const DashContent = () => {
                             <button
                                 type="button"
                                 onClick={() => setShowExportMenu(!showExportMenu)}
-                                className="h-9 px-3.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-[13px] font-[600] inline-flex items-center gap-1.5 cursor-pointer"
+                                className="h-9 px-3.5 rounded-xl border border-[#D5DCE6] bg-white hover:bg-slate-50 text-slate-700 text-[13px] font-[600] inline-flex items-center gap-1.5 cursor-pointer"
                             >
                                 <Download className="size-3.5" />
                                 Export
                                 <DropdownIcon className="size-3.5" />
                             </button>
                             {showExportMenu && (
-                                <div className="absolute right-0 mt-2 w-40 bg-white border border-slate-200 rounded-xl shadow-lg z-50 overflow-hidden">
-                                    <button onClick={exportToCSV} className="w-full text-left px-4 py-2 hover:bg-slate-50 text-[13px] border-b border-slate-100">Export to CSV</button>
-                                    <button onClick={exportToPDF} className="w-full text-left px-4 py-2 hover:bg-slate-50 text-[13px] border-b border-slate-100">Export to PDF</button>
+                                <div className="absolute right-0 mt-2 w-40 bg-white border border-[#D5DCE6] rounded-xl shadow-lg z-50 overflow-hidden">
+                                    <button onClick={exportToCSV} className="w-full text-left px-4 py-2 hover:bg-slate-50 text-[13px] border-b border-[#E3E8EF]">Export to CSV</button>
+                                    <button onClick={exportToPDF} className="w-full text-left px-4 py-2 hover:bg-slate-50 text-[13px] border-b border-[#E3E8EF]">Export to PDF</button>
                                     <button onClick={exportToXLSX} className="w-full text-left px-4 py-2 hover:bg-slate-50 text-[13px]">Export to XLSX</button>
                                 </div>
                             )}
@@ -562,7 +562,7 @@ const DashContent = () => {
                 </div>
 
                 {showFlightFilters && (
-                    <div className="mb-5 p-4 rounded-xl border border-slate-200 bg-slate-50/70">
+                    <div className="mb-5 p-4 rounded-xl border border-[#D5DCE6] bg-[#F1F4F9]/70">
                         <div className="flex justify-between items-center mb-3">
                             <h3 className="text-[13px] font-[700] text-slate-800">Filters</h3>
                             <button onClick={handleResetFlightFilters} className="text-[12px] font-[600] text-[#0955AC] hover:underline">Reset All</button>
@@ -570,7 +570,7 @@ const DashContent = () => {
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                             <div>
                                 <label className="block text-[11px] font-[600] text-slate-600 mb-1">Status</label>
-                                <select value={flightStatusFilter} onChange={(e) => setFlightStatusFilter(e.target.value)} className="w-full h-9 px-3 rounded-lg border border-slate-200 bg-white text-[13px]">
+                                <select value={flightStatusFilter} onChange={(e) => setFlightStatusFilter(e.target.value)} className="w-full h-9 px-3 rounded-lg border border-[#D5DCE6] bg-white text-[13px]">
                                     <option value="All">All</option>
                                     <option value="Confirmed">Confirmed</option>
                                     <option value="Pending">Pending</option>
@@ -580,7 +580,7 @@ const DashContent = () => {
                             </div>
                             <div>
                                 <label className="block text-[11px] font-[600] text-slate-600 mb-1">Payment</label>
-                                <select value={flightPaymentFilter} onChange={(e) => setFlightPaymentFilter(e.target.value)} className="w-full h-9 px-3 rounded-lg border border-slate-200 bg-white text-[13px]">
+                                <select value={flightPaymentFilter} onChange={(e) => setFlightPaymentFilter(e.target.value)} className="w-full h-9 px-3 rounded-lg border border-[#D5DCE6] bg-white text-[13px]">
                                     <option value="All">All</option>
                                     <option value="Paid">Paid</option>
                                     <option value="Pending">Pending</option>
@@ -590,11 +590,11 @@ const DashContent = () => {
                             </div>
                             <div>
                                 <label className="block text-[11px] font-[600] text-slate-600 mb-1">From Date</label>
-                                <input type="date" value={flightDateFromFilter} onChange={(e) => setFlightDateFromFilter(e.target.value)} className="w-full h-9 px-3 rounded-lg border border-slate-200 bg-white text-[13px]" />
+                                <input type="date" value={flightDateFromFilter} onChange={(e) => setFlightDateFromFilter(e.target.value)} className="w-full h-9 px-3 rounded-lg border border-[#D5DCE6] bg-white text-[13px]" />
                             </div>
                             <div>
                                 <label className="block text-[11px] font-[600] text-slate-600 mb-1">To Date</label>
-                                <input type="date" value={flightDateToFilter} onChange={(e) => setFlightDateToFilter(e.target.value)} className="w-full h-9 px-3 rounded-lg border border-slate-200 bg-white text-[13px]" />
+                                <input type="date" value={flightDateToFilter} onChange={(e) => setFlightDateToFilter(e.target.value)} className="w-full h-9 px-3 rounded-lg border border-[#D5DCE6] bg-white text-[13px]" />
                             </div>
                         </div>
                     </div>

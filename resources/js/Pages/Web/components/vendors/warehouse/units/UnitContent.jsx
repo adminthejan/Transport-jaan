@@ -324,7 +324,7 @@ const InlineAddUnit = ({ onCancel, onCreated }) => {
                                 name="name"
                                 value={form.name}
                                 onChange={handleInputChange}
-                                className={`mt-1 w-full rounded-lg border ${errors.name ? "border-red-500" : "border-gray-200"} px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#0955AC]`}
+                                className={`mt-1 w-full rounded-lg border ${errors.name ? "border-red-500" : "border-[#D5DCE6]"} px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#0955AC]`}
                                 placeholder="e.g. Downtown Cold Storage"
                             />
                             {errors.name && <p className="mt-1 text-sm text-red-600">{errors.name}</p>}
@@ -335,7 +335,7 @@ const InlineAddUnit = ({ onCancel, onCreated }) => {
                                 name="type"
                                 value={form.type}
                                 onChange={handleInputChange}
-                                className={`mt-1 w-full rounded-lg border ${errors.type ? "border-red-500" : "border-gray-200"} px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#0955AC]`}
+                                className={`mt-1 w-full rounded-lg border ${errors.type ? "border-red-500" : "border-[#D5DCE6]"} px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#0955AC]`}
                             >
                                 <option value="">Select type</option>
                                 {warehouseTypeOptions.map(option => (
@@ -351,7 +351,7 @@ const InlineAddUnit = ({ onCancel, onCreated }) => {
                                 value={form.description}
                                 onChange={handleInputChange}
                                 rows={4}
-                                className="mt-1 w-full rounded-lg border border-gray-200 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#0955AC]"
+                                className="mt-1 w-full rounded-lg border border-[#D5DCE6] px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#0955AC]"
                                 placeholder="Describe the key features of this warehouse"
                             />
                         </div>
@@ -362,7 +362,7 @@ const InlineAddUnit = ({ onCancel, onCreated }) => {
                                 name="address"
                                 value={form.address}
                                 onChange={handleInputChange}
-                                className={`mt-1 w-full rounded-lg border ${errors.address ? "border-red-500" : "border-gray-200"} px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#0955AC]`}
+                                className={`mt-1 w-full rounded-lg border ${errors.address ? "border-red-500" : "border-[#D5DCE6]"} px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#0955AC]`}
                                 placeholder="Street, city, state"
                             />
                             {errors.address && <p className="mt-1 text-sm text-red-600">{errors.address}</p>}
@@ -374,7 +374,7 @@ const InlineAddUnit = ({ onCancel, onCreated }) => {
                                 name="latitude"
                                 value={form.latitude}
                                 onChange={handleInputChange}
-                                className="mt-1 w-full rounded-lg border border-gray-200 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#0955AC]"
+                                className="mt-1 w-full rounded-lg border border-[#D5DCE6] px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#0955AC]"
                                 placeholder="e.g. 6.9271"
                             />
                         </div>
@@ -385,7 +385,7 @@ const InlineAddUnit = ({ onCancel, onCreated }) => {
                                 name="longitude"
                                 value={form.longitude}
                                 onChange={handleInputChange}
-                                className="mt-1 w-full rounded-lg border border-gray-200 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#0955AC]"
+                                className="mt-1 w-full rounded-lg border border-[#D5DCE6] px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#0955AC]"
                                 placeholder="e.g. 79.8612"
                             />
                         </div>
@@ -402,7 +402,7 @@ const InlineAddUnit = ({ onCancel, onCreated }) => {
                                 name="total_area"
                                 value={form.total_area}
                                 onChange={handleInputChange}
-                                className={`mt-1 w-full rounded-lg border ${errors.total_area ? "border-red-500" : "border-gray-200"} px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#0955AC]`}
+                                className={`mt-1 w-full rounded-lg border ${errors.total_area ? "border-red-500" : "border-[#D5DCE6]"} px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#0955AC]`}
                                 min="0"
                                 step="0.01"
                             />
@@ -415,7 +415,7 @@ const InlineAddUnit = ({ onCancel, onCreated }) => {
                                 name="capacity"
                                 value={form.capacity}
                                 onChange={handleInputChange}
-                                className={`mt-1 w-full rounded-lg border ${errors.capacity ? "border-red-500" : "border-gray-200"} px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#0955AC]`}
+                                className={`mt-1 w-full rounded-lg border ${errors.capacity ? "border-red-500" : "border-[#D5DCE6]"} px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#0955AC]`}
                                 min="0"
                                 step="1"
                             />
@@ -427,7 +427,7 @@ const InlineAddUnit = ({ onCancel, onCreated }) => {
                                 name="pricing_model"
                                 value={form.pricing_model}
                                 onChange={handleInputChange}
-                                className={`mt-1 w-full rounded-lg border ${errors.pricing_model ? "border-red-500" : "border-gray-200"} px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#0955AC]`}
+                                className={`mt-1 w-full rounded-lg border ${errors.pricing_model ? "border-red-500" : "border-[#D5DCE6]"} px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#0955AC]`}
                             >
                                 <option value="">Select model</option>
                                 {pricingModelOptions.map(option => (
@@ -442,13 +442,13 @@ const InlineAddUnit = ({ onCancel, onCreated }) => {
                                 name="rate_type"
                                 value={form.rate_type}
                                 onChange={handleInputChange}
-                                className="mt-1 w-full rounded-lg border border-gray-200 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#0955AC]"
+                                className="mt-1 w-full rounded-lg border border-[#D5DCE6] px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#0955AC]"
                             >
                                 <option value="per_sqft">Per sq ft</option>
                                 <option value="per_cbm">Per CBM</option>
                                 <option value="flat_rate">Flat rate</option>
                             </select>
-                            <p className="mt-1 text-xs text-gray-500">How customers search for and are priced on this listing.</p>
+                            <p className="mt-1 text-xs text-gray-600">How customers search for and are priced on this listing.</p>
                         </div>
                         <div>
                             <label className="text-sm font-medium text-gray-700">Storage Temperature Range (&deg;C)</label>
@@ -462,9 +462,9 @@ const InlineAddUnit = ({ onCancel, onCreated }) => {
                                     step="0.5"
                                     min="-60"
                                     max="60"
-                                    className="w-full rounded-lg border border-gray-200 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#0955AC]"
+                                    className="w-full rounded-lg border border-[#D5DCE6] px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#0955AC]"
                                 />
-                                <span className="text-gray-500">to</span>
+                                <span className="text-gray-600">to</span>
                                 <input
                                     type="number"
                                     name="temperature_max_c"
@@ -474,10 +474,10 @@ const InlineAddUnit = ({ onCancel, onCreated }) => {
                                     step="0.5"
                                     min="-60"
                                     max="60"
-                                    className="w-full rounded-lg border border-gray-200 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#0955AC]"
+                                    className="w-full rounded-lg border border-[#D5DCE6] px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#0955AC]"
                                 />
                             </div>
-                            <p className="mt-1 text-xs text-gray-500">Leave empty for ambient storage (no temperature control).</p>
+                            <p className="mt-1 text-xs text-gray-600">Leave empty for ambient storage (no temperature control).</p>
                         </div>
                         <div>
                             <label className="text-sm font-medium text-gray-700">Base Price ({form.pricing_model || "model"})</label>
@@ -486,7 +486,7 @@ const InlineAddUnit = ({ onCancel, onCreated }) => {
                                 name="price"
                                 value={form.price}
                                 onChange={handleInputChange}
-                                className="mt-1 w-full rounded-lg border border-gray-200 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#0955AC]"
+                                className="mt-1 w-full rounded-lg border border-[#D5DCE6] px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#0955AC]"
                                 min="0"
                                 step="0.01"
                             />
@@ -498,7 +498,7 @@ const InlineAddUnit = ({ onCancel, onCreated }) => {
                                 name="monthly_rate"
                                 value={form.monthly_rate}
                                 onChange={handleInputChange}
-                                className={`mt-1 w-full rounded-lg border ${errors.monthly_rate ? "border-red-500" : "border-gray-200"} px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#0955AC]`}
+                                className={`mt-1 w-full rounded-lg border ${errors.monthly_rate ? "border-red-500" : "border-[#D5DCE6]"} px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#0955AC]`}
                                 min="0"
                                 step="0.01"
                             />
@@ -511,7 +511,7 @@ const InlineAddUnit = ({ onCancel, onCreated }) => {
                                 name="security_deposit"
                                 value={form.security_deposit}
                                 onChange={handleInputChange}
-                                className="mt-1 w-full rounded-lg border border-gray-200 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#0955AC]"
+                                className="mt-1 w-full rounded-lg border border-[#D5DCE6] px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#0955AC]"
                                 min="0"
                                 step="0.01"
                             />
@@ -523,7 +523,7 @@ const InlineAddUnit = ({ onCancel, onCreated }) => {
                                 name="setup_fee"
                                 value={form.setup_fee}
                                 onChange={handleInputChange}
-                                className="mt-1 w-full rounded-lg border border-gray-200 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#0955AC]"
+                                className="mt-1 w-full rounded-lg border border-[#D5DCE6] px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#0955AC]"
                                 min="0"
                                 step="0.01"
                             />
@@ -535,14 +535,14 @@ const InlineAddUnit = ({ onCancel, onCreated }) => {
                                 name="tax_rate"
                                 value={form.tax_rate}
                                 onChange={handleInputChange}
-                                className="mt-1 w-full rounded-lg border border-gray-200 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#0955AC]"
+                                className="mt-1 w-full rounded-lg border border-[#D5DCE6] px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#0955AC]"
                                 min="0"
                                 max="100"
                                 step="0.01"
                             />
                         </div>
                     </div>
-                    <div className="rounded-xl border border-gray-200 bg-gray-50 p-4 text-sm text-gray-700">
+                    <div className="rounded-xl border border-[#D5DCE6] bg-[#F1F4F9] p-4 text-sm text-gray-700">
                         <p className="flex justify-between"><span>Subtotal</span><span>{pricingSummary.subtotal}</span></p>
                         <p className="flex justify-between"><span>Estimated Tax</span><span>{pricingSummary.taxAmount}</span></p>
                         <p className="flex justify-between font-semibold text-gray-900"><span>Projected Total</span><span>{pricingSummary.finalAmount}</span></p>
@@ -559,7 +559,7 @@ const InlineAddUnit = ({ onCancel, onCreated }) => {
                                     type="button"
                                     key={option}
                                     onClick={() => handleAmenityToggle(option)}
-                                    className={`px-4 py-2 rounded-full border text-sm font-semibold transition ${active ? "bg-[#0955AC] text-white border-[#0955AC]" : "bg-white text-gray-700 border-gray-200 hover:border-[#0955AC]"}`}
+                                    className={`px-4 py-2 rounded-full border text-sm font-semibold transition ${active ? "bg-[#0955AC] text-white border-[#0955AC]" : "bg-white text-gray-700 border-[#D5DCE6] hover:border-[#0955AC]"}`}
                                 >
                                     {option}
                                 </button>
@@ -571,7 +571,7 @@ const InlineAddUnit = ({ onCancel, onCreated }) => {
                             type="text"
                             value={amenityInput}
                             onChange={(event) => setAmenityInput(event.target.value)}
-                            className="flex-1 min-w-[200px] rounded-lg border border-gray-200 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#0955AC]"
+                            className="flex-1 min-w-[200px] rounded-lg border border-[#D5DCE6] px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#0955AC]"
                             placeholder="Add custom amenity"
                         />
                         <button
@@ -591,7 +591,7 @@ const InlineAddUnit = ({ onCancel, onCreated }) => {
                             <label className="text-sm font-medium text-gray-700">Warehouse Images *</label>
                             <label className={`mt-2 flex flex-col items-center justify-center rounded-2xl border-2 border-dashed ${errors.images ? "border-red-500" : "border-gray-300"} px-6 py-8 text-center cursor-pointer hover:border-[#0955AC]`}>
                                 <span className="font-semibold text-gray-900">Upload Images</span>
-                                <span className="text-sm text-gray-500">PNG, JPG, GIF up to 50MB each</span>
+                                <span className="text-sm text-gray-600">PNG, JPG, GIF up to 50MB each</span>
                                 <input type="file" accept="image/*" multiple className="hidden" onChange={handleImageUpload} />
                             </label>
                             {errors.images && <p className="mt-1 text-sm text-red-600">{errors.images}</p>}
@@ -616,13 +616,13 @@ const InlineAddUnit = ({ onCancel, onCreated }) => {
                             <label className="text-sm font-medium text-gray-700">Supporting Documents</label>
                             <label className="mt-2 flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-gray-300 px-6 py-8 text-center cursor-pointer hover:border-[#0955AC]">
                                 <span className="font-semibold text-gray-900">Upload Documents</span>
-                                <span className="text-sm text-gray-500">PDF, DOC up to 50MB each</span>
+                                <span className="text-sm text-gray-600">PDF, DOC up to 50MB each</span>
                                 <input type="file" accept=".pdf,.doc,.docx,.txt" multiple className="hidden" onChange={handleDocumentUpload} />
                             </label>
                             {documents.length > 0 && (
                                 <ul className="mt-4 space-y-2 text-sm text-gray-700">
                                     {documents.map((file, index) => (
-                                        <li key={`${file.name}-${index}`} className="flex items-center justify-between rounded-lg border border-gray-200 px-4 py-2">
+                                        <li key={`${file.name}-${index}`} className="flex items-center justify-between rounded-lg border border-[#D5DCE6] px-4 py-2">
                                             <span className="truncate pr-4">{file.name}</span>
                                             <button type="button" className="text-red-600 font-semibold" onClick={() => removeDocument(index)}>
                                                 Remove
@@ -656,7 +656,7 @@ const InlineAddUnit = ({ onCancel, onCreated }) => {
                                 value={form.terms_conditions}
                                 onChange={handleInputChange}
                                 rows={6}
-                                className={`mt-1 w-full rounded-lg border ${errors.terms_conditions ? "border-red-500" : "border-gray-200"} px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#0955AC]`}
+                                className={`mt-1 w-full rounded-lg border ${errors.terms_conditions ? "border-red-500" : "border-[#D5DCE6]"} px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#0955AC]`}
                                 placeholder="Include cancellation, liability, or service level details"
                             />
                             {errors.terms_conditions && <p className="mt-1 text-sm text-red-600">{errors.terms_conditions}</p>}
@@ -670,7 +670,7 @@ const InlineAddUnit = ({ onCancel, onCreated }) => {
                                 </label>
                                 {termsPdf && <p className="mt-2 text-sm text-gray-700">{termsPdf.name}</p>}
                             </div>
-                            <div className="flex items-center justify-between rounded-2xl border border-gray-200 px-4 py-3">
+                            <div className="flex items-center justify-between rounded-2xl border border-[#D5DCE6] px-4 py-3">
                                 <div>
                                     <p className="font-semibold text-gray-900">Active Listing</p>
                                     <p className="text-sm text-gray-600">Toggle to publish or pause this unit</p>
@@ -908,9 +908,9 @@ const UnitContent = () => {
             Occupied: "text-amber-700",
             "Pending Approval": "text-yellow-700",
             Rejected: "text-red-600",
-            Inactive: "text-gray-500",
+            Inactive: "text-gray-600",
         };
-        return map[status] || "text-gray-500";
+        return map[status] || "text-gray-600";
     };
 
     const getFirstImageUrl = (unit) => {
@@ -1049,7 +1049,7 @@ const UnitContent = () => {
                                             {imageUrl ? (
                                                 <img src={imageUrl} alt={unit.name} className="w-full h-full object-cover" />
                                             ) : (
-                                                <div className="w-full h-full bg-gradient-to-br from-gray-200 to-gray-300 flex items-center justify-center text-gray-500 text-lg sm:text-xl font-medium">
+                                                <div className="w-full h-full bg-gradient-to-br from-gray-200 to-gray-300 flex items-center justify-center text-gray-600 text-lg sm:text-xl font-medium">
                                                     No Image
                                                 </div>
                                             )}

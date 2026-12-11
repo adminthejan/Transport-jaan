@@ -23,7 +23,7 @@ const monthNames = [
 ];
 
 const cardCls =
-    "rounded-2xl border border-slate-200/70 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.08)]";
+    "rounded-2xl border border-[#D5DCE6] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.08)]";
 
 const CalendarContent = ({
     events: initialEvents,
@@ -129,7 +129,7 @@ const CalendarContent = ({
                     <h1 className="figtree text-[24px] sm:text-[28px] font-[700] text-slate-900 tracking-tight">
                         Vehicle Rental Calendar
                     </h1>
-                    <p className="text-[13px] text-slate-500 mt-0.5">
+                    <p className="text-[13px] text-slate-600 mt-0.5">
                         View and manage vehicle availability, pickups, and returns.
                     </p>
                 </div>
@@ -159,20 +159,20 @@ const CalendarContent = ({
 
                     {selectedBooking ? (
                         <div className="space-y-4">
-                            <div className="flex items-center gap-4 p-3.5 rounded-xl bg-slate-50/80 border border-slate-100">
+                            <div className="flex items-center gap-4 p-3.5 rounded-xl bg-[#F1F4F9]/80 border border-[#E3E8EF]">
                                 <img
                                     src={selectedBooking.personImage || user?.image || proPicTwo}
-                                    className="size-14 rounded-full object-cover border border-slate-200 bg-white shrink-0"
+                                    className="size-14 rounded-full object-cover border border-[#D5DCE6] bg-white shrink-0"
                                     alt="client"
                                 />
                                 <div className="min-w-0 flex-1 space-y-1">
                                     <p className="text-[15px] font-[700] text-slate-900 flex items-center gap-1.5 truncate">
-                                        <User className="size-3.5 text-slate-500 shrink-0" />
+                                        <User className="size-3.5 text-slate-600 shrink-0" />
                                         {selectedBooking.client?.name || selectedBooking.person}
                                     </p>
                                     <div className="grid grid-cols-2 gap-2 text-[12px]">
                                         <div>
-                                            <span className="text-slate-500 block text-[11px]">Start Date</span>
+                                            <span className="text-slate-600 block text-[11px]">Start Date</span>
                                             <span className="font-[600] text-slate-700">
                                                 {new Date(selectedBooking.pickup_at).toLocaleDateString("en-GB", {
                                                     day: "numeric", month: "short", year: "numeric",
@@ -180,7 +180,7 @@ const CalendarContent = ({
                                             </span>
                                         </div>
                                         <div>
-                                            <span className="text-slate-500 block text-[11px]">End Date</span>
+                                            <span className="text-slate-600 block text-[11px]">End Date</span>
                                             <span className="font-[600] text-slate-700">
                                                 {new Date(selectedBooking.dropoff_at).toLocaleDateString("en-GB", {
                                                     day: "numeric", month: "short", year: "numeric",
@@ -194,10 +194,10 @@ const CalendarContent = ({
                                 </div>
                             </div>
 
-                            <div className="flex items-center gap-4 p-3.5 rounded-xl bg-slate-50/80 border border-slate-100">
+                            <div className="flex items-center gap-4 p-3.5 rounded-xl bg-[#F1F4F9]/80 border border-[#E3E8EF]">
                                 <img
                                     src={selectedBooking.vehicleImage || car1}
-                                    className="size-14 object-cover rounded-xl border border-slate-200 bg-white shrink-0"
+                                    className="size-14 object-cover rounded-xl border border-[#D5DCE6] bg-white shrink-0"
                                     alt="vehicle"
                                 />
                                 <div className="min-w-0 flex-1 space-y-1">
@@ -207,15 +207,15 @@ const CalendarContent = ({
                                     </p>
                                     <div className="grid grid-cols-3 gap-2 text-[12px]">
                                         <div>
-                                            <span className="text-slate-500 block text-[11px]">Type</span>
+                                            <span className="text-slate-600 block text-[11px]">Type</span>
                                             <span className="font-[600] text-slate-700">{selectedBooking.vehicle?.type || "N/A"}</span>
                                         </div>
                                         <div>
-                                            <span className="text-slate-500 block text-[11px]">Plate</span>
+                                            <span className="text-slate-600 block text-[11px]">Plate</span>
                                             <span className="font-[600] text-slate-700">{selectedBooking.vehicle?.plate_number || "N/A"}</span>
                                         </div>
                                         <div>
-                                            <span className="text-slate-500 block text-[11px]">Transmission</span>
+                                            <span className="text-slate-600 block text-[11px]">Transmission</span>
                                             <span className="font-[600] text-slate-700">{selectedBooking.vehicle?.transmission || "N/A"}</span>
                                         </div>
                                     </div>
@@ -223,7 +223,7 @@ const CalendarContent = ({
                             </div>
                         </div>
                     ) : (
-                        <div className="flex flex-col items-center justify-center py-10 text-slate-500 text-[13px]">
+                        <div className="flex flex-col items-center justify-center py-10 text-slate-600 text-[13px]">
                             <CalendarIcon className="size-8 mb-2 opacity-40" />
                             Select a booking from the calendar grid to inspect details.
                         </div>
@@ -243,21 +243,21 @@ const CalendarContent = ({
                             <div
                                 key={idx}
                                 onClick={() => setSelectedBooking(event)}
-                                className="flex items-start gap-3 p-3 rounded-xl bg-slate-50/70 hover:bg-blue-50/50 border border-slate-100 hover:border-blue-200 cursor-pointer transition-all"
+                                className="flex items-start gap-3 p-3 rounded-xl bg-[#F1F4F9]/70 hover:bg-blue-50/50 border border-[#E3E8EF] hover:border-blue-200 cursor-pointer transition-all"
                             >
                                 <div className="size-7 rounded-lg bg-blue-50 text-[#0955AC] flex items-center justify-center shrink-0 mt-0.5">
                                     <Clock className="size-3.5" />
                                 </div>
                                 <div className="min-w-0 flex-1">
                                     <p className="text-[13px] font-[600] text-slate-800 truncate">{event.title}</p>
-                                    <p className="text-[11px] text-slate-500">
+                                    <p className="text-[11px] text-slate-600">
                                         Pickup at {event.pickup_time} on {event.pickup_date}
                                     </p>
                                 </div>
                             </div>
                         ))}
                         {(!initialEvents || initialEvents.length === 0) && (
-                            <div className="flex flex-col items-center justify-center py-10 text-slate-500 text-[13px]">
+                            <div className="flex flex-col items-center justify-center py-10 text-slate-600 text-[13px]">
                                 <AlertCircle className="size-6 mb-1.5 opacity-40" />
                                 No upcoming pickups
                             </div>
@@ -273,12 +273,12 @@ const CalendarContent = ({
 
             {/* Main Calendar Grid */}
             <div className={`${cardCls} p-5 sm:p-6`}>
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-[#E3E8EF]">
                     <div className="flex items-center gap-3">
                         <button
                             type="button"
                             onClick={handleTodayClick}
-                            className="h-9 px-3.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-[13px] font-[600] text-slate-700 cursor-pointer"
+                            className="h-9 px-3.5 rounded-xl border border-[#D5DCE6] bg-white hover:bg-slate-50 text-[13px] font-[600] text-slate-700 cursor-pointer"
                         >
                             Today
                         </button>
@@ -286,7 +286,7 @@ const CalendarContent = ({
                             <button
                                 type="button"
                                 onClick={handlePrevMonth}
-                                className="size-9 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 flex items-center justify-center text-slate-600 cursor-pointer"
+                                className="size-9 rounded-xl border border-[#D5DCE6] bg-white hover:bg-slate-50 flex items-center justify-center text-slate-600 cursor-pointer"
                                 aria-label="Previous month"
                             >
                                 <ChevronLeft className="size-4" />
@@ -294,7 +294,7 @@ const CalendarContent = ({
                             <button
                                 type="button"
                                 onClick={handleNextMonth}
-                                className="size-9 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 flex items-center justify-center text-slate-600 cursor-pointer"
+                                className="size-9 rounded-xl border border-[#D5DCE6] bg-white hover:bg-slate-50 flex items-center justify-center text-slate-600 cursor-pointer"
                                 aria-label="Next month"
                             >
                                 <ChevronRight className="size-4" />
@@ -310,7 +310,7 @@ const CalendarContent = ({
                             <select
                                 value={selectedUser || ""}
                                 onChange={(e) => handleUserChange(e.target.value || null)}
-                                className="h-9 px-3 rounded-xl border border-slate-200 bg-slate-50/70 text-[13px] font-[500] text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#0955AC]/30"
+                                className="h-9 px-3 rounded-xl border border-[#D5DCE6] bg-[#F1F4F9]/70 text-[13px] font-[500] text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#0955AC]/30"
                             >
                                 <option value="">All Clients</option>
                                 {clients.map((client) => (
@@ -321,7 +321,7 @@ const CalendarContent = ({
                             </select>
                         )}
 
-                        <div className="inline-flex rounded-xl border border-slate-200 bg-slate-100/70 p-0.5">
+                        <div className="inline-flex rounded-xl border border-[#D5DCE6] bg-slate-100/70 p-0.5">
                             {["all", "pickup", "return"].map((key) => (
                                 <button
                                     key={key}
@@ -356,7 +356,7 @@ const CalendarContent = ({
                     </span>
                 </div>
 
-                <div className="sm:overflow-x-auto rounded-xl border border-slate-200/70">
+                <div className="sm:overflow-x-auto rounded-xl border border-[#D5DCE6]">
                     <div className="sm:grid sm:grid-cols-8 sm:min-w-[1400px]">
                         <CalendarGrid
                             times={times}

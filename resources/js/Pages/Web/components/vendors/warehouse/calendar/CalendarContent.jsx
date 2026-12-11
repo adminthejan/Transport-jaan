@@ -196,7 +196,7 @@ const CalendarContent = () => {
                     <h1 className="figtree text-[28px] md:text-[34px] font-[700] text-[#111827]">
                         Warehouse Calendar
                     </h1>
-                    <p className="text-[13px] text-[#6B7280] mt-1">
+                    <p className="text-[13px] text-[#4B5563] mt-1">
                         View and manage warehouse unit bookings, availability and occupancy.
                     </p>
                 </div>
@@ -213,7 +213,7 @@ const CalendarContent = () => {
             </div>
 
             {/* Filter Bar */}
-            <div className="bg-white rounded-[12px] p-5 border border-[#E5E7EB] shadow-sm mb-6">
+            <div className="bg-white rounded-[12px] p-5 border border-[#D5DCE6] shadow-sm mb-6">
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-3.5 mb-4">
                     {/* Warehouse */}
                     <div>
@@ -376,7 +376,7 @@ const CalendarContent = () => {
             </div>
 
             {/* Timeline Controls Header */}
-            <div className="bg-white rounded-t-[12px] px-5 py-4 border-t border-x border-[#E5E7EB] flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="bg-white rounded-t-[12px] px-5 py-4 border-t border-x border-[#D5DCE6] flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
                     <div className="flex items-center gap-1 border border-[#D1D5DB] rounded-[6px] p-0.5">
                         <button type="button" className="p-1 text-[#4B5563] hover:bg-gray-100 rounded">
@@ -399,7 +399,7 @@ const CalendarContent = () => {
 
                 <div className="flex flex-wrap items-center gap-2">
                     {/* Day / Week / Year */}
-                    <div className="flex items-center bg-[#F3F4F6] p-0.5 rounded-[6px] border border-[#E5E7EB]">
+                    <div className="flex items-center bg-[#F3F4F6] p-0.5 rounded-[6px] border border-[#D5DCE6]">
                         {["Day", "Week", "Year"].map((mode) => (
                             <button
                                 key={mode}
@@ -408,7 +408,7 @@ const CalendarContent = () => {
                                 className={`px-3 py-1 rounded-[4px] text-[12px] font-[600] transition-colors ${
                                     viewMode === mode
                                         ? "bg-white text-[#0955AC] shadow-xs font-[700]"
-                                        : "text-[#6B7280] hover:text-[#111827]"
+                                        : "text-[#4B5563] hover:text-[#111827]"
                                 }`}
                             >
                                 {mode}
@@ -417,7 +417,7 @@ const CalendarContent = () => {
                     </div>
 
                     {/* Unit View / Availability / Occupancy */}
-                    <div className="flex items-center bg-[#F3F4F6] p-0.5 rounded-[6px] border border-[#E5E7EB]">
+                    <div className="flex items-center bg-[#F3F4F6] p-0.5 rounded-[6px] border border-[#D5DCE6]">
                         {["Unit View", "Availability", "Occupancy"].map((aspect) => (
                             <button
                                 key={aspect}
@@ -426,7 +426,7 @@ const CalendarContent = () => {
                                 className={`px-3 py-1 rounded-[4px] text-[12px] font-[600] transition-colors ${
                                     viewAspect === aspect
                                         ? "bg-[#0955AC] text-white shadow-xs font-[700]"
-                                        : "text-[#6B7280] hover:text-[#111827]"
+                                        : "text-[#4B5563] hover:text-[#111827]"
                                 }`}
                             >
                                 {aspect}
@@ -437,21 +437,21 @@ const CalendarContent = () => {
             </div>
 
             {/* Timeline Matrix (Gantt Chart View) */}
-            <div className="bg-white border border-[#E5E7EB] overflow-x-auto shadow-sm">
+            <div className="bg-white border border-[#D5DCE6] overflow-x-auto shadow-sm">
                 <div className="min-w-[900px]">
                     {/* Header: Units column + Day columns */}
-                    <div className="grid grid-cols-12 bg-[#F9FAFB] border-b border-[#E5E7EB] text-[12px] font-[700] text-[#4B5563]">
-                        <div className="col-span-3 px-4 py-3 border-r border-[#E5E7EB]">
+                    <div className="grid grid-cols-12 bg-[#F1F4F9] border-b border-[#D5DCE6] text-[12px] font-[700] text-[#4B5563]">
+                        <div className="col-span-3 px-4 py-3 border-r border-[#D5DCE6]">
                             Warehouse Unit
                         </div>
                         {DAYS.map((day) => (
                             <div
                                 key={day}
-                                className={`col-span-1 px-2 py-3 text-center border-r border-[#E5E7EB] ${
+                                className={`col-span-1 px-2 py-3 text-center border-r border-[#D5DCE6] ${
                                     day === 22 ? "bg-blue-50/60 text-[#0955AC] font-[800]" : ""
                                 }`}
                             >
-                                <span className="block text-[11px] text-[#6B7280] uppercase">
+                                <span className="block text-[11px] text-[#4B5563] uppercase">
                                     {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][(day - 19) % 7]}
                                 </span>
                                 <span>{day}</span>
@@ -470,17 +470,17 @@ const CalendarContent = () => {
                         return (
                             <div
                                 key={unit.id}
-                                className="grid grid-cols-12 border-b border-[#E5E7EB] min-h-[90px] hover:bg-[#FAFAFA] transition-colors"
+                                className="grid grid-cols-12 border-b border-[#D5DCE6] min-h-[90px] hover:bg-[#FAFAFA] transition-colors"
                             >
                                 {/* Unit Info Sidebar */}
-                                <div className="col-span-3 px-4 py-3.5 border-r border-[#E5E7EB] flex flex-col justify-center">
+                                <div className="col-span-3 px-4 py-3.5 border-r border-[#D5DCE6] flex flex-col justify-center">
                                     <div className="flex items-center gap-2">
                                         <span className="font-[700] text-[14px] text-[#111827]">{unit.id}</span>
                                         <span className="text-[11px] px-2 py-0.5 rounded-full bg-gray-100 text-[#4B5563] font-[600]">
                                             {unit.type}
                                         </span>
                                     </div>
-                                    <p className="text-[12px] text-[#6B7280] mt-0.5">{unit.name} • {unit.size}</p>
+                                    <p className="text-[12px] text-[#4B5563] mt-0.5">{unit.name} • {unit.size}</p>
                                 </div>
 
                                 {/* 7 Day Grid Cells for this unit */}
@@ -488,7 +488,7 @@ const CalendarContent = () => {
                                     {DAYS.map((day) => (
                                         <div
                                             key={day}
-                                            className={`border-r border-[#E5E7EB] h-full ${
+                                            className={`border-r border-[#D5DCE6] h-full ${
                                                 day === 22 ? "bg-blue-50/20" : ""
                                             }`}
                                         />
@@ -528,7 +528,7 @@ const CalendarContent = () => {
                                 <div className="col-span-2 px-4 py-3 flex flex-col justify-center items-center">
                                     <div className="w-full">
                                         <div className="flex items-center justify-between text-[11px] mb-1">
-                                            <span className="text-[#6B7280]">Capacity</span>
+                                            <span className="text-[#4B5563]">Capacity</span>
                                             <span className="font-[700] text-[#0955AC]">85%</span>
                                         </div>
                                         <div className="w-full bg-gray-200 h-2 rounded-full overflow-hidden">
@@ -543,7 +543,7 @@ const CalendarContent = () => {
             </div>
 
             {/* Bottom Status Legend & KPI Footer */}
-            <div className="bg-white rounded-b-[12px] p-4 border-x border-b border-[#E5E7EB] shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="bg-white rounded-b-[12px] p-4 border-x border-b border-[#D5DCE6] shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div className="flex flex-wrap items-center gap-4 text-[12px]">
                     <span className="font-[700] text-[#374151]">Status Legend:</span>
 
@@ -587,27 +587,27 @@ const CalendarContent = () => {
                     onClick={() => setSelectedEvent(null)}
                 >
                     <div
-                        className="bg-white rounded-[12px] p-6 max-w-md w-full shadow-2xl border border-gray-100"
+                        className="bg-white rounded-[12px] p-6 max-w-md w-full shadow-2xl border border-[#E3E8EF]"
                         onClick={(e) => e.stopPropagation()}
                     >
-                        <div className="flex items-center justify-between pb-3 border-b border-gray-100 mb-4">
+                        <div className="flex items-center justify-between pb-3 border-b border-[#E3E8EF] mb-4">
                             <h3 className="text-[17px] font-[700] text-[#111827]">Booking Timeline Event</h3>
                             <button
                                 type="button"
                                 onClick={() => setSelectedEvent(null)}
-                                className="w-7 h-7 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 hover:bg-gray-200"
+                                className="w-7 h-7 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-gray-200"
                             >
                                 ✕
                             </button>
                         </div>
 
                         <div className="space-y-3 text-[13px]">
-                            <p><span className="font-[600] text-[#6B7280]">Client:</span> {selectedEvent.client}</p>
-                            <p><span className="font-[600] text-[#6B7280]">Unit:</span> {selectedEvent.unitId}</p>
-                            <p><span className="font-[600] text-[#6B7280]">Type:</span> {selectedEvent.type}</p>
-                            <p><span className="font-[600] text-[#6B7280]">Dates:</span> Oct {selectedEvent.startDay} - Oct {selectedEvent.endDay}, 2026</p>
-                            <p><span className="font-[600] text-[#6B7280]">Volume / Pallets:</span> {selectedEvent.pallets}</p>
-                            <p><span className="font-[600] text-[#6B7280]">Status:</span> {selectedEvent.status}</p>
+                            <p><span className="font-[600] text-[#4B5563]">Client:</span> {selectedEvent.client}</p>
+                            <p><span className="font-[600] text-[#4B5563]">Unit:</span> {selectedEvent.unitId}</p>
+                            <p><span className="font-[600] text-[#4B5563]">Type:</span> {selectedEvent.type}</p>
+                            <p><span className="font-[600] text-[#4B5563]">Dates:</span> Oct {selectedEvent.startDay} - Oct {selectedEvent.endDay}, 2026</p>
+                            <p><span className="font-[600] text-[#4B5563]">Volume / Pallets:</span> {selectedEvent.pallets}</p>
+                            <p><span className="font-[600] text-[#4B5563]">Status:</span> {selectedEvent.status}</p>
                         </div>
 
                         <div className="mt-6 flex justify-end gap-2">

@@ -17,7 +17,7 @@ import {
 import MobilePaymentCards from "./MobilePaymentCards";
 
 const cardCls =
-    "rounded-2xl border border-slate-200/70 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.08)]";
+    "rounded-2xl border border-[#D5DCE6] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.08)]";
 
 const PaymentContent = () => {
     const {
@@ -129,7 +129,7 @@ const PaymentContent = () => {
         if (s === "paid" || s === "completed") return "bg-emerald-50 text-emerald-700 border-emerald-200";
         if (s === "pending") return "bg-amber-50 text-amber-700 border-amber-200";
         if (s === "overdue" || s === "failed") return "bg-rose-50 text-rose-700 border-rose-200";
-        return "bg-slate-100 text-slate-700 border-slate-200";
+        return "bg-slate-100 text-slate-700 border-[#D5DCE6]";
     };
 
     return (
@@ -140,7 +140,7 @@ const PaymentContent = () => {
                     <h1 className="figtree text-[24px] sm:text-[28px] font-[700] text-slate-900 tracking-tight">
                         Vehicle Rental Payments
                     </h1>
-                    <p className="text-[13px] text-slate-500 mt-0.5">
+                    <p className="text-[13px] text-slate-600 mt-0.5">
                         Track and manage all rental payments, commissions and payouts.
                     </p>
                 </div>
@@ -161,7 +161,7 @@ const PaymentContent = () => {
                     return (
                         <div key={c.label} className={`${cardCls} p-4 flex items-center justify-between gap-3`}>
                             <div className="min-w-0">
-                                <p className="text-[12px] font-[500] text-slate-500 truncate">{c.label}</p>
+                                <p className="text-[12px] font-[500] text-slate-600 truncate">{c.label}</p>
                                 <p className="text-[20px] font-[700] text-slate-900 mt-1 leading-tight">
                                     ${Number(c.value || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                 </p>
@@ -186,25 +186,25 @@ const PaymentContent = () => {
                 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
                     <div>
                         <h2 className="text-[18px] font-[700] text-slate-900">Recent Transactions</h2>
-                        <p className="text-[12px] text-slate-500 mt-0.5">
+                        <p className="text-[12px] text-slate-600 mt-0.5">
                             Showing {currentTransactions.length} of {filteredTransactions.length} transactions
                         </p>
                     </div>
                     <div className="flex flex-wrap items-center gap-2.5">
                         <div className="relative w-64">
-                            <Search className="size-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                            <Search className="size-4 text-slate-600 absolute left-3 top-1/2 -translate-y-1/2" />
                             <input
                                 type="text"
                                 value={searchTerm}
                                 onChange={(e) => setSearchTerm(e.target.value)}
                                 placeholder="Search client, vehicle, invoice..."
-                                className="w-full h-9 pl-9 pr-3 rounded-xl border border-slate-200 bg-slate-50/70 text-[13px] focus:outline-none focus:ring-2 focus:ring-[#0955AC]/30 focus:bg-white"
+                                className="w-full h-9 pl-9 pr-3 rounded-xl border border-[#D5DCE6] bg-[#F1F4F9]/70 text-[13px] focus:outline-none focus:ring-2 focus:ring-[#0955AC]/30 focus:bg-white"
                             />
                         </div>
                         <select
                             value={statusFilter}
                             onChange={(e) => setStatusFilter(e.target.value)}
-                            className="h-9 px-3 rounded-xl border border-slate-200 bg-slate-50/70 text-[13px] font-[500] text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#0955AC]/30"
+                            className="h-9 px-3 rounded-xl border border-[#D5DCE6] bg-[#F1F4F9]/70 text-[13px] font-[500] text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#0955AC]/30"
                         >
                             <option value="All">All Statuses</option>
                             <option value="Paid">Paid</option>
@@ -217,7 +217,7 @@ const PaymentContent = () => {
                 <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse">
                         <thead>
-                            <tr className="border-y border-slate-100 bg-slate-50/70 text-[11px] font-[600] text-slate-500 uppercase tracking-wider">
+                            <tr className="border-y border-[#E3E8EF] bg-[#F1F4F9]/70 text-[11px] font-[600] text-slate-600 uppercase tracking-wider">
                                 <th className="py-3 px-3">
                                     <input
                                         type="checkbox"
@@ -260,7 +260,7 @@ const PaymentContent = () => {
                                         <td className="py-3.5 px-3 text-slate-600 whitespace-nowrap">{txn.rentPerDay}</td>
                                         <td className="py-3.5 px-3 text-slate-600 whitespace-nowrap">{txn.days}</td>
                                         <td className="py-3.5 px-3 font-[700] text-slate-900 whitespace-nowrap">{txn.amount}</td>
-                                        <td className="py-3.5 px-3 text-slate-500 whitespace-nowrap">{txn.dueDate}</td>
+                                        <td className="py-3.5 px-3 text-slate-600 whitespace-nowrap">{txn.dueDate}</td>
                                         <td className="py-3.5 px-3 whitespace-nowrap">
                                             <span className={`inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-[600] border ${statusBadge(txn.status)}`}>
                                                 {txn.status}
@@ -271,7 +271,7 @@ const PaymentContent = () => {
                                                 <button
                                                     type="button"
                                                     onClick={() => handleEdit(txn)}
-                                                    className="px-2.5 py-1 rounded-lg border border-slate-200 hover:border-[#0955AC] text-[11px] font-[600] text-slate-700 hover:text-[#0955AC] cursor-pointer"
+                                                    className="px-2.5 py-1 rounded-lg border border-[#D5DCE6] hover:border-[#0955AC] text-[11px] font-[600] text-slate-700 hover:text-[#0955AC] cursor-pointer"
                                                 >
                                                     View
                                                 </button>
@@ -281,7 +281,7 @@ const PaymentContent = () => {
                                 ))
                             ) : (
                                 <tr>
-                                    <td colSpan="10" className="py-12 text-center text-slate-500 text-[13px]">
+                                    <td colSpan="10" className="py-12 text-center text-slate-600 text-[13px]">
                                         No payment transactions found.
                                     </td>
                                 </tr>
@@ -291,11 +291,11 @@ const PaymentContent = () => {
                 </div>
 
                 {/* Pagination */}
-                <div className="flex flex-col md:flex-row justify-between items-center gap-4 pt-5 mt-4 border-t border-slate-100">
-                    <div className="flex items-center gap-2 text-[13px] text-slate-500">
+                <div className="flex flex-col md:flex-row justify-between items-center gap-4 pt-5 mt-4 border-t border-[#E3E8EF]">
+                    <div className="flex items-center gap-2 text-[13px] text-slate-600">
                         <span>Results per page</span>
                         <select
-                            className="h-8 px-2 rounded-lg border border-slate-200 bg-white font-[600] text-slate-700"
+                            className="h-8 px-2 rounded-lg border border-[#D5DCE6] bg-white font-[600] text-slate-700"
                             value={itemsPerPage}
                             onChange={(e) => setItemsPerPage(Number(e.target.value))}
                         >
@@ -307,7 +307,7 @@ const PaymentContent = () => {
 
                     <div className="flex items-center gap-1.5">
                         <button
-                            className="size-8 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 text-[13px] font-[600]"
+                            className="size-8 rounded-lg border border-[#D5DCE6] bg-white hover:bg-slate-50 disabled:opacity-40 text-[13px] font-[600]"
                             onClick={() => goToPage(currentPage - 1)}
                             disabled={currentPage === 1}
                         >
@@ -315,14 +315,14 @@ const PaymentContent = () => {
                         </button>
                         {getPageNumbers().map((num, idx) =>
                             num === "..." ? (
-                                <span key={idx} className="px-2 text-slate-500">...</span>
+                                <span key={idx} className="px-2 text-slate-600">...</span>
                             ) : (
                                 <button
                                     key={num}
                                     className={`size-8 rounded-lg text-[13px] font-[600] border transition-colors ${
                                         currentPage === num
                                             ? "bg-[#0955AC] border-[#0955AC] text-white"
-                                            : "bg-white border-slate-200 text-slate-700 hover:bg-slate-50"
+                                            : "bg-white border-[#D5DCE6] text-slate-700 hover:bg-slate-50"
                                     }`}
                                     onClick={() => goToPage(num)}
                                 >
@@ -331,7 +331,7 @@ const PaymentContent = () => {
                             )
                         )}
                         <button
-                            className="size-8 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 text-[13px] font-[600]"
+                            className="size-8 rounded-lg border border-[#D5DCE6] bg-white hover:bg-slate-50 disabled:opacity-40 text-[13px] font-[600]"
                             onClick={() => goToPage(currentPage + 1)}
                             disabled={currentPage === totalPages}
                         >

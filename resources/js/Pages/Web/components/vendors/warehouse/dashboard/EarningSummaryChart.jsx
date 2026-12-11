@@ -72,7 +72,7 @@ const EarningSummaryChart = ({ data = [] }) => {
 
   if (earningData.length === 0) {
     return (
-      <div className="w-full h-[250px] flex items-center justify-center text-gray-500">
+      <div className="w-full h-[250px] flex items-center justify-center text-gray-600">
         <span>No earnings data available</span>
       </div>
     );

@@ -147,7 +147,7 @@ const CarBookingTableTwo = ({ bookings = [], setBookings, statusColors, drivers 
             <div className="hidden lg:block overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                     <thead>
-                        <tr className="border-y border-slate-100 bg-slate-50/80 text-[11px] font-[600] text-slate-500 uppercase tracking-wider">
+                        <tr className="border-y border-[#E3E8EF] bg-[#F1F4F9]/80 text-[11px] font-[600] text-slate-600 uppercase tracking-wider">
                             <th className="py-3 px-3">Book ID</th>
                             <th className="py-3 px-3">Booking Date</th>
                             <th className="py-3 px-3">Client Name</th>
@@ -168,7 +168,7 @@ const CarBookingTableTwo = ({ bookings = [], setBookings, statusColors, drivers 
                                     onClick={() => handleRowClick(booking, idx)}
                                 >
                                     <td className="py-3.5 px-3 font-[600] text-[#0955AC] whitespace-nowrap">{booking.id}</td>
-                                    <td className="py-3.5 px-3 text-slate-500 whitespace-nowrap">{booking.bookingDate}</td>
+                                    <td className="py-3.5 px-3 text-slate-600 whitespace-nowrap">{booking.bookingDate}</td>
                                     <td className="py-3.5 px-3 font-[500] text-slate-800 whitespace-nowrap">{booking.clientName}</td>
                                     <td className="py-3.5 px-3 whitespace-nowrap">
                                         {booking.carModel && <div className="font-[600] text-slate-800">{booking.carModel}</div>}
@@ -179,7 +179,7 @@ const CarBookingTableTwo = ({ bookings = [], setBookings, statusColors, drivers 
                                         )}
                                     </td>
                                     <td className="py-3.5 px-3 text-slate-600 whitespace-nowrap">{booking.plan}</td>
-                                    <td className="py-3.5 px-3 text-[12px] text-slate-500 whitespace-nowrap">
+                                    <td className="py-3.5 px-3 text-[12px] text-slate-600 whitespace-nowrap">
                                         <div>Start: <span className="font-[600] text-slate-700">{booking.startDate}</span></div>
                                         <div>End: <span className="font-[600] text-slate-700">{booking.endDate}</span></div>
                                     </td>
@@ -243,7 +243,7 @@ const CarBookingTableTwo = ({ bookings = [], setBookings, statusColors, drivers 
                             ))
                         ) : (
                             <tr>
-                                <td colSpan="9" className="py-12 text-center text-slate-500 text-[13px]">
+                                <td colSpan="9" className="py-12 text-center text-slate-600 text-[13px]">
                                     No bookings found.
                                 </td>
                             </tr>
@@ -257,12 +257,12 @@ const CarBookingTableTwo = ({ bookings = [], setBookings, statusColors, drivers 
                 {currentBookings.map((booking, idx) => (
                     <div
                         key={startIdx + idx}
-                        className="rounded-xl p-4 border border-slate-200 bg-slate-50/50 space-y-3 cursor-pointer"
+                        className="rounded-xl p-4 border border-[#D5DCE6] bg-[#F1F4F9]/50 space-y-3 cursor-pointer"
                         onClick={() => handleRowClick(booking, idx)}
                     >
                         <div className="flex justify-between items-start">
                             <div>
-                                <div className="text-[11px] text-slate-500 font-[500]">Book ID</div>
+                                <div className="text-[11px] text-slate-600 font-[500]">Book ID</div>
                                 <div className="text-[15px] font-[700] text-[#0955AC]">{booking.id}</div>
                             </div>
                             <span
@@ -273,11 +273,11 @@ const CarBookingTableTwo = ({ bookings = [], setBookings, statusColors, drivers 
                             </span>
                         </div>
                         <div className="space-y-1 text-[13px]">
-                            <div className="flex justify-between"><span className="text-slate-500">Client:</span><span className="font-[600]">{booking.clientName}</span></div>
-                            <div className="flex justify-between"><span className="text-slate-500">Vehicle:</span><span className="font-[500]">{booking.carModel}</span></div>
-                            <div className="flex justify-between"><span className="text-slate-500">Dates:</span><span className="text-[12px]">{booking.startDate} → {booking.endDate}</span></div>
+                            <div className="flex justify-between"><span className="text-slate-600">Client:</span><span className="font-[600]">{booking.clientName}</span></div>
+                            <div className="flex justify-between"><span className="text-slate-600">Vehicle:</span><span className="font-[500]">{booking.carModel}</span></div>
+                            <div className="flex justify-between"><span className="text-slate-600">Dates:</span><span className="text-[12px]">{booking.startDate} → {booking.endDate}</span></div>
                         </div>
-                        <div className="flex justify-between items-center pt-2 border-t border-slate-200/70">
+                        <div className="flex justify-between items-center pt-2 border-t border-[#D5DCE6]">
                             <span className="text-[15px] font-[700] text-slate-900">{booking.payment}</span>
                             <span
                                 className="px-2.5 py-0.5 rounded-full text-[11px] font-[600]"
@@ -293,7 +293,7 @@ const CarBookingTableTwo = ({ bookings = [], setBookings, statusColors, drivers 
             {/* Edit Modal */}
             {isPopupOpen && (
                 <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs flex justify-center items-center z-50 p-4">
-                    <div className="bg-white p-6 rounded-2xl w-full max-w-[420px] shadow-xl border border-slate-200">
+                    <div className="bg-white p-6 rounded-2xl w-full max-w-[420px] shadow-xl border border-[#D5DCE6]">
                         <h2 className="text-[18px] font-[700] text-slate-900 mb-4">Edit Booking</h2>
                         {selectedBooking?.status === "Cancelled" && selectedBooking?.cancellationReason && (
                             <div className="mb-4 p-3 bg-rose-50 border border-rose-200 rounded-xl">
@@ -311,7 +311,7 @@ const CarBookingTableTwo = ({ bookings = [], setBookings, statusColors, drivers 
                                     value={newPayment}
                                     onChange={(e) => setNewPayment(e.target.value)}
                                     disabled={selectedBooking?.status === "Cancelled"}
-                                    className="w-full h-10 px-3 bg-slate-50 border border-slate-200 rounded-xl text-[13px] disabled:opacity-50"
+                                    className="w-full h-10 px-3 bg-[#F1F4F9] border border-[#D5DCE6] rounded-xl text-[13px] disabled:opacity-50"
                                 />
                             </div>
                             <div>
@@ -320,7 +320,7 @@ const CarBookingTableTwo = ({ bookings = [], setBookings, statusColors, drivers 
                                     value={newPaymentStatus}
                                     onChange={(e) => setNewPaymentStatus(e.target.value)}
                                     disabled={selectedBooking?.status === "Cancelled"}
-                                    className="w-full h-10 px-3 bg-slate-50 border border-slate-200 rounded-xl text-[13px] disabled:opacity-50"
+                                    className="w-full h-10 px-3 bg-[#F1F4F9] border border-[#D5DCE6] rounded-xl text-[13px] disabled:opacity-50"
                                 >
                                     <option value="Paid">Paid</option>
                                     <option value="Pending">Pending</option>
@@ -332,7 +332,7 @@ const CarBookingTableTwo = ({ bookings = [], setBookings, statusColors, drivers 
                                     value={newStatus}
                                     onChange={(e) => setNewStatus(e.target.value)}
                                     disabled={selectedBooking?.status === "Cancelled"}
-                                    className="w-full h-10 px-3 bg-slate-50 border border-slate-200 rounded-xl text-[13px] disabled:opacity-50"
+                                    className="w-full h-10 px-3 bg-[#F1F4F9] border border-[#D5DCE6] rounded-xl text-[13px] disabled:opacity-50"
                                 >
                                     <option value="Pending">Pending</option>
                                     <option value="Confirmed">Confirmed</option>
@@ -356,11 +356,11 @@ const CarBookingTableTwo = ({ bookings = [], setBookings, statusColors, drivers 
             )}
 
             {/* Pagination */}
-            <div className="flex flex-col sm:flex-row justify-between items-center gap-4 pt-4 mt-4 border-t border-slate-100">
-                <div className="flex items-center gap-2 text-[13px] text-slate-500">
+            <div className="flex flex-col sm:flex-row justify-between items-center gap-4 pt-4 mt-4 border-t border-[#E3E8EF]">
+                <div className="flex items-center gap-2 text-[13px] text-slate-600">
                     <span>Results per page</span>
                     <select
-                        className="h-8 px-2 rounded-lg border border-slate-200 bg-white font-[600] text-slate-700"
+                        className="h-8 px-2 rounded-lg border border-[#D5DCE6] bg-white font-[600] text-slate-700"
                         value={itemsPerPage}
                         onChange={(e) => setItemsPerPage(Number(e.target.value))}
                     >
@@ -371,7 +371,7 @@ const CarBookingTableTwo = ({ bookings = [], setBookings, statusColors, drivers 
                 </div>
                 <div className="flex items-center gap-1.5">
                     <button
-                        className="size-8 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 text-[13px] font-[600]"
+                        className="size-8 rounded-lg border border-[#D5DCE6] bg-white hover:bg-slate-50 disabled:opacity-40 text-[13px] font-[600]"
                         onClick={() => goToPage(currentPage - 1)}
                         disabled={currentPage === 1}
                     >
@@ -379,14 +379,14 @@ const CarBookingTableTwo = ({ bookings = [], setBookings, statusColors, drivers 
                     </button>
                     {getPageNumbers().map((num, i) =>
                         num === "..." ? (
-                            <span key={`dots-${i}`} className="px-2 text-slate-500">...</span>
+                            <span key={`dots-${i}`} className="px-2 text-slate-600">...</span>
                         ) : (
                             <button
                                 key={`p-${num}`}
                                 className={`size-8 rounded-lg text-[13px] font-[600] border transition-colors ${
                                     currentPage === num
                                         ? "bg-[#0955AC] border-[#0955AC] text-white"
-                                        : "bg-white border-slate-200 text-slate-700 hover:bg-slate-50"
+                                        : "bg-white border-[#D5DCE6] text-slate-700 hover:bg-slate-50"
                                 }`}
                                 onClick={() => goToPage(num)}
                             >
@@ -395,7 +395,7 @@ const CarBookingTableTwo = ({ bookings = [], setBookings, statusColors, drivers 
                         )
                     )}
                     <button
-                        className="size-8 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 text-[13px] font-[600]"
+                        className="size-8 rounded-lg border border-[#D5DCE6] bg-white hover:bg-slate-50 disabled:opacity-40 text-[13px] font-[600]"
                         onClick={() => goToPage(currentPage + 1)}
                         disabled={currentPage === totalPages}
                     >

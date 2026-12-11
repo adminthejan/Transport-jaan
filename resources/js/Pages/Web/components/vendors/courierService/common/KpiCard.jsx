@@ -9,7 +9,7 @@ export const KPI_TONES = {
     purple: { surface: "bg-[#F1EEFF] border-[#E1DAFB]", iconWrap: "bg-[#E4DCFF] text-[#5B3FC4]" },
     cyan: { surface: "bg-[#EAF8FD] border-[#CDEBF6]", iconWrap: "bg-[#CFEEF9] text-[#0E7490]" },
     orange: { surface: "bg-[#FFF4EA] border-[#FBDDBF]", iconWrap: "bg-[#FDE2C4] text-[#C2410C]" },
-    slate: { surface: "bg-[#F5F7FA] border-[#E5E7EB]", iconWrap: "bg-[#E5E7EB] text-[#4B5563]" },
+    slate: { surface: "bg-[#F5F7FA] border-[#D5DCE6]", iconWrap: "bg-[#E5E7EB] text-[#4B5563]" },
 };
 
 const KpiCard = ({ label, value, icon: Icon, tone = "blue", sub }) => {

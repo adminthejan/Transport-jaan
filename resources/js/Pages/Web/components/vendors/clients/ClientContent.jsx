@@ -6,7 +6,7 @@ import { Users, UserCheck, UserPlus, UserX } from "lucide-react";
 import ClientTable from "./ClientTable";
 
 const cardCls =
-    "rounded-2xl border border-slate-200/70 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.08)]";
+    "rounded-2xl border border-[#D5DCE6] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.08)]";
 
 const ClientContent = () => {
     const { clients: clientsData, stats } = usePage().props;
@@ -39,7 +39,7 @@ const ClientContent = () => {
                     <h1 className="figtree text-[24px] sm:text-[28px] font-[700] text-slate-900 tracking-tight">
                         Vehicle Rental Clients
                     </h1>
-                    <p className="text-[13px] text-slate-500 mt-0.5">
+                    <p className="text-[13px] text-slate-600 mt-0.5">
                         Manage your customers and their booking history.
                     </p>
                 </div>
@@ -52,9 +52,9 @@ const ClientContent = () => {
                     return (
                         <div key={c.label} className={`${cardCls} p-4 flex items-center justify-between gap-3`}>
                             <div className="min-w-0">
-                                <p className="text-[12px] font-[500] text-slate-500 truncate">{c.label}</p>
+                                <p className="text-[12px] font-[500] text-slate-600 truncate">{c.label}</p>
                                 <p className="text-[24px] font-[700] text-slate-900 mt-1 leading-tight">{c.value}</p>
-                                <p className="text-[11px] text-slate-500 mt-1 truncate">{c.sub}</p>
+                                <p className="text-[11px] text-slate-600 mt-1 truncate">{c.sub}</p>
                             </div>
                             <div className={`size-10 rounded-xl flex items-center justify-center shrink-0 ${c.tone}`}>
                                 <Icon className="size-5" />

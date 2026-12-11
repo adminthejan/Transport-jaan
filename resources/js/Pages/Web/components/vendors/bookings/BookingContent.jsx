@@ -46,7 +46,7 @@ const decorateBooking = (b) => ({
 });
 
 const cardCls =
-    "rounded-2xl border border-slate-200/70 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.08)]";
+    "rounded-2xl border border-[#D5DCE6] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.08)]";
 
 const BookingContent = ({
     initialBookings = [],
@@ -223,7 +223,7 @@ const BookingContent = ({
                     <h1 className="figtree text-[24px] sm:text-[28px] font-[700] text-slate-900 tracking-tight">
                         Vehicle Rental Bookings
                     </h1>
-                    <p className="text-[13px] text-slate-500 mt-0.5">
+                    <p className="text-[13px] text-slate-600 mt-0.5">
                         Manage your vehicle bookings and track status in real-time.
                     </p>
                 </div>
@@ -232,18 +232,18 @@ const BookingContent = ({
                         <button
                             type="button"
                             onClick={() => setShowExportMenu(!showExportMenu)}
-                            className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-[13px] font-[600] cursor-pointer"
+                            className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl border border-[#D5DCE6] bg-white hover:bg-slate-50 text-slate-700 text-[13px] font-[600] cursor-pointer"
                         >
                             <Download className="size-4" />
                             Export
                             <DropdownIcon className="size-3.5" />
                         </button>
                         {showExportMenu && (
-                            <div className="absolute right-0 mt-2 w-40 bg-white border border-slate-200 rounded-xl shadow-lg z-50 overflow-hidden">
-                                <button onClick={exportToCSV} className="w-full text-left px-4 py-2 hover:bg-slate-50 text-[13px] font-[500] border-b border-slate-100">
+                            <div className="absolute right-0 mt-2 w-40 bg-white border border-[#D5DCE6] rounded-xl shadow-lg z-50 overflow-hidden">
+                                <button onClick={exportToCSV} className="w-full text-left px-4 py-2 hover:bg-slate-50 text-[13px] font-[500] border-b border-[#E3E8EF]">
                                     Export to CSV
                                 </button>
-                                <button onClick={exportToPDF} className="w-full text-left px-4 py-2 hover:bg-slate-50 text-[13px] font-[500] border-b border-slate-100">
+                                <button onClick={exportToPDF} className="w-full text-left px-4 py-2 hover:bg-slate-50 text-[13px] font-[500] border-b border-[#E3E8EF]">
                                     Export to PDF
                                 </button>
                                 <button onClick={exportToXLSX} className="w-full text-left px-4 py-2 hover:bg-slate-50 text-[13px] font-[500]">
@@ -269,9 +269,9 @@ const BookingContent = ({
                     return (
                         <div key={c.label} className={`${cardCls} p-4 flex items-center justify-between gap-3`}>
                             <div className="min-w-0">
-                                <p className="text-[12px] font-[500] text-slate-500 truncate">{c.label}</p>
+                                <p className="text-[12px] font-[500] text-slate-600 truncate">{c.label}</p>
                                 <p className="text-[22px] font-[700] text-slate-900 mt-1 leading-tight">{c.value}</p>
-                                <p className="text-[10px] text-slate-500 mt-1 truncate">{c.sub}</p>
+                                <p className="text-[10px] text-slate-600 mt-1 truncate">{c.sub}</p>
                             </div>
                             <div className={`size-9 rounded-xl flex items-center justify-center shrink-0 ${c.tone}`}>
                                 <Icon className="size-4.5" />
@@ -290,7 +290,7 @@ const BookingContent = ({
                     {isMobile ? (
                         <div className="flex flex-col gap-2">
                             {(Array.isArray(bookingData) ? bookingData : []).map((item, idx) => (
-                                <div key={idx} className="bg-slate-50 rounded-xl p-3 flex justify-between items-center text-[13px]">
+                                <div key={idx} className="bg-[#F1F4F9] rounded-xl p-3 flex justify-between items-center text-[13px]">
                                     <span className="font-[600] text-slate-700">{item.name}</span>
                                     <div className="flex gap-3">
                                         <span className="font-[700] text-[#0955AC]">{item.done} done</span>
@@ -307,12 +307,12 @@ const BookingContent = ({
                 <div className={`${cardCls} xl:col-span-6 p-5 flex flex-col justify-between`}>
                     <div>
                         <h2 className="text-[16px] font-[700] text-slate-900 mb-1">Booking Status Lifecycle</h2>
-                        <p className="text-[12px] text-slate-500 mb-5">Standard workflow stages from reservation to vehicle return</p>
+                        <p className="text-[12px] text-slate-600 mb-5">Standard workflow stages from reservation to vehicle return</p>
                         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
                             {lifecycleSteps.map((step, i) => {
                                 const Icon = step.icon;
                                 return (
-                                    <div key={i} className="flex flex-col items-center text-center gap-2 p-2.5 rounded-xl bg-slate-50/70 border border-slate-100">
+                                    <div key={i} className="flex flex-col items-center text-center gap-2 p-2.5 rounded-xl bg-[#F1F4F9]/70 border border-[#E3E8EF]">
                                         <div className={`size-9 rounded-full border flex items-center justify-center ${step.tone}`}>
                                             <Icon className="size-4" />
                                         </div>
@@ -337,19 +337,19 @@ const BookingContent = ({
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
                     <div>
                         <h2 className="text-[18px] font-[700] text-slate-900">Car Bookings</h2>
-                        <p className="text-[12px] text-slate-500 mt-0.5">
+                        <p className="text-[12px] text-slate-600 mt-0.5">
                             Showing {filteredBookings.length} of {bookings.length} bookings
                         </p>
                     </div>
                     <div className="flex flex-wrap items-center gap-2.5">
                         <div className="relative flex-1 sm:flex-initial sm:w-64">
-                            <Search className="size-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                            <Search className="size-4 text-slate-600 absolute left-3 top-1/2 -translate-y-1/2" />
                             <input
                                 type="text"
                                 placeholder="Search booking ID, customer, vehicle..."
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
-                                className="w-full h-9 pl-9 pr-3 rounded-xl border border-slate-200 bg-slate-50/70 text-[13px] focus:outline-none focus:ring-2 focus:ring-[#0955AC]/30 focus:bg-white"
+                                className="w-full h-9 pl-9 pr-3 rounded-xl border border-[#D5DCE6] bg-[#F1F4F9]/70 text-[13px] focus:outline-none focus:ring-2 focus:ring-[#0955AC]/30 focus:bg-white"
                             />
                         </div>
                         <button
@@ -358,7 +358,7 @@ const BookingContent = ({
                             className={`h-9 px-3.5 rounded-xl border text-[13px] font-[600] inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
                                 showFilters
                                     ? "bg-[#0955AC] border-[#0955AC] text-white"
-                                    : "bg-white border-slate-200 text-slate-700 hover:bg-slate-50"
+                                    : "bg-white border-[#D5DCE6] text-slate-700 hover:bg-slate-50"
                             }`}
                         >
                             <Filter className="size-3.5" />
@@ -368,14 +368,14 @@ const BookingContent = ({
                 </div>
 
                 {showFilters && (
-                    <div className="mb-5 p-4 rounded-xl border border-slate-200 bg-slate-50/70">
+                    <div className="mb-5 p-4 rounded-xl border border-[#D5DCE6] bg-[#F1F4F9]/70">
                         <div className="flex justify-between items-center mb-3">
                             <h3 className="text-[13px] font-[700] text-slate-800">Filter Bookings</h3>
                             <div className="flex items-center gap-3">
                                 <button onClick={handleResetFilters} className="text-[12px] font-[600] text-[#0955AC] hover:underline">
                                     Clear All
                                 </button>
-                                <button onClick={() => setShowFilters(false)} className="text-slate-500 hover:text-slate-700">
+                                <button onClick={() => setShowFilters(false)} className="text-slate-600 hover:text-slate-700">
                                     <X className="size-4" />
                                 </button>
                             </div>
@@ -386,7 +386,7 @@ const BookingContent = ({
                                 <select
                                     value={statusFilter}
                                     onChange={(e) => setStatusFilter(e.target.value)}
-                                    className="w-full h-9 px-3 rounded-lg border border-slate-200 bg-white text-[13px]"
+                                    className="w-full h-9 px-3 rounded-lg border border-[#D5DCE6] bg-white text-[13px]"
                                 >
                                     <option value="All">All Status</option>
                                     <option value="Pending">Pending</option>
@@ -402,7 +402,7 @@ const BookingContent = ({
                                 <select
                                     value={paymentStatusFilter}
                                     onChange={(e) => setPaymentStatusFilter(e.target.value)}
-                                    className="w-full h-9 px-3 rounded-lg border border-slate-200 bg-white text-[13px]"
+                                    className="w-full h-9 px-3 rounded-lg border border-[#D5DCE6] bg-white text-[13px]"
                                 >
                                     <option value="All">All Payments</option>
                                     <option value="Paid">Paid</option>
@@ -415,7 +415,7 @@ const BookingContent = ({
                                     type="date"
                                     value={dateFromFilter}
                                     onChange={(e) => setDateFromFilter(e.target.value)}
-                                    className="w-full h-9 px-3 rounded-lg border border-slate-200 bg-white text-[13px]"
+                                    className="w-full h-9 px-3 rounded-lg border border-[#D5DCE6] bg-white text-[13px]"
                                 />
                             </div>
                             <div>
@@ -424,7 +424,7 @@ const BookingContent = ({
                                     type="date"
                                     value={dateToFilter}
                                     onChange={(e) => setDateToFilter(e.target.value)}
-                                    className="w-full h-9 px-3 rounded-lg border border-slate-200 bg-white text-[13px]"
+                                    className="w-full h-9 px-3 rounded-lg border border-[#D5DCE6] bg-white text-[13px]"
                                 />
                             </div>
                         </div>

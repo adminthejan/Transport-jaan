@@ -165,7 +165,7 @@ const ClientContent = () => {
                     <h1 className="figtree text-[28px] md:text-[34px] font-[700] text-[#111827]">
                         Ticket Booking Clients
                     </h1>
-                    <p className="text-[13px] text-[#6B7280] mt-1">
+                    <p className="text-[13px] text-[#4B5563] mt-1">
                         All customers who've booked bus, train or flight tickets through you.
                     </p>
                 </div>
@@ -184,9 +184,9 @@ const ClientContent = () => {
             {/* 4 Stat Cards */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
                 {/* Total Clients */}
-                <div className="bg-white rounded-[10px] p-4 border border-[#E5E7EB] shadow-sm">
+                <div className="bg-white rounded-[10px] p-4 border border-[#D5DCE6] shadow-sm">
                     <div className="flex items-center justify-between">
-                        <p className="text-[12px] font-[600] text-[#6B7280]">Total Clients</p>
+                        <p className="text-[12px] font-[600] text-[#4B5563]">Total Clients</p>
                         <div className="w-8 h-8 rounded-full bg-blue-50 text-[#0955AC] flex items-center justify-center">
                             <Users size={16} />
                         </div>
@@ -199,9 +199,9 @@ const ClientContent = () => {
                 </div>
 
                 {/* VIP Clients */}
-                <div className="bg-white rounded-[10px] p-4 border border-[#E5E7EB] shadow-sm">
+                <div className="bg-white rounded-[10px] p-4 border border-[#D5DCE6] shadow-sm">
                     <div className="flex items-center justify-between">
-                        <p className="text-[12px] font-[600] text-[#6B7280]">VIP Clients</p>
+                        <p className="text-[12px] font-[600] text-[#4B5563]">VIP Clients</p>
                         <div className="w-8 h-8 rounded-full bg-amber-50 text-amber-700 flex items-center justify-center">
                             <Crown size={16} />
                         </div>
@@ -213,9 +213,9 @@ const ClientContent = () => {
                 </div>
 
                 {/* New This Month */}
-                <div className="bg-white rounded-[10px] p-4 border border-[#E5E7EB] shadow-sm">
+                <div className="bg-white rounded-[10px] p-4 border border-[#D5DCE6] shadow-sm">
                     <div className="flex items-center justify-between">
-                        <p className="text-[12px] font-[600] text-[#6B7280]">New This Month</p>
+                        <p className="text-[12px] font-[600] text-[#4B5563]">New This Month</p>
                         <div className="w-8 h-8 rounded-full bg-emerald-50 text-emerald-700 flex items-center justify-center">
                             <UserPlus size={16} />
                         </div>
@@ -228,9 +228,9 @@ const ClientContent = () => {
                 </div>
 
                 {/* Total Revenue */}
-                <div className="bg-white rounded-[10px] p-4 border border-[#E5E7EB] shadow-sm">
+                <div className="bg-white rounded-[10px] p-4 border border-[#D5DCE6] shadow-sm">
                     <div className="flex items-center justify-between">
-                        <p className="text-[12px] font-[600] text-[#6B7280]">Total Revenue</p>
+                        <p className="text-[12px] font-[600] text-[#4B5563]">Total Revenue</p>
                         <div className="w-8 h-8 rounded-full bg-purple-50 text-purple-600 flex items-center justify-center">
                             <DollarSign size={16} />
                         </div>
@@ -244,17 +244,17 @@ const ClientContent = () => {
             </div>
 
             {/* Filter Bar */}
-            <div className="bg-white rounded-[12px] p-4 border border-[#E5E7EB] shadow-sm mb-6 flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div className="bg-white rounded-[12px] p-4 border border-[#D5DCE6] shadow-sm mb-6 flex flex-col md:flex-row md:items-center justify-between gap-3">
                 <div className="flex flex-wrap items-center gap-3 flex-1">
                     {/* Search */}
-                    <div className="w-full sm:w-[320px] h-[36px] bg-[#F9FAFB] rounded-[6px] border border-[#D1D5DB] flex items-center px-3 gap-2">
-                        <Search size={15} className="text-[#6B7280]" />
+                    <div className="w-full sm:w-[320px] h-[36px] bg-[#F1F4F9] rounded-[6px] border border-[#D1D5DB] flex items-center px-3 gap-2">
+                        <Search size={15} className="text-[#4B5563]" />
                         <input
                             type="text"
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                             placeholder="Search client name, email or phone"
-                            className="w-full bg-transparent border-none text-[12px] outline-none focus:ring-0 placeholder:text-[#6B7280]"
+                            className="w-full bg-transparent border-none text-[12px] outline-none focus:ring-0 placeholder:text-[#4B5563]"
                         />
                     </div>
 
@@ -282,17 +282,17 @@ const ClientContent = () => {
                         <option value="new">New</option>
                     </select>
 
-                    <p className="text-[12px] text-[#6B7280] ml-auto">
+                    <p className="text-[12px] text-[#4B5563] ml-auto">
                         Showing {filteredClients.length} of 248 clients
                     </p>
                 </div>
             </div>
 
             {/* Clients Table */}
-            <div className="bg-white rounded-[12px] border border-[#E5E7EB] shadow-sm overflow-hidden">
+            <div className="bg-white rounded-[12px] border border-[#D5DCE6] shadow-sm overflow-hidden">
                 <div className="overflow-x-auto">
                     <table className="w-full text-left text-[13px] whitespace-nowrap">
-                        <thead className="bg-[#F8FAFC] border-b border-[#E5E7EB] text-[#4B5563] font-[700]">
+                        <thead className="bg-[#F1F4F9] border-b border-[#D5DCE6] text-[#4B5563] font-[700]">
                             <tr>
                                 <th className="px-5 py-3.5">Client Name</th>
                                 <th className="px-5 py-3.5">Contact No</th>
@@ -324,7 +324,7 @@ const ClientContent = () => {
                                                 </div>
                                                 <div>
                                                     <p className="font-[600] text-[#111827]">{client.name}</p>
-                                                    <p className="text-[11px] text-[#6B7280]">{client.email}</p>
+                                                    <p className="text-[11px] text-[#4B5563]">{client.email}</p>
                                                 </div>
                                             </div>
                                         </td>
@@ -362,16 +362,16 @@ const ClientContent = () => {
                     </table>
                 </div>
 
-                <div className="px-5 py-3.5 border-t border-[#E5E7EB] flex items-center justify-between text-[12px] text-[#6B7280]">
+                <div className="px-5 py-3.5 border-t border-[#D5DCE6] flex items-center justify-between text-[12px] text-[#4B5563]">
                     <p>Showing 1–{filteredClients.length} of {filteredClients.length} clients</p>
                     <div className="flex items-center gap-1.5">
-                        <button type="button" disabled className="px-3 py-1 rounded border border-[#E5E7EB] opacity-50 cursor-not-allowed">
+                        <button type="button" disabled className="px-3 py-1 rounded border border-[#D5DCE6] opacity-50 cursor-not-allowed">
                             Previous
                         </button>
                         <button type="button" className="px-3 py-1 rounded bg-[#0955AC] text-white font-[700]">
                             1
                         </button>
-                        <button type="button" disabled className="px-3 py-1 rounded border border-[#E5E7EB] opacity-50 cursor-not-allowed">
+                        <button type="button" disabled className="px-3 py-1 rounded border border-[#D5DCE6] opacity-50 cursor-not-allowed">
                             Next
                         </button>
                     </div>
@@ -385,15 +385,15 @@ const ClientContent = () => {
                     onClick={() => setIsAddModalOpen(false)}
                 >
                     <div
-                        className="bg-white rounded-[12px] p-6 max-w-md w-full shadow-2xl border border-gray-100"
+                        className="bg-white rounded-[12px] p-6 max-w-md w-full shadow-2xl border border-[#E3E8EF]"
                         onClick={(e) => e.stopPropagation()}
                     >
-                        <div className="flex items-center justify-between pb-3 border-b border-gray-100 mb-4">
+                        <div className="flex items-center justify-between pb-3 border-b border-[#E3E8EF] mb-4">
                             <h3 className="text-[18px] font-[700] text-[#111827]">Add Ticket Booking Client</h3>
                             <button
                                 type="button"
                                 onClick={() => setIsAddModalOpen(false)}
-                                className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 hover:bg-gray-200"
+                                className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-gray-200"
                             >
                                 ✕
                             </button>
@@ -463,7 +463,7 @@ const ClientContent = () => {
                                 </div>
                             </div>
 
-                            <div className="mt-6 flex justify-end gap-2 pt-4 border-t border-gray-100">
+                            <div className="mt-6 flex justify-end gap-2 pt-4 border-t border-[#E3E8EF]">
                                 <button
                                     type="button"
                                     onClick={() => setIsAddModalOpen(false)}
@@ -490,13 +490,13 @@ const ClientContent = () => {
                     onClick={() => setSelectedClient(null)}
                 >
                     <div
-                        className="bg-white rounded-[12px] p-6 max-w-md w-full shadow-2xl border border-gray-100"
+                        className="bg-white rounded-[12px] p-6 max-w-md w-full shadow-2xl border border-[#E3E8EF]"
                         onClick={(e) => e.stopPropagation()}
                     >
-                        <div className="flex items-center justify-between pb-3 border-b border-gray-100 mb-4">
+                        <div className="flex items-center justify-between pb-3 border-b border-[#E3E8EF] mb-4">
                             <div>
                                 <h3 className="text-[18px] font-[700] text-[#111827]">{selectedClient.name}</h3>
-                                <p className="text-[12px] text-[#6B7280]">Client ID: {selectedClient.id}</p>
+                                <p className="text-[12px] text-[#4B5563]">Client ID: {selectedClient.id}</p>
                             </div>
                             <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-[700] ${tierBadge(selectedClient.tier)}`}>
                                 ★ {selectedClient.tier}
@@ -504,15 +504,15 @@ const ClientContent = () => {
                         </div>
 
                         <div className="space-y-3 text-[13px]">
-                            <p><span className="font-[600] text-[#6B7280]">Email:</span> {selectedClient.email}</p>
-                            <p><span className="font-[600] text-[#6B7280]">Phone:</span> {selectedClient.phone}</p>
-                            <p><span className="font-[600] text-[#6B7280]">Primary Service:</span> {selectedClient.service}</p>
-                            <p><span className="font-[600] text-[#6B7280]">Total Bookings:</span> {selectedClient.bookings} tickets</p>
-                            <p><span className="font-[600] text-[#6B7280]">Total Revenue Spent:</span> {selectedClient.totalSpent}</p>
-                            <p><span className="font-[600] text-[#6B7280]">Last Booking Date:</span> {selectedClient.lastBooking}</p>
+                            <p><span className="font-[600] text-[#4B5563]">Email:</span> {selectedClient.email}</p>
+                            <p><span className="font-[600] text-[#4B5563]">Phone:</span> {selectedClient.phone}</p>
+                            <p><span className="font-[600] text-[#4B5563]">Primary Service:</span> {selectedClient.service}</p>
+                            <p><span className="font-[600] text-[#4B5563]">Total Bookings:</span> {selectedClient.bookings} tickets</p>
+                            <p><span className="font-[600] text-[#4B5563]">Total Revenue Spent:</span> {selectedClient.totalSpent}</p>
+                            <p><span className="font-[600] text-[#4B5563]">Last Booking Date:</span> {selectedClient.lastBooking}</p>
                         </div>
 
-                        <div className="mt-6 flex justify-end gap-2 pt-3 border-t border-gray-100">
+                        <div className="mt-6 flex justify-end gap-2 pt-3 border-t border-[#E3E8EF]">
                             <button
                                 type="button"
                                 onClick={() => setSelectedClient(null)}

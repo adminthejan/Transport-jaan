@@ -5,7 +5,7 @@ import Hero from "../../components/client/ticketBooking/Hero";
 
 const ClientTicketBookingDashboard = ({ bookings, monthlyData }) => {
     return (
-        <div className="bg-gradient-to-b from-[#F5F8FF] via-[#F8FAFC] to-[#F8FAFC] min-h-screen">
+        <div className="bg-gradient-to-b from-[#E3EAF5] via-[#E9EEF5] to-[#E9EEF5] min-h-screen">
             <Head title="Ticket Booking Dashboard" />
             <ClientShell>
 

@@ -42,7 +42,7 @@ const useValidatedImages = (srcs) => {
 /* ---------- UI ---------- */
 const Tile = ({ src, alt = "", className = "" }) => (
   <div
-    className={`relative overflow-hidden rounded-[16px] border border-gray-200 bg-white ${className}`}
+    className={`relative overflow-hidden rounded-[16px] border border-[#D5DCE6] bg-white ${className}`}
   >
     <img
       src={src}

@@ -246,7 +246,7 @@ const MaintenanceActionModal = ({
             <div className="absolute inset-0 bg-black/50" onClick={onClose} />
             {/* Removed mx-4 since p-4 is in parent, max-w-2xl handles width */}
             <div className="relative bg-white rounded-2xl shadow-2xl w-full max-w-2xl">
-                <div className="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
+                <div className="px-6 py-4 border-b border-[#D5DCE6] flex items-center justify-between">
                     <h2 className="text-xl font-semibold">
                         Action – Maintenance for{" "}
                         <span className="text-[#0955AC]">
@@ -372,9 +372,9 @@ const MaintenanceActionModal = ({
                             </p>
                         ) : (
                             // Key Responsive Fix: Added overflow-x-auto to contain the table on small screens
-                            <div className="overflow-x-auto border border-gray-200 rounded-lg">
+                            <div className="overflow-x-auto border border-[#D5DCE6] rounded-lg">
                                 <table className="min-w-full text-sm">
-                                    <thead className="bg-gray-50">
+                                    <thead className="bg-[#F1F4F9]">
                                         <tr className="text-left text-gray-700">
                                             <th className="px-3 py-2 font-semibold whitespace-nowrap">
                                                 Booking #
@@ -400,7 +400,7 @@ const MaintenanceActionModal = ({
                                         {overlaps.map((b) => (
                                             <tr
                                                 key={b.id}
-                                                className="border-t border-gray-200"
+                                                className="border-t border-[#D5DCE6]"
                                             >
                                                 <td className="px-3 py-2 whitespace-nowrap">
                                                     {b.reference || b.id}
@@ -630,7 +630,7 @@ const UnitContent = () => {
             ? "bg-[#FFEDD5] text-[#9A3412]"
             : "bg-[#F3F4F6] text-[#374151]";
     const filterSelectCls =
-        "h-[40px] rounded-[10px] border border-[#E5E7EB] bg-white px-3 text-[13px] font-[500] text-[#374151] outline-none focus:border-[#0955AC] focus:ring-0";
+        "h-[40px] rounded-[10px] border border-[#D5DCE6] bg-white px-3 text-[13px] font-[500] text-[#374151] outline-none focus:border-[#0955AC] focus:ring-0";
 
     return (
         <div className="flex flex-col gap-5 w-full h-auto px-4 sm:px-6 lg:px-8 xl:pr-8 xl:pl-6 pt-6 pb-12">
@@ -643,7 +643,7 @@ const UnitContent = () => {
                     <h1 className="figtree text-[28px] leading-tight sm:text-[34px] font-[700] text-[#0F2A52]">
                         Vehicle Rental Units
                     </h1>
-                    <p className="text-[14px] text-[#6B7280] mt-1">
+                    <p className="text-[14px] text-[#4B5563] mt-1">
                         Manage your vehicle inventory, update status and keep track of availability.
                     </p>
                 </div>
@@ -670,10 +670,10 @@ const UnitContent = () => {
             </div>
 
             {/* Filters */}
-            <div className="bg-white rounded-[14px] border border-[#E5E7EB] shadow-sm p-4">
+            <div className="bg-white rounded-[14px] border border-[#D5DCE6] shadow-sm p-4">
                 <div className="flex flex-wrap items-center gap-3">
                     <div className="flex-1 min-w-[220px] h-[40px] bg-[#F3F4F6] rounded-[10px] flex items-center gap-2 px-3">
-                        <Search size={16} className="text-[#6B7280]" />
+                        <Search size={16} className="text-[#4B5563]" />
                         <input
                             type="text"
                             className="w-full bg-transparent text-[13px] border-0 outline-none ring-0 focus:border-transparent focus:outline-none focus:ring-0"
@@ -706,7 +706,7 @@ const UnitContent = () => {
             </div>
 
             {/* Table */}
-            <div className="bg-white rounded-[14px] border border-[#E5E7EB] shadow-sm overflow-hidden">
+            <div className="bg-white rounded-[14px] border border-[#D5DCE6] shadow-sm overflow-hidden">
                 <div className="overflow-x-auto">
                     <table className="min-w-full text-left text-[13px] whitespace-nowrap">
                         <thead className="bg-[#EEF3FA] text-[#374151]">
@@ -725,12 +725,12 @@ const UnitContent = () => {
                         <tbody>
                             {loading && (
                                 <tr>
-                                    <td colSpan={9} className="px-4 py-10 text-center text-[#6B7280]">Loading units…</td>
+                                    <td colSpan={9} className="px-4 py-10 text-center text-[#4B5563]">Loading units…</td>
                                 </tr>
                             )}
                             {!loading && unitsPage.data.length === 0 && (
                                 <tr>
-                                    <td colSpan={9} className="px-4 py-10 text-center text-[#6B7280]">
+                                    <td colSpan={9} className="px-4 py-10 text-center text-[#4B5563]">
                                         No units found. Try adjusting your filters.
                                     </td>
                                 </tr>
@@ -750,7 +750,7 @@ const UnitContent = () => {
                                             />
                                             <div className="min-w-0">
                                                 <p className="font-[700] text-[#111827] truncate">{unit.brand} {unit.model}</p>
-                                                <p className="text-[12px] text-[#6B7280] truncate">{unit.brand}</p>
+                                                <p className="text-[12px] text-[#4B5563] truncate">{unit.brand}</p>
                                             </div>
                                         </div>
                                     </td>

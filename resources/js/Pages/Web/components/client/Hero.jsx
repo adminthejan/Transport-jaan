@@ -62,7 +62,7 @@ const statusMap = {
     pending: { label: "Pending", tone: "bg-amber-50 text-amber-700 border-amber-200" },
     cancelled: { label: "Cancelled", tone: "bg-rose-50 text-rose-700 border-rose-200" },
     active: { label: "Active", tone: "bg-green-50 text-green-700 border-green-200" },
-    completed: { label: "Completed", tone: "bg-slate-100 text-slate-600 border-slate-200" },
+    completed: { label: "Completed", tone: "bg-slate-100 text-slate-600 border-[#D5DCE6]" },
 };
 
 const TABS = [
@@ -539,7 +539,7 @@ const Hero = ({ bookings = [], vehicles = [], monthlyData = [] }) => {
     const attentionSee = useSeeAll(attentionItems, 4);
 
     return (
-        <div className="min-h-screen w-full bg-gradient-to-b from-[#F5F8FF] via-[#F8FAFC] to-[#F8FAFC] poppins">
+        <div className="min-h-screen w-full bg-gradient-to-b from-[#E3EAF5] via-[#E9EEF5] to-[#E9EEF5] poppins">
             <div className="mx-auto w-full max-w-[1500px] px-4 sm:px-6 lg:px-8 py-5">
                 {/* Header */}
                 <div className="mb-3 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
@@ -547,7 +547,7 @@ const Hero = ({ bookings = [], vehicles = [], monthlyData = [] }) => {
                         <h1 className="text-2xl md:text-[26px] font-[700] text-slate-900">
                             <span className="text-[#0955AC]">Vehicle Rentals</span> Dashboard
                         </h1>
-                        <p className="text-slate-500 text-[13px] mt-1">Plan, book and manage your Land, Air &amp; Sea rentals</p>
+                        <p className="text-slate-600 text-[13px] mt-1">Plan, book and manage your Land, Air &amp; Sea rentals</p>
                     </div>
                     <button
                         onClick={handleNewBooking}
@@ -562,14 +562,14 @@ const Hero = ({ bookings = [], vehicles = [], monthlyData = [] }) => {
                 {/* KPI cards */}
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
                     {kpiCards.map((card) => (
-                        <div key={card.label} className="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex items-center justify-between gap-2">
+                        <div key={card.label} className="bg-white rounded-2xl border border-[#D5DCE6] shadow-sm p-4 flex items-center justify-between gap-2">
                             <div className="min-w-0">
                                 <span className={`w-9 h-9 rounded-xl flex items-center justify-center mb-2.5 ${card.tint}`}>
                                     <card.icon className="w-[18px] h-[18px]" />
                                 </span>
                                 <p className="text-[19px] font-[700] text-slate-900 leading-tight truncate">{card.value}</p>
                                 <p className="text-[11.5px] font-[600] text-slate-600 mt-0.5">{card.label}</p>
-                                <p className="text-[10.5px] text-slate-500">{card.sub}</p>
+                                <p className="text-[10.5px] text-slate-600">{card.sub}</p>
                             </div>
                             <Sparkline data={card.trend} color={card.color} id={card.id} />
                         </div>
@@ -587,7 +587,7 @@ const Hero = ({ bookings = [], vehicles = [], monthlyData = [] }) => {
                         ].map((t) => {
                             const ov = typeOverview[t.type];
                             return (
-                                <div key={t.type} className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+                                <div key={t.type} className="bg-white rounded-2xl border border-[#D5DCE6] shadow-sm p-5">
                                     <div className="flex items-center justify-between mb-3">
                                         <span className={`w-10 h-10 rounded-xl flex items-center justify-center ${t.tint}`}>
                                             <t.icon className="w-5 h-5" />
@@ -623,14 +623,14 @@ const Hero = ({ bookings = [], vehicles = [], monthlyData = [] }) => {
                 <div ref={tableRef} className="grid grid-cols-1 xl:grid-cols-[1fr_320px] gap-4 items-start mb-4">
                     <div className="space-y-4 min-w-0">
                         {/* Tabs + search + filters */}
-                        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+                        <div className="bg-white rounded-2xl border border-[#D5DCE6] shadow-sm p-4 sm:p-5">
                             <div className="flex flex-wrap items-center gap-2 mb-3.5">
                                 {TABS.map((t) => (
                                     <button
                                         key={t.key}
                                         onClick={() => setActiveTab(t.key)}
                                         className={`h-9 px-3.5 rounded-lg text-[12.5px] font-[600] transition-colors whitespace-nowrap ${
-                                            activeTab === t.key ? "bg-[#0955AC] text-white" : "bg-slate-50 text-slate-600 hover:bg-slate-100"
+                                            activeTab === t.key ? "bg-[#0955AC] text-white" : "bg-[#F1F4F9] text-slate-600 hover:bg-slate-100"
                                         }`}
                                     >
                                         {t.label}
@@ -639,15 +639,15 @@ const Hero = ({ bookings = [], vehicles = [], monthlyData = [] }) => {
                             </div>
                             <div className="flex flex-wrap items-center gap-2.5">
                                 <div className="relative flex-1 min-w-[220px]">
-                                    <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+                                    <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-600" />
                                     <input
                                         value={q}
                                         onChange={(e) => setQ(e.target.value)}
                                         placeholder="Search booking ID, vehicle, or location..."
-                                        className="h-10 w-full rounded-lg border border-slate-300 bg-white pl-10 pr-9 text-[13px] placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#0955AC] focus:border-transparent"
+                                        className="h-10 w-full rounded-lg border border-slate-300 bg-white pl-10 pr-9 text-[13px] placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-[#0955AC] focus:border-transparent"
                                     />
                                     {q && (
-                                        <button onClick={() => setQ("")} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-600">
+                                        <button onClick={() => setQ("")} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 hover:text-slate-600">
                                             <X className="h-4 w-4" />
                                         </button>
                                     )}
@@ -674,7 +674,7 @@ const Hero = ({ bookings = [], vehicles = [], monthlyData = [] }) => {
                             <AnimatePresence>
                                 {showAdvancedFilters && (
                                     <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.2 }} className="overflow-hidden">
-                                        <div className="mt-3.5 pt-3.5 border-t border-slate-100">
+                                        <div className="mt-3.5 pt-3.5 border-t border-[#E3E8EF]">
                                             <div className="grid gap-2.5 sm:grid-cols-2 md:grid-cols-4">
                                                 <div>
                                                     <label className="block text-[11.5px] font-medium text-slate-700 mb-1">Sort By</label>
@@ -712,7 +712,7 @@ const Hero = ({ bookings = [], vehicles = [], monthlyData = [] }) => {
                                                     </button>
                                                 </div>
                                             </div>
-                                            <div className="mt-3 flex items-center gap-2 text-[11.5px] text-slate-500">
+                                            <div className="mt-3 flex items-center gap-2 text-[11.5px] text-slate-600">
                                                 <Info className="h-3.5 w-3.5" />
                                                 <span>Showing {filteredRows.length} of {bookings.length} bookings</span>
                                             </div>
@@ -723,21 +723,21 @@ const Hero = ({ bookings = [], vehicles = [], monthlyData = [] }) => {
                         </div>
 
                         {/* Table */}
-                        <div className="rounded-2xl bg-white border border-slate-200 shadow-sm overflow-hidden">
-                            <div className="px-5 py-4 flex items-center justify-between border-b border-slate-100">
+                        <div className="rounded-2xl bg-white border border-[#D5DCE6] shadow-sm overflow-hidden">
+                            <div className="px-5 py-4 flex items-center justify-between border-b border-[#E3E8EF]">
                                 <h3 className="text-[15px] font-[700] text-slate-800">My Bookings ({filteredRows.length})</h3>
                             </div>
                             {pagedRows.length === 0 ? (
                                 <div className="px-4 py-16 text-center">
                                     <Calendar className="h-10 w-10 text-slate-400 mx-auto mb-3" />
-                                    <p className="text-slate-500 text-[14px] font-medium">No bookings found</p>
-                                    <p className="text-slate-500 text-[12.5px] mt-1">Try adjusting your filters or make a new booking</p>
+                                    <p className="text-slate-600 text-[14px] font-medium">No bookings found</p>
+                                    <p className="text-slate-600 text-[12.5px] mt-1">Try adjusting your filters or make a new booking</p>
                                 </div>
                             ) : (
                                 <div className="overflow-x-auto">
                                     <table className="w-full text-left border-collapse">
                                         <thead>
-                                            <tr className="bg-slate-50/70 text-[11px] uppercase tracking-wide text-slate-500">
+                                            <tr className="bg-[#F1F4F9]/70 text-[11px] uppercase tracking-wide text-slate-600">
                                                 <th className="px-4 py-2.5 font-[600]">Booking ID</th>
                                                 <th className="px-2 py-2.5 font-[600]">Mode</th>
                                                 <th className="px-2 py-2.5 font-[600]">Vehicle / Service</th>
@@ -752,18 +752,18 @@ const Hero = ({ bookings = [], vehicles = [], monthlyData = [] }) => {
                                         <tbody>
                                             {pagedRows.map((r) => (
                                                 <tr key={`${r.mode}-${r.id}`} className="border-t border-slate-50 hover:bg-slate-50/60 transition-colors">
-                                                    <td className="px-4 py-3 text-[12.5px] font-[600] text-slate-500 whitespace-nowrap">{r.bookingCode}</td>
+                                                    <td className="px-4 py-3 text-[12.5px] font-[600] text-slate-600 whitespace-nowrap">{r.bookingCode}</td>
                                                     <td className="px-2 py-3">
-                                                        <span className="inline-flex w-8 h-8 rounded-lg bg-slate-50 items-center justify-center">
+                                                        <span className="inline-flex w-8 h-8 rounded-lg bg-[#F1F4F9] items-center justify-center">
                                                             <ModeIcon mode={r.mode} className="w-4 h-4 text-[#0955AC]" />
                                                         </span>
                                                     </td>
                                                     <td className="px-2 py-3">
                                                         <p className="text-[13px] font-[600] text-slate-800 truncate max-w-[180px]">{r.name}</p>
                                                     </td>
-                                                    <td className="px-2 py-3 text-[12.5px] text-slate-500 hidden sm:table-cell truncate max-w-[160px]">{r.location}</td>
-                                                    <td className="px-2 py-3 text-[12.5px] text-slate-500 whitespace-nowrap hidden md:table-cell">{formatDate(r.startDate)}</td>
-                                                    <td className="px-2 py-3 text-[12.5px] text-slate-500 whitespace-nowrap hidden md:table-cell">{formatDate(r.endDate)}</td>
+                                                    <td className="px-2 py-3 text-[12.5px] text-slate-600 hidden sm:table-cell truncate max-w-[160px]">{r.location}</td>
+                                                    <td className="px-2 py-3 text-[12.5px] text-slate-600 whitespace-nowrap hidden md:table-cell">{formatDate(r.startDate)}</td>
+                                                    <td className="px-2 py-3 text-[12.5px] text-slate-600 whitespace-nowrap hidden md:table-cell">{formatDate(r.endDate)}</td>
                                                     <td className="px-2 py-3">
                                                         <span className={`inline-block rounded-full border px-2 py-0.5 text-[11px] font-medium whitespace-nowrap ${statusMap[r.status]?.tone || statusMap.pending.tone}`}>
                                                             {statusMap[r.status]?.label || r.status || "Pending"}
@@ -774,7 +774,7 @@ const Hero = ({ bookings = [], vehicles = [], monthlyData = [] }) => {
                                                     </td>
                                                     <td className="px-4 py-3">
                                                         <div className="flex items-center justify-end gap-1.5">
-                                                            <Link href={r.summaryUrl} title="View details" className="w-8 h-8 rounded-lg border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-slate-50">
+                                                            <Link href={r.summaryUrl} title="View details" className="w-8 h-8 rounded-lg border border-[#D5DCE6] flex items-center justify-center text-slate-600 hover:bg-slate-50">
                                                                 <Eye className="w-3.5 h-3.5" />
                                                             </Link>
                                                             {r.canCancel && ["confirmed", "pending", "paid"].includes(r.status) && (
@@ -796,15 +796,15 @@ const Hero = ({ bookings = [], vehicles = [], monthlyData = [] }) => {
                             )}
 
                             {filteredRows.length > 0 && (
-                                <div className="px-5 py-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                                    <p className="text-[12.5px] text-slate-500">
+                                <div className="px-5 py-4 border-t border-[#E3E8EF] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                                    <p className="text-[12.5px] text-slate-600">
                                         Showing {(page - 1) * pageSize + 1} to {Math.min(page * pageSize, filteredRows.length)} of {filteredRows.length} bookings
                                     </p>
                                     <div className="inline-flex items-center gap-1.5">
                                         <button
                                             onClick={() => setPage((p) => Math.max(1, p - 1))}
                                             disabled={page === 1}
-                                            className="w-8 h-8 rounded-lg border border-slate-200 flex items-center justify-center disabled:opacity-40 hover:bg-slate-50"
+                                            className="w-8 h-8 rounded-lg border border-[#D5DCE6] flex items-center justify-center disabled:opacity-40 hover:bg-slate-50"
                                         >
                                             <ChevronLeft className="w-4 h-4" />
                                         </button>
@@ -813,7 +813,7 @@ const Hero = ({ bookings = [], vehicles = [], monthlyData = [] }) => {
                                                 key={n}
                                                 onClick={() => setPage(n)}
                                                 className={`w-8 h-8 rounded-lg text-[12.5px] font-[600] ${
-                                                    page === n ? "bg-[#0955AC] text-white" : "border border-slate-200 hover:bg-slate-50 text-slate-600"
+                                                    page === n ? "bg-[#0955AC] text-white" : "border border-[#D5DCE6] hover:bg-slate-50 text-slate-600"
                                                 }`}
                                             >
                                                 {n}
@@ -822,7 +822,7 @@ const Hero = ({ bookings = [], vehicles = [], monthlyData = [] }) => {
                                         <button
                                             onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                                             disabled={page === totalPages}
-                                            className="w-8 h-8 rounded-lg border border-slate-200 flex items-center justify-center disabled:opacity-40 hover:bg-slate-50"
+                                            className="w-8 h-8 rounded-lg border border-[#D5DCE6] flex items-center justify-center disabled:opacity-40 hover:bg-slate-50"
                                         >
                                             <ChevronRight className="w-4 h-4" />
                                         </button>
@@ -835,7 +835,7 @@ const Hero = ({ bookings = [], vehicles = [], monthlyData = [] }) => {
                     {/* Right rail */}
                     <div className="space-y-4">
                         {/* Upcoming Reservations */}
-                        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+                        <div className="bg-white rounded-2xl border border-[#D5DCE6] shadow-sm p-5">
                             <div className="flex items-center justify-between mb-3.5">
                                 <h3 className="text-[14px] font-[700] text-slate-800">Upcoming Reservations</h3>
                                 <button onClick={() => setActiveTab("upcoming")} className="text-[11.5px] font-[700] text-[#0955AC] hover:underline">
@@ -843,18 +843,18 @@ const Hero = ({ bookings = [], vehicles = [], monthlyData = [] }) => {
                                 </button>
                             </div>
                             {upcomingList.length === 0 ? (
-                                <p className="text-[12.5px] text-slate-500 text-center py-6">No upcoming reservations.</p>
+                                <p className="text-[12.5px] text-slate-600 text-center py-6">No upcoming reservations.</p>
                             ) : (
                                 <>
                                 <div className={`space-y-3 ${upcomingSee.scrollClass}`}>
                                     {upcomingSee.visible.map((r) => (
                                         <div key={`${r.mode}-${r.id}`} className="flex items-center gap-3">
-                                            <span className="w-9 h-9 rounded-lg bg-slate-50 flex items-center justify-center shrink-0">
+                                            <span className="w-9 h-9 rounded-lg bg-[#F1F4F9] flex items-center justify-center shrink-0">
                                                 <ModeIcon mode={r.mode} className="w-4 h-4 text-[#0955AC]" />
                                             </span>
                                             <div className="min-w-0 flex-1">
                                                 <p className="text-[12.5px] font-[600] text-slate-800 truncate">{r.name}</p>
-                                                <p className="text-[11px] text-slate-500 truncate">
+                                                <p className="text-[11px] text-slate-600 truncate">
                                                     {formatDate(r.startDate)} • {r.location}
                                                 </p>
                                             </div>
@@ -871,10 +871,10 @@ const Hero = ({ bookings = [], vehicles = [], monthlyData = [] }) => {
 
 
                         {/* Attention Required */}
-                        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+                        <div className="bg-white rounded-2xl border border-[#D5DCE6] shadow-sm p-5">
                             <h3 className="text-[14px] font-[700] text-slate-800 mb-3.5">Attention Required</h3>
                             {attentionItems.length === 0 ? (
-                                <p className="text-[12.5px] text-slate-500 text-center py-6">Nothing needs your attention right now.</p>
+                                <p className="text-[12.5px] text-slate-600 text-center py-6">Nothing needs your attention right now.</p>
                             ) : (
                                 <>
                                 <div className={`space-y-1 ${attentionSee.scrollClass}`}>
@@ -904,9 +904,9 @@ const Hero = ({ bookings = [], vehicles = [], monthlyData = [] }) => {
 
                 {/* Charts */}
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-4">
-                    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+                    <div className="bg-white rounded-2xl border border-[#D5DCE6] shadow-sm p-5">
                         <h3 className="text-[15px] font-[700] text-slate-800">Booking Trends</h3>
-                        <p className="text-[12px] text-slate-500 mb-2">Land • Air • Sea (year to date)</p>
+                        <p className="text-[12px] text-slate-600 mb-2">Land • Air • Sea (year to date)</p>
                         <div className="h-[240px] w-full">
                             <ResponsiveContainer width="100%" height="100%">
                                 <LineChart data={chartData} margin={{ left: -20, right: 10, top: 10 }}>
@@ -923,9 +923,9 @@ const Hero = ({ bookings = [], vehicles = [], monthlyData = [] }) => {
                         </div>
                     </div>
 
-                    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+                    <div className="bg-white rounded-2xl border border-[#D5DCE6] shadow-sm p-5">
                         <h3 className="text-[15px] font-[700] text-slate-800">Rental Distribution</h3>
-                        <p className="text-[12px] text-slate-500 mb-2">Share of total bookings</p>
+                        <p className="text-[12px] text-slate-600 mb-2">Share of total bookings</p>
                         <div className="relative h-[180px] w-full">
                             <ResponsiveContainer width="100%" height="100%">
                                 <PieChart>
@@ -939,12 +939,12 @@ const Hero = ({ bookings = [], vehicles = [], monthlyData = [] }) => {
                             </ResponsiveContainer>
                             <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
                                 <p className="text-[20px] font-[700] text-slate-900">{totalBookings}</p>
-                                <p className="text-[10px] text-slate-500">Total Bookings</p>
+                                <p className="text-[10px] text-slate-600">Total Bookings</p>
                             </div>
                         </div>
                         <div className="mt-3 space-y-1.5">
                             {pieData.length === 0 ? (
-                                <p className="text-[12px] text-slate-500 text-center">No bookings yet.</p>
+                                <p className="text-[12px] text-slate-600 text-center">No bookings yet.</p>
                             ) : (
                                 pieData.map((d) => (
                                     <div key={d.name} className="flex items-center justify-between text-[12px]">
@@ -961,9 +961,9 @@ const Hero = ({ bookings = [], vehicles = [], monthlyData = [] }) => {
                         </div>
                     </div>
 
-                    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+                    <div className="bg-white rounded-2xl border border-[#D5DCE6] shadow-sm p-5">
                         <h3 className="text-[15px] font-[700] text-slate-800">Spending Overview</h3>
-                        <p className="text-[12px] text-slate-500 mb-2">Monthly total (last 6 months)</p>
+                        <p className="text-[12px] text-slate-600 mb-2">Monthly total (last 6 months)</p>
                         <div className="h-[240px] w-full">
                             <ResponsiveContainer width="100%" height="100%">
                                 <BarChart data={spendingTrend} margin={{ left: 0, right: 10, top: 10 }}>
@@ -979,7 +979,7 @@ const Hero = ({ bookings = [], vehicles = [], monthlyData = [] }) => {
                 </div>
 
                 {/* Footer */}
-                <div className="text-center text-xs text-slate-500 pb-2">
+                <div className="text-center text-xs text-slate-600 pb-2">
                     © {new Date().getFullYear()} Rental Portal · Land • Air • Sea
                 </div>
             </div>
@@ -1014,9 +1014,9 @@ const Hero = ({ bookings = [], vehicles = [], monthlyData = [] }) => {
                             onClick={(e) => e.stopPropagation()}
                             className="bg-white rounded-2xl shadow-xl max-w-md w-full"
                         >
-                            <div className="px-6 py-5 border-b border-slate-200 flex items-center justify-between">
+                            <div className="px-6 py-5 border-b border-[#D5DCE6] flex items-center justify-between">
                                 <h2 className="text-[18px] font-semibold text-slate-900">Export Bookings</h2>
-                                <button onClick={() => setShowExportModal(false)} className="text-slate-500 hover:text-slate-600 transition">
+                                <button onClick={() => setShowExportModal(false)} className="text-slate-600 hover:text-slate-600 transition">
                                     <X className="h-5 w-5" />
                                 </button>
                             </div>
@@ -1025,43 +1025,43 @@ const Hero = ({ bookings = [], vehicles = [], monthlyData = [] }) => {
                                 <p className="text-[14px] text-slate-600 mb-4">Export all {filteredRows.length} filtered bookings</p>
 
                                 <div className="space-y-2">
-                                    <button onClick={() => handleExportFormat("PDF")} className="w-full flex items-center justify-between p-4 rounded-xl border border-slate-200 hover:bg-slate-50 hover:border-[#0955AC] transition group">
+                                    <button onClick={() => handleExportFormat("PDF")} className="w-full flex items-center justify-between p-4 rounded-xl border border-[#D5DCE6] hover:bg-slate-50 hover:border-[#0955AC] transition group">
                                         <div className="flex items-center gap-3">
                                             <div className="w-10 h-10 rounded-lg bg-red-50 flex items-center justify-center">
                                                 <FileText className="h-5 w-5 text-red-600" />
                                             </div>
                                             <div className="text-left">
                                                 <p className="text-[14px] font-medium text-slate-900">Export as PDF</p>
-                                                <p className="text-[12px] text-slate-500">Printable document format</p>
+                                                <p className="text-[12px] text-slate-600">Printable document format</p>
                                             </div>
                                         </div>
-                                        <ChevronRightIcon className="h-5 w-5 text-slate-500 group-hover:text-[#0955AC]" />
+                                        <ChevronRightIcon className="h-5 w-5 text-slate-600 group-hover:text-[#0955AC]" />
                                     </button>
 
-                                    <button onClick={() => handleExportFormat("Excel")} className="w-full flex items-center justify-between p-4 rounded-xl border border-slate-200 hover:bg-slate-50 hover:border-[#0955AC] transition group">
+                                    <button onClick={() => handleExportFormat("Excel")} className="w-full flex items-center justify-between p-4 rounded-xl border border-[#D5DCE6] hover:bg-slate-50 hover:border-[#0955AC] transition group">
                                         <div className="flex items-center gap-3">
                                             <div className="w-10 h-10 rounded-lg bg-green-50 flex items-center justify-center">
                                                 <File className="h-5 w-5 text-green-700" />
                                             </div>
                                             <div className="text-left">
                                                 <p className="text-[14px] font-medium text-slate-900">Export as Excel</p>
-                                                <p className="text-[12px] text-slate-500">Excel-compatible (.csv)</p>
+                                                <p className="text-[12px] text-slate-600">Excel-compatible (.csv)</p>
                                             </div>
                                         </div>
-                                        <ChevronRightIcon className="h-5 w-5 text-slate-500 group-hover:text-[#0955AC]" />
+                                        <ChevronRightIcon className="h-5 w-5 text-slate-600 group-hover:text-[#0955AC]" />
                                     </button>
 
-                                    <button onClick={() => handleExportFormat("CSV")} className="w-full flex items-center justify-between p-4 rounded-xl border border-slate-200 hover:bg-slate-50 hover:border-[#0955AC] transition group">
+                                    <button onClick={() => handleExportFormat("CSV")} className="w-full flex items-center justify-between p-4 rounded-xl border border-[#D5DCE6] hover:bg-slate-50 hover:border-[#0955AC] transition group">
                                         <div className="flex items-center gap-3">
                                             <div className="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center">
                                                 <FileText className="h-5 w-5 text-blue-600" />
                                             </div>
                                             <div className="text-left">
                                                 <p className="text-[14px] font-medium text-slate-900">Export as CSV</p>
-                                                <p className="text-[12px] text-slate-500">Comma-separated values</p>
+                                                <p className="text-[12px] text-slate-600">Comma-separated values</p>
                                             </div>
                                         </div>
-                                        <ChevronRightIcon className="h-5 w-5 text-slate-500 group-hover:text-[#0955AC]" />
+                                        <ChevronRightIcon className="h-5 w-5 text-slate-600 group-hover:text-[#0955AC]" />
                                     </button>
                                 </div>
                             </div>

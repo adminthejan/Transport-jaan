@@ -50,7 +50,7 @@ const NotificationDropdown = ({ notifications = [], unreadCount = 0 }) => {
             case 'new_booking':
                 return <Package size={20} className="text-blue-600" />;
             default:
-                return <Info size={20} className="text-gray-500" />;
+                return <Info size={20} className="text-gray-600" />;
         }
     };
 
@@ -83,9 +83,9 @@ const NotificationDropdown = ({ notifications = [], unreadCount = 0 }) => {
             </button>
 
             {isOpen && (
-                <div className="absolute left-1/2 -translate-x-1/2 lg:left-auto lg:right-0 lg:translate-x-0 mt-2 w-[90vw] max-w-[400px] lg:w-[400px] max-h-[600px] bg-white rounded-lg shadow-2xl border border-gray-200 z-50 overflow-hidden">
+                <div className="absolute left-1/2 -translate-x-1/2 lg:left-auto lg:right-0 lg:translate-x-0 mt-2 w-[90vw] max-w-[400px] lg:w-[400px] max-h-[600px] bg-white rounded-lg shadow-2xl border border-[#D5DCE6] z-50 overflow-hidden">
                     {/* Header */}
-                    <div className="flex items-center justify-between px-4 py-3 border-b border-gray-200 bg-gray-50">
+                    <div className="flex items-center justify-between px-4 py-3 border-b border-[#D5DCE6] bg-[#F1F4F9]">
                         <div className="flex items-center gap-2">
                             <h3 className="text-lg font-bold text-gray-800">Notifications</h3>
                             {unreadCount > 0 && (
@@ -109,8 +109,8 @@ const NotificationDropdown = ({ notifications = [], unreadCount = 0 }) => {
                         {notifications.length === 0 ? (
                             <div className="flex flex-col items-center justify-center py-12 px-4 text-center">
                                 <Bell size={48} className="text-gray-400 mb-3" />
-                                <p className="text-gray-500 font-medium">No notifications</p>
-                                <p className="text-sm text-gray-500 mt-1">You're all caught up!</p>
+                                <p className="text-gray-600 font-medium">No notifications</p>
+                                <p className="text-sm text-gray-600 mt-1">You're all caught up!</p>
                             </div>
                         ) : (
                             <div className="divide-y divide-gray-100">
@@ -134,7 +134,7 @@ const NotificationDropdown = ({ notifications = [], unreadCount = 0 }) => {
                                                             {notification.data?.message || ''}
                                                         </p>
                                                         <div className="flex items-center gap-3 mt-2">
-                                                            <span className="text-xs text-gray-500">
+                                                            <span className="text-xs text-gray-600">
                                                                 {formatTime(notification.created_at)}
                                                             </span>
                                                             {notification.data?.unit_name && (
@@ -146,7 +146,7 @@ const NotificationDropdown = ({ notifications = [], unreadCount = 0 }) => {
                                                     </div>
                                                     <button
                                                         onClick={() => handleDeleteNotification(notification.id)}
-                                                        className="flex-shrink-0 text-gray-500 hover:text-red-600 transition-colors"
+                                                        className="flex-shrink-0 text-gray-600 hover:text-red-600 transition-colors"
                                                         title="Delete"
                                                     >
                                                         <X size={16} />
@@ -173,7 +173,7 @@ const NotificationDropdown = ({ notifications = [], unreadCount = 0 }) => {
 
                     {/* Footer */}
                     {notifications.length > 0 && (
-                        <div className="px-4 py-3 border-t border-gray-200 bg-gray-50">
+                        <div className="px-4 py-3 border-t border-[#D5DCE6] bg-[#F1F4F9]">
                             <button
                                 onClick={() => {
                                     router.visit('/vendors/warehouse/notifications');

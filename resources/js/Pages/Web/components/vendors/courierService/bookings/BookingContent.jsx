@@ -329,7 +329,7 @@ const BookingContent = () => {
                         onClick={(e) => e.stopPropagation()}
                     >
                         <h2 className="text-[18px] font-[700]">Record COD Collection</h2>
-                        <p className="text-[12px] text-[#6B7280] mt-1">
+                        <p className="text-[12px] text-[#4B5563] mt-1">
                             Booking {codModalBooking?.bookingNumber || "-"}
                         </p>
 
@@ -347,11 +347,11 @@ const BookingContent = () => {
                                 placeholder="Enter collected amount"
                             />
                             {codModalBooking?.codRequestedAmount !== null && codModalBooking?.codRequestedAmount !== undefined && (
-                                <p className="mt-2 text-[11px] text-[#6B7280]">
+                                <p className="mt-2 text-[11px] text-[#4B5563]">
                                     Requested: {Number(codModalBooking.codRequestedAmount).toFixed(2)} {codModalBooking?.currency || "LKR"}
                                 </p>
                             )}
-                            <p className="mt-1 text-[11px] text-[#6B7280]">
+                            <p className="mt-1 text-[11px] text-[#4B5563]">
                                 Use a smaller amount to record partial collection.
                             </p>
                         </div>
@@ -383,7 +383,7 @@ const BookingContent = () => {
                     </span>
                     <div>
                         <h1 className="figtree text-[30px] lg:text-[34px] font-[700] text-[#0F2A52] leading-tight">Courier Bookings</h1>
-                        <p className="text-[14px] text-[#6B7280] mt-1">Intake, confirmation, and conversion controls before shipment execution.</p>
+                        <p className="text-[14px] text-[#4B5563] mt-1">Intake, confirmation, and conversion controls before shipment execution.</p>
                     </div>
                 </div>
             </div>
@@ -417,7 +417,7 @@ const BookingContent = () => {
                             className={`px-3 py-2 rounded-full text-[12px] font-[700] transition-colors ${
                                 filters.bookingStatus === pill.value
                                     ? "bg-[#0955AC] text-white border border-[#0955AC]"
-                                    : "bg-white text-[#4B5563] border border-[#E5E7EB] hover:border-[#0955AC]/40"
+                                    : "bg-white text-[#4B5563] border border-[#D5DCE6] hover:border-[#0955AC]/40"
                             }`}
                         >
                             {pill.label} ({pill.count})
@@ -426,10 +426,10 @@ const BookingContent = () => {
                 </div>
             </div>
 
-            <div className="bg-white rounded-[14px] border border-[#E5E7EB] p-4 mt-6 shadow-sm">
+            <div className="bg-white rounded-[14px] border border-[#D5DCE6] p-4 mt-6 shadow-sm">
                 <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-9 gap-2 mb-4">
                     <div className="xl:col-span-2 h-[38px] rounded-[8px] bg-[#F3F4F6] px-3 flex items-center gap-2">
-                        <Search size={16} className="text-[#6B7280]" />
+                        <Search size={16} className="text-[#4B5563]" />
                         <input
                             type="text"
                             value={filters.q}
@@ -438,35 +438,35 @@ const BookingContent = () => {
                             className="w-full border-none bg-transparent outline-none focus:ring-0"
                         />
                     </div>
-                    <select value={filters.category} onChange={(e) => setFilters((prev) => ({ ...prev, category: e.target.value }))} className="h-[38px] rounded-[8px] border border-[#E5E7EB] px-3 text-[13px]">
+                    <select value={filters.category} onChange={(e) => setFilters((prev) => ({ ...prev, category: e.target.value }))} className="h-[38px] rounded-[8px] border border-[#D5DCE6] px-3 text-[13px]">
                         <option value="">Category</option>
                         {bookings.filterOptions.categories.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}
                     </select>
-                    <select value={filters.service} onChange={(e) => setFilters((prev) => ({ ...prev, service: e.target.value }))} className="h-[38px] rounded-[8px] border border-[#E5E7EB] px-3 text-[13px]">
+                    <select value={filters.service} onChange={(e) => setFilters((prev) => ({ ...prev, service: e.target.value }))} className="h-[38px] rounded-[8px] border border-[#D5DCE6] px-3 text-[13px]">
                         <option value="">Service</option>
                         {bookings.filterOptions.services.map((item) => <option key={item} value={item}>{item}</option>)}
                     </select>
-                    <select value={filters.bookingStatus} onChange={(e) => setFilters((prev) => ({ ...prev, bookingStatus: e.target.value }))} className="h-[38px] rounded-[8px] border border-[#E5E7EB] px-3 text-[13px]">
+                    <select value={filters.bookingStatus} onChange={(e) => setFilters((prev) => ({ ...prev, bookingStatus: e.target.value }))} className="h-[38px] rounded-[8px] border border-[#D5DCE6] px-3 text-[13px]">
                         <option value="">Booking Status</option>
                         {bookings.filterOptions.bookingStatuses.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}
                     </select>
-                    <select value={filters.paymentStatus} onChange={(e) => setFilters((prev) => ({ ...prev, paymentStatus: e.target.value }))} className="h-[38px] rounded-[8px] border border-[#E5E7EB] px-3 text-[13px]">
+                    <select value={filters.paymentStatus} onChange={(e) => setFilters((prev) => ({ ...prev, paymentStatus: e.target.value }))} className="h-[38px] rounded-[8px] border border-[#D5DCE6] px-3 text-[13px]">
                         <option value="">Payment</option>
                         {bookings.filterOptions.paymentStatuses.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}
                     </select>
-                    <div className="h-[38px] rounded-[8px] border border-[#E5E7EB] px-2 flex items-center gap-2">
-                        <CalendarDays size={14} className="text-[#6B7280]" />
+                    <div className="h-[38px] rounded-[8px] border border-[#D5DCE6] px-2 flex items-center gap-2">
+                        <CalendarDays size={14} className="text-[#4B5563]" />
                         <input type="date" value={filters.fromDate} onChange={(e) => setFilters((prev) => ({ ...prev, fromDate: e.target.value }))} className="w-full border-none outline-none focus:ring-0 text-[13px]" />
                     </div>
-                    <div className="h-[38px] rounded-[8px] border border-[#E5E7EB] px-2 flex items-center gap-2">
-                        <CalendarDays size={14} className="text-[#6B7280]" />
+                    <div className="h-[38px] rounded-[8px] border border-[#D5DCE6] px-2 flex items-center gap-2">
+                        <CalendarDays size={14} className="text-[#4B5563]" />
                         <input type="date" value={filters.toDate} onChange={(e) => setFilters((prev) => ({ ...prev, toDate: e.target.value }))} className="w-full border-none outline-none focus:ring-0 text-[13px]" />
                     </div>
                     <button type="button" onClick={() => submitFilters(1)} className="h-[38px] rounded-[8px] bg-[#0955AC] hover:bg-[#074688] text-white text-[13px] font-[700] inline-flex items-center justify-center gap-1.5"><Filter size={14} />Apply Filters</button>
                 </div>
 
                 <div className="flex items-center justify-between mb-4 text-[13px]">
-                    <p className="text-[#6B7280]">
+                    <p className="text-[#4B5563]">
                         {hasActiveFilters
                             ? "Filters are active"
                             : "Showing all bookings"}
@@ -496,7 +496,7 @@ const BookingContent = () => {
                 </div>
 
                 <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 mb-3">
-                    <p className="text-[13px] text-[#6B7280]">{selectedIds.length} selected for bulk lifecycle update</p>
+                    <p className="text-[13px] text-[#4B5563]">{selectedIds.length} selected for bulk lifecycle update</p>
                     <div className="flex gap-2">
                         <button
                             type="button"
@@ -551,13 +551,13 @@ const BookingContent = () => {
                                             {(row.allowedActions || []).map((action) => (
                                                 <button key={action} type="button" onClick={() => runAction(row, action)} className="px-2 py-1 rounded-[5px] bg-[#F3F4F6] text-[11px] font-[700]">{actionLabels[action] || titleCase(action)}</button>
                                             ))}
-                                            {row.allowedActions.length === 0 && <span className="text-[11px] text-[#6B7280]">No actions</span>}
+                                            {row.allowedActions.length === 0 && <span className="text-[11px] text-[#4B5563]">No actions</span>}
                                         </div>
                                     </td>
                                 </tr>
                             )) : (
                                 <tr>
-                                    <td colSpan={12} className="px-3 py-10 text-center text-[#6B7280]">
+                                    <td colSpan={12} className="px-3 py-10 text-center text-[#4B5563]">
                                         <p className="font-[700] text-[15px]">No bookings found for current filters.</p>
                                         <button
                                             type="button"
@@ -593,10 +593,10 @@ const BookingContent = () => {
                             <select value={filters.perPage} onChange={(e) => { const nextPerPage = Number(e.target.value); setFilters((prev) => ({ ...prev, perPage: nextPerPage })); submitFilters(1, { perPage: nextPerPage }); }} className="h-[34px] rounded-[6px] border border-[#D1D5DB] px-3 pr-7 text-[13px]">
                                 {bookings.filterOptions.perPageOptions.map((count) => <option key={count} value={count}>{count}</option>)}
                             </select>
-                            <ChevronDown className="size-[14px] text-[#6B7280] absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" />
+                            <ChevronDown className="size-[14px] text-[#4B5563] absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" />
                         </div>
                     </div>
-                    <p className="text-[13px] text-[#6B7280]">Page {bookings.pagination.page} / {bookings.pagination.totalPages} ({bookings.pagination.total} records)</p>
+                    <p className="text-[13px] text-[#4B5563]">Page {bookings.pagination.page} / {bookings.pagination.totalPages} ({bookings.pagination.total} records)</p>
                     <div className="flex gap-2">
                         <button type="button" disabled={bookings.pagination.page <= 1} onClick={() => submitFilters(bookings.pagination.page - 1)} className="h-[34px] px-3 rounded-[6px] border border-[#D1D5DB] text-[13px] disabled:opacity-50">Previous</button>
                         <button type="button" disabled={bookings.pagination.page >= bookings.pagination.totalPages} onClick={() => submitFilters(bookings.pagination.page + 1)} className="h-[34px] px-3 rounded-[6px] border border-[#D1D5DB] text-[13px] disabled:opacity-50">Next</button>
@@ -607,10 +607,10 @@ const BookingContent = () => {
             {selectedBooking && (
                 <div className="fixed inset-0 bg-black/40 z-50 flex justify-end" onClick={() => setSelectedBooking(null)}>
                     <div className="h-full w-full max-w-[500px] bg-white p-6 overflow-y-auto shadow-2xl flex flex-col" onClick={(e) => e.stopPropagation()}>
-                        <div className="flex items-center justify-between pb-4 border-b border-[#E5E7EB]">
+                        <div className="flex items-center justify-between pb-4 border-b border-[#D5DCE6]">
                             <div>
                                 <h2 className="text-[20px] font-[700] text-[#111827]">Booking Details</h2>
-                                <p className="text-[12px] text-[#6B7280]">Ref: {selectedBooking.bookingNumber} • Track: {selectedBooking.trackingNumber}</p>
+                                <p className="text-[12px] text-[#4B5563]">Ref: {selectedBooking.bookingNumber} • Track: {selectedBooking.trackingNumber}</p>
                             </div>
                             <button
                                 type="button"
@@ -623,117 +623,117 @@ const BookingContent = () => {
 
                         <div className="space-y-5 text-[13px] mt-4 flex-1">
                             {/* 1. Pickup & Delivery */}
-                            <div className="bg-[#F9FAFB] rounded-[10px] p-4 border border-[#E5E7EB]">
+                            <div className="bg-[#F1F4F9] rounded-[10px] p-4 border border-[#D5DCE6]">
                                 <h3 className="text-[14px] font-[700] text-[#0955AC] mb-3 flex items-center gap-1.5">
                                     <span className="w-2 h-2 rounded-full bg-[#0955AC]"></span> 1. Pickup & Delivery
                                 </h3>
                                 <div className="grid grid-cols-2 gap-2.5">
                                     <div>
-                                        <p className="text-[11px] text-[#6B7280]">Pickup Date</p>
+                                        <p className="text-[11px] text-[#4B5563]">Pickup Date</p>
                                         <p className="font-[600] text-[#1F2937]">{selectedBooking.pickupDate || "-"}</p>
                                     </div>
                                     <div>
-                                        <p className="text-[11px] text-[#6B7280]">Pickup Time</p>
+                                        <p className="text-[11px] text-[#4B5563]">Pickup Time</p>
                                         <p className="font-[600] text-[#1F2937]">{selectedBooking.pickupTime || selectedBooking.pickupWindow || "-"}</p>
                                     </div>
                                     <div>
-                                        <p className="text-[11px] text-[#6B7280]">Estimated Delivery Date</p>
+                                        <p className="text-[11px] text-[#4B5563]">Estimated Delivery Date</p>
                                         <p className="font-[600] text-[#1F2937]">{selectedBooking.estimatedDeliveryDate || selectedBooking.eta || "-"}</p>
                                     </div>
                                     <div>
-                                        <p className="text-[11px] text-[#6B7280]">Delivery Time / Slot</p>
+                                        <p className="text-[11px] text-[#4B5563]">Delivery Time / Slot</p>
                                         <p className="font-[600] text-[#1F2937]">{selectedBooking.deliveryTimeSlot || "-"}</p>
                                     </div>
                                 </div>
                             </div>
 
                             {/* 2. Shipment Details */}
-                            <div className="bg-[#F9FAFB] rounded-[10px] p-4 border border-[#E5E7EB]">
+                            <div className="bg-[#F1F4F9] rounded-[10px] p-4 border border-[#D5DCE6]">
                                 <h3 className="text-[14px] font-[700] text-[#0955AC] mb-3 flex items-center gap-1.5">
                                     <span className="w-2 h-2 rounded-full bg-[#0955AC]"></span> 2. Shipment Details
                                 </h3>
                                 <div className="grid grid-cols-2 gap-2.5">
                                     <div>
-                                        <p className="text-[11px] text-[#6B7280]">Tracking Number</p>
+                                        <p className="text-[11px] text-[#4B5563]">Tracking Number</p>
                                         <p className="font-[700] text-[#0955AC]">{selectedBooking.trackingNumber}</p>
                                     </div>
                                     <div>
-                                        <p className="text-[11px] text-[#6B7280]">Package Type</p>
+                                        <p className="text-[11px] text-[#4B5563]">Package Type</p>
                                         <p className="font-[600] text-[#1F2937]">{selectedBooking.packageType || "-"}</p>
                                     </div>
                                     <div>
-                                        <p className="text-[11px] text-[#6B7280]">Number of Packages</p>
+                                        <p className="text-[11px] text-[#4B5563]">Number of Packages</p>
                                         <p className="font-[600] text-[#1F2937]">{selectedBooking.numberOfPackages || "-"}</p>
                                     </div>
                                     <div>
-                                        <p className="text-[11px] text-[#6B7280]">Weight</p>
+                                        <p className="text-[11px] text-[#4B5563]">Weight</p>
                                         <p className="font-[600] text-[#1F2937]">{selectedBooking.weight || "-"}</p>
                                     </div>
                                     <div>
-                                        <p className="text-[11px] text-[#6B7280]">Dimensions</p>
+                                        <p className="text-[11px] text-[#4B5563]">Dimensions</p>
                                         <p className="font-[600] text-[#1F2937]">{selectedBooking.dimensions || "-"}</p>
                                     </div>
                                     <div>
-                                        <p className="text-[11px] text-[#6B7280]">Delivery Priority</p>
+                                        <p className="text-[11px] text-[#4B5563]">Delivery Priority</p>
                                         <p className="font-[600] text-[#1F2937]">{selectedBooking.deliveryPriority || "-"}</p>
                                     </div>
                                 </div>
                             </div>
 
                             {/* 3. Customer Details */}
-                            <div className="bg-[#F9FAFB] rounded-[10px] p-4 border border-[#E5E7EB]">
+                            <div className="bg-[#F1F4F9] rounded-[10px] p-4 border border-[#D5DCE6]">
                                 <h3 className="text-[14px] font-[700] text-[#0955AC] mb-3 flex items-center gap-1.5">
                                     <span className="w-2 h-2 rounded-full bg-[#0955AC]"></span> 3. Customer Details
                                 </h3>
                                 <div className="space-y-2">
                                     <div>
-                                        <p className="text-[11px] text-[#6B7280]">Customer / Sender</p>
+                                        <p className="text-[11px] text-[#4B5563]">Customer / Sender</p>
                                         <p className="font-[600] text-[#1F2937]">{selectedBooking.client || "-"} {selectedBooking.clientCompany ? `(${selectedBooking.clientCompany})` : ""}</p>
                                     </div>
                                     <div>
-                                        <p className="text-[11px] text-[#6B7280]">Customer Contact</p>
+                                        <p className="text-[11px] text-[#4B5563]">Customer Contact</p>
                                         <p className="font-[600] text-[#1F2937]">{selectedBooking.customerContact || "-"}</p>
                                     </div>
                                     <div>
-                                        <p className="text-[11px] text-[#6B7280]">Pickup Location</p>
+                                        <p className="text-[11px] text-[#4B5563]">Pickup Location</p>
                                         <p className="font-[500] text-[#374151]">{selectedBooking.pickupLocation || selectedBooking.route?.split(" to ")?.[0] || "-"}</p>
                                     </div>
                                     <div>
-                                        <p className="text-[11px] text-[#6B7280]">Delivery Location</p>
+                                        <p className="text-[11px] text-[#4B5563]">Delivery Location</p>
                                         <p className="font-[500] text-[#374151]">{selectedBooking.deliveryLocation || selectedBooking.route?.split(" to ")?.[1] || "-"}</p>
                                     </div>
                                 </div>
                             </div>
 
                             {/* 4. Payment */}
-                            <div className="bg-[#F9FAFB] rounded-[10px] p-4 border border-[#E5E7EB]">
+                            <div className="bg-[#F1F4F9] rounded-[10px] p-4 border border-[#D5DCE6]">
                                 <h3 className="text-[14px] font-[700] text-[#0955AC] mb-3 flex items-center gap-1.5">
                                     <span className="w-2 h-2 rounded-full bg-[#0955AC]"></span> 4. Payment
                                 </h3>
                                 <div className="grid grid-cols-2 gap-2.5">
                                     <div>
-                                        <p className="text-[11px] text-[#6B7280]">Payment Status</p>
+                                        <p className="text-[11px] text-[#4B5563]">Payment Status</p>
                                         <span className={`inline-block mt-0.5 px-2 py-0.5 rounded-full text-[11px] font-[700] ${paymentBadge(selectedBooking.paymentStatus)}`}>
                                             {titleCase(selectedBooking.paymentStatus)}
                                         </span>
                                     </div>
                                     <div>
-                                        <p className="text-[11px] text-[#6B7280]">Payment Method</p>
+                                        <p className="text-[11px] text-[#4B5563]">Payment Method</p>
                                         <p className="font-[600] text-[#1F2937]">{selectedBooking.paymentMethod || "-"}</p>
                                     </div>
                                     <div>
-                                        <p className="text-[11px] text-[#6B7280]">COD Amount</p>
+                                        <p className="text-[11px] text-[#4B5563]">COD Amount</p>
                                         <p className="font-[600] text-[#1F2937]">
                                             {formatAmount(selectedBooking.currency, selectedBooking.codAmount)}
                                         </p>
                                     </div>
                                     <div>
-                                        <p className="text-[11px] text-[#6B7280]">Shipping Charge</p>
+                                        <p className="text-[11px] text-[#4B5563]">Shipping Charge</p>
                                         <p className="font-[600] text-[#1F2937]">
                                             {formatAmount(selectedBooking.currency, selectedBooking.shippingCharge)}
                                         </p>
                                     </div>
-                                    <div className="col-span-2 pt-2 border-t border-[#E5E7EB] flex justify-between items-center">
+                                    <div className="col-span-2 pt-2 border-t border-[#D5DCE6] flex justify-between items-center">
                                         <span className="text-[12px] font-[700] text-[#1F2937]">Total Amount</span>
                                         <span className="text-[15px] font-[700] text-[#0955AC]">
                                             {formatAmount(selectedBooking.currency, selectedBooking.totalAmount)}
@@ -743,17 +743,17 @@ const BookingContent = () => {
                             </div>
 
                             {/* 5. Provider Booking */}
-                            <div className="bg-[#F9FAFB] rounded-[10px] p-4 border border-[#E5E7EB]">
+                            <div className="bg-[#F1F4F9] rounded-[10px] p-4 border border-[#D5DCE6]">
                                 <h3 className="text-[14px] font-[700] text-[#0955AC] mb-3 flex items-center gap-1.5">
                                     <span className="w-2 h-2 rounded-full bg-[#0955AC]"></span> 5. Provider Booking
                                 </h3>
                                 <div className="grid grid-cols-2 gap-2.5">
                                     <div>
-                                        <p className="text-[11px] text-[#6B7280]">Assigned Provider</p>
+                                        <p className="text-[11px] text-[#4B5563]">Assigned Provider</p>
                                         <p className="font-[600] text-[#1F2937]">{selectedBooking.assignedProvider || "Unassigned"}</p>
                                     </div>
                                     <div>
-                                        <p className="text-[11px] text-[#6B7280]">Provider Status</p>
+                                        <p className="text-[11px] text-[#4B5563]">Provider Status</p>
                                         <span className="inline-block mt-0.5 px-2 py-0.5 rounded-full text-[11px] font-[700] bg-[#DCFCE7] text-[#166534]">
                                             {selectedBooking.providerStatus || "-"}
                                         </span>
@@ -763,7 +763,7 @@ const BookingContent = () => {
                         </div>
 
                         {/* Action buttons */}
-                        <div className="mt-5 pt-4 border-t border-[#E5E7EB]">
+                        <div className="mt-5 pt-4 border-t border-[#D5DCE6]">
                             <div className="grid grid-cols-2 gap-2 mb-3">
                                 {(selectedBooking.allowedActions || []).map((action) => (
                                     <button key={action} type="button" onClick={() => runAction(selectedBooking, action)} className="h-[36px] rounded-[8px] bg-[#F3F4F6] text-[12px] font-[700] hover:bg-[#E5E7EB]">

@@ -133,7 +133,7 @@ const UnitContent = () => {
                                     </div>
                                 )}
 
-                                <div className="flex gap-2 pt-2 border-t border-gray-100">
+                                <div className="flex gap-2 pt-2 border-t border-[#E3E8EF]">
                                     <Link
                                         href={route("ticketBooking.unitDetails", { type: unit.type, id: unit.id })}
                                         className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-[6px] bg-[#0955AC1A] text-[#0955AC] text-[13px] font-[600]"

@@ -387,7 +387,7 @@ const VendorShellLayout = ({
         }`;
 
     const iconCls = (active) =>
-        `w-[18px] h-[18px] shrink-0 transition-colors ${active ? "text-white" : "text-slate-500 group-hover:text-[#0955AC]"}`;
+        `w-[18px] h-[18px] shrink-0 transition-colors ${active ? "text-white" : "text-slate-600 group-hover:text-[#0955AC]"}`;
 
     const handleUnverified = (serviceName) => {
         if (!isVerified) {
@@ -450,7 +450,7 @@ const VendorShellLayout = ({
         }`;
 
     return (
-        <div className="bg-gradient-to-b from-[#F5F8FF] via-[#F8FAFC] to-[#F8FAFC] min-h-screen">
+        <div className="bg-gradient-to-b from-[#E3EAF5] via-[#E9EEF5] to-[#E9EEF5] min-h-screen">
             <style>{`
                 .sidebar-scroll::-webkit-scrollbar { width: 6px; }
                 .sidebar-scroll::-webkit-scrollbar-track { background: transparent; }
@@ -479,7 +479,7 @@ const VendorShellLayout = ({
                         ${isSidebarOpen ? "translate-x-0" : "-translate-x-full"}
                         lg:translate-x-0`}
                 >
-                    <div className="poppins min-w-[250px] h-screen bg-white flex flex-col py-4 px-4 border-r border-slate-200/70 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.08)] overflow-hidden">
+                    <div className="poppins min-w-[250px] h-screen bg-white flex flex-col py-4 px-4 border-r border-[#D5DCE6] shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.08)] overflow-hidden">
 
                         {/* Logo + back + close (mobile) */}
                         <div className="flex-shrink-0 mb-4 flex items-center justify-center relative">
@@ -499,7 +499,7 @@ const VendorShellLayout = ({
                                 className="lg:hidden absolute right-0 p-2 hover:bg-gray-100 rounded-lg transition-colors"
                                 onClick={() => setIsSidebarOpen(false)}
                             >
-                                <svg className="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                                <svg className="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                                     <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
                                 </svg>
                             </button>
@@ -507,14 +507,14 @@ const VendorShellLayout = ({
 
                         {/* Active service badge on mobile */}
                         <div className="lg:hidden mb-3 px-3 py-2 bg-[#0955AC0D] rounded-lg border border-[#0955AC29]">
-                            <p className="text-[11px] text-gray-500 uppercase tracking-wide font-[500] mb-0.5">Current service</p>
+                            <p className="text-[11px] text-gray-600 uppercase tracking-wide font-[500] mb-0.5">Current service</p>
                             <p className="text-[14px] text-[#0955AC] font-[700]">{activeService}</p>
                         </div>
 
                         {/* Scrollable menu */}
                         <div className="flex-1 overflow-y-auto overflow-x-hidden w-full pr-1 sidebar-scroll pb-4">
                             <div className="figtree flex flex-col items-start gap-1">
-                                <p className="px-3 pt-1 pb-1.5 text-[10px] font-[700] uppercase tracking-wider text-slate-500">
+                                <p className="px-3 pt-1 pb-1.5 text-[10px] font-[700] uppercase tracking-wider text-slate-600">
                                     Overview
                                 </p>
 
@@ -539,7 +539,7 @@ const VendorShellLayout = ({
                                     </div>
                                 )}
 
-                                <p className="px-3 pt-4 pb-1.5 text-[10px] font-[700] uppercase tracking-wider text-slate-500">
+                                <p className="px-3 pt-4 pb-1.5 text-[10px] font-[700] uppercase tracking-wider text-slate-600">
                                     Operations
                                 </p>
 
@@ -605,7 +605,7 @@ const VendorShellLayout = ({
                                 {((cfg.payment && hasCourierPermission("courier.finance.view")) ||
                                     (cfg.expenses && hasCourierPermission("courier.finance.view"))) && (
                                     <>
-                                        <p className="px-3 pt-4 pb-1.5 text-[10px] font-[700] uppercase tracking-wider text-slate-500">
+                                        <p className="px-3 pt-4 pb-1.5 text-[10px] font-[700] uppercase tracking-wider text-slate-600">
                                             Finance
                                         </p>
                                         <div
@@ -618,15 +618,15 @@ const VendorShellLayout = ({
                                             }`}
                                             onClick={() => setShowFinancial((v) => !v)}
                                         >
-                                            <Wallet className="w-[18px] h-[18px] shrink-0 text-slate-500 group-hover:text-[#0955AC]" />
+                                            <Wallet className="w-[18px] h-[18px] shrink-0 text-slate-600 group-hover:text-[#0955AC]" />
                                             <span>Financial</span>
                                             <ChevronDown
-                                                className={`ml-auto w-4 h-4 text-slate-500 transition-transform ${showFinancial ? "rotate-180" : ""}`}
+                                                className={`ml-auto w-4 h-4 text-slate-600 transition-transform ${showFinancial ? "rotate-180" : ""}`}
                                             />
                                         </div>
 
                                         {showFinancial && (
-                                            <div className="ml-[28px] pl-3 border-l-2 border-slate-200 w-[calc(100%-28px)] flex flex-col gap-0.5 text-[13px] font-[500] mt-0.5">
+                                            <div className="ml-[28px] pl-3 border-l-2 border-[#D5DCE6] w-[calc(100%-28px)] flex flex-col gap-0.5 text-[13px] font-[500] mt-0.5">
                                                 {cfg.payment && hasCourierPermission("courier.finance.view") && (
                                                     <div
                                                         className={`px-3 py-2 cursor-pointer rounded-lg transition-colors ${isActive(cfg.payment)
@@ -665,7 +665,7 @@ const VendorShellLayout = ({
                                     </>
                                 )}
 
-                                <p className="px-3 pt-4 pb-1.5 text-[10px] font-[700] uppercase tracking-wider text-slate-500">
+                                <p className="px-3 pt-4 pb-1.5 text-[10px] font-[700] uppercase tracking-wider text-slate-600">
                                     Account
                                 </p>
 
@@ -680,15 +680,15 @@ const VendorShellLayout = ({
                                                 }`}
                                                 onClick={() => setShowSettingsMenu((prev) => !prev)}
                                             >
-                                                <SettingsIcon className="w-[18px] h-[18px] shrink-0 text-slate-500 group-hover:text-[#0955AC]" />
+                                                <SettingsIcon className="w-[18px] h-[18px] shrink-0 text-slate-600 group-hover:text-[#0955AC]" />
                                                 <span>Settings</span>
                                                 <ChevronDown
-                                                    className={`ml-auto w-4 h-4 text-slate-500 transition-transform ${showSettingsMenu ? "rotate-180" : ""}`}
+                                                    className={`ml-auto w-4 h-4 text-slate-600 transition-transform ${showSettingsMenu ? "rotate-180" : ""}`}
                                                 />
                                             </div>
 
                                             {showSettingsMenu && (
-                                                <div className="ml-[28px] pl-3 border-l-2 border-slate-200 w-[calc(100%-28px)] flex flex-col gap-0.5 text-[13px] font-[500] mt-0.5">
+                                                <div className="ml-[28px] pl-3 border-l-2 border-[#D5DCE6] w-[calc(100%-28px)] flex flex-col gap-0.5 text-[13px] font-[500] mt-0.5">
                                                     {cfg.settingsModules.map((moduleItem) => (
                                                         <div
                                                             key={moduleItem.key}
@@ -722,14 +722,14 @@ const VendorShellLayout = ({
                         </div>
 
                         {/* Vendor Workspace Footer */}
-                        <div className="flex-shrink-0 pt-3 mt-2 border-t border-slate-100">
-                            <div className="flex items-center gap-2.5 px-2.5 py-2 rounded-xl bg-slate-50/90 border border-slate-200/70">
+                        <div className="flex-shrink-0 pt-3 mt-2 border-t border-[#E3E8EF]">
+                            <div className="flex items-center gap-2.5 px-2.5 py-2 rounded-xl bg-[#F1F4F9]/90 border border-[#D5DCE6]">
                                 <div className="size-8 rounded-lg bg-[#0955AC] text-white font-[700] text-[12px] flex items-center justify-center shrink-0">
                                     {(user?.name || "V").slice(0, 1).toUpperCase()}
                                 </div>
                                 <div className="min-w-0 flex-1">
                                     <p className="text-[12px] font-[600] text-slate-800 truncate">{user?.name || "Vendor Portal"}</p>
-                                    <p className="text-[10px] text-slate-500 truncate">{activeService}</p>
+                                    <p className="text-[10px] text-slate-600 truncate">{activeService}</p>
                                 </div>
                                 <span className={`size-2 rounded-full shrink-0 ${isVerified ? "bg-emerald-500" : "bg-amber-400"}`} title={isVerified ? "Verified" : "Pending Verification"} />
                             </div>
@@ -743,7 +743,7 @@ const VendorShellLayout = ({
                 <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
 
                     {/* ── MOBILE HEADER ── */}
-                    <div className="lg:hidden flex-shrink-0 sticky top-0 z-30 bg-white border-b border-slate-200/70">
+                    <div className="lg:hidden flex-shrink-0 sticky top-0 z-30 bg-white border-b border-[#D5DCE6]">
                         {/* Top row: hamburger + service name + actions */}
                         <div className="flex items-center gap-3 px-4 py-3">
                             <button
@@ -768,7 +768,7 @@ const VendorShellLayout = ({
                         </div>
 
                         {/* Service pill tabs strip */}
-                        <div className="overflow-x-auto pill-scroll border-t border-gray-100">
+                        <div className="overflow-x-auto pill-scroll border-t border-[#E3E8EF]">
                             <div className="flex gap-2 px-3 py-2 min-w-max">
                                 {SERVICE_TABS.map((tab, idx) =>
                                     isVerified && canAccessService(tab.name) ? (
@@ -795,7 +795,7 @@ const VendorShellLayout = ({
                     </div>
 
                     {/* ── DESKTOP TAB NAVBAR ── */}
-                    <div className="hidden lg:flex flex-shrink-0 sticky top-0 z-30 bg-white/90 backdrop-blur items-center justify-between px-4 py-2.5 border-b border-slate-200/70">
+                    <div className="hidden lg:flex flex-shrink-0 sticky top-0 z-30 bg-white/90 backdrop-blur items-center justify-between px-4 py-2.5 border-b border-[#D5DCE6]">
                         <div className="flex flex-row gap-1.5 overflow-x-auto min-w-0 flex-1 pill-scroll">
                             {SERVICE_TABS.map((tab, idx) =>
                                 isVerified && canAccessService(tab.name) ? (
@@ -818,7 +818,7 @@ const VendorShellLayout = ({
                                 )
                             )}
                         </div>
-                        <div className="flex-shrink-0 flex items-center gap-2 ml-3 border-l border-slate-200 pl-3">
+                        <div className="flex-shrink-0 flex items-center gap-2 ml-3 border-l border-[#D5DCE6] pl-3">
                             <button
                                 onClick={() => setIsSearchOpen(true)}
                                 className="h-10 w-10 rounded-full bg-[#E8EBEF] hover:bg-[#DDE2E8] transition flex items-center justify-center"
@@ -833,7 +833,7 @@ const VendorShellLayout = ({
                     </div>
 
                     {/* ── Page content ── */}
-                    <div className="flex-1 bg-gradient-to-b from-[#F5F8FF] via-[#F8FAFC] to-[#F8FAFC] overflow-y-auto">
+                    <div className="flex-1 bg-gradient-to-b from-[#E3EAF5] via-[#E9EEF5] to-[#E9EEF5] overflow-y-auto">
                         {children}
                     </div>
                 </div>
@@ -913,7 +913,7 @@ const VendorShellLayout = ({
                     <div className="bg-white rounded-2xl shadow-2xl px-12 py-10 flex flex-col items-center gap-4 max-w-sm w-full mx-4">
                         <span className="text-5xl">🚧</span>
                         <h2 className="text-[22px] font-[700] text-[#0955AC] poppins">Coming Soon</h2>
-                        <p className="text-[15px] text-gray-500 text-center font-[400]">This feature is currently under construction and will be available soon.</p>
+                        <p className="text-[15px] text-gray-600 text-center font-[400]">This feature is currently under construction and will be available soon.</p>
                         <button
                             onClick={() => setShowComingSoon(false)}
                             className="mt-2 px-8 py-2.5 bg-[#0955AC] text-white rounded-lg font-[600] text-[14px] hover:bg-[#0744a0] transition-colors"

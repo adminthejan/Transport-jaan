@@ -231,7 +231,7 @@ const ClientTable = () => {
                         </div>
                     ))
                 ) : (
-                    <div className="text-center py-10 text-gray-500">
+                    <div className="text-center py-10 text-gray-600">
                         No clients found for the selected filter.
                     </div>
                 )}
@@ -244,7 +244,7 @@ const ClientTable = () => {
                     currentClients.map((client) => (
                         <div
                             key={client.id}
-                            className="bg-white rounded-lg shadow-md p-4 border border-gray-200"
+                            className="bg-white rounded-lg shadow-md p-4 border border-[#D5DCE6]"
                         >
                             <div className="flex items-start gap-3 mb-3">
                                 <img src={proPic} className="size-[50px] flex-shrink-0" />
@@ -284,7 +284,7 @@ const ClientTable = () => {
                         </div>
                     ))
                 ) : (
-                    <div className="text-center py-10 text-gray-500">
+                    <div className="text-center py-10 text-gray-600">
                         No clients found for the selected filter.
                     </div>
                 )}

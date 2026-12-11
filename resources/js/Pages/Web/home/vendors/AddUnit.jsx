@@ -26,7 +26,7 @@ const Toast = ({ show, title, message, onClose }) =>
           <p className="text-sm font-semibold text-gray-900">{title}</p>
           {message ? <p className="mt-1 text-sm text-gray-600">{message}</p> : null}
         </div>
-        <button type="button" onClick={onClose} className="shrink-0 text-gray-500 hover:text-gray-600" aria-label="Close" title="Close">✕</button>
+        <button type="button" onClick={onClose} className="shrink-0 text-gray-600 hover:text-gray-600" aria-label="Close" title="Close">✕</button>
       </div>
     </div>
   );
@@ -36,7 +36,7 @@ const CenterModal = ({ open, title, message, onClose, onPrimary }) =>
   !open ? null : (
     <div className="fixed inset-0 z-[12000] flex items-center justify-center">
       <div className="absolute inset-0 bg-black/40" onClick={onClose} />
-      <div className="relative bg-white w-full max-w-md mx-4 rounded-2xl shadow-2xl border border-gray-200 p-6">
+      <div className="relative bg-white w-full max-w-md mx-4 rounded-2xl shadow-2xl border border-[#D5DCE6] p-6">
         <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-green-100">
           <svg className="h-6 w-6 text-green-700" viewBox="0 0 20 20" fill="currentColor">
             <path fillRule="evenodd" d="M16.707 5.293a1 1 0 00-1.414 0L8 12.586 4.707 9.293A1 1 0 103.293 10.707l4 4a1 1 0 001.414 0l8-8a1 1 0 000-1.414z" clipRule="evenodd" />
@@ -58,8 +58,8 @@ const EditModalShell = ({ open, title, onClose, children, zIndexClass = "z-[1000
     <div className={`fixed inset-0 ${zIndexClass}`}>
       <div className="absolute inset-0 bg-black/40 backdrop-blur-md" onClick={onClose} />
       <div className="relative h-full w-full flex items-start justify-center p-4 sm:p-6">
-        <div className="w-full max-w-6xl bg-white rounded-2xl shadow-2xl border border-gray-200">
-          <div className="sticky top-0 z-10 bg-white/95 backdrop-blur rounded-t-2xl border-b border-gray-200">
+        <div className="w-full max-w-6xl bg-white rounded-2xl shadow-2xl border border-[#D5DCE6]">
+          <div className="sticky top-0 z-10 bg-white/95 backdrop-blur rounded-t-2xl border-b border-[#D5DCE6]">
             <div className="px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
               <h2 className="text-xl font-semibold text-gray-900">{title}</h2>
               <button type="button" onClick={onClose} className="h-9 w-9 grid place-items-center rounded-full hover:bg-gray-100" aria-label="Close" title="Close">✕</button>
@@ -490,9 +490,9 @@ const AddUnit = () => {
         {/* Results */}
         <div className="mt-5">
           {driverLoading ? (
-            <div className="w-full py-10 text-center text-gray-500">Loading drivers…</div>
+            <div className="w-full py-10 text-center text-gray-600">Loading drivers…</div>
           ) : drivers.length === 0 ? (
-            <div className="w-full py-10 text-center text-gray-500">No drivers found.</div>
+            <div className="w-full py-10 text-center text-gray-600">No drivers found.</div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {drivers.map((d) => (
@@ -625,12 +625,12 @@ const AddUnit = () => {
                   <div className="space-y-2">
                     <label htmlFor="registrationCertificate" className="block text-[14px] font-medium text-gray-700">Vehicle Registration Certificate</label>
                     <input id="registrationCertificate" type="file" accept=".pdf,image/*" onChange={(e) => setRegCertFile(e.target.files?.[0] || null)} className="block w-full text-sm text-gray-600 file:mr-3 file:rounded-md file:border-0 file:bg-blue-50 file:px-3 file:py-2 file:text-blue-700 hover:file:bg-blue-100" />
-                    <p className="text-xs text-gray-500">PDF or image, up to 10MB</p>
+                    <p className="text-xs text-gray-600">PDF or image, up to 10MB</p>
                   </div>
                   <div className="space-y-2">
                     <label htmlFor="revenueLicense" className="block text-[14px] font-medium text-gray-700">Revenue License</label>
                     <input id="revenueLicense" type="file" accept=".pdf,image/*" onChange={(e) => setRevLicenseFile(e.target.files?.[0] || null)} className="block w-full text-sm text-gray-600 file:mr-3 file:rounded-md file:border-0 file:bg-blue-50 file:px-3 file:py-2 file:text-blue-700 hover:file:bg-blue-100" />
-                    <p className="text-xs text-gray-500">PDF or image, up to 10MB</p>
+                    <p className="text-xs text-gray-600">PDF or image, up to 10MB</p>
                   </div>
                 </>
               )}
@@ -647,11 +647,11 @@ const AddUnit = () => {
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
                       <span className="block text-[14px] font-medium text-gray-700">Current Images</span>
-                      <span className="text-xs text-gray-500">{existingImages.length}</span>
+                      <span className="text-xs text-gray-600">{existingImages.length}</span>
                     </div>
                     <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-2">
                       {existingImages.map((entry, i) => (
-                        <div key={`old-img-${entry.id ?? i}`} className="relative rounded-md overflow-hidden border border-gray-200">
+                        <div key={`old-img-${entry.id ?? i}`} className="relative rounded-md overflow-hidden border border-[#D5DCE6]">
                           <img src={entry.url} alt={`existing-${i}`} className="h-20 w-full object-cover" />
                           <button type="button" onClick={() => removeExistingImageAt(i)} className="absolute top-1 right-1 bg-black/60 text-white rounded-full w-6 h-6 flex items-center justify-center hover:bg-black/80" title="Remove">✕</button>
                         </div>
@@ -664,19 +664,19 @@ const AddUnit = () => {
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
                     <label className="block text-[14px] font-medium text-gray-700">{form.category === "Air" ? "Upload Aircraft Images" : form.category === "Sea" ? "Upload Vessel Images" : "Upload Vehicle Images"}</label>
-                    <span className="text-xs text-gray-500">{imageFiles.length}/{MAX_IMAGES}</span>
+                    <span className="text-xs text-gray-600">{imageFiles.length}/{MAX_IMAGES}</span>
                   </div>
                   <div className="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-lg hover:border-blue-500">
                     <div className="space-y-1 text-center">
-                      <svg className="mx-auto h-12 w-12 text-gray-500" stroke="currentColor" fill="none" viewBox="0 0 48 48"><path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                      <svg className="mx-auto h-12 w-12 text-gray-600" stroke="currentColor" fill="none" viewBox="0 0 48 48"><path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
                       <div className="flex text-sm text-gray-600">
-                        <label htmlFor="images" className={`relative bg-white rounded-md font-medium ${canAddMoreImages ? 'cursor-pointer text-blue-600 hover:text-blue-600' : 'opacity-50 cursor-not-allowed text-gray-500'}`}>
+                        <label htmlFor="images" className={`relative bg-white rounded-md font-medium ${canAddMoreImages ? 'cursor-pointer text-blue-600 hover:text-blue-600' : 'opacity-50 cursor-not-allowed text-gray-600'}`}>
                           <span>{canAddMoreImages ? 'Upload images' : 'Max reached'}</span>
                           <input ref={imagesInputRef} id="images" name="images" type="file" multiple accept="image/*" onChange={handleChange} className="sr-only" disabled={!canAddMoreImages} />
                         </label>
                         <p className="pl-1">{canAddMoreImages ? "or drag and drop" : ""}</p>
                       </div>
-                      <p className="text-xs text-gray-500">PNG, JPG, GIF, WEBP up to 10MB</p>
+                      <p className="text-xs text-gray-600">PNG, JPG, GIF, WEBP up to 10MB</p>
                     </div>
                   </div>
                   {errors.images && <div className="text-red-600 text-xs mt-1">{errors.images}</div>}
@@ -684,7 +684,7 @@ const AddUnit = () => {
                   {imagePreviews.length > 0 && (
                     <div className="mt-3 grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-2">
                       {imagePreviews.map((src, i) => (
-                        <div key={i} className="relative group rounded-md overflow-hidden border border-gray-200">
+                        <div key={i} className="relative group rounded-md overflow-hidden border border-[#D5DCE6]">
                           <img src={src} alt={`preview-${i}`} className="h-20 w-full object-cover" />
                           <button type="button" onClick={() => removePreviewAt(i)} className="absolute top-1 right-1 bg-black/60 text-white rounded-full w-6 h-6 flex items-center justify-center opacity-0 group-hover:opacity-100" title="Remove">✕</button>
                         </div>
@@ -717,7 +717,7 @@ const AddUnit = () => {
                         />
                         Has Port Pass
                       </label>
-                      <p className="text-xs text-gray-500">Enable if this vehicle is cleared to enter port premises.</p>
+                      <p className="text-xs text-gray-600">Enable if this vehicle is cleared to enter port premises.</p>
                     </div>
 
                     <div className="space-y-2">
@@ -939,26 +939,26 @@ const AddUnit = () => {
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
                     <label className="block text-[14px] font-medium text-gray-700">Upload Insurance Photos</label>
-                    <span className="text-xs text-gray-500">{insuranceFiles.length}/{MAX_INSURANCE_IMAGES}</span>
+                    <span className="text-xs text-gray-600">{insuranceFiles.length}/{MAX_INSURANCE_IMAGES}</span>
                   </div>
                   <div className="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-lg hover:border-blue-500">
                     <div className="space-y-1 text-center">
-                      <svg className="mx-auto h-12 w-12 text-gray-500" stroke="currentColor" fill="none" viewBox="0 0 48 48"><path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                      <svg className="mx-auto h-12 w-12 text-gray-600" stroke="currentColor" fill="none" viewBox="0 0 48 48"><path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
                       <div className="flex text-sm text-gray-600">
-                        <label htmlFor="insuranceDocs" className={`relative bg-white rounded-md font-medium ${canAddMoreInsurance ? 'cursor-pointer text-blue-600 hover:text-blue-600' : 'opacity-50 cursor-not-allowed text-gray-500'}`}>
+                        <label htmlFor="insuranceDocs" className={`relative bg-white rounded-md font-medium ${canAddMoreInsurance ? 'cursor-pointer text-blue-600 hover:text-blue-600' : 'opacity-50 cursor-not-allowed text-gray-600'}`}>
                           <span>{canAddMoreInsurance ? 'Upload photos' : 'Max reached'}</span>
                           <input ref={insuranceInputRef} id="insuranceDocs" name="insuranceDocs" type="file" multiple accept="image/*" onChange={handleChange} className="sr-only" disabled={!canAddMoreInsurance} />
                         </label>
                         <p className="pl-1">{canAddMoreInsurance ? "or drag and drop" : ""}</p>
                       </div>
-                      <p className="text-xs text-gray-500">Images only (PNG, JPG, JPEG, WEBP), up to 5 photos</p>
+                      <p className="text-xs text-gray-600">Images only (PNG, JPG, JPEG, WEBP), up to 5 photos</p>
                     </div>
                   </div>
                   {errors.insuranceDocs && <div className="text-red-600 text-xs mt-1">{errors.insuranceDocs}</div>}
                   {insurancePreviews.length > 0 && (
                     <div className="mt-3 grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-2">
                       {insurancePreviews.map((src, i) => (
-                        <div key={i} className="relative group rounded-md overflow-hidden border border-gray-200">
+                        <div key={i} className="relative group rounded-md overflow-hidden border border-[#D5DCE6]">
                           <img src={src} alt={`insurance-${i}`} className="h-20 w-full object-cover" />
                           <button type="button" onClick={() => removeInsuranceAt(i)} className="absolute top-1 right-1 bg-black/60 text-white rounded-full w-6 h-6 flex items-center justify-center opacity-0 group-hover:opacity-100" title="Remove">✕</button>
                         </div>
@@ -972,11 +972,11 @@ const AddUnit = () => {
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
                       <span className="block text-[14px] font-medium text-gray-700">Current Insurance Photos</span>
-                      <span className="text-xs text-gray-500">{existingInsurance.length}</span>
+                      <span className="text-xs text-gray-600">{existingInsurance.length}</span>
                     </div>
                     <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-2">
                       {existingInsurance.map((entry, i) => (
-                        <div key={`old-ins-${entry.id ?? i}`} className="relative rounded-md overflow-hidden border border-gray-200">
+                        <div key={`old-ins-${entry.id ?? i}`} className="relative rounded-md overflow-hidden border border-[#D5DCE6]">
                           <img src={entry.url} alt={`ins-${i}`} className="h-20 w-full object-cover" />
                           <button type="button" onClick={() => removeExistingInsuranceAt(i)} className="absolute top-1 right-1 bg-black/60 text-white rounded-full w-6 h-6 flex items-center justify-center hover:bg-black/80" title="Remove insurance image">✕</button>
                         </div>
@@ -1028,7 +1028,7 @@ const AddUnit = () => {
 
               {/* additional features */}
               <div className="space-y-4">
-                <label className="block text-[14px] font-medium text-gray-700">Additional Features <span className="text-gray-500 text-xs">(optional)</span></label>
+                <label className="block text-[14px] font-medium text-gray-700">Additional Features <span className="text-gray-600 text-xs">(optional)</span></label>
 
                 {/* gps */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
@@ -1083,7 +1083,7 @@ const AddUnit = () => {
                 {/* more features */}
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <label className="block text-[14px] font-medium text-gray-700">More Features (name + price) <span className="text-gray-500 text-xs">(optional)</span></label>
+                    <label className="block text-[14px] font-medium text-gray-700">More Features (name + price) <span className="text-gray-600 text-xs">(optional)</span></label>
                     <button type="button" onClick={addExtraFeature} className="inline-flex items-center px-3 py-1.5 rounded-lg bg-gray-100 text-gray-700 hover:bg-gray-200" title="Add feature">
                       <svg className="mr-1 h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M5 12h14" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
                       Add
@@ -1105,7 +1105,7 @@ const AddUnit = () => {
                 </div>
 
                 {/* add driver */}
-                <div className="pt-2 border-t border-gray-200" />
+                <div className="pt-2 border-t border-[#D5DCE6]" />
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
                   <label className="inline-flex items-center px-4 py-2 bg-white border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50">
                     <input type="checkbox" name="addDriver" checked={form.addDriver} onChange={handleChange} className="h-4 w-4 text-blue-600 border-gray-300 rounded" />
@@ -1177,7 +1177,7 @@ const AddUnit = () => {
           </section>
 
           {/* Actions */}
-          <div className="flex items-center justify-end gap-4 pt-6 border-t border-gray-200">
+          <div className="flex items-center justify-end gap-4 pt-6 border-t border-[#D5DCE6]">
             <button type="button" className="px-6 py-2.5 border border-gray-300 text-gray-700 font-[700] figtree rounded-lg" onClick={() => {
               if (isEdit) { setEditModalOpen(false); router.visit("/vendors/units", { preserveScroll: true, replace: true }); }
               else { router.visit("/vendors/units", { preserveScroll: true, replace: true }); }
@@ -1208,7 +1208,7 @@ const AddUnit = () => {
     <VendorShellLayout activeService="Vehicle Rental">
       <main className="flex-1">
         {!isEdit && (
-          <header className="sticky top-0 z-20 bg-white border-b border-gray-200">
+          <header className="sticky top-0 z-20 bg-white border-b border-[#D5DCE6]">
             <div className="px-4 sm:px-6 lg:px-8 py-4">
               <h2 className="text-xl font-semibold text-gray-900">Add Unit</h2>
             </div>

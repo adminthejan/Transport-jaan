@@ -188,7 +188,7 @@ export default function ReservationBarChart({
         <Bar ref={chartRef} data={data} options={options} />
         {noData && (
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-            <div className="px-3 py-1.5 rounded bg-[#F3F4F6] text-[#6B7280] text-sm font-semibold">
+            <div className="px-3 py-1.5 rounded bg-[#F3F4F6] text-[#4B5563] text-sm font-semibold">
               No data to display
             </div>
           </div>

@@ -238,7 +238,7 @@ const ServiceNavBar = ({
                 </div>
 
                 {/* Notifications + User Dropdown on the right */}
-                <div className="flex-shrink-0 flex items-center gap-2 ml-3 border-l border-gray-200 pl-3">
+                <div className="flex-shrink-0 flex items-center gap-2 ml-3 border-l border-[#D5DCE6] pl-3">
                     <button
                         onClick={() => setIsSearchOpen(true)}
                         className="h-10 w-10 rounded-full bg-[#E8EBEF] hover:bg-[#DDE2E8] transition flex items-center justify-center"

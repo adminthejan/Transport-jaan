@@ -917,7 +917,7 @@ const SectionCard = ({ title, description, children }) => (
     <div className="bg-white rounded-[10px] p-5 md:p-6" style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)" }}>
         <div className="mb-4">
             <h2 className="text-[18px] font-[700] text-[#111827]">{title}</h2>
-            {description && <p className="text-[12px] text-[#6B7280] mt-1">{description}</p>}
+            {description && <p className="text-[12px] text-[#4B5563] mt-1">{description}</p>}
         </div>
         {children}
     </div>
@@ -932,10 +932,10 @@ const Field = ({ label, children, help }) => (
 );
 
 const Toggle = ({ label, checked, onChange, description, disabled = false }) => (
-    <div className={`flex items-start justify-between gap-3 border border-[#E5E7EB] rounded-[8px] px-3 py-3 ${disabled ? "opacity-50" : ""}`}>
+    <div className={`flex items-start justify-between gap-3 border border-[#D5DCE6] rounded-[8px] px-3 py-3 ${disabled ? "opacity-50" : ""}`}>
         <div>
             <p className="text-[13px] font-[700] text-[#111827]">{label}</p>
-            {description && <p className="text-[11px] text-[#6B7280] mt-0.5">{description}</p>}
+            {description && <p className="text-[11px] text-[#4B5563] mt-0.5">{description}</p>}
         </div>
         <button
             type="button"
@@ -5260,7 +5260,7 @@ const Settings = () => {
             return "bg-[#FEF2F2] border-[#FCA5A5] text-[#991B1B]";
         }
 
-        return "bg-[#F9FAFB] border-[#D1D5DB] text-[#374151]";
+        return "bg-[#F1F4F9] border-[#D1D5DB] text-[#374151]";
     })();
     const labelSettings = settings?.labels || DEFAULT_SETTINGS.labels;
     const labelDefaults = (labelSettings && typeof labelSettings.defaults === "object")
@@ -5428,7 +5428,7 @@ const Settings = () => {
         return (
             <div className="w-full h-auto lg:pl-4 lg:pr-5 pt-6 pb-12">
                 <div className="bg-white rounded-[10px] p-6" style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)" }}>
-                    <p className="text-[14px] text-[#6B7280]">Unable to load settings data.</p>
+                    <p className="text-[14px] text-[#4B5563]">Unable to load settings data.</p>
                 </div>
             </div>
         );
@@ -5551,23 +5551,23 @@ const Settings = () => {
                     <SectionCard title="Notification Preferences v2" description="Advanced courier notifications with event/channel matrix, recipients, and deliverability controls.">
                         <div className="grid grid-cols-1 md:grid-cols-5 gap-3">
                             <div className="rounded-[8px] border border-[#D1D5DB] p-3">
-                                <p className="text-[11px] text-[#6B7280]">Email Sent ({lookbackDays}d)</p>
+                                <p className="text-[11px] text-[#4B5563]">Email Sent ({lookbackDays}d)</p>
                                 <p className="text-[18px] font-[700]">{Number(metricTotals.email_sent || 0)}</p>
                             </div>
                             <div className="rounded-[8px] border border-[#D1D5DB] p-3">
-                                <p className="text-[11px] text-[#6B7280]">Email Failed</p>
+                                <p className="text-[11px] text-[#4B5563]">Email Failed</p>
                                 <p className="text-[18px] font-[700]">{Number(metricTotals.email_failed || 0)}</p>
                             </div>
                             <div className="rounded-[8px] border border-[#D1D5DB] p-3">
-                                <p className="text-[11px] text-[#6B7280]">Suppressed</p>
+                                <p className="text-[11px] text-[#4B5563]">Suppressed</p>
                                 <p className="text-[18px] font-[700]">{Number(metricTotals.suppressed || 0)}</p>
                             </div>
                             <div className="rounded-[8px] border border-[#D1D5DB] p-3">
-                                <p className="text-[11px] text-[#6B7280]">In-App Sent</p>
+                                <p className="text-[11px] text-[#4B5563]">In-App Sent</p>
                                 <p className="text-[18px] font-[700]">{Number(metricTotals.in_app_sent || 0)}</p>
                             </div>
                             <div className="rounded-[8px] border border-[#D1D5DB] p-3">
-                                <p className="text-[11px] text-[#6B7280]">Rollout</p>
+                                <p className="text-[11px] text-[#4B5563]">Rollout</p>
                                 <p className="text-[14px] font-[700]">{notificationV2EnabledForVendor ? "v2 Active" : "Legacy Fallback"}</p>
                             </div>
                         </div>
@@ -5586,7 +5586,7 @@ const Settings = () => {
                         </div>
 
                         <div className="mt-4 flex items-center justify-between">
-                            <p className="text-[12px] text-[#6B7280]">Basic mode manages legacy email toggles. Advanced mode edits full event × channel matrix.</p>
+                            <p className="text-[12px] text-[#4B5563]">Basic mode manages legacy email toggles. Advanced mode edits full event × channel matrix.</p>
                             <button
                                 type="button"
                                 onClick={() => setNotificationBasicView((prev) => !prev)}
@@ -5609,7 +5609,7 @@ const Settings = () => {
                             </div>
                         ) : (
                             <div className="mt-4 rounded-[10px] border border-[#D1D5DB] overflow-hidden">
-                                <div className="grid grid-cols-[1.7fr_repeat(4,minmax(0,1fr))] bg-[#F8FAFC] border-b border-[#E5E7EB]">
+                                <div className="grid grid-cols-[1.7fr_repeat(4,minmax(0,1fr))] bg-[#F1F4F9] border-b border-[#D5DCE6]">
                                     <div className="px-3 py-2 text-[12px] font-[700]">Event</div>
                                     <div className="px-3 py-2 text-[12px] font-[700]">Client Email</div>
                                     <div className="px-3 py-2 text-[12px] font-[700]">Client In-App</div>
@@ -5620,19 +5620,19 @@ const Settings = () => {
                                     const supportsClient = Boolean(audienceMap && typeof audienceMap === "object" && audienceMap.client && typeof audienceMap.client === "object");
                                     const supportsInternal = Boolean(audienceMap && typeof audienceMap === "object" && audienceMap.internal && typeof audienceMap.internal === "object");
                                     return (
-                                        <div key={eventKey} className="grid grid-cols-[1.7fr_repeat(4,minmax(0,1fr))] border-b border-[#F1F5F9] last:border-b-0">
+                                        <div key={eventKey} className="grid grid-cols-[1.7fr_repeat(4,minmax(0,1fr))] border-b border-[#E3E8EF] last:border-b-0">
                                             <div className="px-3 py-2 text-[12px] font-[600]">{NOTIFICATION_EVENT_LABELS[eventKey] || eventKey}</div>
                                             <div className="px-3 py-2">
-                                                {supportsClient ? <input type="checkbox" checked={Boolean(notificationEventMatrix?.[eventKey]?.client?.email)} onChange={(e) => updateNotificationEventMatrix(eventKey, "client", "email", e.target.checked)} /> : <span className="text-[12px] text-[#6B7280]">-</span>}
+                                                {supportsClient ? <input type="checkbox" checked={Boolean(notificationEventMatrix?.[eventKey]?.client?.email)} onChange={(e) => updateNotificationEventMatrix(eventKey, "client", "email", e.target.checked)} /> : <span className="text-[12px] text-[#4B5563]">-</span>}
                                             </div>
                                             <div className="px-3 py-2">
-                                                {supportsClient ? <input type="checkbox" checked={Boolean(notificationEventMatrix?.[eventKey]?.client?.inApp)} onChange={(e) => updateNotificationEventMatrix(eventKey, "client", "inApp", e.target.checked)} /> : <span className="text-[12px] text-[#6B7280]">-</span>}
+                                                {supportsClient ? <input type="checkbox" checked={Boolean(notificationEventMatrix?.[eventKey]?.client?.inApp)} onChange={(e) => updateNotificationEventMatrix(eventKey, "client", "inApp", e.target.checked)} /> : <span className="text-[12px] text-[#4B5563]">-</span>}
                                             </div>
                                             <div className="px-3 py-2">
-                                                {supportsInternal ? <input type="checkbox" checked={Boolean(notificationEventMatrix?.[eventKey]?.internal?.email)} onChange={(e) => updateNotificationEventMatrix(eventKey, "internal", "email", e.target.checked)} /> : <span className="text-[12px] text-[#6B7280]">-</span>}
+                                                {supportsInternal ? <input type="checkbox" checked={Boolean(notificationEventMatrix?.[eventKey]?.internal?.email)} onChange={(e) => updateNotificationEventMatrix(eventKey, "internal", "email", e.target.checked)} /> : <span className="text-[12px] text-[#4B5563]">-</span>}
                                             </div>
                                             <div className="px-3 py-2">
-                                                {supportsInternal ? <input type="checkbox" checked={Boolean(notificationEventMatrix?.[eventKey]?.internal?.inApp)} onChange={(e) => updateNotificationEventMatrix(eventKey, "internal", "inApp", e.target.checked)} /> : <span className="text-[12px] text-[#6B7280]">-</span>}
+                                                {supportsInternal ? <input type="checkbox" checked={Boolean(notificationEventMatrix?.[eventKey]?.internal?.inApp)} onChange={(e) => updateNotificationEventMatrix(eventKey, "internal", "inApp", e.target.checked)} /> : <span className="text-[12px] text-[#4B5563]">-</span>}
                                             </div>
                                         </div>
                                     );
@@ -5773,7 +5773,7 @@ const Settings = () => {
             return (
                 <div className="space-y-4">
                     <SectionCard title="Service Capabilities" description="Configure operational service behavior and request controlled capability enablement.">
-                        <p className="text-[12px] text-[#6B7280] mb-3">COD capability applies to domestic routes only.</p>
+                        <p className="text-[12px] text-[#4B5563] mb-3">COD capability applies to domestic routes only.</p>
 
                         <div className={`rounded-[10px] border px-4 py-3 ${codStatusTone}`}>
                             <p className="text-[13px] font-[700]">{codCapabilityCategoryLabel} COD Capability Status: {codCapabilityStatusLabel}</p>
@@ -5862,7 +5862,7 @@ const Settings = () => {
             if (!canViewLabels) {
                 return (
                     <SectionCard title="Label Access" description="Permissions required to view label settings.">
-                        <p className="text-[12px] text-[#6B7280]">
+                        <p className="text-[12px] text-[#4B5563]">
                             You do not have permission to view label settings. Contact an admin to grant label access.
                         </p>
                     </SectionCard>
@@ -5882,11 +5882,11 @@ const Settings = () => {
                             <p className="text-[12px] text-[#B91C1C] mb-2">{labelCatalogError}</p>
                         )}
                         {labelCatalogBusy && (
-                            <p className="text-[11px] text-[#6B7280] mb-2">Refreshing label catalog...</p>
+                            <p className="text-[11px] text-[#4B5563] mb-2">Refreshing label catalog...</p>
                         )}
 
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                            <div className="border border-[#E5E7EB] rounded-[10px] p-3">
+                            <div className="border border-[#D5DCE6] rounded-[10px] p-3">
                                 <p className="text-[13px] font-[700] text-[#111827]">Domestic Defaults</p>
                                 <div className="mt-3 grid grid-cols-1 gap-3">
                                     <Field label="Default Template">
@@ -5921,7 +5921,7 @@ const Settings = () => {
                                     </Field>
                                 </div>
                             </div>
-                            <div className="border border-[#E5E7EB] rounded-[10px] p-3">
+                            <div className="border border-[#D5DCE6] rounded-[10px] p-3">
                                 <p className="text-[13px] font-[700] text-[#111827]">international Defaults</p>
                                 <div className="mt-3 grid grid-cols-1 gap-3">
                                     <Field label="Default Template">
@@ -6072,7 +6072,7 @@ const Settings = () => {
 
                         <div className="mt-4 space-y-2">
                             {labelSizes.length === 0 && (
-                                <p className="text-[11px] text-[#6B7280]">No label sizes configured yet.</p>
+                                <p className="text-[11px] text-[#4B5563]">No label sizes configured yet.</p>
                             )}
 
                             {labelSizes.map((size) => {
@@ -6087,7 +6087,7 @@ const Settings = () => {
                                 const sizeBusy = labelSizeSaveBusyId === size.id;
 
                                 return (
-                                    <div key={`label-size-${size.id}`} className="border border-[#E5E7EB] rounded-[10px] p-3">
+                                    <div key={`label-size-${size.id}`} className="border border-[#D5DCE6] rounded-[10px] p-3">
                                         <div className="grid grid-cols-1 md:grid-cols-7 gap-3 items-end">
                                             <Field label="Name">
                                                 <input
@@ -6181,7 +6181,7 @@ const Settings = () => {
                                             </div>
                                         </div>
                                         {draft.isSystem && (
-                                            <p className="mt-2 text-[11px] text-[#6B7280]">System sizes cannot be edited or removed.</p>
+                                            <p className="mt-2 text-[11px] text-[#4B5563]">System sizes cannot be edited or removed.</p>
                                         )}
                                     </div>
                                 );
@@ -6334,7 +6334,7 @@ const Settings = () => {
 
                         <div className="mt-4 space-y-2">
                             {labelTemplates.length === 0 && (
-                                <p className="text-[11px] text-[#6B7280]">No label templates yet. Create one above.</p>
+                                <p className="text-[11px] text-[#4B5563]">No label templates yet. Create one above.</p>
                             )}
 
                             {labelTemplates.map((template) => {
@@ -6350,7 +6350,7 @@ const Settings = () => {
                                 const isSystem = Boolean(draft.isSystem);
 
                                 return (
-                                    <div key={`label-template-${template.id}`} className="border border-[#E5E7EB] rounded-[10px] p-3">
+                                    <div key={`label-template-${template.id}`} className="border border-[#D5DCE6] rounded-[10px] p-3">
                                         <div className="grid grid-cols-1 lg:grid-cols-7 gap-3 items-end">
                                             <Field label="Name">
                                                 <input
@@ -6365,7 +6365,7 @@ const Settings = () => {
                                             </Field>
                                             <Field label="Type">
                                                 <input
-                                                    className="w-full h-[38px] rounded-[8px] border border-[#D1D5DB] bg-[#F9FAFB]"
+                                                    className="w-full h-[38px] rounded-[8px] border border-[#D1D5DB] bg-[#F1F4F9]"
                                                     value={titleCase(template.template_type || "")}
                                                     disabled={true}
                                                 />
@@ -6460,7 +6460,7 @@ const Settings = () => {
                                                 )}
                                             </div>
                                         </div>
-                                        <p className="mt-2 text-[11px] text-[#6B7280]">
+                                        <p className="mt-2 text-[11px] text-[#4B5563]">
                                             Template ID: {template.id} • Category: {titleCase(template.category_scope || "all")}
                                         </p>
                                     </div>
@@ -6488,10 +6488,10 @@ const Settings = () => {
                     <div className="bg-white rounded-[10px] p-4" style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)" }}>
                         <div className="flex flex-wrap items-center justify-between gap-3">
                             <div>
-                                <p className="text-[12px] text-[#6B7280] font-[700] uppercase tracking-wide">Pricing Category</p>
+                                <p className="text-[12px] text-[#4B5563] font-[700] uppercase tracking-wide">Pricing Category</p>
                                 <p className="text-[12px] text-[#475569] mt-1">Switch between Domestic and International pricing using URL-based tabs.</p>
                             </div>
-                            <div className="inline-flex rounded-[8px] border border-[#D1D5DB] p-1 bg-[#F8FAFC]">
+                            <div className="inline-flex rounded-[8px] border border-[#D1D5DB] p-1 bg-[#F1F4F9]">
                                 {visiblePricingCategoryOptions.map((item) => (
                                     <button
                                         key={`pricing-category-tab-${item.key}`}
@@ -6513,7 +6513,7 @@ const Settings = () => {
 
                     <div className="grid grid-cols-1 xl:grid-cols-[300px_minmax(0,1fr)] gap-5">
                         <div className="bg-white rounded-[10px] p-4 h-fit" style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)" }}>
-                            <p className="text-[12px] text-[#6B7280] font-[700] uppercase tracking-wide mb-3">Pricing Topics</p>
+                            <p className="text-[12px] text-[#4B5563] font-[700] uppercase tracking-wide mb-3">Pricing Topics</p>
                             <div className="space-y-2">
                                 {PRICING_TOPIC_CONFIG.map((topic) => (
                                     <button
@@ -6535,7 +6535,7 @@ const Settings = () => {
                             <div className="space-y-4">
                             {activePricingTopic === "currency-formula" && (
                                 <div id="pricing-topic-currency-formula" className="grid grid-cols-1 lg:grid-cols-2 gap-4 scroll-mt-24">
-                                    <div className="border border-[#E5E7EB] rounded-[10px] p-3 bg-[#F8FAFC]">
+                                    <div className="border border-[#D5DCE6] rounded-[10px] p-3 bg-[#F1F4F9]">
                                         <p className="text-[13px] font-[700] text-[#111827] mb-2">Currency Localization</p>
                                         <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
                                             <Field label="Base Currency">
@@ -6614,7 +6614,7 @@ const Settings = () => {
                                         </div>
                                     </div>
 
-                                    <div className="border border-[#E5E7EB] rounded-[10px] p-3 bg-[#F8FAFC]">
+                                    <div className="border border-[#D5DCE6] rounded-[10px] p-3 bg-[#F1F4F9]">
                                         <p className="text-[13px] font-[700] text-[#111827] mb-2">Formula Controls ({titleCase(activePricingCategory)})</p>
                                         <div className="grid grid-cols-2 gap-2">
                                             <Field label="Volumetric Divisor">
@@ -6648,10 +6648,10 @@ const Settings = () => {
                             )}
 
                             {activePricingTopic === "policy-modules" && (
-                                <div id="pricing-topic-policy-modules" className="mt-4 border border-[#E5E7EB] rounded-[10px] p-3 bg-[#F8FAFC] scroll-mt-24">
+                                <div id="pricing-topic-policy-modules" className="mt-4 border border-[#D5DCE6] rounded-[10px] p-3 bg-[#F1F4F9] scroll-mt-24">
                                     <p className="text-[13px] font-[700] text-[#111827] mb-2">Rule-Based Policy Modules ({titleCase(activePricingCategory)})</p>
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                                        <div className="rounded-[8px] border border-[#E5E7EB] bg-white p-3 md:col-span-2">
+                                        <div className="rounded-[8px] border border-[#D5DCE6] bg-white p-3 md:col-span-2">
                                             <p className="text-[12px] font-[700] text-[#111827]">Speed/ETA Explicit Tier Engine</p>
                                             <p className="text-[11px] text-[#64748B] mt-1">Manage your own tiers with explicit ETA ranges, constraints, and optional tier price multipliers.</p>
                                             <div className="mt-2 flex flex-wrap gap-3">
@@ -6691,7 +6691,7 @@ const Settings = () => {
                                             <div className="mt-3 overflow-x-auto">
                                                 <table className="w-full min-w-[1200px] text-[12px]">
                                                     <thead>
-                                                        <tr className="bg-[#F8FAFC] text-left border border-[#E5E7EB]">
+                                                        <tr className="bg-[#F1F4F9] text-left border border-[#D5DCE6]">
                                                             <th className="px-2 py-2">Tier</th>
                                                             <th className="px-2 py-2">Enabled</th>
                                                             <th className="px-2 py-2">ETA Label</th>
@@ -6709,7 +6709,7 @@ const Settings = () => {
                                                         {activeSpeedEtaTierRows.map((tier) => {
                                                             const tierRow = tier.row || {};
                                                             return (
-                                                                <tr key={`speed-eta-tier-${tier.key}`} className="border-x border-b border-[#E5E7EB]">
+                                                                <tr key={`speed-eta-tier-${tier.key}`} className="border-x border-b border-[#D5DCE6]">
                                                                     <td className="px-2 py-2 font-[700] text-[#0F172A]">{tier.key}</td>
                                                                     <td className="px-2 py-2">
                                                                         <input
@@ -6746,7 +6746,7 @@ const Settings = () => {
                                                 {activeSpeedEtaTierRows.map((tier) => {
                                                     const tierRow = tier.row || {};
                                                     return (
-                                                        <div key={`speed-eta-tier-list-${tier.key}`} className="rounded-[8px] border border-[#E5E7EB] p-2">
+                                                        <div key={`speed-eta-tier-list-${tier.key}`} className="rounded-[8px] border border-[#D5DCE6] p-2">
                                                             <p className="text-[11px] font-[700] text-[#0F172A]">{tierRow?.etaLabel || titleCase(tier.key)} Constraints</p>
                                                             <Field label="Allowed Pickup Days (1-7, comma-separated)">
                                                                 <input
@@ -6775,7 +6775,7 @@ const Settings = () => {
                                         </div>
 
                                         {activePricingCategory === "international" && (
-                                            <div className="rounded-[8px] border border-[#E5E7EB] bg-white p-3 md:col-span-2">
+                                            <div className="rounded-[8px] border border-[#D5DCE6] bg-white p-3 md:col-span-2">
                                                 <p className="text-[12px] font-[700] text-[#111827]">International Dimensions Engine</p>
                                                 <p className="text-[11px] text-[#64748B] mt-1">Enforce unit type, route class, handling class, and W2W option multipliers. Keys should match shipment inputs.</p>
                                                 <div className="mt-2 flex flex-wrap gap-3">
@@ -6843,7 +6843,7 @@ const Settings = () => {
                                                     </Field>
                                                 </div>
 
-                                                <div className="mt-3 rounded-[8px] border border-[#E5E7EB] p-3">
+                                                <div className="mt-3 rounded-[8px] border border-[#D5DCE6] p-3">
                                                     <p className="text-[11px] font-[700] text-[#111827]">W2W Option Policy</p>
                                                     <div className="mt-2 grid grid-cols-1 md:grid-cols-4 gap-2">
                                                         <label className="inline-flex items-center gap-2 text-[11px] font-[700] text-[#334155]">
@@ -6935,7 +6935,7 @@ const Settings = () => {
                                             </div>
                                         )}
 
-                                        <div className="rounded-[8px] border border-[#E5E7EB] bg-white p-3">
+                                        <div className="rounded-[8px] border border-[#D5DCE6] bg-white p-3">
                                             <p className="text-[12px] font-[700] text-[#111827]">Remote Area Surcharge</p>
                                             <label className="mt-2 inline-flex items-center gap-2 text-[11px] font-[700] text-[#334155]">
                                                 <input
@@ -6978,7 +6978,7 @@ const Settings = () => {
                                             </Field>
                                         </div>
 
-                                        <div className="rounded-[8px] border border-[#E5E7EB] bg-white p-3">
+                                        <div className="rounded-[8px] border border-[#D5DCE6] bg-white p-3">
                                             <p className="text-[12px] font-[700] text-[#111827]">Oversize / Overweight Rules</p>
                                             <label className="mt-2 inline-flex items-center gap-2 text-[11px] font-[700] text-[#334155]">
                                                 <input
@@ -6998,7 +6998,7 @@ const Settings = () => {
                                             </div>
                                         </div>
 
-                                        <div className="rounded-[8px] border border-[#E5E7EB] bg-white p-3">
+                                        <div className="rounded-[8px] border border-[#D5DCE6] bg-white p-3">
                                             <p className="text-[12px] font-[700] text-[#111827]">Peak Hour / Holiday Surcharges</p>
                                             <label className="mt-2 inline-flex items-center gap-2 text-[11px] font-[700] text-[#334155]">
                                                 <input
@@ -7027,7 +7027,7 @@ const Settings = () => {
                                         </div>
 
                                         {activePricingCategory === "domestic" && (
-                                            <div className="rounded-[8px] border border-[#E5E7EB] bg-white p-3">
+                                            <div className="rounded-[8px] border border-[#D5DCE6] bg-white p-3">
                                                 <p className="text-[12px] font-[700] text-[#111827]">COD and Minimum Charge Guardrail</p>
                                                 <label className="mt-2 inline-flex items-center gap-2 text-[11px] font-[700] text-[#334155]">
                                                     <input
@@ -7057,7 +7057,7 @@ const Settings = () => {
                                             </div>
                                         )}
 
-                                        <div className="rounded-[8px] border border-[#E5E7EB] bg-white p-3">
+                                        <div className="rounded-[8px] border border-[#D5DCE6] bg-white p-3">
                                             <p className="text-[12px] font-[700] text-[#111827]">Quote Runtime Governance Guardrails</p>
                                             <p className="mt-1 text-[11px] text-[#64748B]">Lock quote-critical fields and enforce discount/floor controls at booking runtime.</p>
 
@@ -7070,7 +7070,7 @@ const Settings = () => {
                                                 Enable Quote Runtime Governance
                                             </label>
 
-                                            <div className="mt-3 rounded-[8px] border border-[#E5E7EB] p-2">
+                                            <div className="mt-3 rounded-[8px] border border-[#D5DCE6] p-2">
                                                 <label className="inline-flex items-center gap-2 text-[11px] font-[700] text-[#334155]">
                                                     <input
                                                         type="checkbox"
@@ -7155,7 +7155,7 @@ const Settings = () => {
                                                 </div>
                                             </div>
 
-                                            <div className="mt-3 rounded-[8px] border border-[#E5E7EB] p-2">
+                                            <div className="mt-3 rounded-[8px] border border-[#D5DCE6] p-2">
                                                 <label className="inline-flex items-center gap-2 text-[11px] font-[700] text-[#334155]">
                                                     <input
                                                         type="checkbox"
@@ -7212,7 +7212,7 @@ const Settings = () => {
                                                 </div>
                                             </div>
 
-                                            <div className="mt-3 rounded-[8px] border border-[#E5E7EB] p-2">
+                                            <div className="mt-3 rounded-[8px] border border-[#D5DCE6] p-2">
                                                 <label className="inline-flex items-center gap-2 text-[11px] font-[700] text-[#334155]">
                                                     <input
                                                         type="checkbox"
@@ -7254,7 +7254,7 @@ const Settings = () => {
                             )}
 
                             {activePricingTopic === "contracts" && (
-                                <div id="pricing-topic-contracts" className="mt-4 border border-[#E5E7EB] rounded-[10px] p-3 bg-white scroll-mt-24">
+                                <div id="pricing-topic-contracts" className="mt-4 border border-[#D5DCE6] rounded-[10px] p-3 bg-white scroll-mt-24">
                                     <div className="flex items-center justify-between gap-2">
                                         <div>
                                             <p className="text-[13px] font-[700] text-[#111827]">Customer Contract Pricing</p>
@@ -7313,7 +7313,7 @@ const Settings = () => {
                                                 const tiers = Array.isArray(contractRow.volumeTiers) ? contractRow.volumeTiers : [];
 
                                                 return (
-                                                    <div key={`contract-${activePricingCategory}-${contractIndex}`} className="rounded-[8px] border border-[#E5E7EB] p-3 bg-[#F8FAFC]">
+                                                    <div key={`contract-${activePricingCategory}-${contractIndex}`} className="rounded-[8px] border border-[#D5DCE6] p-3 bg-[#F1F4F9]">
                                                         <div className="flex items-center justify-between gap-2">
                                                             <p className="text-[12px] font-[700] text-[#111827]">Contract #{contractIndex + 1}</p>
                                                             <button
@@ -7387,7 +7387,7 @@ const Settings = () => {
                                                                 />
                                                             </Field>
                                                             <Field label="Contract Category (Locked)">
-                                                                <div className="h-[34px] w-full rounded-[8px] border border-[#D1D5DB] bg-[#F8FAFC] px-2 text-[12px] text-[#334155] flex items-center">
+                                                                <div className="h-[34px] w-full rounded-[8px] border border-[#D1D5DB] bg-[#F1F4F9] px-2 text-[12px] text-[#334155] flex items-center">
                                                                     {titleCase(activePricingCategory)}
                                                                 </div>
                                                             </Field>
@@ -7510,7 +7510,7 @@ const Settings = () => {
                                                             }} />
                                                         </Field>
 
-                                                        <div className="mt-2 rounded-[8px] border border-[#E5E7EB] bg-white p-2">
+                                                        <div className="mt-2 rounded-[8px] border border-[#D5DCE6] bg-white p-2">
                                                             <div className="flex items-center justify-between gap-2">
                                                                 <p className="text-[11px] font-[700] text-[#334155]">Volume Tiers</p>
                                                                 <button
@@ -7608,7 +7608,7 @@ const Settings = () => {
                             )}
 
                             {activePricingTopic === "service-catalog" && (
-                                <div id="pricing-topic-service-catalog" className="mt-4 border border-[#E5E7EB] rounded-[10px] p-3 bg-white scroll-mt-24">
+                                <div id="pricing-topic-service-catalog" className="mt-4 border border-[#D5DCE6] rounded-[10px] p-3 bg-white scroll-mt-24">
                                     <div className="flex items-center justify-between gap-2">
                                         <p className="text-[13px] font-[700] text-[#111827]">Service Catalog</p>
                                         <button
@@ -7623,7 +7623,7 @@ const Settings = () => {
                                     <div className="mt-2 overflow-x-auto">
                                         <table className="w-full min-w-[920px] text-[12px]">
                                             <thead>
-                                                <tr className="bg-[#F8FAFC] text-left border border-[#E5E7EB]">
+                                                <tr className="bg-[#F1F4F9] text-left border border-[#D5DCE6]">
                                                     <th className="px-2 py-2">Key</th>
                                                     <th className="px-2 py-2">Label</th>
                                                     <th className="px-2 py-2">Promised SLA (days)</th>
@@ -7634,7 +7634,7 @@ const Settings = () => {
                                             </thead>
                                             <tbody>
                                                 {activeServiceCatalogRows.map((row, index) => (
-                                                    <tr key={`${activePricingCategory}-service-${row?.key || index}`} className="border-x border-b border-[#E5E7EB]">
+                                                    <tr key={`${activePricingCategory}-service-${row?.key || index}`} className="border-x border-b border-[#D5DCE6]">
                                                         <td className="px-2 py-2">
                                                             <input
                                                                 className="h-[32px] w-full rounded-[8px] border border-[#D1D5DB] px-2"
@@ -7674,7 +7674,7 @@ const Settings = () => {
                             )}
 
                             {activePricingTopic === "governance" && (
-                                <div id="pricing-topic-governance" className="mt-4 border border-[#E5E7EB] rounded-[10px] p-3 bg-[#F8FAFC] scroll-mt-24">
+                                <div id="pricing-topic-governance" className="mt-4 border border-[#D5DCE6] rounded-[10px] p-3 bg-[#F1F4F9] scroll-mt-24">
                                     <p className="text-[13px] font-[700] text-[#111827] mb-2">Pricing Governance</p>
                                     <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                                         <label className="inline-flex items-center gap-2 text-[11px] font-[700] text-[#334155]">
@@ -7698,7 +7698,7 @@ const Settings = () => {
                                                         return (
                                                             <label
                                                                 key={`governance-approver-${roleName}`}
-                                                                className={`inline-flex items-center gap-1 rounded-[999px] border px-2 py-1 text-[11px] font-[700] ${isSelected ? "border-[#0955AC] bg-[#EFF6FF] text-[#0955AC]" : "border-[#E5E7EB] text-[#475569]"}`}
+                                                                className={`inline-flex items-center gap-1 rounded-[999px] border px-2 py-1 text-[11px] font-[700] ${isSelected ? "border-[#0955AC] bg-[#EFF6FF] text-[#0955AC]" : "border-[#D5DCE6] text-[#475569]"}`}
                                                             >
                                                                 <input
                                                                     type="checkbox"
@@ -7819,13 +7819,13 @@ const Settings = () => {
                                         <p className="mt-2 text-[11px] text-[#1E3A8A]">Approval, rejection, and rollback are delegated to SuperAdmin for this pricing category.</p>
                                     )}
                                     {!canPublishPricingChanges && !canReviewPricingPublish && (
-                                        <p className="mt-2 text-[11px] text-[#6B7280]">You do not have permission to run pricing governance actions.</p>
+                                        <p className="mt-2 text-[11px] text-[#4B5563]">You do not have permission to run pricing governance actions.</p>
                                     )}
 
-                                    <div className="mt-3 border border-[#E5E7EB] rounded-[8px] p-2 bg-white max-h-[180px] overflow-y-auto">
+                                    <div className="mt-3 border border-[#D5DCE6] rounded-[8px] p-2 bg-white max-h-[180px] overflow-y-auto">
                                         <p className="text-[12px] font-[700] text-[#111827] mb-1">Pricing Audit Trail</p>
                                         {(activePricingGovernance.changeLog || []).length === 0 && (
-                                            <p className="text-[11px] text-[#6B7280]">No governance events yet.</p>
+                                            <p className="text-[11px] text-[#4B5563]">No governance events yet.</p>
                                         )}
                                         {(activePricingGovernance.changeLog || []).map((entry, idx) => (
                                             <p key={`pricing-log-${idx}`} className="text-[11px] text-[#475569] mb-1">
@@ -7837,7 +7837,7 @@ const Settings = () => {
                             )}
 
                             {activePricingTopic === "rate-cards" && (
-                                <div id="pricing-topic-rate-cards" className="mt-4 border border-[#E5E7EB] rounded-[10px] p-3 bg-white scroll-mt-24">
+                                <div id="pricing-topic-rate-cards" className="mt-4 border border-[#D5DCE6] rounded-[10px] p-3 bg-white scroll-mt-24">
                                     <div className="flex flex-wrap items-center justify-between gap-2">
                                         <p className="text-[13px] font-[700] text-[#111827]">Rate Cards</p>
                                         <span className="inline-flex items-center h-[28px] px-3 rounded-[999px] bg-[#EFF6FF] text-[#1E3A8A] text-[11px] font-[700]">
@@ -7847,7 +7847,7 @@ const Settings = () => {
                                     <div className="mt-2 overflow-x-auto">
                                         <table className="w-max min-w-[1100px] text-[11px]">
                                             <thead>
-                                                <tr className="bg-[#F8FAFC] text-left border border-[#E5E7EB]">
+                                                <tr className="bg-[#F1F4F9] text-left border border-[#D5DCE6]">
                                                     <th className="px-2 py-2 min-w-[140px]">Label</th>
                                                     <th className="px-2 py-2 min-w-[180px]">Service Level</th>
                                                     <th className="px-2 py-2 min-w-[90px]">SLA Days</th>
@@ -7860,7 +7860,7 @@ const Settings = () => {
                                             </thead>
                                             <tbody>
                                                 {activePricingRows.map((row, index) => (
-                                                    <tr key={`${activePricingCategory}-${row?.id || index}`} className="border-x border-b border-[#E5E7EB]">
+                                                    <tr key={`${activePricingCategory}-${row?.id || index}`} className="border-x border-b border-[#D5DCE6]">
                                                         <td className="px-2 py-3"><input className="h-[44px] w-full rounded-[8px] border border-[#D1D5DB] bg-white px-2 text-[#0F172A] placeholder:text-[#64748B]" value={String(row?.label || "")} onChange={(e) => updatePricingTier(activePricingCategory, index, "label", e.target.value)} /></td>
                                                         <td className="px-2 py-3 min-w-[180px]">
                                                             <select
@@ -7894,7 +7894,7 @@ const Settings = () => {
                                         </button>
                                     </div>
 
-                                    <div className="mt-4 border border-[#E2E8F0] rounded-[10px] p-3 bg-[#F8FAFC]">
+                                    <div className="mt-4 border border-[#D5DCE6] rounded-[10px] p-3 bg-[#F1F4F9]">
                                         <div className="flex flex-wrap items-center justify-between gap-2">
                                             <div>
                                                 <p className="text-[13px] font-[700] text-[#111827]">Bulk Import (Advanced)</p>
@@ -7960,21 +7960,21 @@ const Settings = () => {
                                         </div>
 
                                         {pricingImportResult && (
-                                            <div className="mt-3 border border-[#E2E8F0] rounded-[8px] p-3 bg-white">
+                                            <div className="mt-3 border border-[#D5DCE6] rounded-[8px] p-3 bg-white">
                                                 <div className="grid grid-cols-1 md:grid-cols-4 gap-2">
-                                                    <div className="rounded-[8px] border border-[#E2E8F0] px-2 py-2">
+                                                    <div className="rounded-[8px] border border-[#D5DCE6] px-2 py-2">
                                                         <p className="text-[10px] text-[#64748B] uppercase tracking-wide">Detected</p>
                                                         <p className="text-[12px] font-[700] text-[#0F172A] mt-1">{String(pricingImportResult?.detectedFormat || "unknown").toUpperCase()}</p>
                                                     </div>
-                                                    <div className="rounded-[8px] border border-[#E2E8F0] px-2 py-2">
+                                                    <div className="rounded-[8px] border border-[#D5DCE6] px-2 py-2">
                                                         <p className="text-[10px] text-[#64748B] uppercase tracking-wide">Confidence</p>
                                                         <p className="text-[12px] font-[700] text-[#0F172A] mt-1">{Math.round(Number(pricingImportResult?.confidence || 0) * 100)}%</p>
                                                     </div>
-                                                    <div className="rounded-[8px] border border-[#E2E8F0] px-2 py-2">
+                                                    <div className="rounded-[8px] border border-[#D5DCE6] px-2 py-2">
                                                         <p className="text-[10px] text-[#64748B] uppercase tracking-wide">Rows Parsed</p>
                                                         <p className="text-[12px] font-[700] text-[#0F172A] mt-1">{Number(pricingImportResult?.rowsParsed || 0)} / {Number(pricingImportResult?.rowsScanned || 0)}</p>
                                                     </div>
-                                                    <div className="rounded-[8px] border border-[#E2E8F0] px-2 py-2">
+                                                    <div className="rounded-[8px] border border-[#D5DCE6] px-2 py-2">
                                                         <p className="text-[10px] text-[#64748B] uppercase tracking-wide">Patch Size</p>
                                                         <p className="text-[12px] font-[700] text-[#0F172A] mt-1">
                                                             {Number(pricingImportResult?.summary?.zoneCount || 0)} zones, {Number(pricingImportResult?.summary?.categoryCount || 0)} tiers, {Number(pricingImportResult?.summary?.laneCount || 0)} lanes
@@ -8071,11 +8071,11 @@ const Settings = () => {
                                                 )}
 
                                                 {(pricingImportResult?.sampleRows || []).length > 0 && (
-                                                    <div className="mt-2 rounded-[8px] border border-[#E2E8F0] p-2">
+                                                    <div className="mt-2 rounded-[8px] border border-[#D5DCE6] p-2">
                                                         <p className="text-[11px] font-[700] text-[#111827]">Parsed Row Sample</p>
                                                         <div className="mt-1 grid grid-cols-1 md:grid-cols-2 gap-2">
                                                             {(pricingImportResult?.sampleRows || []).slice(0, 4).map((sample, idx) => (
-                                                                <div key={`import-sample-${idx}`} className="rounded-[6px] bg-[#F8FAFC] px-2 py-1 border border-[#E2E8F0]">
+                                                                <div key={`import-sample-${idx}`} className="rounded-[6px] bg-[#F1F4F9] px-2 py-1 border border-[#D5DCE6]">
                                                                     <p className="text-[11px] text-[#334155]">City: {String(sample?.city || "-")}</p>
                                                                     <p className="text-[11px] text-[#334155]">Zone: {String(sample?.zone || "-")}</p>
                                                                     <p className="text-[11px] text-[#334155]">Service: {String(sample?.serviceLevelKey || "-")}</p>
@@ -8098,7 +8098,7 @@ const Settings = () => {
                             )}
 
                             {activePricingTopic === "zone-master" && (
-                                <div id="pricing-topic-zone-master" className="mt-4 border border-[#E5E7EB] rounded-[10px] p-3 bg-white scroll-mt-24">
+                                <div id="pricing-topic-zone-master" className="mt-4 border border-[#D5DCE6] rounded-[10px] p-3 bg-white scroll-mt-24">
                                     <div className="flex flex-wrap items-center justify-between gap-2">
                                         <div>
                                             <p className="text-[13px] font-[700] text-[#111827]">Zone Master ({titleCase(activePricingCategory)})</p>
@@ -8124,7 +8124,7 @@ const Settings = () => {
                                     <div className="mt-2 overflow-x-auto">
                                         <table className="w-full min-w-[560px] text-[12px]">
                                             <thead>
-                                                <tr className="bg-[#F8FAFC] text-left border border-[#E5E7EB]">
+                                                <tr className="bg-[#F1F4F9] text-left border border-[#D5DCE6]">
                                                     <th className="px-2 py-2">Zone Label</th>
                                                     <th className="px-2 py-2">Zone Key</th>
                                                     <th className="px-2 py-2">Active</th>
@@ -8133,7 +8133,7 @@ const Settings = () => {
                                             </thead>
                                             <tbody>
                                                 {activePricingZones.map((zone, index) => (
-                                                    <tr key={`zone-master-${zone?.key || index}`} className="border-x border-b border-[#E5E7EB]">
+                                                    <tr key={`zone-master-${zone?.key || index}`} className="border-x border-b border-[#D5DCE6]">
                                                         <td className="px-2 py-2">
                                                             <input
                                                                 className="h-[32px] w-full rounded-[8px] border border-[#D1D5DB] bg-white px-2 text-[#0F172A] placeholder:text-[#64748B]"
@@ -8142,7 +8142,7 @@ const Settings = () => {
                                                             />
                                                         </td>
                                                         <td className="px-2 py-2">
-                                                            <span className="inline-flex h-[32px] items-center rounded-[8px] border border-[#E5E7EB] bg-[#F8FAFC] px-2 text-[11px] font-[700] text-[#334155]">{String(zone?.key || "")}</span>
+                                                            <span className="inline-flex h-[32px] items-center rounded-[8px] border border-[#D5DCE6] bg-[#F1F4F9] px-2 text-[11px] font-[700] text-[#334155]">{String(zone?.key || "")}</span>
                                                         </td>
                                                         <td className="px-2 py-2">
                                                             <label className="inline-flex items-center gap-2 text-[11px] font-[700] text-[#334155]">
@@ -8172,7 +8172,7 @@ const Settings = () => {
                             )}
 
                             {activePricingTopic === "lane-matrix" && (
-                                <div id="pricing-topic-lane-matrix" className="mt-4 border border-[#E5E7EB] rounded-[10px] p-3 bg-white scroll-mt-24">
+                                <div id="pricing-topic-lane-matrix" className="mt-4 border border-[#D5DCE6] rounded-[10px] p-3 bg-white scroll-mt-24">
                                     <div className="flex flex-wrap items-center justify-between gap-2">
                                         <p className="text-[13px] font-[700] text-[#111827]">Lane Matrix Pricing</p>
                                         <label className="inline-flex items-center gap-2 text-[11px] font-[700] text-[#334155]">
@@ -8189,7 +8189,7 @@ const Settings = () => {
                                     <div className="mt-2 overflow-x-auto">
                                         <table className="w-max min-w-[2100px] text-[11px]">
                                             <thead>
-                                                <tr className="bg-[#F8FAFC] text-left border border-[#E5E7EB]">
+                                                <tr className="bg-[#F1F4F9] text-left border border-[#D5DCE6]">
                                                     <th className="px-2 py-2 min-w-[160px]">Origin Zone</th>
                                                     <th className="px-2 py-2 min-w-[160px]">Destination Zone</th>
                                                     <th className="px-2 py-2 min-w-[160px]">Service Level</th>
@@ -8209,7 +8209,7 @@ const Settings = () => {
                                             </thead>
                                             <tbody>
                                                 {activeLaneRows.map((row, index) => (
-                                                    <tr key={`${activePricingCategory}-lane-${row?.id || index}`} className="border-x border-b border-[#E5E7EB]">
+                                                    <tr key={`${activePricingCategory}-lane-${row?.id || index}`} className="border-x border-b border-[#D5DCE6]">
                                                         <td className="px-2 py-3 min-w-[160px]">
                                                             <select
                                                                 className="h-[44px] w-full min-w-[140px] rounded-[8px] border border-[#D1D5DB] bg-white px-2 text-[#0F172A]"
@@ -8283,7 +8283,7 @@ const Settings = () => {
                             )}
 
                             {activePricingTopic === "preview" && (
-                                <div id="pricing-topic-preview" className="mt-4 border border-[#E5E7EB] rounded-[10px] p-3 bg-[#F8FAFC] scroll-mt-24">
+                                <div id="pricing-topic-preview" className="mt-4 border border-[#D5DCE6] rounded-[10px] p-3 bg-[#F1F4F9] scroll-mt-24">
                                     <p className="text-[13px] font-[700] text-[#111827] mb-2">Formula Validation Preview</p>
                                     <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
                                         <Field label="Weight (kg)"><input type="number" min={0.1} step="0.1" className="h-[34px] w-full rounded-[8px] border border-[#D1D5DB] px-2 text-[12px]" value={Number(pricingPreviewInput.weightKg || 0)} onChange={(e) => setPricingPreviewInput((prev) => ({ ...prev, weightKg: Number(e.target.value || 0) }))} /></Field>
@@ -8294,7 +8294,7 @@ const Settings = () => {
 
                                     <div className="mt-3 space-y-2">
                                         {pricingPreviewRows.map((row) => (
-                                            <div key={`preview-${row.id}`} className="border border-[#E5E7EB] rounded-[8px] p-2 bg-white">
+                                            <div key={`preview-${row.id}`} className="border border-[#D5DCE6] rounded-[8px] p-2 bg-white">
                                                 <p className="text-[12px] font-[700] text-[#111827]">{row.label} ({row.slaDays} day{row.slaDays > 1 ? "s" : ""})</p>
                                                 <p className="text-[11px] text-[#475569] mt-1">Service Level: {row.serviceLevelLabel} • Cutoff {row.cutoffTime}</p>
                                                 <p className="text-[11px] text-[#475569] mt-1">Chargeable Weight: {row.chargeableWeight} kg</p>
@@ -8303,7 +8303,7 @@ const Settings = () => {
                                             </div>
                                         ))}
                                         {pricingPreviewRows.length === 0 && (
-                                            <p className="text-[11px] text-[#6B7280]">No pricing tiers configured for this category.</p>
+                                            <p className="text-[11px] text-[#4B5563]">No pricing tiers configured for this category.</p>
                                         )}
                                     </div>
                                 </div>
@@ -8319,7 +8319,7 @@ const Settings = () => {
         return (
             <div className="grid grid-cols-1 xl:grid-cols-[300px_1fr] gap-5">
                 <div className="bg-white rounded-[10px] p-4 h-fit" style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)" }}>
-                    <p className="text-[12px] text-[#6B7280] font-[700] uppercase tracking-wide mb-3">Team Access Topics</p>
+                    <p className="text-[12px] text-[#4B5563] font-[700] uppercase tracking-wide mb-3">Team Access Topics</p>
                     <div className="space-y-2">
                         {TEAM_ACCESS_TOPIC_CONFIG.map((topic) => (
                             <button
@@ -8340,7 +8340,7 @@ const Settings = () => {
                 <SectionCard title="Team Access Control" description="Set role powers for key operational decisions.">
                     {activeTeamAccessTopic === "policy-controls" && (
                         <div className="space-y-4">
-                            <div className="border border-[#E5E7EB] rounded-[10px] p-4 bg-[#FAFBFD]">
+                            <div className="border border-[#D5DCE6] rounded-[10px] p-4 bg-[#FAFBFD]">
                                 <button
                                     type="button"
                                     onClick={() => toggleTeamPolicyPanel("basic")}
@@ -8348,9 +8348,9 @@ const Settings = () => {
                                 >
                                     <div>
                                         <p className="text-[14px] font-[700] text-[#111827]">Core Team Policy Toggles</p>
-                                        <p className="text-[12px] text-[#6B7280] mt-1">Quick operational gates for cancellation, reassignment, rates, and 2FA enforcement.</p>
+                                        <p className="text-[12px] text-[#4B5563] mt-1">Quick operational gates for cancellation, reassignment, rates, and 2FA enforcement.</p>
                                     </div>
-                                    <ChevronDown size={16} className={`text-[#6B7280] transition-transform ${teamPolicyPanels.basic ? "rotate-180" : ""}`} />
+                                    <ChevronDown size={16} className={`text-[#4B5563] transition-transform ${teamPolicyPanels.basic ? "rotate-180" : ""}`} />
                                 </button>
 
                                 {teamPolicyPanels.basic && (
@@ -8362,7 +8362,7 @@ const Settings = () => {
                                             <Toggle label="Enforce 2FA For All Staff" checked={settings.team.enforce2FA} onChange={(next) => updateValue("team", "enforce2FA", next)} />
                                         </div>
 
-                                        <div className="border border-[#E5E7EB] rounded-[8px] p-3 bg-white">
+                                        <div className="border border-[#D5DCE6] rounded-[8px] p-3 bg-white">
                                             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                                                 <Toggle
                                                     label="Enable Separation of Duties (SoD)"
@@ -8378,7 +8378,7 @@ const Settings = () => {
                                                     const allPermissionsAvailable = permissions.every((permission) => teamPermissionOptions.includes(permission));
 
                                                     return (
-                                                        <div key={rule?.key || `sod_rule_${index}`} className="border border-[#E5E7EB] rounded-[8px] p-2">
+                                                        <div key={rule?.key || `sod_rule_${index}`} className="border border-[#D5DCE6] rounded-[8px] p-2">
                                                             <div className="flex items-center justify-between gap-2">
                                                                 <p className="text-[12px] font-[700] text-[#111827]">{rule?.label || "Toxic Combination"}</p>
                                                                 <label className="inline-flex items-center gap-1 text-[11px] font-[700] text-[#374151]">
@@ -8418,7 +8418,7 @@ const Settings = () => {
                                             </div>
                                         </div>
 
-                                        <div className="border border-[#E5E7EB] rounded-[8px] p-3 bg-white">
+                                        <div className="border border-[#D5DCE6] rounded-[8px] p-3 bg-white">
                                             <p className="text-[13px] font-[700] text-[#111827] mb-2">Temporary Access and JIT Elevation</p>
 
                                             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -8471,7 +8471,7 @@ const Settings = () => {
                                             </div>
 
                                             <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 mt-3">
-                                                <div className="border border-[#E5E7EB] rounded-[8px] p-2">
+                                                <div className="border border-[#D5DCE6] rounded-[8px] p-2">
                                                     <p className="text-[12px] font-[700] text-[#111827] mb-1">Request Temporary Admin</p>
                                                     <div className="grid grid-cols-1 gap-2">
                                                         <input
@@ -8506,7 +8506,7 @@ const Settings = () => {
                                                     </div>
                                                 </div>
 
-                                                <div className="border border-[#E5E7EB] rounded-[8px] p-2 bg-[#FFF7ED]">
+                                                <div className="border border-[#D5DCE6] rounded-[8px] p-2 bg-[#FFF7ED]">
                                                     <p className="text-[12px] font-[700] text-[#9A3412] mb-1">Break-Glass Emergency Access</p>
                                                     <div className="grid grid-cols-1 gap-2">
                                                         <label className="inline-flex items-center gap-2 text-[11px] text-[#7C2D12]">
@@ -8594,15 +8594,15 @@ const Settings = () => {
                                                 </div>
                                             </div>
 
-                                            <div className="mt-3 border border-[#E5E7EB] rounded-[8px] p-2 bg-white">
+                                            <div className="mt-3 border border-[#D5DCE6] rounded-[8px] p-2 bg-white">
                                                 <p className="text-[12px] font-[700] text-[#111827] mb-2">Temporary Access Queue</p>
                                                 {(temporaryAccessQueue || []).length === 0 && (
-                                                    <p className="text-[11px] text-[#6B7280]">No pending or active temporary grants.</p>
+                                                    <p className="text-[11px] text-[#4B5563]">No pending or active temporary grants.</p>
                                                 )}
 
                                                 <div className="space-y-2">
                                                     {(temporaryAccessQueue || []).map((grant) => (
-                                                        <div key={`jit-${grant.id}`} className="border border-[#E5E7EB] rounded-[8px] p-2">
+                                                        <div key={`jit-${grant.id}`} className="border border-[#D5DCE6] rounded-[8px] p-2">
                                                             <div className="flex items-center justify-between gap-2">
                                                                 <p className="text-[12px] font-[700] text-[#111827]">{titleCase(grant.grantType)} • {titleCase(grant.elevatedRoleName)}</p>
                                                                 <span className={`text-[10px] px-2 py-0.5 rounded-full font-[700] ${grant.status === "active" ? "bg-[#DCFCE7] text-[#166534]" : "bg-[#FEF3C7] text-[#92400E]"}`}>
@@ -8653,7 +8653,7 @@ const Settings = () => {
                                             </div>
                                         </div>
 
-                                        <div className="border border-[#E5E7EB] rounded-[8px] p-3 bg-white">
+                                        <div className="border border-[#D5DCE6] rounded-[8px] p-3 bg-white">
                                             <p className="text-[13px] font-[700] text-[#111827] mb-2">Session and Device Security</p>
 
                                             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -8755,7 +8755,7 @@ const Settings = () => {
                                                 </Field>
                                             </div>
 
-                                            <div className="mt-4 border-t border-[#E5E7EB] pt-4 mb-2">
+                                            <div className="mt-4 border-t border-[#D5DCE6] pt-4 mb-2">
                                                 <Toggle
                                                     label="Persist Step-Up on Trusted Devices"
                                                     description="Allows trusted devices to remember step-up verification across logins. If disabled, step-up always clears on logout."
@@ -8779,12 +8779,12 @@ const Settings = () => {
                                                 )}
                                             </div>
 
-                                            <div className="mt-3 border border-[#E5E7EB] rounded-[8px] p-2 bg-white">
+                                            <div className="mt-3 border border-[#D5DCE6] rounded-[8px] p-2 bg-white">
                                                 <p className="text-[12px] font-[700] text-[#111827] mb-1">Targeting: All Team Roles or Selected Members</p>
-                                                <p className="text-[11px] text-[#6B7280] mb-2">Use roles for broad policy and user IDs for specific employee exceptions.</p>
+                                                <p className="text-[11px] text-[#4B5563] mb-2">Use roles for broad policy and user IDs for specific employee exceptions.</p>
 
                                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                                                    <div className="border border-[#E5E7EB] rounded-[8px] p-2">
+                                                    <div className="border border-[#D5DCE6] rounded-[8px] p-2">
                                                         <p className="text-[11px] font-[700] text-[#111827] mb-2">Mandatory 2FA Roles</p>
                                                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-1">
                                                             {(teamRoleOptions || []).map((roleName) => {
@@ -8803,7 +8803,7 @@ const Settings = () => {
                                                         </div>
                                                     </div>
 
-                                                    <div className="border border-[#E5E7EB] rounded-[8px] p-2">
+                                                    <div className="border border-[#D5DCE6] rounded-[8px] p-2">
                                                         <p className="text-[11px] font-[700] text-[#111827] mb-2">Trusted Device Enforcement Roles</p>
                                                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-1">
                                                             {(teamRoleOptions || []).map((roleName) => {
@@ -8859,7 +8859,7 @@ const Settings = () => {
                                                 </div>
                                             </div>
 
-                                            <div className="mt-3 border border-[#E5E7EB] rounded-[8px] p-2">
+                                            <div className="mt-3 border border-[#D5DCE6] rounded-[8px] p-2">
                                                 <p className="text-[12px] font-[700] text-[#111827] mb-2">Concurrent Session Limits by Role</p>
                                                 <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
                                                     {(teamRoleOptions || []).map((roleName) => (
@@ -8877,7 +8877,7 @@ const Settings = () => {
                                                 </div>
                                             </div>
 
-                                            <div className="mt-3 border border-[#E5E7EB] rounded-[8px] p-3 bg-white">
+                                            <div className="mt-3 border border-[#D5DCE6] rounded-[8px] p-3 bg-white">
                                                 <p className="text-[12px] font-[700] text-[#111827]">Step-up Verification (Runtime)</p>
                                                 <p className="text-[11px] text-[#4B5563] mt-1">Runtime step-up challenge has moved to Profile Security for all account-level authentication checks.</p>
                                                 <button
@@ -8892,7 +8892,7 @@ const Settings = () => {
                                                 </button>
                                             </div>
 
-                                            <div className="mt-3 border border-[#E5E7EB] rounded-[8px] p-2 bg-white">
+                                            <div className="mt-3 border border-[#D5DCE6] rounded-[8px] p-2 bg-white">
                                                 <p className="text-[12px] font-[700] text-[#111827] mb-2">Access Review and Certification</p>
 
                                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -8965,11 +8965,11 @@ const Settings = () => {
                                                 <div className="mt-3">
                                                     <p className="text-[12px] font-[700] text-[#111827] mb-1">Pending Manager Certifications</p>
                                                     {(accessReviewQueue || []).length === 0 && (
-                                                        <p className="text-[11px] text-[#6B7280]">No pending access review certifications.</p>
+                                                        <p className="text-[11px] text-[#4B5563]">No pending access review certifications.</p>
                                                     )}
                                                     <div className="space-y-2">
                                                         {(accessReviewQueue || []).map((review) => (
-                                                            <div key={`ar-${review.id}`} className="border border-[#E5E7EB] rounded-[8px] p-2">
+                                                            <div key={`ar-${review.id}`} className="border border-[#D5DCE6] rounded-[8px] p-2">
                                                                 <div className="flex items-center justify-between gap-2">
                                                                     <p className="text-[12px] font-[700] text-[#111827]">
                                                                         {review.subjectUser?.name || "Unknown User"} • {String(review.cycleType || "monthly").toUpperCase()} • {review.cycleKey || "-"}
@@ -9005,7 +9005,7 @@ const Settings = () => {
                                                 </div>
                                             </div>
 
-                                            <div className="mt-3 border border-[#E5E7EB] rounded-[8px] p-3 bg-white">
+                                            <div className="mt-3 border border-[#D5DCE6] rounded-[8px] p-3 bg-white">
                                                 <p className="text-[12px] font-[700] text-[#111827]">API and Service Access</p>
                                                 <p className="text-[11px] text-[#4B5563] mt-1">Move credential issuance, scope governance, and service-account analytics to a dedicated workspace.</p>
                                                 <div className="mt-2 flex items-center justify-between gap-2">
@@ -9026,7 +9026,7 @@ const Settings = () => {
                                 )}
                             </div>
 
-                            <div className="border border-[#E5E7EB] rounded-[10px] p-4 bg-[#FAFBFD]">
+                            <div className="border border-[#D5DCE6] rounded-[10px] p-4 bg-[#FAFBFD]">
                                 <button
                                     type="button"
                                     onClick={() => toggleTeamPolicyPanel("approvalDualControl")}
@@ -9034,9 +9034,9 @@ const Settings = () => {
                                 >
                                     <div>
                                         <p className="text-[14px] font-[700] text-[#111827]">Approval and Dual Control</p>
-                                        <p className="text-[12px] text-[#6B7280] mt-1">Require maker-checker approvals for high-risk actions (cancellation, refunds, COD overrides, ownership transfer, and full client exports).</p>
+                                        <p className="text-[12px] text-[#4B5563] mt-1">Require maker-checker approvals for high-risk actions (cancellation, refunds, COD overrides, ownership transfer, and full client exports).</p>
                                     </div>
-                                    <ChevronDown size={16} className={`text-[#6B7280] transition-transform ${teamPolicyPanels.approvalDualControl ? "rotate-180" : ""}`} />
+                                    <ChevronDown size={16} className={`text-[#4B5563] transition-transform ${teamPolicyPanels.approvalDualControl ? "rotate-180" : ""}`} />
                                 </button>
 
                                 {teamPolicyPanels.approvalDualControl && (
@@ -9069,11 +9069,11 @@ const Settings = () => {
                                             </Field>
                                         </div>
 
-                                        <div className="mt-3 border border-[#E5E7EB] rounded-[8px] p-3 bg-white">
+                                        <div className="mt-3 border border-[#D5DCE6] rounded-[8px] p-3 bg-white">
                                             <p className="text-[13px] font-[700] text-[#111827] mb-2">Sensitive Action Thresholds</p>
 
                                             <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-                                                <div className="border border-[#E5E7EB] rounded-[8px] p-2">
+                                                <div className="border border-[#D5DCE6] rounded-[8px] p-2">
                                                     <Toggle
                                                         label="High-Value Cancellation"
                                                         checked={Boolean(settings.team?.approvalControl?.sensitiveActions?.high_value_cancellation?.enabled)}
@@ -9102,7 +9102,7 @@ const Settings = () => {
                                                     </div>
                                                 </div>
 
-                                                <div className="border border-[#E5E7EB] rounded-[8px] p-2">
+                                                <div className="border border-[#D5DCE6] rounded-[8px] p-2">
                                                     <Toggle
                                                         label="Refund Approval"
                                                         checked={Boolean(settings.team?.approvalControl?.sensitiveActions?.refund?.enabled)}
@@ -9150,7 +9150,7 @@ const Settings = () => {
                                                     </div>
                                                 </div>
 
-                                                <div className="border border-[#E5E7EB] rounded-[8px] p-2">
+                                                <div className="border border-[#D5DCE6] rounded-[8px] p-2">
                                                     <Toggle
                                                         label="COD Override Approval"
                                                         checked={Boolean(settings.team?.approvalControl?.sensitiveActions?.cod_override?.enabled)}
@@ -9198,7 +9198,7 @@ const Settings = () => {
                                                     </div>
                                                 </div>
 
-                                                <div className="border border-[#E5E7EB] rounded-[8px] p-2">
+                                                <div className="border border-[#D5DCE6] rounded-[8px] p-2">
                                                     <Toggle
                                                         label="Ownership Transfer"
                                                         checked={Boolean(settings.team?.approvalControl?.sensitiveActions?.ownership_transfer?.enabled)}
@@ -9216,7 +9216,7 @@ const Settings = () => {
                                                     </Field>
                                                 </div>
 
-                                                <div className="border border-[#E5E7EB] rounded-[8px] p-2">
+                                                <div className="border border-[#D5DCE6] rounded-[8px] p-2">
                                                     <Toggle
                                                         label="Full Client Export"
                                                         checked={Boolean(settings.team?.approvalControl?.sensitiveActions?.client_list_export?.enabled)}
@@ -9247,15 +9247,15 @@ const Settings = () => {
                                             </div>
                                         </div>
 
-                                        <div className="mt-3 border border-[#E5E7EB] rounded-[8px] p-3 bg-white">
+                                        <div className="mt-3 border border-[#D5DCE6] rounded-[8px] p-3 bg-white">
                                             <p className="text-[13px] font-[700] text-[#111827] mb-2">Sensitive Action Approval Queue</p>
                                             {(approvalQueue || []).length === 0 && (
-                                                <p className="text-[12px] text-[#6B7280]">No pending or approved requests waiting execution.</p>
+                                                <p className="text-[12px] text-[#4B5563]">No pending or approved requests waiting execution.</p>
                                             )}
 
                                             <div className="space-y-2">
                                                 {(approvalQueue || []).map((item) => (
-                                                    <div key={`approval-${item.id}`} className="border border-[#E5E7EB] rounded-[8px] p-2">
+                                                    <div key={`approval-${item.id}`} className="border border-[#D5DCE6] rounded-[8px] p-2">
                                                         <div className="flex items-center justify-between gap-2">
                                                             <p className="text-[12px] font-[700] text-[#111827]">{titleCase(item.actionKey || "action")}</p>
                                                             <span className={`text-[10px] px-2 py-0.5 rounded-full font-[700] ${item.status === "approved" ? "bg-[#DCFCE7] text-[#166534]" : "bg-[#FEF3C7] text-[#92400E]"}`}>
@@ -9296,7 +9296,7 @@ const Settings = () => {
                                 )}
                             </div>
 
-                            <div className="border border-[#E5E7EB] rounded-[10px] p-4 bg-[#FAFBFD]">
+                            <div className="border border-[#D5DCE6] rounded-[10px] p-4 bg-[#FAFBFD]">
                                 <div className="flex items-center justify-between gap-3">
                                     <button
                                         type="button"
@@ -9305,9 +9305,9 @@ const Settings = () => {
                                     >
                                         <div>
                                             <p className="text-[14px] font-[700] text-[#111827]">Advanced Permission Model</p>
-                                            <p className="text-[12px] text-[#6B7280]">Configure action-level permissions by resource, role scope, and sensitive field visibility.</p>
+                                            <p className="text-[12px] text-[#4B5563]">Configure action-level permissions by resource, role scope, and sensitive field visibility.</p>
                                         </div>
-                                        <ChevronDown size={16} className={`text-[#6B7280] transition-transform ${teamPolicyPanels.advancedModel ? "rotate-180" : ""}`} />
+                                        <ChevronDown size={16} className={`text-[#4B5563] transition-transform ${teamPolicyPanels.advancedModel ? "rotate-180" : ""}`} />
                                     </button>
                                     <button
                                         type="button"
@@ -9350,10 +9350,10 @@ const Settings = () => {
                                             </div>
                                         </div>
 
-                                        <div className="overflow-x-auto border border-[#E5E7EB] rounded-[8px] bg-white">
+                                        <div className="overflow-x-auto border border-[#D5DCE6] rounded-[8px] bg-white">
                                             <table className="w-full min-w-[760px] text-[12px]">
                                                 <thead>
-                                                    <tr className="bg-[#F9FAFB] text-left">
+                                                    <tr className="bg-[#F1F4F9] text-left">
                                                         <th className="px-3 py-2 font-[700] text-[#374151]">Resource</th>
                                                         {permissionActions.map((action) => (
                                                             <th key={action} className="px-3 py-2 font-[700] text-[#374151]">{titleCase(action)}</th>
@@ -9362,7 +9362,7 @@ const Settings = () => {
                                                 </thead>
                                                 <tbody>
                                                     {permissionResources.map((resource) => (
-                                                        <tr key={resource} className="border-t border-[#E5E7EB]">
+                                                        <tr key={resource} className="border-t border-[#D5DCE6]">
                                                             <td className="px-3 py-2 font-[700] text-[#111827]">{titleCase(resource)}</td>
                                                             {permissionActions.map((action) => (
                                                                 <td key={`${resource}-${action}`} className="px-3 py-2">
@@ -9379,14 +9379,14 @@ const Settings = () => {
                                             </table>
                                         </div>
 
-                                        <div className="mt-3 border border-[#E5E7EB] rounded-[8px] p-3 bg-white">
+                                        <div className="mt-3 border border-[#D5DCE6] rounded-[8px] p-3 bg-white">
                                             <p className="text-[13px] font-[700] text-[#111827] mb-2">Data Scope Controls</p>
 
                                             <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
                                                 <div>
                                                     <p className="text-[12px] font-[700] text-[#374151] mb-1">Region Restrictions (zones)</p>
                                                     <div className="flex flex-wrap gap-2">
-                                                        {scopeZoneOptions.length === 0 && <p className="text-[11px] text-[#6B7280]">No zone options configured.</p>}
+                                                        {scopeZoneOptions.length === 0 && <p className="text-[11px] text-[#4B5563]">No zone options configured.</p>}
                                                         {scopeZoneOptions.map((zone) => (
                                                             <label key={zone} className="inline-flex items-center gap-1 text-[12px] text-[#374151]">
                                                                 <input
@@ -9403,7 +9403,7 @@ const Settings = () => {
                                                 <div>
                                                     <p className="text-[12px] font-[700] text-[#374151] mb-1">Hub/Branch Restrictions</p>
                                                     <div className="flex flex-wrap gap-2">
-                                                        {scopeHubOptions.length === 0 && <p className="text-[11px] text-[#6B7280]">No hub options configured.</p>}
+                                                        {scopeHubOptions.length === 0 && <p className="text-[11px] text-[#4B5563]">No hub options configured.</p>}
                                                         {scopeHubOptions.map((hub) => (
                                                             <label key={hub} className="inline-flex items-center gap-1 text-[12px] text-[#374151]">
                                                                 <input
@@ -9429,8 +9429,8 @@ const Settings = () => {
                                                     Key accounts only
                                                 </label>
 
-                                                <div className="max-h-[160px] overflow-y-auto border border-[#E5E7EB] rounded-[8px] p-2">
-                                                    {scopeCustomerOptions.length === 0 && <p className="text-[11px] text-[#6B7280]">No customer accounts found.</p>}
+                                                <div className="max-h-[160px] overflow-y-auto border border-[#D5DCE6] rounded-[8px] p-2">
+                                                    {scopeCustomerOptions.length === 0 && <p className="text-[11px] text-[#4B5563]">No customer accounts found.</p>}
                                                     {scopeCustomerOptions.map((account) => (
                                                         <label key={account.id} className="block text-[12px] text-[#374151]">
                                                             <input
@@ -9488,7 +9488,7 @@ const Settings = () => {
                                                     </div>
                                                     {permissionEnvironments.map((environment) => (
                                                         <div key={`blocked-${environment}`} className="mb-1">
-                                                            <p className="text-[11px] font-[700] text-[#6B7280]">Blocked actions in {titleCase(environment)}</p>
+                                                            <p className="text-[11px] font-[700] text-[#4B5563]">Blocked actions in {titleCase(environment)}</p>
                                                             <div className="flex flex-wrap gap-2">
                                                                 {permissionActions.map((action) => (
                                                                     <label key={`${environment}-${action}`} className="inline-flex items-center gap-1 text-[11px] text-[#374151]">
@@ -9507,7 +9507,7 @@ const Settings = () => {
                                             </div>
                                         </div>
 
-                                        <div className="mt-3 border border-[#E5E7EB] rounded-[8px] p-3 bg-white">
+                                        <div className="mt-3 border border-[#D5DCE6] rounded-[8px] p-3 bg-white">
                                             <div className="flex items-center justify-between gap-2 mb-2">
                                                 <p className="text-[13px] font-[700] text-[#111827]">Policy Rules (ABAC)</p>
                                                 <button
@@ -9518,15 +9518,15 @@ const Settings = () => {
                                                     Add Rule
                                                 </button>
                                             </div>
-                                            <p className="text-[11px] text-[#6B7280] mb-2">Rules are evaluated with deny-over-allow priority. If any scoped rule exists for an action, at least one matching allow rule is required.</p>
+                                            <p className="text-[11px] text-[#4B5563] mb-2">Rules are evaluated with deny-over-allow priority. If any scoped rule exists for an action, at least one matching allow rule is required.</p>
 
                                             {activePermissionRolePolicy.constraints.policyRules.length === 0 && (
-                                                <p className="text-[12px] text-[#6B7280]">No ABAC rules configured for this role.</p>
+                                                <p className="text-[12px] text-[#4B5563]">No ABAC rules configured for this role.</p>
                                             )}
 
                                             <div className="space-y-2">
                                                 {activePermissionRolePolicy.constraints.policyRules.map((rule) => (
-                                                    <div key={rule.id} className="border border-[#E5E7EB] rounded-[8px] p-2">
+                                                    <div key={rule.id} className="border border-[#D5DCE6] rounded-[8px] p-2">
                                                         <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_110px_1fr_1fr_auto] gap-2 items-end">
                                                             <div>
                                                                 <label className="text-[11px] font-[700] text-[#374151]">Rule Label</label>
@@ -9692,13 +9692,13 @@ const Settings = () => {
                                             </div>
                                         </div>
 
-                                        <div className="mt-3 border border-[#E5E7EB] rounded-[8px] p-3 bg-white">
+                                        <div className="mt-3 border border-[#D5DCE6] rounded-[8px] p-3 bg-white">
                                             <p className="text-[13px] font-[700] text-[#111827] mb-2">Sensitive Field Visibility</p>
                                             <div className="space-y-2">
                                                 {sensitiveFieldKeys.map((fieldKey) => {
                                                     const visibleTo = settings.team?.permissionModel?.fieldVisibility?.[fieldKey]?.visibleToRoles || [];
                                                     return (
-                                                        <div key={fieldKey} className="border border-[#E5E7EB] rounded-[8px] p-2">
+                                                        <div key={fieldKey} className="border border-[#D5DCE6] rounded-[8px] p-2">
                                                             <p className="text-[12px] font-[700] text-[#374151]">{humanizeFieldKey(fieldKey)}</p>
                                                             <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-2 mt-2">
                                                                 {permissionModelRoleOptions.map((role) => (
@@ -9718,11 +9718,11 @@ const Settings = () => {
                                             </div>
                                         </div>
 
-                                        <div className="mt-3 border border-[#E5E7EB] rounded-[8px] p-3 bg-white">
+                                        <div className="mt-3 border border-[#D5DCE6] rounded-[8px] p-3 bg-white">
                                             <div className="flex items-center justify-between gap-2 mb-2">
                                                 <p className="text-[13px] font-[700] text-[#111827]">Access Denials and Policy Audit</p>
                                                 <div className="flex items-center gap-2">
-                                                    <span className="text-[11px] text-[#6B7280]">Showing {filteredTeamAccessAudit.length} / {teamAccessAudit.length}</span>
+                                                    <span className="text-[11px] text-[#4B5563]">Showing {filteredTeamAccessAudit.length} / {teamAccessAudit.length}</span>
                                                     <button
                                                         type="button"
                                                         className="h-[30px] px-2 rounded-[6px] border border-[#D1D5DB] text-[11px] font-[700] text-[#374151] disabled:opacity-50"
@@ -9765,9 +9765,9 @@ const Settings = () => {
                                                 />
                                             </div>
 
-                                            <div className="max-h-[280px] overflow-y-auto border border-[#E5E7EB] rounded-[8px]">
+                                            <div className="max-h-[280px] overflow-y-auto border border-[#D5DCE6] rounded-[8px]">
                                                 {auditPagination.rows.length === 0 && (
-                                                    <p className="text-[12px] text-[#6B7280] px-3 py-3">No Team Access audit events found yet.</p>
+                                                    <p className="text-[12px] text-[#4B5563] px-3 py-3">No Team Access audit events found yet.</p>
                                                 )}
 
                                                 {auditPagination.rows.map((event) => {
@@ -9777,7 +9777,7 @@ const Settings = () => {
                                                     const diffRows = Array.isArray(meta.snapshot_diff) ? meta.snapshot_diff.slice(0, 3) : [];
 
                                                     return (
-                                                        <div key={event.id} className="px-3 py-2 border-b border-[#E5E7EB] last:border-b-0">
+                                                        <div key={event.id} className="px-3 py-2 border-b border-[#D5DCE6] last:border-b-0">
                                                             <div className="flex items-center justify-between gap-2">
                                                                 <p className="text-[12px] font-[700] text-[#111827]">{isAlert ? "Security Alert" : (isDenied ? "Permission Denied" : "Policy Updated")}</p>
                                                                 <span className={`text-[10px] px-2 py-0.5 rounded-full font-[700] ${isAlert
@@ -9800,7 +9800,7 @@ const Settings = () => {
                                                             </div>
 
                                                             {diffRows.length > 0 && (
-                                                                <div className="mt-2 rounded-[6px] border border-[#E5E7EB] bg-[#F8FAFC] p-2">
+                                                                <div className="mt-2 rounded-[6px] border border-[#D5DCE6] bg-[#F1F4F9] p-2">
                                                                     <p className="text-[10px] font-[700] text-[#334155] mb-1">Before vs After Snapshot (Top Changes)</p>
                                                                     <div className="space-y-1">
                                                                         {diffRows.map((change, index) => (
@@ -9812,7 +9812,7 @@ const Settings = () => {
                                                                 </div>
                                                             )}
 
-                                                            <p className="text-[10px] text-[#6B7280] mt-1">{event.createdAt || "-"}</p>
+                                                            <p className="text-[10px] text-[#4B5563] mt-1">{event.createdAt || "-"}</p>
                                                         </div>
                                                     );
                                                 })}
@@ -9827,7 +9827,7 @@ const Settings = () => {
                                                 >
                                                     Prev
                                                 </button>
-                                                <span className="text-[11px] text-[#6B7280]">
+                                                <span className="text-[11px] text-[#4B5563]">
                                                     Page {auditPagination.currentPage} of {auditPagination.totalPages}
                                                 </span>
                                                 <button
@@ -9847,9 +9847,9 @@ const Settings = () => {
                     )}
 
                     {activeTeamAccessTopic === "user-defaults" && (
-                        <div className="border border-[#E5E7EB] rounded-[10px] p-4 bg-[#FAFBFD]">
+                        <div className="border border-[#D5DCE6] rounded-[10px] p-4 bg-[#FAFBFD]">
                             <p className="text-[15px] font-[700] text-[#111827]">Team User Creation Defaults</p>
-                            <p className="text-[12px] text-[#6B7280] mt-1">Configure default direct permissions, data scope defaults, and available onboarding bundles used during team-user creation.</p>
+                            <p className="text-[12px] text-[#4B5563] mt-1">Configure default direct permissions, data scope defaults, and available onboarding bundles used during team-user creation.</p>
 
                             <div className="mt-3 mb-2">
                                 <label className="text-[12px] font-[700] text-[#374151]">Role To Configure</label>
@@ -9874,14 +9874,14 @@ const Settings = () => {
                                 onChange={(e) => setTeamDefaultPermissionSearch(e.target.value)}
                             />
 
-                            <div className="max-h-[220px] overflow-y-auto border border-[#E5E7EB] rounded-[8px] p-2 bg-white">
+                            <div className="max-h-[220px] overflow-y-auto border border-[#D5DCE6] rounded-[8px] p-2 bg-white">
                                 {Object.keys(groupedTeamPermissions).length === 0 && (
-                                    <p className="text-[12px] text-[#6B7280] px-1 py-2">No courier permissions found.</p>
+                                    <p className="text-[12px] text-[#4B5563] px-1 py-2">No courier permissions found.</p>
                                 )}
 
                                 {Object.keys(groupedTeamPermissions).map((group) => (
                                     <div key={group} className="mb-2">
-                                        <p className="text-[11px] font-[700] uppercase text-[#6B7280] mb-1">{group.replaceAll("_", " ")}</p>
+                                        <p className="text-[11px] font-[700] uppercase text-[#4B5563] mb-1">{group.replaceAll("_", " ")}</p>
                                         <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
                                             {groupedTeamPermissions[group]
                                                 .filter((perm) => perm.toLowerCase().includes(teamDefaultPermissionSearch.toLowerCase()))
@@ -9901,7 +9901,7 @@ const Settings = () => {
                                 ))}
                             </div>
 
-                            <div className="mt-4 border border-[#E5E7EB] rounded-[8px] p-3 bg-white">
+                            <div className="mt-4 border border-[#D5DCE6] rounded-[8px] p-3 bg-white">
                                 <p className="text-[12px] font-[700] text-[#374151] mb-2">Default Data Scope For Selected Role</p>
 
                                 <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
@@ -9922,7 +9922,7 @@ const Settings = () => {
                                 {(scopeZoneOptions.length > 0 || scopeHubOptions.length > 0) && (
                                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 mt-2">
                                         <div>
-                                            <p className="text-[11px] font-[700] text-[#6B7280] mb-1">Region Zones</p>
+                                            <p className="text-[11px] font-[700] text-[#4B5563] mb-1">Region Zones</p>
                                             <div className="flex flex-wrap gap-2">
                                                 {scopeZoneOptions.map((zone) => (
                                                     <label key={`${activeRoleForDefaults}-zone-${zone}`} className="inline-flex items-center gap-1 text-[11px] text-[#374151]">
@@ -9939,7 +9939,7 @@ const Settings = () => {
                                         </div>
 
                                         <div>
-                                            <p className="text-[11px] font-[700] text-[#6B7280] mb-1">Hub Branches</p>
+                                            <p className="text-[11px] font-[700] text-[#4B5563] mb-1">Hub Branches</p>
                                             <div className="flex flex-wrap gap-2">
                                                 {scopeHubOptions.map((hub) => (
                                                     <label key={`${activeRoleForDefaults}-hub-${hub}`} className="inline-flex items-center gap-1 text-[11px] text-[#374151]">
@@ -9959,11 +9959,11 @@ const Settings = () => {
                             </div>
 
                             {(settings.team?.teamAccessControl?.onboardingBundles || []).length > 0 && (
-                                <div className="mt-4 border border-[#E5E7EB] rounded-[8px] p-3 bg-white">
+                                <div className="mt-4 border border-[#D5DCE6] rounded-[8px] p-3 bg-white">
                                     <p className="text-[13px] font-[700] text-[#111827] mb-2">Optional Onboarding Bundles</p>
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
                                         {settings.team.teamAccessControl.onboardingBundles.map((bundle) => (
-                                            <div key={bundle.key} className="border border-[#E5E7EB] rounded-[8px] p-2">
+                                            <div key={bundle.key} className="border border-[#D5DCE6] rounded-[8px] p-2">
                                                 <p className="text-[12px] font-[700]">{bundle.label}</p>
                                                 <p className="text-[11px] text-[#4B5563] mt-1">Role: {titleCase(bundle.role)}</p>
                                                 {bundle.description && <p className="text-[11px] text-[#4B5563] mt-1">{bundle.description}</p>}
@@ -9976,11 +9976,11 @@ const Settings = () => {
                     )}
 
                     {activeTeamAccessTopic === "role-studio" && (
-                        <div className="border border-[#E5E7EB] rounded-[10px] p-4 bg-white">
+                        <div className="border border-[#D5DCE6] rounded-[10px] p-4 bg-white">
                             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
                                 <div>
                                     <p className="text-[16px] font-[700] text-[#111827]">Role Studio</p>
-                                    <p className="text-[12px] text-[#6B7280] mt-1">Create custom roles, generate from templates, clone existing roles, and review role version history.</p>
+                                    <p className="text-[12px] text-[#4B5563] mt-1">Create custom roles, generate from templates, clone existing roles, and review role version history.</p>
                                 </div>
                                 <button
                                     type="button"
@@ -10013,9 +10013,9 @@ const Settings = () => {
                             </div>
 
                             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-4">
-                                <div className="border border-[#E5E7EB] rounded-[8px] p-3 bg-[#FAFBFD]">
+                                <div className="border border-[#D5DCE6] rounded-[8px] p-3 bg-[#FAFBFD]">
                                     <p className="text-[13px] font-[700] text-[#111827] mb-2">Create Custom Role</p>
-                                    <p className="text-[11px] text-[#6B7280] mb-2">Uses the permission matrix in "Edit Selected Role Permissions" below.</p>
+                                    <p className="text-[11px] text-[#4B5563] mb-2">Uses the permission matrix in "Edit Selected Role Permissions" below.</p>
                                     <div className="grid grid-cols-1 gap-2">
                                         <input
                                             className="h-[34px] rounded-[8px] border border-[#D1D5DB] px-2 text-[12px]"
@@ -10055,7 +10055,7 @@ const Settings = () => {
                                     </div>
                                 </div>
 
-                                <div className="border border-[#E5E7EB] rounded-[8px] p-3 bg-[#FAFBFD]">
+                                <div className="border border-[#D5DCE6] rounded-[8px] p-3 bg-[#FAFBFD]">
                                     <p className="text-[13px] font-[700] text-[#111827] mb-2">Create From Template</p>
                                     <div className="grid grid-cols-1 gap-2">
                                         <select
@@ -10105,7 +10105,7 @@ const Settings = () => {
                             </div>
 
                             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-4">
-                                <div className="border border-[#E5E7EB] rounded-[8px] p-3 bg-[#FAFBFD]">
+                                <div className="border border-[#D5DCE6] rounded-[8px] p-3 bg-[#FAFBFD]">
                                     <p className="text-[13px] font-[700] text-[#111827] mb-2">Clone Existing Role</p>
                                     <div className="grid grid-cols-1 gap-2">
                                         <select
@@ -10153,7 +10153,7 @@ const Settings = () => {
                                     </div>
                                 </div>
 
-                                <div className="border border-[#E5E7EB] rounded-[8px] p-3 bg-[#FAFBFD]">
+                                <div className="border border-[#D5DCE6] rounded-[8px] p-3 bg-[#FAFBFD]">
                                     <p className="text-[13px] font-[700] text-[#111827] mb-2">Role Catalog</p>
                                     <select
                                         className="h-[34px] rounded-[8px] border border-[#D1D5DB] px-2 text-[12px] w-full"
@@ -10177,7 +10177,7 @@ const Settings = () => {
                                 </div>
                             </div>
 
-                            <div className="mt-4 border border-[#E5E7EB] rounded-[8px] p-3">
+                            <div className="mt-4 border border-[#D5DCE6] rounded-[8px] p-3">
                                 <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
                                     <p className="text-[13px] font-[700] text-[#111827]">Edit Selected Role Permissions</p>
                                     <input
@@ -10215,10 +10215,10 @@ const Settings = () => {
                                     </p>
                                 )}
 
-                                <div className="max-h-[240px] overflow-y-auto border border-[#E5E7EB] rounded-[8px] p-2 mt-2 bg-[#FAFBFD]">
+                                <div className="max-h-[240px] overflow-y-auto border border-[#D5DCE6] rounded-[8px] p-2 mt-2 bg-[#FAFBFD]">
                                     {Object.keys(groupedRoleStudioPermissions).map((group) => (
                                         <div key={group} className="mb-2">
-                                            <p className="text-[11px] font-[700] uppercase text-[#6B7280] mb-1">{titleCase(group)}</p>
+                                            <p className="text-[11px] font-[700] uppercase text-[#4B5563] mb-1">{titleCase(group)}</p>
                                             <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
                                                 {groupedRoleStudioPermissions[group]
                                                     .filter((perm) => perm.toLowerCase().includes(roleStudioPermissionSearch.toLowerCase()))
@@ -10250,7 +10250,7 @@ const Settings = () => {
                                 </div>
                             </div>
 
-                            <div className="mt-4 border border-[#E5E7EB] rounded-[8px] p-3 bg-[#FAFBFD]">
+                            <div className="mt-4 border border-[#D5DCE6] rounded-[8px] p-3 bg-[#FAFBFD]">
                                 <p className="text-[13px] font-[700] text-[#111827] mb-2">Version Timeline</p>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-2 mb-2">
                                     <select
@@ -10295,11 +10295,11 @@ const Settings = () => {
 
                                 <div className="max-h-[220px] overflow-y-auto pr-1 space-y-2">
                                     {loadingRoleVersions && (
-                                        <p className="text-[12px] text-[#6B7280]">Loading role versions...</p>
+                                        <p className="text-[12px] text-[#4B5563]">Loading role versions...</p>
                                     )}
 
                                     {!loadingRoleVersions && roleVersionTimeline.length === 0 && (
-                                        <p className="text-[12px] text-[#6B7280]">No versions available for selected role.</p>
+                                        <p className="text-[12px] text-[#4B5563]">No versions available for selected role.</p>
                                     )}
 
                                     {!loadingRoleVersions && roleVersionTimeline.map((version) => (
@@ -10315,9 +10315,9 @@ const Settings = () => {
                     )}
 
                     {activeTeamAccessTopic === "api-access" && (
-                        <div className="border border-[#E5E7EB] rounded-[10px] p-4 bg-[#FAFBFD]">
+                        <div className="border border-[#D5DCE6] rounded-[10px] p-4 bg-[#FAFBFD]">
                             <p className="text-[15px] font-[700] text-[#111827]">API and Service Access</p>
-                            <p className="text-[12px] text-[#6B7280] mt-1">Manage service accounts, scoped keys, rotation, and webhook permissions in one place.</p>
+                            <p className="text-[12px] text-[#4B5563] mt-1">Manage service accounts, scoped keys, rotation, and webhook permissions in one place.</p>
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3">
                                 <Toggle
@@ -10371,7 +10371,7 @@ const Settings = () => {
                                 </Field>
                             </div>
 
-                            <div className="mt-3 border border-[#E5E7EB] rounded-[8px] p-2 bg-white">
+                            <div className="mt-3 border border-[#D5DCE6] rounded-[8px] p-2 bg-white">
                                 <p className="text-[12px] font-[700] text-[#111827] mb-2">Create Service Account Credential</p>
                                 <div className="grid grid-cols-1 md:grid-cols-4 gap-2">
                                     <input
@@ -10478,10 +10478,10 @@ const Settings = () => {
                                 </div>
                             </div>
 
-                            <div className="mt-3 border border-[#E5E7EB] rounded-[8px] p-2 bg-white">
+                            <div className="mt-3 border border-[#D5DCE6] rounded-[8px] p-2 bg-white">
                                 <div className="flex items-center justify-between gap-2 mb-2">
                                     <p className="text-[12px] font-[700] text-[#111827]">Service Account Credentials</p>
-                                    <span className="text-[11px] text-[#6B7280]">Showing {apiCredentialPagination.rows.length} / {apiCredentialPagination.total}</span>
+                                    <span className="text-[11px] text-[#4B5563]">Showing {apiCredentialPagination.rows.length} / {apiCredentialPagination.total}</span>
                                 </div>
 
                                 <div className="grid grid-cols-1 md:grid-cols-3 gap-2 mb-2">
@@ -10515,12 +10515,12 @@ const Settings = () => {
                                 </div>
 
                                 {apiCredentialPagination.total === 0 && (
-                                    <p className="text-[11px] text-[#6B7280]">No API credentials match current filters.</p>
+                                    <p className="text-[11px] text-[#4B5563]">No API credentials match current filters.</p>
                                 )}
 
                                 <div className="space-y-2">
                                     {apiCredentialPagination.rows.map((credential) => (
-                                        <div key={`api-credential-${credential.id}`} className="border border-[#E5E7EB] rounded-[8px] p-2">
+                                        <div key={`api-credential-${credential.id}`} className="border border-[#D5DCE6] rounded-[8px] p-2">
                                             <div className="flex items-center justify-between gap-2">
                                                 <p className="text-[12px] font-[700] text-[#111827]">{credential.credentialName} • {credential.serviceAccountCode}</p>
                                                 <span className={`text-[10px] px-2 py-0.5 rounded-full font-[700] ${String(credential.status || "active") === "active" ? "bg-[#DCFCE7] text-[#166534]" : "bg-[#FEE2E2] text-[#B91C1C]"}`}>
@@ -10565,7 +10565,7 @@ const Settings = () => {
                                     >
                                         Prev
                                     </button>
-                                    <span className="text-[11px] text-[#6B7280]">
+                                    <span className="text-[11px] text-[#4B5563]">
                                         Page {apiCredentialPagination.currentPage} of {apiCredentialPagination.totalPages}
                                     </span>
                                     <button
@@ -10579,20 +10579,20 @@ const Settings = () => {
                                 </div>
                             </div>
 
-                            <div className="mt-3 border border-[#E5E7EB] rounded-[8px] p-2 bg-white">
+                            <div className="mt-3 border border-[#D5DCE6] rounded-[8px] p-2 bg-white">
                                 <p className="text-[12px] font-[700] text-[#111827] mb-1">Usage Analytics by Service Account</p>
-                                <p className="text-[11px] text-[#6B7280] mb-2">Scores combine key recency, active credential count, and scope footprint.</p>
+                                <p className="text-[11px] text-[#4B5563] mb-2">Scores combine key recency, active credential count, and scope footprint.</p>
 
                                 {apiServiceAccountAnalytics.length === 0 && (
-                                    <p className="text-[11px] text-[#6B7280]">No service account analytics available yet.</p>
+                                    <p className="text-[11px] text-[#4B5563]">No service account analytics available yet.</p>
                                 )}
 
                                 <div className="space-y-2">
                                     {apiServiceAccountAnalytics.map((row) => (
-                                        <div key={`api-analytics-${row.serviceAccountCode}`} className="border border-[#E5E7EB] rounded-[8px] p-2">
+                                        <div key={`api-analytics-${row.serviceAccountCode}`} className="border border-[#D5DCE6] rounded-[8px] p-2">
                                             <div className="flex items-center justify-between gap-2">
                                                 <p className="text-[12px] font-[700] text-[#111827]">{row.serviceAccountCode}</p>
-                                                <p className="text-[11px] text-[#6B7280]">Score: {row.usageScore}/100</p>
+                                                <p className="text-[11px] text-[#4B5563]">Score: {row.usageScore}/100</p>
                                             </div>
                                             <div className="mt-1 h-[8px] w-full rounded-full bg-[#E5E7EB] overflow-hidden">
                                                 <div
@@ -10612,11 +10612,11 @@ const Settings = () => {
                                 </div>
                             </div>
 
-                            <div className="mt-3 border border-[#E5E7EB] rounded-[8px] p-2 bg-white">
+                            <div className="mt-3 border border-[#D5DCE6] rounded-[8px] p-2 bg-white">
                                 <div className="flex items-center justify-between gap-2 mb-2">
                                     <div>
                                         <p className="text-[12px] font-[700] text-[#111827]">API Key Trend Charts</p>
-                                        <p className="text-[11px] text-[#6B7280]">Lifecycle events come from immutable audit logs; usage touches come from key last-used timestamps.</p>
+                                        <p className="text-[11px] text-[#4B5563]">Lifecycle events come from immutable audit logs; usage touches come from key last-used timestamps.</p>
                                     </div>
                                     <select
                                         className="h-[32px] rounded-[8px] border border-[#D1D5DB] px-2 text-[11px]"
@@ -10631,7 +10631,7 @@ const Settings = () => {
                                 </div>
 
                                 {apiAccessTrendRows.every((row) => row.created === 0 && row.rotated === 0 && row.revoked === 0 && row.used === 0) && (
-                                    <p className="text-[11px] text-[#6B7280]">No trend points available for this window yet.</p>
+                                    <p className="text-[11px] text-[#4B5563]">No trend points available for this window yet.</p>
                                 )}
 
                                 {!apiAccessTrendRows.every((row) => row.created === 0 && row.rotated === 0 && row.revoked === 0 && row.used === 0) && (
@@ -10643,7 +10643,7 @@ const Settings = () => {
                                             <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-[#166534]" />Used (last-seen)</span>
                                         </div>
 
-                                        <div className="h-[180px] border border-[#E5E7EB] rounded-[8px] p-2 overflow-x-auto">
+                                        <div className="h-[180px] border border-[#D5DCE6] rounded-[8px] p-2 overflow-x-auto">
                                             <div className="h-full min-w-[680px] flex items-end gap-1">
                                                 {apiAccessTrendRows.map((row) => {
                                                     const lifecycleTotal = row.created + row.rotated + row.revoked;
@@ -10663,7 +10663,7 @@ const Settings = () => {
                                                                 </div>
                                                                 <div className="w-[5px] rounded-[2px] bg-[#166534]" style={{ height: `${usedHeight}px` }} title={`${row.label}: Used ${row.used}`} />
                                                             </div>
-                                                            <span className="text-[9px] text-[#6B7280] [writing-mode:vertical-rl] rotate-180 h-[32px]">{row.label}</span>
+                                                            <span className="text-[9px] text-[#4B5563] [writing-mode:vertical-rl] rotate-180 h-[32px]">{row.label}</span>
                                                         </div>
                                                     );
                                                 })}
@@ -10703,9 +10703,9 @@ const Settings = () => {
 
             {addTierModalOpen && (
                 <div className="fixed inset-0 z-[120] flex items-center justify-center bg-black/45 p-4">
-                    <div className="w-full max-w-[460px] rounded-[12px] bg-white border border-[#E5E7EB] p-4 shadow-2xl">
+                    <div className="w-full max-w-[460px] rounded-[12px] bg-white border border-[#D5DCE6] p-4 shadow-2xl">
                         <p className="text-[15px] font-[700] text-[#111827]">Add Speed/ETA Tier</p>
-                        <p className="mt-1 text-[12px] text-[#6B7280]">
+                        <p className="mt-1 text-[12px] text-[#4B5563]">
                             Create a new tier key for {titleCase(addTierModalCategory)} pricing (example: priority_weekend).
                         </p>
                         <div className="mt-3">
@@ -10757,7 +10757,7 @@ const Settings = () => {
                     </span>
                     <div>
                         <h1 className="figtree text-[30px] lg:text-[34px] font-[700] text-[#0F2A52] leading-tight">Courier Settings</h1>
-                        <p className="text-[14px] text-[#6B7280] mt-1">
+                        <p className="text-[14px] text-[#4B5563] mt-1">
                             Configure courier operations, SLA policies, tracking rules, notifications, and access controls.
                         </p>
                     </div>

@@ -137,7 +137,7 @@ const SectionCard = ({ title, description, children }) => (
     <div className="bg-white rounded-[10px] p-5 md:p-6" style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)" }}>
         <div className="mb-4">
             <h2 className="text-[18px] font-[700] text-[#111827]">{title}</h2>
-            {description && <p className="text-[12px] text-[#6B7280] mt-1">{description}</p>}
+            {description && <p className="text-[12px] text-[#4B5563] mt-1">{description}</p>}
         </div>
         {children}
     </div>
@@ -784,7 +784,7 @@ const ProfileContent = () => {
             <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mb-6">
                 <div>
                     <h1 className="figtree text-[34px] font-[700]">{isTeamUser ? "My Courier Profile" : "Courier Profile"}</h1>
-                    <p className="text-[14px] text-[#6B7280] mt-1">
+                    <p className="text-[14px] text-[#4B5563] mt-1">
                         {isTeamUser
                             ? "Manage your personal profile details used in courier team workflows."
                             : "Manage business identity, compliance readiness, service enrollment, and account activity."}
@@ -803,7 +803,7 @@ const ProfileContent = () => {
             <div className={`grid grid-cols-1 md:grid-cols-2 ${isTeamUser ? "xl:grid-cols-1" : "xl:grid-cols-4"} gap-4 mb-5`}>
                 {summaryCards.map((card) => (
                     <div key={card.key} className="bg-white rounded-[10px] px-4 py-3" style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)" }}>
-                        <p className="text-[12px] text-[#6B7280] font-[600]">{card.label}</p>
+                        <p className="text-[12px] text-[#4B5563] font-[600]">{card.label}</p>
                         <p className="text-[26px] leading-tight font-[700] mt-1">{card.value}</p>
                     </div>
                 ))}
@@ -811,7 +811,7 @@ const ProfileContent = () => {
 
             <div className="grid grid-cols-1 xl:grid-cols-[250px_1fr] gap-5">
                 <div className="bg-white rounded-[10px] p-4 h-fit" style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)" }}>
-                    <p className="text-[12px] text-[#6B7280] font-[700] uppercase tracking-wide mb-3">{isTeamUser ? "My Profile" : "Profile Modules"}</p>
+                    <p className="text-[12px] text-[#4B5563] font-[700] uppercase tracking-wide mb-3">{isTeamUser ? "My Profile" : "Profile Modules"}</p>
                     <div className="space-y-2">
                         {visibleTabs.map((tab) => {
                             const Icon = tab.icon;
@@ -838,8 +838,8 @@ const ProfileContent = () => {
                     {activeTab === "company" && (
                         <SectionCard title={isTeamUser ? "My Account Profile" : "Company and Contact Profile"} description={isTeamUser ? "Personal identity and contact details for your courier team account." : "Core identity and operational contacts used in courier workflows."}>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                <div className="md:col-span-2 border border-[#E5E7EB] rounded-[8px] p-4 flex items-center gap-4">
-                                    <div className="h-[72px] w-[72px] rounded-full bg-[#F3F4F6] overflow-hidden flex items-center justify-center text-[11px] text-[#6B7280]">
+                                <div className="md:col-span-2 border border-[#D5DCE6] rounded-[8px] p-4 flex items-center gap-4">
+                                    <div className="h-[72px] w-[72px] rounded-full bg-[#F3F4F6] overflow-hidden flex items-center justify-center text-[11px] text-[#4B5563]">
                                         {logoPreview ? <img src={logoPreview} alt={isTeamUser ? "Profile picture" : "Company logo"} className="h-full w-full object-cover" /> : (isTeamUser ? "No Photo" : "No Logo")}
                                     </div>
                                     <div>
@@ -884,8 +884,8 @@ const ProfileContent = () => {
 
                     {activeTab === "owner" && !isTeamUser && (
                         <SectionCard title="Owner Profile" description="Personal account details for the owner. These fields are saved directly to the users table.">
-                            <div className="mb-4 border border-[#E5E7EB] rounded-[8px] p-4 flex items-center gap-4">
-                                <div className="h-[72px] w-[72px] rounded-full bg-[#F3F4F6] overflow-hidden flex items-center justify-center text-[11px] text-[#6B7280]">
+                            <div className="mb-4 border border-[#D5DCE6] rounded-[8px] p-4 flex items-center gap-4">
+                                <div className="h-[72px] w-[72px] rounded-full bg-[#F3F4F6] overflow-hidden flex items-center justify-center text-[11px] text-[#4B5563]">
                                     {ownerPhotoPreview ? <img src={ownerPhotoPreview} alt="Profile picture" className="h-full w-full object-cover" /> : "No Photo"}
                                 </div>
                                 <div>
@@ -936,11 +936,11 @@ const ProfileContent = () => {
                                 ref={stepUpGuidanceRef}
                                 className={`border rounded-[8px] p-3 transition-all duration-300 ${stepUpGuidanceHighlight
                                     ? "border-[#0955AC] ring-2 ring-[#93C5FD] bg-[#EFF6FF]"
-                                    : "border-[#E5E7EB] bg-[#F8FAFC]"
+                                    : "border-[#D5DCE6] bg-[#F1F4F9]"
                                 }`}
                             >
                                 <p className="text-[13px] font-[700] text-[#111827] mb-1">Step-up Verification (Runtime)</p>
-                                <p className="text-[11px] text-[#6B7280] mb-2">Risky actions are blocked until step-up is verified with password + one-time code.</p>
+                                <p className="text-[11px] text-[#4B5563] mb-2">Risky actions are blocked until step-up is verified with password + one-time code.</p>
                                 {stepUpGuidanceHighlight && (
                                     <p className="text-[11px] font-[700] text-[#0955AC] mb-2">Complete this verification now, then retry your previous action.</p>
                                 )}
@@ -955,7 +955,7 @@ const ProfileContent = () => {
                                         />
                                         <button
                                             type="button"
-                                            className="absolute inset-y-0 right-0 px-3 text-[#6B7280] hover:text-[#111827]"
+                                            className="absolute inset-y-0 right-0 px-3 text-[#4B5563] hover:text-[#111827]"
                                             onClick={() => setShowStepUpPassword((prev) => !prev)}
                                         >
                                             {showStepUpPassword ? <EyeOff size={14} /> : <Eye size={14} />}
@@ -996,12 +996,12 @@ const ProfileContent = () => {
                                 </div>
                                 <div className="mt-2 space-y-1">
                                     {(sessionSecurityStatus?.trustedDevices || []).map((device) => (
-                                        <p key={`td-${device.id}`} className="text-[11px] text-[#6B7280]">
+                                        <p key={`td-${device.id}`} className="text-[11px] text-[#4B5563]">
                                             {(device.label || "Trusted Device")} • Last IP: {(device.lastIpAddress || "-")} • Expires: {(device.expiresAt || "-")}
                                         </p>
                                     ))}
                                     {(!Array.isArray(sessionSecurityStatus?.trustedDevices) || sessionSecurityStatus.trustedDevices.length === 0) && (
-                                        <p className="text-[11px] text-[#6B7280]">No trusted devices recorded for current actor.</p>
+                                        <p className="text-[11px] text-[#4B5563]">No trusted devices recorded for current actor.</p>
                                     )}
                                 </div>
                             </div>
@@ -1017,7 +1017,7 @@ const ProfileContent = () => {
                                         />
                                         <button
                                             type="button"
-                                            className="absolute inset-y-0 right-0 px-3 text-[#6B7280] hover:text-[#111827]"
+                                            className="absolute inset-y-0 right-0 px-3 text-[#4B5563] hover:text-[#111827]"
                                             onClick={() => setShowPasswords((prev) => ({ ...prev, current: !prev.current }))}
                                         >
                                             {showPasswords.current ? <EyeOff size={16} /> : <Eye size={16} />}
@@ -1036,7 +1036,7 @@ const ProfileContent = () => {
                                         />
                                         <button
                                             type="button"
-                                            className="absolute inset-y-0 right-0 px-3 text-[#6B7280] hover:text-[#111827]"
+                                            className="absolute inset-y-0 right-0 px-3 text-[#4B5563] hover:text-[#111827]"
                                             onClick={() => setShowPasswords((prev) => ({ ...prev, next: !prev.next }))}
                                         >
                                             {showPasswords.next ? <EyeOff size={16} /> : <Eye size={16} />}
@@ -1053,7 +1053,7 @@ const ProfileContent = () => {
                                                     />
                                                 ))}
                                             </div>
-                                            <span className="text-[10px] text-[#6B7280] w-12 text-right font-medium">{passwordStrength.label}</span>
+                                            <span className="text-[10px] text-[#4B5563] w-12 text-right font-medium">{passwordStrength.label}</span>
                                         </div>
                                     )}
                                 </Field>
@@ -1067,7 +1067,7 @@ const ProfileContent = () => {
                                         />
                                         <button
                                             type="button"
-                                            className="absolute inset-y-0 right-0 px-3 text-[#6B7280] hover:text-[#111827]"
+                                            className="absolute inset-y-0 right-0 px-3 text-[#4B5563] hover:text-[#111827]"
                                             onClick={() => setShowPasswords((prev) => ({ ...prev, confirm: !prev.confirm }))}
                                         >
                                             {showPasswords.confirm ? <EyeOff size={16} /> : <Eye size={16} />}
@@ -1113,7 +1113,7 @@ const ProfileContent = () => {
                                     </thead>
                                     <tbody>
                                         {serviceRows.length > 0 ? serviceRows.map((row) => (
-                                            <tr key={row.id} className="border-b border-[#E5E7EB]">
+                                            <tr key={row.id} className="border-b border-[#D5DCE6]">
                                                 <td className="px-3 py-3">{row.service || "-"}</td>
                                                 <td className="px-3 py-3">{row.category || "-"}</td>
                                                 <td className="px-3 py-3"><span className={`px-2 py-1 rounded-full text-[11px] font-[700] ${statusBadge(row.status)}`}>{titleCase(row.status)}</span></td>
@@ -1122,7 +1122,7 @@ const ProfileContent = () => {
                                             </tr>
                                         )) : (
                                             <tr>
-                                                <td colSpan={5} className="px-3 py-8 text-center text-[#6B7280]">No service enrollment records found.</td>
+                                                <td colSpan={5} className="px-3 py-8 text-center text-[#4B5563]">No service enrollment records found.</td>
                                             </tr>
                                         )}
                                     </tbody>
@@ -1135,19 +1135,19 @@ const ProfileContent = () => {
                         <SectionCard title="Recent Activity" description="Latest account-level activity records for this vendor.">
                             <div className="space-y-2">
                                 {activityRows.length > 0 ? activityRows.map((item) => (
-                                    <div key={item.id} className="border border-[#E5E7EB] rounded-[8px] px-3 py-3">
+                                    <div key={item.id} className="border border-[#D5DCE6] rounded-[8px] px-3 py-3">
                                         <p className="text-[13px] font-[700]">{item.description}</p>
                                         <p className="text-[11px] text-[#4B5563] mt-1">{titleCase(item.action)} • {item.createdAt || "-"}</p>
                                     </div>
                                 )) : (
-                                    <p className="text-[13px] text-[#6B7280]">No recent activity records.</p>
+                                    <p className="text-[13px] text-[#4B5563]">No recent activity records.</p>
                                 )}
                             </div>
                         </SectionCard>
                     )}
 
                     <div className="flex items-center justify-end gap-3">
-                        {!editableTab && <p className="text-[12px] text-[#6B7280]">This tab is view-only.</p>}
+                        {!editableTab && <p className="text-[12px] text-[#4B5563]">This tab is view-only.</p>}
                         <button
                             type="button"
                             onClick={activeTab === "security" ? saveSecurity : (activeTab === "owner" ? saveOwnerProfile : saveProfile)}

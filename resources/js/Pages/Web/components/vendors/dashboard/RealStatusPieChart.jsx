@@ -78,7 +78,7 @@ const RealStatusPieChart = ({ data = [], rangeLabel = "This Week", showHeader = 
       )}
 
       {total <= 0 ? (
-        <div className="text-sm text-gray-500 py-6">No status data yet.</div>
+        <div className="text-sm text-gray-600 py-6">No status data yet.</div>
       ) : (
         <>
           <svg width={size} height={size} role="img" aria-label="Real status" className="max-w-full h-auto">

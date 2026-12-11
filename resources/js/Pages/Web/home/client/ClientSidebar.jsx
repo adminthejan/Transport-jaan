@@ -62,10 +62,10 @@ const ClientSidebar = () => {
 
     return (
         <aside className="sticky top-4 hidden w-[250px] shrink-0 self-start py-4 lg:block">
-            <div className="flex max-h-[calc(100vh-2rem)] flex-col overflow-y-auto rounded-2xl border border-slate-200/70 bg-white p-3 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.08)]">
+            <div className="flex max-h-[calc(100vh-2rem)] flex-col overflow-y-auto rounded-2xl border border-[#D5DCE6] bg-white p-3 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.08)]">
                 {GROUPS.map((g) => (
                     <div key={g.title} className="mb-3">
-                        <p className="px-3 pb-1 pt-2 text-[10.5px] font-[700] uppercase tracking-[0.12em] text-slate-500">{g.title}</p>
+                        <p className="px-3 pb-1 pt-2 text-[10.5px] font-[700] uppercase tracking-[0.12em] text-slate-600">{g.title}</p>
                         {g.items.map((it) => {
                             const active = it.match.some((m) => path === m || path.startsWith(`${m}/`));
                             return (
@@ -76,7 +76,7 @@ const ClientSidebar = () => {
                                         active ? "bg-blue-600 text-white shadow-sm" : "text-slate-600 hover:bg-blue-50 hover:text-blue-700"
                                     }`}
                                 >
-                                    <it.icon className={`h-[17px] w-[17px] shrink-0 ${active ? "text-white" : "text-slate-500"}`} />
+                                    <it.icon className={`h-[17px] w-[17px] shrink-0 ${active ? "text-white" : "text-slate-600"}`} />
                                     <span className="truncate">{it.label}</span>
                                 </Link>
                             );
@@ -86,7 +86,7 @@ const ClientSidebar = () => {
 
                 <div className="mb-3 rounded-2xl bg-gradient-to-br from-blue-50 to-violet-50 p-4">
                     <p className="poppins text-[13px] font-[700] text-slate-800">Need to book something new?</p>
-                    <p className="mt-0.5 text-[11.5px] text-slate-500">Book your next trip in a few clicks.</p>
+                    <p className="mt-0.5 text-[11.5px] text-slate-600">Book your next trip in a few clicks.</p>
                     <Link href="/landTicketBooking" className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-blue-600 px-3 py-2 text-[12.5px] font-[700] text-white hover:bg-blue-700">
                         <Plus className="h-4 w-4" /> Book Now
                     </Link>

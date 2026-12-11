@@ -331,7 +331,7 @@ const CalendarContent = () => {
                     <h1 className="text-2xl font-bold tracking-tight text-slate-900">
                         All Booking Calendar
                     </h1>
-                    <p className="text-sm text-slate-500 mt-0.5">
+                    <p className="text-sm text-slate-600 mt-0.5">
                         Manage cross-service booking schedules and availability
                     </p>
                 </div>
@@ -340,20 +340,20 @@ const CalendarContent = () => {
             {/* Unverified Warning */}
             <UnverifiedBanner />
 
-            <div className="w-full bg-white rounded-2xl border border-slate-200/70 shadow-sm overflow-hidden">
-                <div className="px-5 sm:px-6 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-4">
+            <div className="w-full bg-white rounded-2xl border border-[#D5DCE6] shadow-sm overflow-hidden">
+                <div className="px-5 sm:px-6 py-4 border-b border-[#E3E8EF] flex flex-wrap items-center justify-between gap-4">
                     <div className="flex flex-wrap items-center gap-3">
                         <button
                             type="button"
                             onClick={handleToday}
-                            className="px-3.5 py-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 transition-colors"
+                            className="px-3.5 py-2 bg-[#F1F4F9] hover:bg-slate-100 border border-[#D5DCE6] rounded-xl text-xs font-semibold text-slate-700 transition-colors"
                         >
                             Today
                         </button>
                         <div className="flex items-center gap-1.5">
                             <button
                                 type="button"
-                                className="w-8 h-8 bg-white hover:bg-slate-50 border border-slate-200 rounded-lg flex justify-center items-center text-slate-600 transition-colors"
+                                className="w-8 h-8 bg-white hover:bg-slate-50 border border-[#D5DCE6] rounded-lg flex justify-center items-center text-slate-600 transition-colors"
                                 onClick={handlePrev}
                                 aria-label="Previous"
                             >
@@ -361,7 +361,7 @@ const CalendarContent = () => {
                             </button>
                             <button
                                 type="button"
-                                className="w-8 h-8 bg-white hover:bg-slate-50 border border-slate-200 rounded-lg flex justify-center items-center text-slate-600 transition-colors"
+                                className="w-8 h-8 bg-white hover:bg-slate-50 border border-[#D5DCE6] rounded-lg flex justify-center items-center text-slate-600 transition-colors"
                                 onClick={handleNext}
                                 aria-label="Next"
                             >
@@ -385,14 +385,14 @@ const CalendarContent = () => {
                                 Delivery
                             </span>
                         </div>
-                        <div className="inline-flex items-center gap-2 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-700">
+                        <div className="inline-flex items-center gap-2 px-3 py-2 bg-[#F1F4F9] border border-[#D5DCE6] rounded-xl text-xs font-medium text-slate-700">
                             <span>Week</span>
-                            <ChevronDown size={14} className="text-slate-500" />
+                            <ChevronDown size={14} className="text-slate-600" />
                         </div>
                     </div>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-6 px-5 sm:px-6 py-3 bg-slate-50/50 border-b border-slate-100">
+                <div className="flex flex-wrap items-center gap-6 px-5 sm:px-6 py-3 bg-[#F1F4F9]/50 border-b border-[#E3E8EF]">
                     <div className="flex items-center gap-2">
                         <span className="w-3 h-3 bg-[#C5E6F9] rounded-sm inline-block" />
                         <span className="text-xs font-medium text-slate-600">Delivered</span>
@@ -403,7 +403,7 @@ const CalendarContent = () => {
                     </div>
                 </div>
 
-                <div className="grid grid-cols-8 border-t border-l border-slate-200/70">
+                <div className="grid grid-cols-8 border-t border-l border-[#D5DCE6]">
                     <CalendarGrid
                         days={days}
                         times={times}

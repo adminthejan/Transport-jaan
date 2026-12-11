@@ -12,7 +12,7 @@ const ReviewsTab = () => (
             <div>
                 <h1 className="text-[50px] font-[700]">4.5</h1>
                 <img src={starSec} />
-                <h1 className="text-[#6B7280] mt-2">10,356</h1>
+                <h1 className="text-[#4B5563] mt-2">10,356</h1>
             </div>
             <div className="flex flex-col gap-2 mt-5">
                 <div className="flex flex-row justify-center items-center gap-3">

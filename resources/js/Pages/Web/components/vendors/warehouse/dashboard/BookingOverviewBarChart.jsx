@@ -26,7 +26,7 @@ function BookingOverviewBarChart({ data = [] }) {
   
   if (bookingData.length === 0) {
     return (
-      <div className="w-[600px] h-[217px] flex items-center justify-center text-gray-500">
+      <div className="w-[600px] h-[217px] flex items-center justify-center text-gray-600">
         <span>No booking data available</span>
       </div>
     );
@@ -46,7 +46,7 @@ function BookingOverviewBarChart({ data = [] }) {
                 className="w-full absolute flex items-center"
                 style={{ bottom: `${percentFromBottom}%` }}
               >
-                <span className="text-[14px] text-gray-500 absolute -left-12 -top-7 w-8 text-left" style={{transform: 'translateY(50%)'}}>{v === 1000 ? '1K' : v}</span>
+                <span className="text-[14px] text-gray-600 absolute -left-12 -top-7 w-8 text-left" style={{transform: 'translateY(50%)'}}>{v === 1000 ? '1K' : v}</span>
 
                 <div className={`w-full border-t`}></div>
               </div>

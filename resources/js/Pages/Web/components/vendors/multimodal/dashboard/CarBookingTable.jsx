@@ -233,7 +233,7 @@ const CarBookingTable = () => {
                             </div>
                         </div>
                         <div>{row.duration}</div>
-                        <div className="text-[14px] font-[500] text-[#6B7280]">
+                        <div className="text-[14px] font-[500] text-[#4B5563]">
                             <div className="flex flex-row gap-2 justify-start items-center">
                                 <h1>Start</h1>
                                 <div className="w-[62px] h-[19px] border-[0.5px] bg-[#D9D9D957] border-[#0000004D] text-[10px] font-[500] text-[#00000099] flex justify-center items-center rounded-[4px]">

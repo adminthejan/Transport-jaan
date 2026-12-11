@@ -56,7 +56,7 @@ const applyPeriodToSeries = (series, period) => {
 };
 
 const cardCls =
-    "rounded-2xl border border-slate-200/70 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.08)]";
+    "rounded-2xl border border-[#D5DCE6] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.08)]";
 
 const DashContent = ({
     cards,
@@ -394,12 +394,12 @@ const DashContent = ({
                     <h1 className="figtree text-[24px] sm:text-[28px] font-[700] text-slate-900 tracking-tight">
                         Vehicle Rental Dashboard
                     </h1>
-                    <p className="text-[13px] text-slate-500 mt-0.5">
+                    <p className="text-[13px] text-slate-600 mt-0.5">
                         Manage your fleet, bookings and operations all in one place.
                     </p>
                 </div>
                 <div className="flex flex-wrap items-center gap-3">
-                    <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200/80 bg-white text-[13px] font-[500] text-slate-600 shadow-xs">
+                    <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-[#D5DCE6] bg-white text-[13px] font-[500] text-slate-600 shadow-xs">
                         <Calendar className="size-4 text-[#0955AC]" />
                         <span>{new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</span>
                     </div>
@@ -451,7 +451,7 @@ const DashContent = ({
                         <div key={item.label} className={`${cardCls} p-4 flex flex-col justify-between gap-3`}>
                             <div className="flex items-start justify-between gap-2">
                                 <div className="min-w-0">
-                                    <p className="text-[12px] font-[500] text-slate-500 truncate">{item.label}</p>
+                                    <p className="text-[12px] font-[500] text-slate-600 truncate">{item.label}</p>
                                     <p className="text-[22px] font-[700] text-slate-900 mt-1 leading-tight truncate">
                                         {item.value}
                                     </p>
@@ -469,7 +469,7 @@ const DashContent = ({
                                     {item.positive ? <ArrowUpRight className="size-3" /> : <ArrowDownRight className="size-3" />}
                                     {item.trend}
                                 </span>
-                                <span className="text-slate-500 truncate">{item.sub}</span>
+                                <span className="text-slate-600 truncate">{item.sub}</span>
                             </div>
                         </div>
                     );
@@ -490,7 +490,7 @@ const DashContent = ({
                     <div className="overflow-x-auto flex-1">
                         <table className="w-full text-left border-collapse">
                             <thead>
-                                <tr className="border-b border-slate-100 text-[11px] font-[600] text-slate-500 uppercase tracking-wider">
+                                <tr className="border-b border-[#E3E8EF] text-[11px] font-[600] text-slate-600 uppercase tracking-wider">
                                     <th className="py-2.5 pr-3">Booking ID</th>
                                     <th className="py-2.5 px-3">Customer</th>
                                     <th className="py-2.5 px-3">Vehicle</th>
@@ -506,8 +506,8 @@ const DashContent = ({
                                             <td className="py-2.5 pr-3 font-[600] text-slate-800 whitespace-nowrap">{b.id}</td>
                                             <td className="py-2.5 px-3 text-slate-700 whitespace-nowrap">{b.customer || "-"}</td>
                                             <td className="py-2.5 px-3 text-slate-600 whitespace-nowrap">{b.car || "-"}</td>
-                                            <td className="py-2.5 px-3 text-slate-500 text-[12px] whitespace-nowrap">{b.startDate || b.date || "-"}</td>
-                                            <td className="py-2.5 px-3 text-slate-500 text-[12px] whitespace-nowrap">{b.endDate || "-"}</td>
+                                            <td className="py-2.5 px-3 text-slate-600 text-[12px] whitespace-nowrap">{b.startDate || b.date || "-"}</td>
+                                            <td className="py-2.5 px-3 text-slate-600 text-[12px] whitespace-nowrap">{b.endDate || "-"}</td>
                                             <td className="py-2.5 pl-3 text-right whitespace-nowrap">
                                                 <span className={`inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-[600] border ${statusBadge(b.status)}`}>
                                                     {b.status || "Pending"}
@@ -517,7 +517,7 @@ const DashContent = ({
                                     ))
                                 ) : (
                                     <tr>
-                                        <td colSpan="6" className="py-6 text-center text-slate-500 text-[13px]">
+                                        <td colSpan="6" className="py-6 text-center text-slate-600 text-[13px]">
                                             No upcoming pickups or returns scheduled.
                                         </td>
                                     </tr>
@@ -557,11 +557,11 @@ const DashContent = ({
                             </svg>
                             <div className="absolute flex flex-col items-center text-center">
                                 <span className="text-[22px] font-[700] text-slate-900">{totalVehicles}</span>
-                                <span className="text-[10px] font-[500] text-slate-500">Total Vehicles</span>
+                                <span className="text-[10px] font-[500] text-slate-600">Total Vehicles</span>
                             </div>
                         </div>
                     </div>
-                    <div className="space-y-2 pt-3 border-t border-slate-100 text-[12px]">
+                    <div className="space-y-2 pt-3 border-t border-[#E3E8EF] text-[12px]">
                         <div className="flex justify-between items-center">
                             <span className="flex items-center gap-2 text-slate-600">
                                 <span className="size-2.5 rounded-full bg-emerald-500" /> Available
@@ -592,7 +592,7 @@ const DashContent = ({
                         <select
                             value={boPeriod}
                             onChange={(e) => setBoPeriod(e.target.value)}
-                            className="h-8 rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-[12px] font-[600] text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#0955AC]/30 cursor-pointer"
+                            className="h-8 rounded-lg border border-[#D5DCE6] bg-[#F1F4F9] px-2.5 text-[12px] font-[600] text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#0955AC]/30 cursor-pointer"
                             aria-label="Booking overview period"
                         >
                             {PERIOD_OPTIONS.map((option) => (
@@ -604,7 +604,7 @@ const DashContent = ({
                         {isMobile ? (
                             <div className="flex flex-col gap-2 w-full">
                                 {bookingOverviewDisplay.map((item, index) => (
-                                    <div key={index} className="flex justify-between items-center py-2 px-3 bg-slate-50 rounded-lg text-[13px]">
+                                    <div key={index} className="flex justify-between items-center py-2 px-3 bg-[#F1F4F9] rounded-lg text-[13px]">
                                         <span className="font-[500] text-slate-700">{item.name}</span>
                                         <span className="font-[700] text-[#0955AC]">{item.bookings} bookings</span>
                                     </div>
@@ -622,7 +622,7 @@ const DashContent = ({
                         <select
                             value={esPeriod}
                             onChange={(e) => setEsPeriod(e.target.value)}
-                            className="h-8 rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-[12px] font-[600] text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#0955AC]/30 cursor-pointer"
+                            className="h-8 rounded-lg border border-[#D5DCE6] bg-[#F1F4F9] px-2.5 text-[12px] font-[600] text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#0955AC]/30 cursor-pointer"
                             aria-label="Earning summary period"
                         >
                             {PERIOD_OPTIONS.map((option) => (
@@ -634,7 +634,7 @@ const DashContent = ({
                         {isMobile ? (
                             <div className="flex flex-col gap-2 w-full">
                                 {earningSummaryDisplay.map((item, index) => (
-                                    <div key={index} className="flex justify-between items-center py-2 px-3 bg-slate-50 rounded-lg text-[13px]">
+                                    <div key={index} className="flex justify-between items-center py-2 px-3 bg-[#F1F4F9] rounded-lg text-[13px]">
                                         <span className="font-[500] text-slate-700">{item.name}</span>
                                         <span className="font-[700] text-emerald-700">${Number(item.value || 0).toLocaleString()}</span>
                                     </div>
@@ -662,14 +662,14 @@ const DashContent = ({
                         ].map((alertItem) => {
                             const Icon = alertItem.icon;
                             return (
-                                <div key={alertItem.label} className="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-slate-50/70 border border-slate-100">
+                                <div key={alertItem.label} className="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-[#F1F4F9]/70 border border-[#E3E8EF]">
                                     <div className="flex items-center gap-2.5 min-w-0">
                                         <div className={`size-8 rounded-lg flex items-center justify-center shrink-0 ${alertItem.tone}`}>
                                             <Icon className="size-4" />
                                         </div>
                                         <div className="min-w-0">
                                             <p className="text-[12px] font-[600] text-slate-800 truncate">{alertItem.label}</p>
-                                            <p className="text-[11px] text-slate-500 truncate">{alertItem.desc}</p>
+                                            <p className="text-[11px] text-slate-600 truncate">{alertItem.desc}</p>
                                         </div>
                                     </div>
                                     <span className={`px-2 py-0.5 rounded-full text-[11px] font-[700] shrink-0 ${alertItem.badge}`}>
@@ -697,8 +697,8 @@ const DashContent = ({
                     {computedCarTypes.length > 0 ? (
                         <div className="space-y-3">
                             {computedCarTypes.slice(0, 5).map((type, idx) => (
-                                <div key={idx} className="flex items-center gap-3 p-2.5 rounded-xl border border-slate-100 bg-slate-50/50">
-                                    <img src={type.img} alt={type.name} className="w-16 h-12 object-cover rounded-lg bg-white border border-slate-100" />
+                                <div key={idx} className="flex items-center gap-3 p-2.5 rounded-xl border border-[#E3E8EF] bg-[#F1F4F9]/50">
+                                    <img src={type.img} alt={type.name} className="w-16 h-12 object-cover rounded-lg bg-white border border-[#E3E8EF]" />
                                     <div className="flex-1 min-w-0">
                                         <div className="flex justify-between text-[13px] font-[600] text-slate-800 mb-1.5">
                                             <span className="truncate">{type.name}</span>
@@ -718,7 +718,7 @@ const DashContent = ({
                             ))}
                         </div>
                     ) : (
-                        <p className="text-center text-slate-500 text-[13px] py-6">No vehicle performance data yet.</p>
+                        <p className="text-center text-slate-600 text-[13px] py-6">No vehicle performance data yet.</p>
                     )}
                 </div>
 
@@ -742,19 +742,19 @@ const DashContent = ({
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
                     <div>
                         <h2 className="text-[18px] font-[700] text-slate-900">Car Bookings</h2>
-                        <p className="text-[12px] text-slate-500 mt-0.5">
+                        <p className="text-[12px] text-slate-600 mt-0.5">
                             Showing {filteredBookings.length} of {normalizedBookings.length} bookings
                         </p>
                     </div>
                     <div className="flex flex-wrap items-center gap-2.5">
                         <div className="relative flex-1 sm:flex-initial sm:w-64">
-                            <Search className="size-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                            <Search className="size-4 text-slate-600 absolute left-3 top-1/2 -translate-y-1/2" />
                             <input
                                 type="text"
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
                                 placeholder="Search client, vehicle, plate..."
-                                className="w-full h-9 pl-9 pr-3 rounded-xl border border-slate-200 bg-slate-50/70 text-[13px] focus:outline-none focus:ring-2 focus:ring-[#0955AC]/30 focus:bg-white"
+                                className="w-full h-9 pl-9 pr-3 rounded-xl border border-[#D5DCE6] bg-[#F1F4F9]/70 text-[13px] focus:outline-none focus:ring-2 focus:ring-[#0955AC]/30 focus:bg-white"
                             />
                         </div>
                         <button
@@ -763,7 +763,7 @@ const DashContent = ({
                             className={`h-9 px-3.5 rounded-xl border text-[13px] font-[600] inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
                                 showFilters
                                     ? "bg-[#0955AC] border-[#0955AC] text-white"
-                                    : "bg-white border-slate-200 text-slate-700 hover:bg-slate-50"
+                                    : "bg-white border-[#D5DCE6] text-slate-700 hover:bg-slate-50"
                             }`}
                         >
                             <Filter className="size-3.5" />
@@ -773,18 +773,18 @@ const DashContent = ({
                             <button
                                 type="button"
                                 onClick={() => setShowExportMenu(!showExportMenu)}
-                                className="h-9 px-3.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-[13px] font-[600] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                                className="h-9 px-3.5 rounded-xl border border-[#D5DCE6] bg-white hover:bg-slate-50 text-slate-700 text-[13px] font-[600] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                             >
                                 <Download className="size-3.5" />
                                 Export
                                 <DropdownIcon className="size-3.5" />
                             </button>
                             {showExportMenu && (
-                                <div className="absolute right-0 mt-2 w-40 bg-white border border-slate-200 rounded-xl shadow-lg z-50 overflow-hidden">
-                                    <button onClick={exportToCSV} className="w-full text-left px-4 py-2 hover:bg-slate-50 text-[13px] font-[500] border-b border-slate-100">
+                                <div className="absolute right-0 mt-2 w-40 bg-white border border-[#D5DCE6] rounded-xl shadow-lg z-50 overflow-hidden">
+                                    <button onClick={exportToCSV} className="w-full text-left px-4 py-2 hover:bg-slate-50 text-[13px] font-[500] border-b border-[#E3E8EF]">
                                         Export to CSV
                                     </button>
-                                    <button onClick={exportToPDF} className="w-full text-left px-4 py-2 hover:bg-slate-50 text-[13px] font-[500] border-b border-slate-100">
+                                    <button onClick={exportToPDF} className="w-full text-left px-4 py-2 hover:bg-slate-50 text-[13px] font-[500] border-b border-[#E3E8EF]">
                                         Export to PDF
                                     </button>
                                     <button onClick={exportToXLSX} className="w-full text-left px-4 py-2 hover:bg-slate-50 text-[13px] font-[500]">
@@ -797,7 +797,7 @@ const DashContent = ({
                 </div>
 
                 {showFilters && (
-                    <div className="mb-5 p-4 rounded-xl border border-slate-200 bg-slate-50/70">
+                    <div className="mb-5 p-4 rounded-xl border border-[#D5DCE6] bg-[#F1F4F9]/70">
                         <div className="flex justify-between items-center mb-3">
                             <h3 className="text-[13px] font-[700] text-slate-800">Filters</h3>
                             <button
@@ -814,7 +814,7 @@ const DashContent = ({
                                 <select
                                     value={statusFilter}
                                     onChange={(e) => setStatusFilter(e.target.value)}
-                                    className="w-full h-9 px-3 rounded-lg border border-slate-200 bg-white text-[13px] focus:outline-none focus:ring-2 focus:ring-[#0955AC]/30"
+                                    className="w-full h-9 px-3 rounded-lg border border-[#D5DCE6] bg-white text-[13px] focus:outline-none focus:ring-2 focus:ring-[#0955AC]/30"
                                 >
                                     <option value="All">All Statuses</option>
                                     <option value="Pending">Pending</option>
@@ -829,7 +829,7 @@ const DashContent = ({
                                 <select
                                     value={paymentStatusFilter}
                                     onChange={(e) => setPaymentStatusFilter(e.target.value)}
-                                    className="w-full h-9 px-3 rounded-lg border border-slate-200 bg-white text-[13px] focus:outline-none focus:ring-2 focus:ring-[#0955AC]/30"
+                                    className="w-full h-9 px-3 rounded-lg border border-[#D5DCE6] bg-white text-[13px] focus:outline-none focus:ring-2 focus:ring-[#0955AC]/30"
                                 >
                                     <option value="All">All Payments</option>
                                     <option value="Paid">Paid</option>
@@ -842,7 +842,7 @@ const DashContent = ({
                                     type="date"
                                     value={dateFromFilter}
                                     onChange={(e) => setDateFromFilter(e.target.value)}
-                                    className="w-full h-9 px-3 rounded-lg border border-slate-200 bg-white text-[13px] focus:outline-none focus:ring-2 focus:ring-[#0955AC]/30"
+                                    className="w-full h-9 px-3 rounded-lg border border-[#D5DCE6] bg-white text-[13px] focus:outline-none focus:ring-2 focus:ring-[#0955AC]/30"
                                 />
                             </div>
                             <div>
@@ -851,7 +851,7 @@ const DashContent = ({
                                     type="date"
                                     value={dateToFilter}
                                     onChange={(e) => setDateToFilter(e.target.value)}
-                                    className="w-full h-9 px-3 rounded-lg border border-slate-200 bg-white text-[13px] focus:outline-none focus:ring-2 focus:ring-[#0955AC]/30"
+                                    className="w-full h-9 px-3 rounded-lg border border-[#D5DCE6] bg-white text-[13px] focus:outline-none focus:ring-2 focus:ring-[#0955AC]/30"
                                 />
                             </div>
                         </div>

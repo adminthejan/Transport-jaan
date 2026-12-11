@@ -27,9 +27,9 @@ const InformationCard = ({ vendor, vendorProfile, stats }) => {
                         <div className='flex flex-wrap gap-2 sm:gap-3 items-center'>
                             <img className='w-[24px] h-[24px] sm:w-[32px] sm:h-[32px]' src={Start} alt="Star" />
                             <div className='poppins text-[20px] sm:text-[26px] lg:text-[32px]'>{rating.toFixed(1)}</div>
-                            <div className='poppins text-[18px] sm:text-[22px] lg:text-[30px] text-[#6B7280]'>({totalReviews} Reviews)</div>
+                            <div className='poppins text-[18px] sm:text-[22px] lg:text-[30px] text-[#4B5563]'>({totalReviews} Reviews)</div>
                         </div>
-                        <div className='poppins text-[16px] sm:text-[20px] lg:text-[24px] text-[#6B7280]'>
+                        <div className='poppins text-[16px] sm:text-[20px] lg:text-[24px] text-[#4B5563]'>
                             {joinedText}
                         </div>
                     </div>

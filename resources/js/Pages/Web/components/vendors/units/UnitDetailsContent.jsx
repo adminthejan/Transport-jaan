@@ -77,12 +77,12 @@ const UnitDetailsContent = ({ vehicle }) => {
         <div className="py-10 md:px-10 flex flex-col xl:flex-row justify-center gap-10">
           <div className="w-full max-w-6xl bg-white rounded-[10px] p-6 sm:p-8">
             {/* Images */}
-            <div className="w-full rounded-xl border border-[#E5E7EB] overflow-hidden">
+            <div className="w-full rounded-xl border border-[#D5DCE6] overflow-hidden">
               <VehicleImages images={images} />
             </div>
 
             {/* Tabs (VehicleInfo should render CarDetailsTab and read vehicle.description) */}
-            <div className="w-full mt-8 rounded-xl border border-[#E5E7EB] p-4 sm:p-6">
+            <div className="w-full mt-8 rounded-xl border border-[#D5DCE6] p-4 sm:p-6">
               <VehicleInfo vehicle={vehicle} />
             </div>
           </div>

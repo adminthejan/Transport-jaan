@@ -58,16 +58,16 @@ const WalletDashboard = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#F5F8FF] via-[#F8FAFC] to-[#F8FAFC]">
+    <div className="min-h-screen bg-gradient-to-b from-[#E3EAF5] via-[#E9EEF5] to-[#E9EEF5]">
       <Head title="Wallet & Payments" />
       <ClientShell>
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col gap-8">
         {/* Balance card */}
-        <div className="relative overflow-hidden rounded-2xl border border-slate-200/70 bg-white p-6 sm:p-8 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.08)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+        <div className="relative overflow-hidden rounded-2xl border border-[#D5DCE6] bg-white p-6 sm:p-8 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.08)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
           <div className="pointer-events-none absolute -right-14 -top-14 h-52 w-52 rounded-full bg-blue-50" />
           <div className="relative">
-            <div className="flex items-center gap-2 text-slate-500 text-sm font-medium">
+            <div className="flex items-center gap-2 text-slate-600 text-sm font-medium">
               <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
                 <Wallet size={16} />
               </span>
@@ -76,7 +76,7 @@ const WalletDashboard = () => {
             <div className="mt-3 text-4xl sm:text-5xl font-bold tracking-tight text-slate-900">
               {wallet.currency} {money(wallet.balance)}
             </div>
-            <p className="mt-2 text-slate-500 text-sm">
+            <p className="mt-2 text-slate-600 text-sm">
               Use your wallet balance to pay instantly across Vehicle Rental, Ticket Booking, Courier and more.
             </p>
           </div>
@@ -87,12 +87,12 @@ const WalletDashboard = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
           {/* Top up form */}
-          <div className="lg:col-span-2 rounded-2xl border border-slate-200/70 bg-white shadow-sm p-6 h-fit">
+          <div className="lg:col-span-2 rounded-2xl border border-[#D5DCE6] bg-white shadow-sm p-6 h-fit">
             <h2 className="text-lg font-bold text-gray-900 flex items-center gap-2">
               <Plus size={20} className="text-[#0955AC]" />
               Top Up Wallet
             </h2>
-            <p className="text-sm text-gray-500 mt-1">
+            <p className="text-sm text-gray-600 mt-1">
               Add funds to your wallet. Funds are credited instantly.
             </p>
 
@@ -100,7 +100,7 @@ const WalletDashboard = () => {
               <div>
                 <label className="text-xs font-semibold text-gray-600">Amount ({wallet.currency})</label>
                 <div className="relative mt-1">
-                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 text-sm font-medium">
+                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-600 text-sm font-medium">
                     {wallet.currency}
                   </span>
                   <input
@@ -110,7 +110,7 @@ const WalletDashboard = () => {
                     value={amount}
                     onChange={(e) => setAmount(e.target.value)}
                     placeholder="0.00"
-                    className="w-full h-12 pl-14 pr-4 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#0955AC]/30 focus:border-[#0955AC] text-sm font-medium"
+                    className="w-full h-12 pl-14 pr-4 rounded-xl border border-[#D5DCE6] focus:outline-none focus:ring-2 focus:ring-[#0955AC]/30 focus:border-[#0955AC] text-sm font-medium"
                   />
                 </div>
                 {error && <p className="text-red-600 text-xs mt-1">{error}</p>}
@@ -141,7 +141,7 @@ const WalletDashboard = () => {
           </div>
 
           {/* Transaction history */}
-          <div className="lg:col-span-3 rounded-2xl border border-slate-200/70 bg-white shadow-sm p-6">
+          <div className="lg:col-span-3 rounded-2xl border border-[#D5DCE6] bg-white shadow-sm p-6">
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-bold text-gray-900 flex items-center gap-2">
                 <SlidersHorizontal size={18} className="text-[#0955AC]" />
@@ -151,7 +151,7 @@ const WalletDashboard = () => {
 
             <div className="mt-4 flex flex-col divide-y divide-gray-100">
               {transactions.length === 0 && (
-                <p className="text-sm text-gray-500 py-10 text-center">No transactions yet.</p>
+                <p className="text-sm text-gray-600 py-10 text-center">No transactions yet.</p>
               )}
               {transactions.map((tx) => {
                 const meta = TYPE_META[tx.type] || TYPE_META.adjustment;
@@ -166,7 +166,7 @@ const WalletDashboard = () => {
                         <p className="text-sm font-semibold text-gray-900 truncate">
                           {tx.description || meta.label}
                         </p>
-                        <p className="text-xs text-gray-500">{fmtDate(tx.created_at)}</p>
+                        <p className="text-xs text-gray-600">{fmtDate(tx.created_at)}</p>
                       </div>
                     </div>
                     <div className="text-right shrink-0">
@@ -174,7 +174,7 @@ const WalletDashboard = () => {
                         {meta.sign}
                         {wallet.currency} {money(tx.amount)}
                       </p>
-                      <p className="text-xs text-gray-500">
+                      <p className="text-xs text-gray-600">
                         Balance: {wallet.currency} {money(tx.balance_after)}
                       </p>
                     </div>

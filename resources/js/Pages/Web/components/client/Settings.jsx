@@ -20,12 +20,12 @@ import {
 /*  Re-usable components                                              */
 /* ------------------------------------------------------------------ */
 const Section = ({ title, description, children, editBtn }) => (
-    <section className="bg-white rounded-2xl border border-slate-200/70 p-6 md:p-8 transition-all duration-300 shadow-sm">
+    <section className="bg-white rounded-2xl border border-[#D5DCE6] p-6 md:p-8 transition-all duration-300 shadow-sm">
         <div className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
                 <h2 className="text-[18px] font-[700] text-gray-900">{title}</h2>
                 {description && (
-                    <p className="text-[12px] text-gray-500 mt-1">{description}</p>
+                    <p className="text-[12px] text-gray-600 mt-1">{description}</p>
                 )}
             </div>
             {editBtn && <div>{editBtn}</div>}
@@ -40,7 +40,7 @@ const Field = ({ label, htmlFor, children, required, help }) => (
             {label} {required && <span className="text-red-600">*</span>}
         </span>
         <div className="relative transition-all duration-300">{children}</div>
-        {help && <p className="mt-1 text-[10px] text-gray-500">{help}</p>}
+        {help && <p className="mt-1 text-[10px] text-gray-600">{help}</p>}
     </label>
 );
 
@@ -50,10 +50,10 @@ const ErrorText = ({ children }) =>
     ) : null;
 
 const Toggle = ({ label, checked, onChange, description }) => (
-    <div className="flex items-center justify-between py-4 border-b border-gray-100 last:border-0">
+    <div className="flex items-center justify-between py-4 border-b border-[#E3E8EF] last:border-0">
         <div className="pr-4">
             <p className="text-[14px] font-[600] text-gray-900">{label}</p>
-            {description && <p className="text-[12px] text-gray-500 mt-1">{description}</p>}
+            {description && <p className="text-[12px] text-gray-600 mt-1">{description}</p>}
         </div>
         <button
             type="button"
@@ -331,8 +331,8 @@ const Settings = ({ user = {} }) => {
 
     /* ---------- Render helpers for read-only values ---------- */
     const ReadOnly = ({ value }) => (
-        <div className="h-12 flex items-center text-gray-900 border border-transparent px-3 bg-gray-50 rounded-[10px] whitespace-nowrap overflow-hidden text-ellipsis">
-            {value && value !== "" ? value : <span className="text-gray-500 italic text-[13px]">Not provided</span>}
+        <div className="h-12 flex items-center text-gray-900 border border-transparent px-3 bg-[#F1F4F9] rounded-[10px] whitespace-nowrap overflow-hidden text-ellipsis">
+            {value && value !== "" ? value : <span className="text-gray-600 italic text-[13px]">Not provided</span>}
         </div>
     );
 
@@ -347,7 +347,7 @@ const Settings = ({ user = {} }) => {
     ];
 
     return (
-        <div className="bg-gradient-to-b from-[#F5F8FF] via-[#F8FAFC] to-[#F8FAFC] poppins min-h-screen pb-10">
+        <div className="bg-gradient-to-b from-[#E3EAF5] via-[#E9EEF5] to-[#E9EEF5] poppins min-h-screen pb-10">
             <ToastContainer position="top-right" autoClose={3000} hideProgressBar={false} />
             <div className="max-w-[1300px] mx-auto px-4 md:px-6 lg:px-10 py-10">
                 
@@ -362,7 +362,7 @@ const Settings = ({ user = {} }) => {
                         </p>
                     </div>
                     
-                    <div className="w-full lg:w-96 bg-white p-4 rounded-[12px] shadow-sm border border-gray-200">
+                    <div className="w-full lg:w-96 bg-white p-4 rounded-[12px] shadow-sm border border-[#D5DCE6]">
                         <div className="flex justify-between items-center mb-2">
                             <span className="text-[13px] font-[600] text-gray-700">Profile Completion</span>
                             <span className="text-[14px] font-[700] text-[#0955AC]">{profileCompletion}%</span>
@@ -371,7 +371,7 @@ const Settings = ({ user = {} }) => {
                             <div className="bg-[#0955AC] h-full rounded-full transition-all duration-700 ease-out" style={{ width: `${profileCompletion}%` }}></div>
                         </div>
                         {profileCompletion < 100 && (
-                            <p className="text-[11px] text-gray-500 mt-2">Complete your profile to unlock all features.</p>
+                            <p className="text-[11px] text-gray-600 mt-2">Complete your profile to unlock all features.</p>
                         )}
                     </div>
                 </div>
@@ -380,7 +380,7 @@ const Settings = ({ user = {} }) => {
                 <div className="flex flex-col md:flex-row gap-8">
                     {/* Left Sidebar Navigation */}
                     <aside className="w-full md:w-64 flex-shrink-0">
-                        <nav className="bg-white rounded-[12px] shadow-sm border border-gray-200 overflow-hidden sticky top-24">
+                        <nav className="bg-white rounded-[12px] shadow-sm border border-[#D5DCE6] overflow-hidden sticky top-24">
                             <ul className="flex flex-row md:flex-col overflow-x-auto md:overflow-visible">
                                 {menuItems.map((item) => (
                                     <li key={item.id} className="min-w-max md:min-w-0">
@@ -393,7 +393,7 @@ const Settings = ({ user = {} }) => {
                                                 : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900 border-b-2 md:border-b-0 md:border-l-4 border-transparent'
                                             }`}
                                         >
-                                            <span className={`${activeTab === item.id ? 'text-[#0955AC]' : 'text-gray-500'}`}>
+                                            <span className={`${activeTab === item.id ? 'text-[#0955AC]' : 'text-gray-600'}`}>
                                                 {item.icon}
                                             </span>
                                             <span className="font-[600] text-[14px]">{item.label}</span>
@@ -420,7 +420,7 @@ const Settings = ({ user = {} }) => {
                                     <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 mt-4">
                                         {/* Photo Section */}
                                         <div className="xl:col-span-3 flex flex-col items-center xl:items-start gap-4">
-                                            <div className="sm:h-40 sm:w-40 w-28 h-28 rounded-full overflow-hidden bg-gray-50 border-2 border-dashed border-gray-300 shadow-sm flex-shrink-0 relative group">
+                                            <div className="sm:h-40 sm:w-40 w-28 h-28 rounded-full overflow-hidden bg-[#F1F4F9] border-2 border-dashed border-gray-300 shadow-sm flex-shrink-0 relative group">
                                             {photoPreview ? (
                                                 <img
                                                     src={photoPreview}
@@ -428,7 +428,7 @@ const Settings = ({ user = {} }) => {
                                                     className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                                                 />
                                             ) : (
-                                                <div className="h-full w-full flex flex-col items-center justify-center text-gray-500 gap-1">
+                                                <div className="h-full w-full flex flex-col items-center justify-center text-gray-600 gap-1">
                                                     <FiUser className="w-8 h-8 opacity-50" />
                                                     <span className="text-[10px] font-medium">No Photo</span>
                                                 </div>
@@ -468,7 +468,7 @@ const Settings = ({ user = {} }) => {
                                                     )}
                                                 </div>
                                                 <ErrorText>{clientErrors.avatar || errors.avatar}</ErrorText>
-                                                <p className="text-[11px] text-gray-500 text-center xl:text-left mt-1">
+                                                <p className="text-[11px] text-gray-600 text-center xl:text-left mt-1">
                                                     Allowed: JPG, PNG, WEBP (Max: {MAX_AVATAR_MB}MB)
                                                 </p>
                                             </div>
@@ -813,7 +813,7 @@ const Settings = ({ user = {} }) => {
                                         </div>
                                     </div>
                                     {editing.payment && (
-                                        <p className="mt-4 text-xs text-gray-500">
+                                        <p className="mt-4 text-xs text-gray-600">
                                             Tip: Integrate Payments.lk and collect a payment method token on the frontend; submit that token here instead of card numbers.
                                         </p>
                                     )}
@@ -991,10 +991,10 @@ const Settings = ({ user = {} }) => {
                         {activeTab === "advanced" && (
                             <div className="animate-fade-in space-y-6">
                                 <Section title="Email Verification" description="Verify your email address to secure your account.">
-                                    <div className="flex flex-col sm:flex-row justify-between sm:items-center p-4 bg-gray-50 border border-gray-200 rounded-lg gap-4">
+                                    <div className="flex flex-col sm:flex-row justify-between sm:items-center p-4 bg-[#F1F4F9] border border-[#D5DCE6] rounded-lg gap-4">
                                         <div>
                                             <p className="font-[600] text-[14px] text-gray-900">Email Address: {data.email || 'Not provided'}</p>
-                                            <p className="text-[12px] text-gray-500 mt-1 max-w-md">
+                                            <p className="text-[12px] text-gray-600 mt-1 max-w-md">
                                                 {user?.email_verified_at 
                                                     ? 'Your email address has been verified.' 
                                                     : 'Please verify your email address to unlock all features and secure your account.'}
@@ -1011,25 +1011,25 @@ const Settings = ({ user = {} }) => {
                                     </Section>
 
                                 <Section title="Recent Activity" description="Review recent logins and activity on your account.">
-                                    <div className="overflow-x-auto rounded-lg border border-gray-200">
+                                    <div className="overflow-x-auto rounded-lg border border-[#D5DCE6]">
                                         <table className="min-w-full divide-y divide-gray-200">
-                                            <thead className="bg-gray-50">
+                                            <thead className="bg-[#F1F4F9]">
                                                 <tr>
-                                                    <th className="px-6 py-3 text-left text-[11px] font-medium text-gray-500 uppercase tracking-wider">Event</th>
-                                                    <th className="px-6 py-3 text-left text-[11px] font-medium text-gray-500 uppercase tracking-wider">Device / IP</th>
-                                                    <th className="px-6 py-3 text-right text-[11px] font-medium text-gray-500 uppercase tracking-wider">Date & Time</th>
+                                                    <th className="px-6 py-3 text-left text-[11px] font-medium text-gray-600 uppercase tracking-wider">Event</th>
+                                                    <th className="px-6 py-3 text-left text-[11px] font-medium text-gray-600 uppercase tracking-wider">Device / IP</th>
+                                                    <th className="px-6 py-3 text-right text-[11px] font-medium text-gray-600 uppercase tracking-wider">Date & Time</th>
                                                 </tr>
                                             </thead>
                                             <tbody className="bg-white divide-y divide-gray-200">
                                                 <tr className="hover:bg-gray-50">
                                                     <td className="px-6 py-4 whitespace-nowrap text-[13px] font-medium text-gray-900">Login Successful</td>
-                                                    <td className="px-6 py-4 whitespace-nowrap text-[13px] text-gray-500">Windows • Chrome<br/><span className="text-[11px]">192.168.1.1</span></td>
-                                                    <td className="px-6 py-4 whitespace-nowrap text-right text-[13px] text-gray-500">Today, 10:45 AM</td>
+                                                    <td className="px-6 py-4 whitespace-nowrap text-[13px] text-gray-600">Windows • Chrome<br/><span className="text-[11px]">192.168.1.1</span></td>
+                                                    <td className="px-6 py-4 whitespace-nowrap text-right text-[13px] text-gray-600">Today, 10:45 AM</td>
                                                 </tr>
                                                 <tr className="hover:bg-gray-50">
                                                     <td className="px-6 py-4 whitespace-nowrap text-[13px] font-medium text-gray-900">Profile Updated</td>
-                                                    <td className="px-6 py-4 whitespace-nowrap text-[13px] text-gray-500">Windows • Chrome<br/><span className="text-[11px]">192.168.1.1</span></td>
-                                                    <td className="px-6 py-4 whitespace-nowrap text-right text-[13px] text-gray-500">Yesterday, 2:30 PM</td>
+                                                    <td className="px-6 py-4 whitespace-nowrap text-[13px] text-gray-600">Windows • Chrome<br/><span className="text-[11px]">192.168.1.1</span></td>
+                                                    <td className="px-6 py-4 whitespace-nowrap text-right text-[13px] text-gray-600">Yesterday, 2:30 PM</td>
                                                 </tr>
                                             </tbody>
                                         </table>
@@ -1078,7 +1078,7 @@ const Settings = ({ user = {} }) => {
                                 <FiAlertTriangle className="w-5 h-5 text-red-600" />
                                 Delete Account
                             </h3>
-                            <button onClick={() => setShowDeleteModal(false)} className="text-gray-500 hover:text-gray-600 transition-colors">
+                            <button onClick={() => setShowDeleteModal(false)} className="text-gray-600 hover:text-gray-600 transition-colors">
                                 <FiXCircle className="w-6 h-6" />
                             </button>
                         </div>

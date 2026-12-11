@@ -241,7 +241,7 @@ const PaymentContent = () => {
                         </span>
                         <div>
                             <h1 className="figtree text-[30px] lg:text-[34px] font-[700] text-[#0F2A52] leading-tight">Payment Management</h1>
-                            <p className="text-[14px] text-[#6B7280] mt-1">Track payments, card collections and financial transactions.</p>
+                            <p className="text-[14px] text-[#4B5563] mt-1">Track payments, card collections and financial transactions.</p>
                         </div>
                     </div>
                     <button
@@ -271,7 +271,7 @@ const PaymentContent = () => {
                 </div>
 
                 <div
-                    className="w-full h-auto bg-white rounded-[14px] border border-[#E5E7EB] shadow-sm px-6 py-6"
+                    className="w-full h-auto bg-white rounded-[14px] border border-[#D5DCE6] shadow-sm px-6 py-6"
                 >
                     <div className="flex flex-col gap-4">
                         <h2 className="text-[24px] font-[700]">Payment Transactions</h2>

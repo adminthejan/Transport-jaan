@@ -158,7 +158,7 @@ const CarBookingTableTwo = ({ bookings, setBookings, statusColors }) => {
                 {currentBookings.map((booking, idx) => (
                     <div
                         key={startIdx + idx}
-                        className="bg-white border border-gray-200 rounded-lg p-4 shadow-sm cursor-pointer hover:bg-gray-50"
+                        className="bg-white border border-[#D5DCE6] rounded-lg p-4 shadow-sm cursor-pointer hover:bg-gray-50"
                         onClick={() => handleRowClick(booking, idx)}
                     >
                         <div className="flex justify-between items-start mb-3">
@@ -176,23 +176,23 @@ const CarBookingTableTwo = ({ bookings, setBookings, statusColors }) => {
 
                         <div className="grid grid-cols-2 gap-3 mb-3">
                             <div>
-                                <p className="text-xs text-gray-500">Car Model</p>
+                                <p className="text-xs text-gray-600">Car Model</p>
                                 <p className="text-sm font-medium">{booking.carModel}</p>
                                 <p className="text-xs text-gray-600 bg-gray-100 px-2 py-1 rounded mt-1 inline-block">{booking.carPlate}</p>
                             </div>
                             <div>
-                                <p className="text-xs text-gray-500">Plan</p>
+                                <p className="text-xs text-gray-600">Plan</p>
                                 <p className="text-sm font-medium">{booking.plan}</p>
                             </div>
                         </div>
 
                         <div className="grid grid-cols-2 gap-3 mb-3">
                             <div>
-                                <p className="text-xs text-gray-500">Booking Date</p>
+                                <p className="text-xs text-gray-600">Booking Date</p>
                                 <p className="text-sm">{booking.bookingDate}</p>
                             </div>
                             <div>
-                                <p className="text-xs text-gray-500">Payment</p>
+                                <p className="text-xs text-gray-600">Payment</p>
                                 <p className="text-sm font-medium">{booking.payment}</p>
                                 <div
                                     className="text-xs px-2 py-1 rounded mt-1 inline-block"
@@ -206,11 +206,11 @@ const CarBookingTableTwo = ({ bookings, setBookings, statusColors }) => {
                         <div className="border-t pt-3">
                             <div className="grid grid-cols-2 gap-3">
                                 <div>
-                                    <p className="text-xs text-gray-500">Start Date</p>
+                                    <p className="text-xs text-gray-600">Start Date</p>
                                     <p className="text-sm bg-gray-100 px-2 py-1 rounded inline-block">{booking.startDate}</p>
                                 </div>
                                 <div>
-                                    <p className="text-xs text-gray-500">End Date</p>
+                                    <p className="text-xs text-gray-600">End Date</p>
                                     <p className="text-sm bg-gray-100 px-2 py-1 rounded inline-block">{booking.endDate}</p>
                                 </div>
                             </div>
@@ -237,7 +237,7 @@ const CarBookingTableTwo = ({ bookings, setBookings, statusColors }) => {
                         </div>
                     </div>
                     <div>{booking.plan}</div>
-                    <div className="text-[14px] font-[500] text-[#6B7280]">
+                    <div className="text-[14px] font-[500] text-[#4B5563]">
                         <div className="flex flex-row gap-2 justify-start items-center">
                             <h1>Start</h1>
                             <div className="w-[72px] h-[19px] border-[0.5px] bg-[#D9D9D957] border-[#0000004D] text-[10px] font-[500] text-[#00000099] flex justify-center items-center rounded-[4px]">

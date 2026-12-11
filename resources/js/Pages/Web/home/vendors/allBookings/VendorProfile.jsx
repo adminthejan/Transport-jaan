@@ -994,11 +994,11 @@ const VendorProfile = () => {
             <div className="w-full">
 
                 {/* Page Title */}
-                <div className="bg-white border-b border-gray-200 shadow-sm">
+                <div className="bg-white border-b border-[#D5DCE6] shadow-sm">
                     <div className="px-4 sm:px-6 lg:px-8 xl:pl-6 py-4 flex items-center justify-between">
                         <div>
                             <h1 className="text-xl font-bold text-gray-800">Service Provider Registration</h1>
-                            <p className="text-sm text-gray-500">Complete your business profile and register for services</p>
+                            <p className="text-sm text-gray-600">Complete your business profile and register for services</p>
                         </div>
                         {vendorProfile?.submission_status && (
                             <span
@@ -1024,7 +1024,7 @@ const VendorProfile = () => {
                 </div>
 
                 {/* Step Indicator */}
-                <div className="bg-white border-b border-gray-100">
+                <div className="bg-white border-b border-[#E3E8EF]">
                     <div className="px-4 sm:px-6 lg:px-8 xl:pl-6 py-4">
                         <div className="flex items-center justify-between">
                             {steps.map((step, idx) => {
@@ -1071,7 +1071,7 @@ const VendorProfile = () => {
                                                     ? "bg-[#0955AC] text-white shadow-lg shadow-blue-200"
                                                     : isCompleted
                                                         ? "bg-green-50 text-green-700 hover:bg-green-100"
-                                                        : "bg-gray-50 text-gray-500 hover:bg-gray-100"
+                                                        : "bg-[#F1F4F9] text-gray-600 hover:bg-gray-100"
                                                 } ${isStepDisabled ? "cursor-default" : "cursor-pointer"}`}
                                         >
                                             <div
@@ -1079,7 +1079,7 @@ const VendorProfile = () => {
                                                         ? "bg-white text-[#0955AC]"
                                                         : isCompleted
                                                             ? "bg-green-700 text-white"
-                                                            : "bg-gray-200 text-gray-500"
+                                                            : "bg-gray-200 text-gray-600"
                                                     }`}
                                             >
                                                 {isCompleted ? (
@@ -1154,7 +1154,7 @@ const VendorProfile = () => {
                                                 <img
                                                     src={logoPreview}
                                                     alt="Logo"
-                                                    className="w-24 h-24 rounded-xl object-cover border-2 border-gray-200"
+                                                    className="w-24 h-24 rounded-xl object-cover border-2 border-[#D5DCE6]"
                                                 />
                                                 {!isReadOnly && (
                                                     <button
@@ -1168,8 +1168,8 @@ const VendorProfile = () => {
                                             </div>
                                         ) : (
                                             <label className="w-24 h-24 rounded-xl border-2 border-dashed border-gray-300 flex flex-col items-center justify-center cursor-pointer hover:border-[#0955AC] hover:bg-blue-50 transition-colors">
-                                                <Upload className="w-6 h-6 text-gray-500" />
-                                                <span className="text-[10px] text-gray-500 mt-1">
+                                                <Upload className="w-6 h-6 text-gray-600" />
+                                                <span className="text-[10px] text-gray-600 mt-1">
                                                     Upload
                                                 </span>
                                                 <input
@@ -1182,7 +1182,7 @@ const VendorProfile = () => {
                                                 />
                                             </label>
                                         )}
-                                        <div className="text-sm text-gray-500">
+                                        <div className="text-sm text-gray-600">
                                             <p className="font-medium text-gray-700">Upload your company logo</p>
                                             <p className="text-xs mt-1">Recommended: 200×200px, PNG or JPG, max 2MB</p>
                                         </div>
@@ -1415,18 +1415,18 @@ const VendorProfile = () => {
                                                 placeholder="Type city"
                                             />
                                             {showCityDropdown && !isReadOnly && citySearchResults.length > 0 && (
-                                                <div className="absolute z-20 mt-1 w-full max-h-60 overflow-y-auto bg-white border border-gray-200 rounded-lg shadow-lg">
+                                                <div className="absolute z-20 mt-1 w-full max-h-60 overflow-y-auto bg-white border border-[#D5DCE6] rounded-lg shadow-lg">
                                                     {citySearchResults.map((item, index) => (
                                                         <button
                                                             key={`${item.city}-${item.country}-${index}`}
                                                             type="button"
                                                             onClick={() => handleCitySelect(item)}
-                                                            className="w-full px-3 py-2 border-b border-gray-100 last:border-b-0 text-left hover:bg-gray-50 transition-colors"
+                                                            className="w-full px-3 py-2 border-b border-[#E3E8EF] last:border-b-0 text-left hover:bg-gray-50 transition-colors"
                                                         >
                                                             <div className="flex items-center gap-2">
-                                                                <MapPin className="w-4 h-4 text-gray-500 flex-shrink-0" />
+                                                                <MapPin className="w-4 h-4 text-gray-600 flex-shrink-0" />
                                                                 <span className="text-sm font-medium text-gray-800">{item.city}</span>
-                                                                <span className="text-sm text-gray-500">{item.country}</span>
+                                                                <span className="text-sm text-gray-600">{item.country}</span>
                                                             </div>
                                                         </button>
                                                     ))}
@@ -1486,13 +1486,13 @@ const VendorProfile = () => {
                                                 placeholder="Type country"
                                             />
                                             {showCountryDropdown && !isReadOnly && filteredCountryNames.length > 0 && (
-                                                <div className="absolute z-20 mt-1 w-full max-h-60 overflow-y-auto bg-white border border-gray-200 rounded-lg shadow-lg">
+                                                <div className="absolute z-20 mt-1 w-full max-h-60 overflow-y-auto bg-white border border-[#D5DCE6] rounded-lg shadow-lg">
                                                     {filteredCountryNames.map((countryName) => (
                                                         <button
                                                             key={countryName}
                                                             type="button"
                                                             onClick={() => handleCountrySelect(countryName)}
-                                                            className="w-full px-3 py-2 border-b border-gray-100 last:border-b-0 text-left text-sm text-gray-800 hover:bg-gray-50 transition-colors"
+                                                            className="w-full px-3 py-2 border-b border-[#E3E8EF] last:border-b-0 text-left text-sm text-gray-800 hover:bg-gray-50 transition-colors"
                                                         >
                                                             {countryName}
                                                         </button>
@@ -1655,7 +1655,7 @@ const VendorProfile = () => {
                                     <div
                                         key={category.id}
                                         id={`category-${category.id}`}
-                                        className={`rounded-xl border transition-all ${isExpanded ? `${colors.border} ${colors.bg}` : "border-gray-200 bg-white"
+                                        className={`rounded-xl border transition-all ${isExpanded ? `${colors.border} ${colors.bg}` : "border-[#D5DCE6] bg-white"
                                             }`}
                                     >
                                         {/* Category Header */}
@@ -1673,7 +1673,7 @@ const VendorProfile = () => {
                                                     <h3 className="text-base font-bold text-gray-800">
                                                         {category.name}
                                                     </h3>
-                                                    <p className="text-xs text-gray-500">
+                                                    <p className="text-xs text-gray-600">
                                                         {needsRevision ? (
                                                             <span className="text-amber-700 font-medium">
                                                                 {revisionSubs.length} service(s) need revision
@@ -1702,9 +1702,9 @@ const VendorProfile = () => {
                                                     </span>
                                                 ) : null}
                                                 {isExpanded ? (
-                                                    <ChevronDown className="w-5 h-5 text-gray-500" />
+                                                    <ChevronDown className="w-5 h-5 text-gray-600" />
                                                 ) : (
-                                                    <ChevronRight className="w-5 h-5 text-gray-500" />
+                                                    <ChevronRight className="w-5 h-5 text-gray-600" />
                                                 )}
                                             </div>
                                         </button>
@@ -1736,10 +1736,10 @@ const VendorProfile = () => {
                                                                         : isDraftService
                                                                             ? "border-blue-300 bg-blue-50"
                                                                             : isLockedExisting
-                                                                                ? "border-gray-200 bg-gray-50 opacity-75"
+                                                                                ? "border-[#D5DCE6] bg-[#F1F4F9] opacity-75"
                                                                                 : isRegistered
                                                                                     ? "border-green-300 bg-green-50"
-                                                                                    : "border-gray-200 bg-white"
+                                                                                    : "border-[#D5DCE6] bg-white"
                                                                 }`}
                                                         >
                                                             {/* Sub-category header */}
@@ -1767,7 +1767,7 @@ const VendorProfile = () => {
                                                                         <p className="text-sm font-semibold text-gray-800">
                                                                             {subCat.name}
                                                                         </p>
-                                                                        <p className="text-xs text-gray-500">
+                                                                        <p className="text-xs text-gray-600">
                                                                             {isGovernment
                                                                                 ? "Government-operated — No registration required"
                                                                                 : `${requiredFields.length} field(s) required`}
@@ -1821,9 +1821,9 @@ const VendorProfile = () => {
                                                                     ) : null}
                                                                     {!isGovernment && !isLockedExisting && (
                                                                         isSubExpanded ? (
-                                                                            <ChevronDown className="w-4 h-4 text-gray-500" />
+                                                                            <ChevronDown className="w-4 h-4 text-gray-600" />
                                                                         ) : (
-                                                                            <ChevronRight className="w-4 h-4 text-gray-500" />
+                                                                            <ChevronRight className="w-4 h-4 text-gray-600" />
                                                                         )
                                                                     )}
                                                                 </div>
@@ -1844,7 +1844,7 @@ const VendorProfile = () => {
 
                                                             {/* Sub-category form — hidden for locked existing services */}
                                                             {isSubExpanded && !isGovernment && !isLockedExisting && (
-                                                                <div className="px-4 pb-4 border-t border-gray-100 pt-4">
+                                                                <div className="px-4 pb-4 border-t border-[#E3E8EF] pt-4">
                                                                     <ServiceRegistrationFields
                                                                         requiredFields={requiredFields}
                                                                         existingValues={
@@ -1868,7 +1868,7 @@ const VendorProfile = () => {
 
                                                                     {/* Sub-category actions */}
                                                                     {(!isReadOnly || isRevisionService || canAddNewServices) && (
-                                                                        <div className="flex items-center justify-between gap-2 mt-4 pt-3 border-t border-gray-100">
+                                                                        <div className="flex items-center justify-between gap-2 mt-4 pt-3 border-t border-[#E3E8EF]">
                                                                             <div>
                                                                                 {/* Remove button: only for draft services or normal mode non-read-only */}
                                                                                 {isDraftService && canAddNewServices ? (
@@ -2290,7 +2290,7 @@ const VendorProfile = () => {
                                                     <img
                                                         src={logoPreview}
                                                         alt="Company Logo"
-                                                        className="w-16 h-16 rounded-lg object-cover border border-gray-200"
+                                                        className="w-16 h-16 rounded-lg object-cover border border-[#D5DCE6]"
                                                     />
                                                 </div>
                                             )}
@@ -2327,7 +2327,7 @@ const VendorProfile = () => {
                                         </div>
                                     )
                                 ) : (
-                                    <div className="text-center py-8 text-gray-500">
+                                    <div className="text-center py-8 text-gray-600">
                                         <AlertCircle className="w-8 h-8 mx-auto mb-2" />
                                         <p className="text-sm">No profile data yet. Please complete Step 1.</p>
                                     </div>
@@ -2408,7 +2408,7 @@ const VendorProfile = () => {
                                                                             <span className="font-semibold">Admin: </span>{reg.admin_notes}
                                                                         </div>
                                                                     )}
-                                                                    <span className="text-xs text-gray-500 ml-6">
+                                                                    <span className="text-xs text-gray-600 ml-6">
                                                                         {fieldCount} field(s) completed
                                                                     </span>
                                                                 </div>
@@ -2420,7 +2420,7 @@ const VendorProfile = () => {
                                         })}
                                     </div>
                                 ) : (
-                                    <div className="text-center py-8 text-gray-500">
+                                    <div className="text-center py-8 text-gray-600">
                                         <AlertCircle className="w-8 h-8 mx-auto mb-2" />
                                         <p className="text-sm">No services registered yet. Please complete Step 2.</p>
                                     </div>
@@ -2503,7 +2503,7 @@ const SummaryItem = ({ label, value }) => {
     if (!value) return null;
     return (
         <div>
-            <p className="text-xs text-gray-500 mb-0.5">{label}</p>
+            <p className="text-xs text-gray-600 mb-0.5">{label}</p>
             <p className="text-sm font-medium text-gray-800">{value}</p>
         </div>
     );

@@ -209,8 +209,8 @@ const NotificationDropdown = ({ bellIcon }) => {
                                 <div className="mx-auto mb-6 h-20 w-20 rounded-full border border-[#DEE4EE] bg-white flex items-center justify-center">
                                     <Bell size={44} className="text-[#C1C8D4]" strokeWidth={1.8} />
                                 </div>
-                                <p className="text-[30px] sm:text-[24px] leading-tight font-[500] text-[#6B7280]">No notifications yet</p>
-                                <p className="mt-3 text-[20px] sm:text-[18px] leading-tight text-[#6B7280]">We&apos;ll notify you when something arrives</p>
+                                <p className="text-[30px] sm:text-[24px] leading-tight font-[500] text-[#4B5563]">No notifications yet</p>
+                                <p className="mt-3 text-[20px] sm:text-[18px] leading-tight text-[#4B5563]">We&apos;ll notify you when something arrives</p>
                             </div>
                         ) : (
                             <div className="divide-y divide-[#E2E8F0]">

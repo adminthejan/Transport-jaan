@@ -225,7 +225,7 @@ const ClientContent = () => {
                     <h1 className="figtree text-[28px] md:text-[34px] font-[700] text-[#111827]">
                         Warehouse Clients
                     </h1>
-                    <p className="text-[13px] text-[#6B7280] mt-1">
+                    <p className="text-[13px] text-[#4B5563] mt-1">
                         Manage your warehouse clients, their bookings, capacity usage and payment status.
                     </p>
                 </div>
@@ -242,7 +242,7 @@ const ClientContent = () => {
             </div>
 
             {/* Filter Row */}
-            <div className="bg-white rounded-[12px] p-5 border border-[#E5E7EB] shadow-sm mb-6">
+            <div className="bg-white rounded-[12px] p-5 border border-[#D5DCE6] shadow-sm mb-6">
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-9 gap-3">
                     {/* Client Name / Company */}
                     <div className="lg:col-span-2">
@@ -380,10 +380,10 @@ const ClientContent = () => {
             </div>
 
             {/* Warehouse Clients Table */}
-            <div className="bg-white rounded-[12px] border border-[#E5E7EB] shadow-sm overflow-hidden">
+            <div className="bg-white rounded-[12px] border border-[#D5DCE6] shadow-sm overflow-hidden">
                 <div className="overflow-x-auto">
                     <table className="w-full text-left text-[13px] whitespace-nowrap">
-                        <thead className="bg-[#F8FAFC] border-b border-[#E5E7EB] text-[#4B5563] font-[700]">
+                        <thead className="bg-[#F1F4F9] border-b border-[#D5DCE6] text-[#4B5563] font-[700]">
                             <tr>
                                 <th className="px-4 py-3.5">Client ID</th>
                                 <th className="px-4 py-3.5">Company Name</th>
@@ -418,7 +418,7 @@ const ClientContent = () => {
                                     <td className="px-4 py-3.5 text-[#4B5563]">
                                         {client.email}
                                     </td>
-                                    <td className="px-4 py-3.5 text-[#6B7280] max-w-[200px] truncate" title={client.address}>
+                                    <td className="px-4 py-3.5 text-[#4B5563] max-w-[200px] truncate" title={client.address}>
                                         {client.address}
                                     </td>
                                     <td className="px-4 py-3.5">
@@ -465,7 +465,7 @@ const ClientContent = () => {
                                         <button
                                             type="button"
                                             onClick={() => setSelectedClientForDetails(client)}
-                                            className="p-1 rounded hover:bg-gray-200 text-gray-500"
+                                            className="p-1 rounded hover:bg-gray-200 text-gray-600"
                                         >
                                             <MoreVertical size={16} />
                                         </button>
@@ -477,16 +477,16 @@ const ClientContent = () => {
                 </div>
 
                 {/* Table footer / Pagination */}
-                <div className="px-5 py-4 border-t border-[#E5E7EB] flex items-center justify-between text-[12px] text-[#6B7280]">
+                <div className="px-5 py-4 border-t border-[#D5DCE6] flex items-center justify-between text-[12px] text-[#4B5563]">
                     <p>Showing 1–{filteredClients.length} of {filteredClients.length} clients</p>
                     <div className="flex items-center gap-1.5">
-                        <button type="button" disabled className="px-3 py-1.5 rounded border border-[#E5E7EB] opacity-50 cursor-not-allowed">
+                        <button type="button" disabled className="px-3 py-1.5 rounded border border-[#D5DCE6] opacity-50 cursor-not-allowed">
                             Previous
                         </button>
                         <button type="button" className="px-3 py-1.5 rounded bg-[#0955AC] text-white font-[700]">
                             1
                         </button>
-                        <button type="button" disabled className="px-3 py-1.5 rounded border border-[#E5E7EB] opacity-50 cursor-not-allowed">
+                        <button type="button" disabled className="px-3 py-1.5 rounded border border-[#D5DCE6] opacity-50 cursor-not-allowed">
                             Next
                         </button>
                     </div>
@@ -500,15 +500,15 @@ const ClientContent = () => {
                     onClick={() => setIsAddModalOpen(false)}
                 >
                     <div
-                        className="bg-white rounded-[12px] p-6 max-w-lg w-full shadow-2xl border border-gray-100 max-h-[90vh] overflow-y-auto"
+                        className="bg-white rounded-[12px] p-6 max-w-lg w-full shadow-2xl border border-[#E3E8EF] max-h-[90vh] overflow-y-auto"
                         onClick={(e) => e.stopPropagation()}
                     >
-                        <div className="flex items-center justify-between pb-3 border-b border-gray-100 mb-4">
+                        <div className="flex items-center justify-between pb-3 border-b border-[#E3E8EF] mb-4">
                             <h3 className="text-[18px] font-[700] text-[#111827]">Add Warehouse Client</h3>
                             <button
                                 type="button"
                                 onClick={() => setIsAddModalOpen(false)}
-                                className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 hover:bg-gray-200"
+                                className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-gray-200"
                             >
                                 ✕
                             </button>
@@ -613,7 +613,7 @@ const ClientContent = () => {
                                 </div>
                             </div>
 
-                            <div className="mt-6 flex justify-end gap-2 pt-4 border-t border-gray-100">
+                            <div className="mt-6 flex justify-end gap-2 pt-4 border-t border-[#E3E8EF]">
                                 <button
                                     type="button"
                                     onClick={() => setIsAddModalOpen(false)}
@@ -640,37 +640,37 @@ const ClientContent = () => {
                     onClick={() => setSelectedClientForDetails(null)}
                 >
                     <div
-                        className="bg-white rounded-[12px] p-6 max-w-md w-full shadow-2xl border border-gray-100"
+                        className="bg-white rounded-[12px] p-6 max-w-md w-full shadow-2xl border border-[#E3E8EF]"
                         onClick={(e) => e.stopPropagation()}
                     >
-                        <div className="flex items-center justify-between pb-3 border-b border-gray-100 mb-4">
+                        <div className="flex items-center justify-between pb-3 border-b border-[#E3E8EF] mb-4">
                             <div>
                                 <h3 className="text-[18px] font-[700] text-[#111827]">{selectedClientForDetails.companyName}</h3>
-                                <p className="text-[12px] text-[#6B7280]">Client ID: {selectedClientForDetails.id}</p>
+                                <p className="text-[12px] text-[#4B5563]">Client ID: {selectedClientForDetails.id}</p>
                             </div>
                             <button
                                 type="button"
                                 onClick={() => setSelectedClientForDetails(null)}
-                                className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 hover:bg-gray-200"
+                                className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-gray-200"
                             >
                                 ✕
                             </button>
                         </div>
 
                         <div className="space-y-3 text-[13px]">
-                            <p><span className="font-[600] text-[#6B7280]">Contact Person:</span> {selectedClientForDetails.contactPerson}</p>
-                            <p><span className="font-[600] text-[#6B7280]">Contact No:</span> {selectedClientForDetails.contactNo}</p>
-                            <p><span className="font-[600] text-[#6B7280]">Email:</span> {selectedClientForDetails.email}</p>
-                            <p><span className="font-[600] text-[#6B7280]">Address:</span> {selectedClientForDetails.address}</p>
-                            <p><span className="font-[600] text-[#6B7280]">Assigned Unit:</span> {selectedClientForDetails.assignedUnit}</p>
-                            <p><span className="font-[600] text-[#6B7280]">Commodity:</span> {selectedClientForDetails.commodityType}</p>
-                            <p><span className="font-[600] text-[#6B7280]">Capacity Usage:</span> {selectedClientForDetails.capacityUsage}</p>
-                            <p><span className="font-[600] text-[#6B7280]">Booking Status:</span> {selectedClientForDetails.bookingStatus}</p>
-                            <p><span className="font-[600] text-[#6B7280]">Payment Status:</span> {selectedClientForDetails.paymentStatus}</p>
-                            <p><span className="font-[600] text-[#6B7280]">Total Revenue Spent:</span> {selectedClientForDetails.totalSpent}</p>
+                            <p><span className="font-[600] text-[#4B5563]">Contact Person:</span> {selectedClientForDetails.contactPerson}</p>
+                            <p><span className="font-[600] text-[#4B5563]">Contact No:</span> {selectedClientForDetails.contactNo}</p>
+                            <p><span className="font-[600] text-[#4B5563]">Email:</span> {selectedClientForDetails.email}</p>
+                            <p><span className="font-[600] text-[#4B5563]">Address:</span> {selectedClientForDetails.address}</p>
+                            <p><span className="font-[600] text-[#4B5563]">Assigned Unit:</span> {selectedClientForDetails.assignedUnit}</p>
+                            <p><span className="font-[600] text-[#4B5563]">Commodity:</span> {selectedClientForDetails.commodityType}</p>
+                            <p><span className="font-[600] text-[#4B5563]">Capacity Usage:</span> {selectedClientForDetails.capacityUsage}</p>
+                            <p><span className="font-[600] text-[#4B5563]">Booking Status:</span> {selectedClientForDetails.bookingStatus}</p>
+                            <p><span className="font-[600] text-[#4B5563]">Payment Status:</span> {selectedClientForDetails.paymentStatus}</p>
+                            <p><span className="font-[600] text-[#4B5563]">Total Revenue Spent:</span> {selectedClientForDetails.totalSpent}</p>
                         </div>
 
-                        <div className="mt-6 flex justify-end gap-2 pt-3 border-t border-gray-100">
+                        <div className="mt-6 flex justify-end gap-2 pt-3 border-t border-[#E3E8EF]">
                             <button
                                 type="button"
                                 onClick={() => setSelectedClientForDetails(null)}

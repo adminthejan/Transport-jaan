@@ -276,7 +276,7 @@ const DashContent = () => {
                                         { name: "Nov", bookings: 400 },
                                         { name: "Dec", bookings: 900 },
                                     ].map((item, index) => (
-                                        <div key={index} className="flex justify-between items-center py-2 px-4 bg-gray-50 rounded-md">
+                                        <div key={index} className="flex justify-between items-center py-2 px-4 bg-[#F1F4F9] rounded-md">
                                             <span className="font-medium text-gray-700">{item.name}</span>
                                             <span className="font-bold text-blue-600">{item.bookings} bookings</span>
                                         </div>
@@ -318,7 +318,7 @@ const DashContent = () => {
                                         { name: "Nov", value: 15000 },
                                         { name: "Dec", value: 21000 },
                                     ].map((item, index) => (
-                                        <div key={index} className="flex justify-between items-center py-2 px-4 bg-gray-50 rounded-md">
+                                        <div key={index} className="flex justify-between items-center py-2 px-4 bg-[#F1F4F9] rounded-md">
                                             <span className="font-medium text-gray-700">{item.name}</span>
                                             <span className="font-bold text-green-700">${Number(item.value).toLocaleString()}</span>
                                         </div>
@@ -406,7 +406,7 @@ const DashContent = () => {
                                         const total = 46 + 27 + 14;
                                         const percent = Math.round((item.value / total) * 100);
                                         return (
-                                            <div key={index} className="flex justify-between items-center py-2 px-4 bg-gray-50 rounded-md">
+                                            <div key={index} className="flex justify-between items-center py-2 px-4 bg-[#F1F4F9] rounded-md">
                                                 <div className="flex items-center gap-2">
                                                     <span className="w-4 h-4 rounded" style={{ backgroundColor: item.color }}></span>
                                                     <span className="font-medium text-gray-700">{item.name}</span>

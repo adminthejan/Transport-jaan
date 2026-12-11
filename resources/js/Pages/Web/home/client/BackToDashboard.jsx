@@ -8,7 +8,7 @@ const BackToDashboard = ({ className = "" }) => (
         <div className="py-3">
             <Link
                 href="/client/dashboard"
-                className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-[12.5px] font-[600] text-slate-600 shadow-sm transition-colors hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#D5DCE6] bg-white px-3.5 py-1.5 text-[12.5px] font-[600] text-slate-600 shadow-sm transition-colors hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
             >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 Back to Main Dashboard

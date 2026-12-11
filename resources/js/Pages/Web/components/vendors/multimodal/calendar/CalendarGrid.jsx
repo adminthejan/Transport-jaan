@@ -127,7 +127,7 @@ const CalendarGrid = ({ times, events: initialEvents, proPicTwo, currentMonth, c
                   ))}
                 </div>
               ) : (
-                <p className="text-gray-500 text-sm">No events</p>
+                <p className="text-gray-600 text-sm">No events</p>
               )}
             </div>
           );

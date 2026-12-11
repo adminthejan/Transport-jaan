@@ -53,7 +53,7 @@ function BookingOverviewBarChart({ data = [], maxBookings: maxFromProp }) {
                 style={{ bottom: `${percentFromBottom}%` }}
               >
                 <span
-                  className="text-[14px] text-gray-500 absolute left-0 w-[44px] text-right"
+                  className="text-[14px] text-gray-600 absolute left-0 w-[44px] text-right"
                   style={{ transform: "translateY(50%)" }}
                 >
                   {v === 1000 ? "1K" : v}

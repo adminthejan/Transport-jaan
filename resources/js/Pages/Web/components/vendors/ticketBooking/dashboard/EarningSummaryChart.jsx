@@ -26,7 +26,7 @@ const EarningSummaryChart = ({ data = [] }) => {
   const earningData = Array.isArray(data) ? data : [];
 
   if (earningData.length === 0) {
-    return <div className="w-full h-[250px] flex items-center justify-center text-gray-500">No data available</div>;
+    return <div className="w-full h-[250px] flex items-center justify-center text-gray-600">No data available</div>;
   }
 
   const maxValue = Math.max(...earningData.map(d => d.value || 0), 1);

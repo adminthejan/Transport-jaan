@@ -18,7 +18,7 @@ function BookingOverviewBarChart({ data = [] }) {
   const chartData = Array.isArray(data) ? data : [];
 
   if (chartData.length === 0) {
-    return <div className="w-full h-[300px] flex items-center justify-center text-gray-500">No data available</div>;
+    return <div className="w-full h-[300px] flex items-center justify-center text-gray-600">No data available</div>;
   }
 
   const maxBookings = Math.max(...chartData.map(d => d.bookings || 0), 1000);

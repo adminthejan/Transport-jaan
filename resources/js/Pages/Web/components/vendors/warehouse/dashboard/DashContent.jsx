@@ -147,20 +147,20 @@ const DashContent = () => {
                     <h1 className="figtree text-[28px] md:text-[34px] font-[700] text-[#111827]">
                         Warehouse booking calendar
                     </h1>
-                    <p className="text-[13px] text-[#6B7280] mt-1">
+                    <p className="text-[13px] text-[#4B5563] mt-1">
                         View and manage unit bookings, track occupancy and keep storage schedules on track.
                     </p>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3">
                     {/* Month Picker dropdown / label */}
-                    <div className="flex items-center gap-2 bg-white px-3.5 py-2 rounded-[8px] border border-[#E5E7EB] shadow-sm text-[13px] font-[600] text-[#374151]">
+                    <div className="flex items-center gap-2 bg-white px-3.5 py-2 rounded-[8px] border border-[#D5DCE6] shadow-sm text-[13px] font-[600] text-[#374151]">
                         <CalendarIcon size={16} className="text-[#0955AC]" />
                         <span>September 2026</span>
                     </div>
 
                     {/* View mode toggle */}
-                    <div className="flex items-center bg-[#F3F4F6] p-1 rounded-[8px] border border-[#E5E7EB]">
+                    <div className="flex items-center bg-[#F3F4F6] p-1 rounded-[8px] border border-[#D5DCE6]">
                         {["Month", "Week", "Day", "Today"].map((mode) => (
                             <button
                                 key={mode}
@@ -169,7 +169,7 @@ const DashContent = () => {
                                 className={`px-3 py-1.5 rounded-[6px] text-[12px] font-[600] transition-colors cursor-pointer ${
                                     viewMode === mode
                                         ? "bg-white text-[#0955AC] shadow-sm font-[700]"
-                                        : "text-[#6B7280] hover:text-[#111827]"
+                                        : "text-[#4B5563] hover:text-[#111827]"
                                 }`}
                             >
                                 {mode}
@@ -182,8 +182,8 @@ const DashContent = () => {
             {/* Top 5 Stat Cards */}
             <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-3.5 mb-6">
                 {/* Total units */}
-                <div className="bg-white rounded-[10px] p-4 border border-[#E5E7EB] shadow-sm">
-                    <p className="text-[12px] font-[600] text-[#6B7280]">Total units</p>
+                <div className="bg-white rounded-[10px] p-4 border border-[#D5DCE6] shadow-sm">
+                    <p className="text-[12px] font-[600] text-[#4B5563]">Total units</p>
                     <p className="text-[26px] font-[700] text-[#111827] mt-1">86</p>
                     <div className="flex items-center gap-1 mt-1 text-[11px] font-[600] text-[#16A34A]">
                         <TrendingUp size={13} />
@@ -192,8 +192,8 @@ const DashContent = () => {
                 </div>
 
                 {/* Total bookings */}
-                <div className="bg-white rounded-[10px] p-4 border border-[#E5E7EB] shadow-sm">
-                    <p className="text-[12px] font-[600] text-[#6B7280]">Total bookings</p>
+                <div className="bg-white rounded-[10px] p-4 border border-[#D5DCE6] shadow-sm">
+                    <p className="text-[12px] font-[600] text-[#4B5563]">Total bookings</p>
                     <p className="text-[26px] font-[700] text-[#111827] mt-1">312</p>
                     <div className="flex items-center gap-1 mt-1 text-[11px] font-[600] text-[#16A34A]">
                         <TrendingUp size={13} />
@@ -202,8 +202,8 @@ const DashContent = () => {
                 </div>
 
                 {/* Confirmed bookings */}
-                <div className="bg-white rounded-[10px] p-4 border border-[#E5E7EB] shadow-sm">
-                    <p className="text-[12px] font-[600] text-[#6B7280]">Confirmed bookings</p>
+                <div className="bg-white rounded-[10px] p-4 border border-[#D5DCE6] shadow-sm">
+                    <p className="text-[12px] font-[600] text-[#4B5563]">Confirmed bookings</p>
                     <p className="text-[26px] font-[700] text-[#111827] mt-1">268</p>
                     <div className="flex items-center gap-1 mt-1 text-[11px] font-[600] text-[#16A34A]">
                         <TrendingUp size={13} />
@@ -212,8 +212,8 @@ const DashContent = () => {
                 </div>
 
                 {/* Available space */}
-                <div className="bg-white rounded-[10px] p-4 border border-[#E5E7EB] shadow-sm">
-                    <p className="text-[12px] font-[600] text-[#6B7280]">Available space</p>
+                <div className="bg-white rounded-[10px] p-4 border border-[#D5DCE6] shadow-sm">
+                    <p className="text-[12px] font-[600] text-[#4B5563]">Available space</p>
                     <p className="text-[26px] font-[700] text-[#111827] mt-1">41%</p>
                     <div className="flex items-center gap-1 mt-1 text-[11px] font-[600] text-[#DC2626]">
                         <TrendingDown size={13} />
@@ -222,8 +222,8 @@ const DashContent = () => {
                 </div>
 
                 {/* Cancelled / delayed */}
-                <div className="bg-white rounded-[10px] p-4 border border-[#E5E7EB] shadow-sm col-span-2 md:col-span-1">
-                    <p className="text-[12px] font-[600] text-[#6B7280]">Cancelled / delayed</p>
+                <div className="bg-white rounded-[10px] p-4 border border-[#D5DCE6] shadow-sm col-span-2 md:col-span-1">
+                    <p className="text-[12px] font-[600] text-[#4B5563]">Cancelled / delayed</p>
                     <p className="text-[26px] font-[700] text-[#111827] mt-1">9</p>
                     <div className="flex items-center gap-1 mt-1 text-[11px] font-[600] text-[#16A34A]">
                         <TrendingDown size={13} />
@@ -235,7 +235,7 @@ const DashContent = () => {
             {/* Middle 3 Cards: Unit type breakdown, Needs attention, Filters */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
                 {/* 1. Unit type breakdown */}
-                <div className="bg-white rounded-[10px] p-5 border border-[#E5E7EB] shadow-sm flex flex-col justify-between">
+                <div className="bg-white rounded-[10px] p-5 border border-[#D5DCE6] shadow-sm flex flex-col justify-between">
                     <div>
                         <div className="flex items-center justify-between pb-3 border-b border-[#F3F4F6]">
                             <h2 className="text-[15px] font-[700] text-[#111827] flex items-center gap-2">
@@ -257,7 +257,7 @@ const DashContent = () => {
                                 </span>
                                 <div className="text-right">
                                     <span className="font-[700] text-[#111827]">18 units</span>
-                                    <span className="text-[11px] text-[#6B7280] ml-2">96 bookings</span>
+                                    <span className="text-[11px] text-[#4B5563] ml-2">96 bookings</span>
                                 </div>
                             </div>
 
@@ -267,7 +267,7 @@ const DashContent = () => {
                                 </span>
                                 <div className="text-right">
                                     <span className="font-[700] text-[#111827]">52 units</span>
-                                    <span className="text-[11px] text-[#6B7280] ml-2">178 bookings</span>
+                                    <span className="text-[11px] text-[#4B5563] ml-2">178 bookings</span>
                                 </div>
                             </div>
 
@@ -277,7 +277,7 @@ const DashContent = () => {
                                 </span>
                                 <div className="text-right">
                                     <span className="font-[700] text-[#111827]">16 units</span>
-                                    <span className="text-[11px] text-[#6B7280] ml-2">38 bookings</span>
+                                    <span className="text-[11px] text-[#4B5563] ml-2">38 bookings</span>
                                 </div>
                             </div>
                         </div>
@@ -285,7 +285,7 @@ const DashContent = () => {
                 </div>
 
                 {/* 2. Needs attention */}
-                <div className="bg-white rounded-[10px] p-5 border border-[#E5E7EB] shadow-sm flex flex-col justify-between">
+                <div className="bg-white rounded-[10px] p-5 border border-[#D5DCE6] shadow-sm flex flex-col justify-between">
                     <div>
                         <div className="flex items-center justify-between pb-3 border-b border-[#F3F4F6]">
                             <h2 className="text-[15px] font-[700] text-[#111827] flex items-center gap-2">
@@ -337,7 +337,7 @@ const DashContent = () => {
                 </div>
 
                 {/* 3. Quick Filters */}
-                <div className="bg-white rounded-[10px] p-5 border border-[#E5E7EB] shadow-sm flex flex-col justify-between">
+                <div className="bg-white rounded-[10px] p-5 border border-[#D5DCE6] shadow-sm flex flex-col justify-between">
                     <div>
                         <div className="flex items-center justify-between pb-3 border-b border-[#F3F4F6]">
                             <h2 className="text-[15px] font-[700] text-[#111827] flex items-center gap-2">
@@ -354,7 +354,7 @@ const DashContent = () => {
 
                         <div className="space-y-3 mt-3">
                             <div>
-                                <label className="block text-[11px] font-[600] text-[#6B7280] mb-1">Unit type</label>
+                                <label className="block text-[11px] font-[600] text-[#4B5563] mb-1">Unit type</label>
                                 <select
                                     value={filterUnitType}
                                     onChange={(e) => setFilterUnitType(e.target.value)}
@@ -369,7 +369,7 @@ const DashContent = () => {
                             </div>
 
                             <div>
-                                <label className="block text-[11px] font-[600] text-[#6B7280] mb-1">Zone / location</label>
+                                <label className="block text-[11px] font-[600] text-[#4B5563] mb-1">Zone / location</label>
                                 <select
                                     value={filterZone}
                                     onChange={(e) => setFilterZone(e.target.value)}
@@ -383,7 +383,7 @@ const DashContent = () => {
                             </div>
 
                             <div>
-                                <label className="block text-[11px] font-[600] text-[#6B7280] mb-1">Status</label>
+                                <label className="block text-[11px] font-[600] text-[#4B5563] mb-1">Status</label>
                                 <select
                                     value={filterStatus}
                                     onChange={(e) => setFilterStatus(e.target.value)}
@@ -402,7 +402,7 @@ const DashContent = () => {
             {/* Bottom 3 Columns: Mini Calendar | Bookings on Date | Selected Booking Details */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
                 {/* Column 1: Mini Month Calendar (4 cols on lg) */}
-                <div className="lg:col-span-4 bg-white rounded-[12px] p-5 border border-[#E5E7EB] shadow-sm">
+                <div className="lg:col-span-4 bg-white rounded-[12px] p-5 border border-[#D5DCE6] shadow-sm">
                     <div className="flex items-center justify-between mb-4">
                         <button type="button" className="p-1 rounded-md hover:bg-gray-100 text-[#4B5563]">
                             <ChevronLeft size={18} />
@@ -414,7 +414,7 @@ const DashContent = () => {
                     </div>
 
                     {/* Days of week header */}
-                    <div className="grid grid-cols-7 text-center text-[12px] font-[600] text-[#6B7280] mb-2">
+                    <div className="grid grid-cols-7 text-center text-[12px] font-[600] text-[#4B5563] mb-2">
                         <span>Sun</span>
                         <span>Mon</span>
                         <span>Tue</span>
@@ -463,7 +463,7 @@ const DashContent = () => {
                         <span className="py-2 text-gray-400">3</span>
                     </div>
 
-                    <div className="mt-5 pt-4 border-t border-[#F3F4F6] flex items-center justify-between text-[11px] text-[#6B7280]">
+                    <div className="mt-5 pt-4 border-t border-[#F3F4F6] flex items-center justify-between text-[11px] text-[#4B5563]">
                         <span className="flex items-center gap-1.5">
                             <span className="w-2 h-2 rounded-full bg-[#0955AC]"></span> Has bookings
                         </span>
@@ -472,14 +472,14 @@ const DashContent = () => {
                 </div>
 
                 {/* Column 2: Bookings on Selected Date (4 cols on lg) */}
-                <div className="lg:col-span-4 bg-white rounded-[12px] p-5 border border-[#E5E7EB] shadow-sm flex flex-col justify-between">
+                <div className="lg:col-span-4 bg-white rounded-[12px] p-5 border border-[#D5DCE6] shadow-sm flex flex-col justify-between">
                     <div>
                         <div className="flex items-center justify-between mb-4 pb-3 border-b border-[#F3F4F6]">
                             <div>
                                 <h3 className="text-[15px] font-[700] text-[#111827]">
                                     Bookings on Sep {selectedDate}, 2026
                                 </h3>
-                                <p className="text-[11px] text-[#6B7280]">{filteredBookings.length} bookings listed</p>
+                                <p className="text-[11px] text-[#4B5563]">{filteredBookings.length} bookings listed</p>
                             </div>
                             <span className="px-2.5 py-1 rounded-full text-[11px] font-[700] bg-[#EEF2FF] text-[#0955AC]">
                                 {filteredBookings.length} bookings
@@ -497,7 +497,7 @@ const DashContent = () => {
                                         className={`p-3.5 rounded-[10px] border transition-all cursor-pointer ${
                                             isSelected
                                                 ? "border-[#0955AC] bg-[#F0F6FF] shadow-sm"
-                                                : "border-[#E5E7EB] bg-white hover:border-[#0955AC]/40 hover:bg-gray-50"
+                                                : "border-[#D5DCE6] bg-white hover:border-[#0955AC]/40 hover:bg-gray-50"
                                         }`}
                                     >
                                         <div className="flex items-start justify-between">
@@ -505,7 +505,7 @@ const DashContent = () => {
                                                 <p className="text-[13px] font-[700] text-[#111827]">
                                                     {b.unitType} - {b.unitCode}
                                                 </p>
-                                                <p className="text-[11px] text-[#6B7280] mt-0.5">
+                                                <p className="text-[11px] text-[#4B5563] mt-0.5">
                                                     {b.warehouseName} • {b.clientName}
                                                 </p>
                                             </div>
@@ -522,7 +522,7 @@ const DashContent = () => {
 
                                         <div className="flex items-center justify-between mt-3 text-[11px] text-[#4B5563]">
                                             <span className="flex items-center gap-1">
-                                                <Clock size={12} className="text-[#6B7280]" />
+                                                <Clock size={12} className="text-[#4B5563]" />
                                                 {b.timeRange}
                                             </span>
                                             <span className="font-[600] text-[#0955AC]">{b.capacityUsage}</span>
@@ -543,7 +543,7 @@ const DashContent = () => {
                 </div>
 
                 {/* Column 3: Booking Details Side Panel (4 cols on lg) */}
-                <div className="lg:col-span-4 bg-white rounded-[12px] p-5 border border-[#E5E7EB] shadow-sm flex flex-col justify-between">
+                <div className="lg:col-span-4 bg-white rounded-[12px] p-5 border border-[#D5DCE6] shadow-sm flex flex-col justify-between">
                     {selectedBooking ? (
                         <div>
                             <div className="flex items-center justify-between pb-3 border-b border-[#F3F4F6] mb-4">
@@ -561,28 +561,28 @@ const DashContent = () => {
 
                             {/* Client & Unit header */}
                             <div className="mb-4">
-                                <p className="text-[12px] text-[#6B7280] font-[500]">{selectedBooking.clientName}</p>
+                                <p className="text-[12px] text-[#4B5563] font-[500]">{selectedBooking.clientName}</p>
                                 <h2 className="text-[18px] font-[700] text-[#111827] mt-0.5">
                                     {selectedBooking.unitType} - {selectedBooking.unitCode}
                                 </h2>
                             </div>
 
                             {/* Key attributes grid */}
-                            <div className="grid grid-cols-2 gap-3 p-3.5 bg-[#F9FAFB] rounded-[8px] border border-[#E5E7EB] text-[12px] mb-4">
+                            <div className="grid grid-cols-2 gap-3 p-3.5 bg-[#F1F4F9] rounded-[8px] border border-[#D5DCE6] text-[12px] mb-4">
                                 <div>
-                                    <p className="text-[#6B7280] text-[11px]">Booking ID</p>
+                                    <p className="text-[#4B5563] text-[11px]">Booking ID</p>
                                     <p className="font-[700] text-[#111827] mt-0.5">{selectedBooking.id}</p>
                                 </div>
                                 <div>
-                                    <p className="text-[#6B7280] text-[11px]">Check-in time</p>
+                                    <p className="text-[#4B5563] text-[11px]">Check-in time</p>
                                     <p className="font-[600] text-[#111827] mt-0.5">{selectedBooking.checkInTime}</p>
                                 </div>
                                 <div>
-                                    <p className="text-[#6B7280] text-[11px]">Date</p>
+                                    <p className="text-[#4B5563] text-[11px]">Date</p>
                                     <p className="font-[600] text-[#111827] mt-0.5">{selectedBooking.date}</p>
                                 </div>
                                 <div>
-                                    <p className="text-[#6B7280] text-[11px]">Location</p>
+                                    <p className="text-[#4B5563] text-[11px]">Location</p>
                                     <p className="font-[600] text-[#111827] mt-0.5 truncate">{selectedBooking.warehouseName}</p>
                                 </div>
                             </div>
@@ -651,7 +651,7 @@ const DashContent = () => {
                             </div>
                         </div>
                     ) : (
-                        <div className="py-20 text-center text-[#6B7280]">
+                        <div className="py-20 text-center text-[#4B5563]">
                             <p className="text-[14px]">Select a booking on the left to inspect details</p>
                         </div>
                     )}

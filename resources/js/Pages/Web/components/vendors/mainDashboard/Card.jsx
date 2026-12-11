@@ -43,8 +43,8 @@ const Card = ({ title, description, index, subOptions, canAccess = true, onAcces
 
     return (
         <div
-            className={`rounded-2xl border border-slate-200/70 bg-white p-6 text-left shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.08)] transition-all duration-200 ${
-                canAccess ? "cursor-pointer hover:-translate-y-0.5 hover:shadow-lg" : "cursor-pointer bg-slate-50/60"
+            className={`rounded-2xl border border-[#D5DCE6] bg-white p-6 text-left shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.08)] transition-all duration-200 ${
+                canAccess ? "cursor-pointer hover:-translate-y-0.5 hover:shadow-lg" : "cursor-pointer bg-[#F1F4F9]/60"
             }`}
             onClick={() => handleNavigate()}
         >
@@ -55,7 +55,7 @@ const Card = ({ title, description, index, subOptions, canAccess = true, onAcces
                 <h2 className="poppins flex-1 text-[17px] font-[700] text-slate-900">{title}</h2>
                 {canAccess && <ArrowRight className="h-4 w-4 text-slate-400" />}
             </div>
-            <p className="mt-3 text-[13px] leading-relaxed text-slate-500">{description}</p>
+            <p className="mt-3 text-[13px] leading-relaxed text-slate-600">{description}</p>
             {!canAccess && (
                 <p className="mt-3 inline-flex rounded-full bg-amber-50 px-2.5 py-1 text-[11.5px] font-[700] text-amber-700 ring-1 ring-inset ring-amber-200">
                     Register this service to access dashboard

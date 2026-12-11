@@ -239,7 +239,7 @@ const BookingPage = () => {
                     <h1 className="figtree text-[24px] sm:text-[28px] font-[700] text-slate-900 tracking-tight">
                         All Bookings
                     </h1>
-                    <p className="text-[13px] text-slate-500 mt-0.5">
+                    <p className="text-[13px] text-slate-600 mt-0.5">
                         Manage and track bookings across all your active services.
                     </p>
                 </div>
@@ -257,14 +257,14 @@ const BookingPage = () => {
                     ].map(({ icon, label, value, pct, tone }) => (
                         <div
                             key={label}
-                            className="rounded-2xl border border-slate-200/70 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.08)] flex justify-between items-center gap-3"
+                            className="rounded-2xl border border-[#D5DCE6] bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.08)] flex justify-between items-center gap-3"
                         >
                             <div className="flex items-center gap-3.5 min-w-0">
                                 <div className={`size-10 ${tone} rounded-xl flex justify-center items-center shrink-0`}>
                                     <img src={icon} alt={label} className="size-5" />
                                 </div>
                                 <div className="min-w-0">
-                                    <p className="text-[12px] font-[500] text-slate-500 truncate">{label} Bookings</p>
+                                    <p className="text-[12px] font-[500] text-slate-600 truncate">{label} Bookings</p>
                                     <p className="text-[22px] font-[700] text-slate-900 leading-tight mt-0.5">{value}</p>
                                 </div>
                             </div>
@@ -277,24 +277,24 @@ const BookingPage = () => {
                                     <img src={upArrow} className={`size-3 ${pct < 0 ? "rotate-180" : ""}`} alt="trend" />
                                     {pct >= 0 ? "+" : ""}{pct}%
                                 </span>
-                                <span className="text-[11px] text-slate-500">from last week</span>
+                                <span className="text-[11px] text-slate-600">from last week</span>
                             </div>
                         </div>
                     ))}
                 </div>
 
                 {/* ── Table Card ── */}
-                <div className="rounded-2xl border border-slate-200/70 bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.08)]">
+                <div className="rounded-2xl border border-[#D5DCE6] bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.08)]">
                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
                         <div>
                             <h2 className="text-[18px] font-[700] text-slate-900">All Bookings</h2>
-                            <p className="text-[12px] text-slate-500 mt-0.5">
+                            <p className="text-[12px] text-slate-600 mt-0.5">
                                 Showing {filtered.length} of {rawBookings.length} bookings
                             </p>
                         </div>
                         <div className="flex flex-wrap items-center gap-2.5">
                             <div className="relative flex-1 sm:flex-initial sm:w-64">
-                                <Search className="size-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                                <Search className="size-4 text-slate-600 absolute left-3 top-1/2 -translate-y-1/2" />
                                 <input
                                     type="text"
                                     value={search}
@@ -302,7 +302,7 @@ const BookingPage = () => {
                                         setSearch(e.target.value);
                                         resetPage();
                                     }}
-                                    className="w-full h-9 pl-9 pr-3 rounded-xl border border-slate-200 bg-slate-50/70 text-[13px] focus:outline-none focus:ring-2 focus:ring-[#0955AC]/30 focus:bg-white"
+                                    className="w-full h-9 pl-9 pr-3 rounded-xl border border-[#D5DCE6] bg-[#F1F4F9]/70 text-[13px] focus:outline-none focus:ring-2 focus:ring-[#0955AC]/30 focus:bg-white"
                                     placeholder="Search client, service, code..."
                                 />
                             </div>
@@ -312,7 +312,7 @@ const BookingPage = () => {
                                 className={`h-9 px-3.5 rounded-xl border text-[13px] font-[600] inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
                                     showFilters
                                         ? "bg-[#0955AC] border-[#0955AC] text-white"
-                                        : "bg-white border-slate-200 text-slate-700 hover:bg-slate-50"
+                                        : "bg-white border-[#D5DCE6] text-slate-700 hover:bg-slate-50"
                                 }`}
                             >
                                 <img
@@ -327,7 +327,7 @@ const BookingPage = () => {
                                 <button
                                     type="button"
                                     onClick={() => setShowExportMenu((prev) => !prev)}
-                                    className="h-9 px-3.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-[13px] font-[600] inline-flex items-center gap-1.5 cursor-pointer"
+                                    className="h-9 px-3.5 rounded-xl border border-[#D5DCE6] bg-white hover:bg-slate-50 text-slate-700 text-[13px] font-[600] inline-flex items-center gap-1.5 cursor-pointer"
                                 >
                                     <Download size={14} className="shrink-0" />
                                     <span>Export</span>
@@ -335,11 +335,11 @@ const BookingPage = () => {
                                 </button>
 
                                 {showExportMenu && (
-                                    <div className="absolute right-0 mt-2 w-40 bg-white border border-slate-200 rounded-xl shadow-lg z-50 overflow-hidden">
-                                        <button onClick={exportCSV} className="w-full text-left px-4 py-2 hover:bg-slate-50 text-[13px] border-b border-slate-100">
+                                    <div className="absolute right-0 mt-2 w-40 bg-white border border-[#D5DCE6] rounded-xl shadow-lg z-50 overflow-hidden">
+                                        <button onClick={exportCSV} className="w-full text-left px-4 py-2 hover:bg-slate-50 text-[13px] border-b border-[#E3E8EF]">
                                             Export to CSV
                                         </button>
-                                        <button onClick={exportPDF} className="w-full text-left px-4 py-2 hover:bg-slate-50 text-[13px] border-b border-slate-100">
+                                        <button onClick={exportPDF} className="w-full text-left px-4 py-2 hover:bg-slate-50 text-[13px] border-b border-[#E3E8EF]">
                                             Export to PDF
                                         </button>
                                         <button onClick={exportXLSX} className="w-full text-left px-4 py-2 hover:bg-slate-50 text-[13px]">
@@ -352,14 +352,14 @@ const BookingPage = () => {
                     </div>
 
                     {showFilters && (
-                        <div className="mb-5 p-4 rounded-xl border border-slate-200 bg-slate-50/70">
+                        <div className="mb-5 p-4 rounded-xl border border-[#D5DCE6] bg-[#F1F4F9]/70">
                             <div className="flex justify-between items-center mb-3">
                                 <h3 className="text-[13px] font-[700] text-slate-800">Filters</h3>
                                 <div className="flex items-center gap-3">
                                     <button onClick={handleResetFilters} className="text-[12px] font-[600] text-[#0955AC] hover:underline">
                                         Reset All
                                     </button>
-                                    <button onClick={() => setShowFilters(false)} className="text-slate-500 hover:text-slate-700">
+                                    <button onClick={() => setShowFilters(false)} className="text-slate-600 hover:text-slate-700">
                                         <X className="size-4" />
                                     </button>
                                 </div>
@@ -371,7 +371,7 @@ const BookingPage = () => {
                                     <select
                                         value={statusFilter}
                                         onChange={(e) => { setStatusFilter(e.target.value); resetPage(); }}
-                                        className="w-full h-9 px-3 rounded-lg border border-slate-200 bg-white text-[13px]"
+                                        className="w-full h-9 px-3 rounded-lg border border-[#D5DCE6] bg-white text-[13px]"
                                     >
                                         <option value="All">All</option>
                                         <option value="Pending">Pending</option>
@@ -388,7 +388,7 @@ const BookingPage = () => {
                                     <select
                                         value={paymentStatusFilter}
                                         onChange={(e) => { setPaymentStatusFilter(e.target.value); resetPage(); }}
-                                        className="w-full h-9 px-3 rounded-lg border border-slate-200 bg-white text-[13px]"
+                                        className="w-full h-9 px-3 rounded-lg border border-[#D5DCE6] bg-white text-[13px]"
                                     >
                                         <option value="All">All</option>
                                         <option value="Paid">Paid</option>
@@ -402,7 +402,7 @@ const BookingPage = () => {
                                         type="date"
                                         value={dateFrom}
                                         onChange={(e) => { setDateFrom(e.target.value); resetPage(); }}
-                                        className="w-full h-9 px-3 rounded-lg border border-slate-200 bg-white text-[13px]"
+                                        className="w-full h-9 px-3 rounded-lg border border-[#D5DCE6] bg-white text-[13px]"
                                     />
                                 </div>
 
@@ -412,7 +412,7 @@ const BookingPage = () => {
                                         type="date"
                                         value={dateTo}
                                         onChange={(e) => { setDateTo(e.target.value); resetPage(); }}
-                                        className="w-full h-9 px-3 rounded-lg border border-slate-200 bg-white text-[13px]"
+                                        className="w-full h-9 px-3 rounded-lg border border-[#D5DCE6] bg-white text-[13px]"
                                     />
                                 </div>
                             </div>
@@ -457,7 +457,7 @@ const BookingPage = () => {
                                 ["End Date", modal.end_date ?? "—"],
                             ].map(([label, value]) => (
                                 <div key={label} className="flex justify-between border-b border-gray-50 pb-2">
-                                    <span className="text-gray-500 font-[500]">{label}</span>
+                                    <span className="text-gray-600 font-[500]">{label}</span>
                                     <span className="font-[600]">{value}</span>
                                 </div>
                             ))}

@@ -239,7 +239,7 @@ const SideMenu = () => {
                 </div>
 
                 {/* Logout - Fixed at bottom */}
-                {/* <div className="flex-shrink-0 mt-2 pt-4 border-t border-gray-200 w-full">
+                {/* <div className="flex-shrink-0 mt-2 pt-4 border-t border-[#D5DCE6] w-full">
                     <Link
                         href={route("logout")}
                         method="post"

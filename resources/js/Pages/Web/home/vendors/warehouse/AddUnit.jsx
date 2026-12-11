@@ -738,7 +738,7 @@ const AddUnit = () => {
                 <input id="temp_max_c" type="number" name="temp_max_c" min="-100" max="60" step="0.1"
                   className="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                   value={form.temp_max_c} onChange={handleChange} placeholder="e.g. -18" />
-                <p className="text-xs text-gray-500">Range the facility can hold. Leave both blank for ambient (not temperature controlled).</p>
+                <p className="text-xs text-gray-600">Range the facility can hold. Leave both blank for ambient (not temperature controlled).</p>
                 {errors.temp_max_c && <div className="text-[#DC2626] text-[12px] mt-1">{errors.temp_max_c}</div>}
               </div>
             </div>
@@ -790,7 +790,7 @@ const AddUnit = () => {
             </div>
 
             {/* Detailed Pricing Section */}
-            <div className="mt-8 p-6 bg-gray-50 rounded-lg border border-gray-200">
+            <div className="mt-8 p-6 bg-[#F1F4F9] rounded-lg border border-[#D5DCE6]">
               <h3 className="text-lg font-semibold text-gray-900 mb-4">Detailed Pricing</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
@@ -823,7 +823,7 @@ const AddUnit = () => {
                     onChange={handleChange}
                     placeholder="0.00"
                   />
-                  <p className="text-xs text-gray-500">If set, clients are charged booked sq ft &times; this rate. Leave blank to pro-rate the monthly rate by share of total area.</p>
+                  <p className="text-xs text-gray-600">If set, clients are charged booked sq ft &times; this rate. Leave blank to pro-rate the monthly rate by share of total area.</p>
                   {errors.rate_per_sqft && <div className="text-red-600 text-sm mt-1">{errors.rate_per_sqft}</div>}
                 </div>
 
@@ -878,12 +878,12 @@ const AddUnit = () => {
 
                 <div className="space-y-2 sm:col-span-2">
                   <label className="block text-[14px] font-medium text-gray-700">Services offered on this listing</label>
-                  <p className="text-[12px] text-gray-500 mb-2">
+                  <p className="text-[12px] text-gray-600 mb-2">
                     What clients can book on top of storage. Shown to clients as a separate "Services" filter from Warehouse Type.
                   </p>
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                     {warehouseServices.map((service) => (
-                      <label key={service.value} className="flex items-center gap-2 border border-gray-200 rounded-lg px-3 py-2">
+                      <label key={service.value} className="flex items-center gap-2 border border-[#D5DCE6] rounded-lg px-3 py-2">
                         <input
                           type="checkbox"
                           checked={form.services.includes(service.value)}
@@ -1037,7 +1037,7 @@ const AddUnit = () => {
                 <label className="block text-[14px] font-medium text-gray-700">Warehouse Images *</label>
                 <div className="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-lg hover:border-blue-500 transition-colors duration-150">
                   <div className="space-y-1 text-center">
-                    <svg className="mx-auto h-12 w-12 text-gray-500" stroke="currentColor" fill="none" viewBox="0 0 48 48" aria-hidden="true">
+                    <svg className="mx-auto h-12 w-12 text-gray-600" stroke="currentColor" fill="none" viewBox="0 0 48 48" aria-hidden="true">
                       <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
                     <div className="flex text-sm text-gray-600">
@@ -1047,7 +1047,7 @@ const AddUnit = () => {
                       </label>
                       <p className="pl-1">or drag and drop</p>
                     </div>
-                    <p className="text-xs text-gray-500">PNG, JPG, GIF, WebP up to 50MB each (max 20 images)</p>
+                    <p className="text-xs text-gray-600">PNG, JPG, GIF, WebP up to 50MB each (max 20 images)</p>
                   </div>
                 </div>
                 {errors.images && <div className="text-[#DC2626] text-[12px] mt-1">{errors.images}</div>}
@@ -1067,7 +1067,7 @@ const AddUnit = () => {
                 <label className="block text-[14px] font-medium text-gray-700">Legal Documents</label>
                 <div className="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-lg hover:border-blue-500 transition-colors duration-150">
                   <div className="space-y-1 text-center">
-                    <svg className="mx-auto h-12 w-12 text-gray-500" stroke="currentColor" fill="none" viewBox="0 0 48 48" aria-hidden="true">
+                    <svg className="mx-auto h-12 w-12 text-gray-600" stroke="currentColor" fill="none" viewBox="0 0 48 48" aria-hidden="true">
                       <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
                     <div className="flex text-sm text-gray-600">
@@ -1077,7 +1077,7 @@ const AddUnit = () => {
                       </label>
                       <p className="pl-1">or drag and drop</p>
                     </div>
-                    <p className="text-xs text-gray-500">PDF, DOC, DOCX, TXT up to 50MB each (max 20 files)</p>
+                    <p className="text-xs text-gray-600">PDF, DOC, DOCX, TXT up to 50MB each (max 20 files)</p>
                   </div>
                 </div>
                 {documentFiles.length > 0 && (
@@ -1092,7 +1092,7 @@ const AddUnit = () => {
           </section>
 
           {/* Form Actions */}
-          <div className="pt-6 border-t border-gray-200">
+          <div className="pt-6 border-t border-[#D5DCE6]">
             <p className="text-sm text-gray-600 text-center mb-6">
               Please review all information before submitting your warehouse for approval.
             </p>
@@ -1121,7 +1121,7 @@ const AddUnit = () => {
           <div className="figtree text-[#222222] text-[16px] font-[400] bg-white rounded-[20px] p-8 w-[643px] max-w-[90%] shadow-lg flex flex-col items-center relative">
             <button
               onClick={() => setShowSuccessModal(false)}
-              className="absolute top-4 right-4 text-gray-500 hover:text-gray-700 text-2xl"
+              className="absolute top-4 right-4 text-gray-600 hover:text-gray-700 text-2xl"
               aria-label="Close"
             >
               ✕
@@ -1154,7 +1154,7 @@ const AddUnit = () => {
           <div className="figtree text-[#222222] text-[16px] font-[400] bg-white rounded-[20px] p-8 w-[643px] max-w-[90%] shadow-lg flex flex-col items-start relative">
             <button
               onClick={() => setShowErrorModal(false)}
-              className="absolute top-4 right-4 text-gray-500 hover:text-gray-700 text-2xl"
+              className="absolute top-4 right-4 text-gray-600 hover:text-gray-700 text-2xl"
               aria-label="Close"
             >
               ✕
@@ -1188,7 +1188,7 @@ const AddUnit = () => {
           <div className="figtree text-[#222222] text-[16px] font-[400] bg-white rounded-[20px] p-8 w-[643px] max-w-[90%] shadow-lg flex flex-col items-center relative">
             <button
               onClick={() => setShowConfirmModal(false)}
-              className="absolute top-4 right-4 text-gray-500 hover:text-gray-700 text-2xl"
+              className="absolute top-4 right-4 text-gray-600 hover:text-gray-700 text-2xl"
               aria-label="Close"
             >
               ✕

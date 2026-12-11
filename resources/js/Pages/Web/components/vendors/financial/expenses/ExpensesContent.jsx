@@ -16,7 +16,7 @@ import CashflowChart from "./CashflowChart";
 import ExpensesPieChart from "./ExpensesPieChart";
 
 const cardCls =
-    "rounded-2xl border border-slate-200/70 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.08)]";
+    "rounded-2xl border border-[#D5DCE6] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.08)]";
 
 const INITIAL_EXPENSES = [
     { id: "EXP-VR-001", name: "Oil Change", category: "Vehicle Maintenance", color: "#2E4683", quantity: 12, amount: "$100", date: "2026.08.10", status: "Completed" },
@@ -145,7 +145,7 @@ const ExpensesContent = () => {
                     <h1 className="figtree text-[24px] sm:text-[28px] font-[700] text-slate-900 tracking-tight">
                         Vehicle Rental Expenses
                     </h1>
-                    <p className="text-[13px] text-slate-500 mt-0.5">
+                    <p className="text-[13px] text-slate-600 mt-0.5">
                         Track fleet maintenance, fuel, insurance and operational costs.
                     </p>
                 </div>
@@ -170,7 +170,7 @@ const ExpensesContent = () => {
                                     <Icon className="size-5" />
                                 </div>
                                 <div>
-                                    <p className="text-[12px] font-[500] text-slate-500">{c.label}</p>
+                                    <p className="text-[12px] font-[500] text-slate-600">{c.label}</p>
                                     <p className="text-[22px] font-[700] text-slate-900 mt-0.5">{c.value}</p>
                                 </div>
                             </div>
@@ -183,7 +183,7 @@ const ExpensesContent = () => {
                                     {c.positive ? <ArrowUpRight className="size-3" /> : <ArrowDownRight className="size-3" />}
                                     {c.trend}
                                 </span>
-                                <span className="text-[11px] text-slate-500">{c.sub}</span>
+                                <span className="text-[11px] text-slate-600">{c.sub}</span>
                             </div>
                         </div>
                     );
@@ -197,7 +197,7 @@ const ExpensesContent = () => {
                         <div className="space-y-3">
                             <h2 className="text-[16px] font-[700] text-slate-900">Cashflow</h2>
                             {cashflowData.map((m) => (
-                                <div key={m.month} className="bg-slate-50 rounded-xl p-3 flex justify-between text-[13px]">
+                                <div key={m.month} className="bg-[#F1F4F9] rounded-xl p-3 flex justify-between text-[13px]">
                                     <span className="font-[600] text-slate-700">{m.month}</span>
                                     <div className="flex gap-3">
                                         <span className="font-[600] text-[#0955AC]">+${m.income.toLocaleString()}</span>
@@ -216,7 +216,7 @@ const ExpensesContent = () => {
                     {isMobile ? (
                         <div className="space-y-2.5">
                             {expensesBreakdownData.map((item) => (
-                                <div key={item.name} className="flex items-center justify-between p-3 rounded-xl bg-slate-50">
+                                <div key={item.name} className="flex items-center justify-between p-3 rounded-xl bg-[#F1F4F9]">
                                     <div className="flex items-center gap-2.5">
                                         <span className="px-2 py-0.5 rounded text-[10px] font-[700] text-white" style={{ backgroundColor: item.color }}>
                                             {item.percent}%
@@ -238,25 +238,25 @@ const ExpensesContent = () => {
                 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
                     <div>
                         <h2 className="text-[18px] font-[700] text-slate-900">Recent Transactions</h2>
-                        <p className="text-[12px] text-slate-500 mt-0.5">
+                        <p className="text-[12px] text-slate-600 mt-0.5">
                             Showing {currentExpenses.length} of {filteredExpenses.length} expenses
                         </p>
                     </div>
                     <div className="flex flex-wrap items-center gap-2.5">
                         <div className="relative flex-1 sm:flex-initial sm:w-64">
-                            <Search className="size-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                            <Search className="size-4 text-slate-600 absolute left-3 top-1/2 -translate-y-1/2" />
                             <input
                                 type="text"
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
                                 placeholder="Search expense or category..."
-                                className="w-full h-9 pl-9 pr-3 rounded-xl border border-slate-200 bg-slate-50/70 text-[13px] focus:outline-none focus:ring-2 focus:ring-[#0955AC]/30 focus:bg-white"
+                                className="w-full h-9 pl-9 pr-3 rounded-xl border border-[#D5DCE6] bg-[#F1F4F9]/70 text-[13px] focus:outline-none focus:ring-2 focus:ring-[#0955AC]/30 focus:bg-white"
                             />
                         </div>
                         <select
                             value={statusFilter}
                             onChange={(e) => setStatusFilter(e.target.value)}
-                            className="h-9 px-3 rounded-xl border border-slate-200 bg-slate-50/70 text-[13px] font-[500] text-slate-700"
+                            className="h-9 px-3 rounded-xl border border-[#D5DCE6] bg-[#F1F4F9]/70 text-[13px] font-[500] text-slate-700"
                         >
                             <option value="All">All Status</option>
                             <option value="Completed">Completed</option>
@@ -269,7 +269,7 @@ const ExpensesContent = () => {
                 <div className="hidden md:block overflow-x-auto">
                     <table className="w-full text-left border-collapse">
                         <thead>
-                            <tr className="border-y border-slate-100 bg-slate-50/80 text-[11px] font-[600] text-slate-500 uppercase tracking-wider">
+                            <tr className="border-y border-[#E3E8EF] bg-[#F1F4F9]/80 text-[11px] font-[600] text-slate-600 uppercase tracking-wider">
                                 <th className="py-3 px-3">
                                     <input
                                         type="checkbox"
@@ -307,7 +307,7 @@ const ExpensesContent = () => {
                                     </td>
                                     <td className="py-3.5 px-3 text-slate-600">{expense.quantity}</td>
                                     <td className="py-3.5 px-3 font-[700] text-slate-900">{expense.amount}</td>
-                                    <td className="py-3.5 px-3 text-slate-500">{expense.date}</td>
+                                    <td className="py-3.5 px-3 text-slate-600">{expense.date}</td>
                                     <td className="py-3.5 px-3">
                                         <span className={`inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-[600] border ${statusBadge(expense.status)}`}>
                                             {expense.status}
@@ -318,7 +318,7 @@ const ExpensesContent = () => {
                                             <button
                                                 type="button"
                                                 onClick={() => handleEdit(expense)}
-                                                className="px-2.5 py-1 rounded-lg border border-slate-200 hover:border-[#0955AC] text-[11px] font-[600] text-[#0955AC] cursor-pointer"
+                                                className="px-2.5 py-1 rounded-lg border border-[#D5DCE6] hover:border-[#0955AC] text-[11px] font-[600] text-[#0955AC] cursor-pointer"
                                             >
                                                 Edit
                                             </button>
@@ -340,7 +340,7 @@ const ExpensesContent = () => {
                 {/* Mobile Cards */}
                 <div className="md:hidden space-y-3">
                     {currentExpenses.map((expense) => (
-                        <div key={expense.id} className="rounded-xl border border-slate-200 bg-slate-50/50 p-4 space-y-2 text-[13px]">
+                        <div key={expense.id} className="rounded-xl border border-[#D5DCE6] bg-[#F1F4F9]/50 p-4 space-y-2 text-[13px]">
                             <div className="flex justify-between items-center">
                                 <span className="font-[700] text-slate-900">{expense.name}</span>
                                 <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-[600] border ${statusBadge(expense.status)}`}>
@@ -349,17 +349,17 @@ const ExpensesContent = () => {
                             </div>
                             <div className="flex justify-between text-slate-600"><span>Category</span><span className="font-[500]">{expense.category}</span></div>
                             <div className="flex justify-between text-slate-600"><span>Amount</span><span className="font-[700] text-slate-900">{expense.amount}</span></div>
-                            <div className="flex justify-between text-slate-500 text-[12px]"><span>Date</span><span>{expense.date}</span></div>
+                            <div className="flex justify-between text-slate-600 text-[12px]"><span>Date</span><span>{expense.date}</span></div>
                         </div>
                     ))}
                 </div>
 
                 {/* Pagination */}
-                <div className="flex flex-col sm:flex-row justify-between items-center gap-3 pt-4 mt-4 border-t border-slate-100">
-                    <div className="flex items-center gap-2 text-[13px] text-slate-500">
+                <div className="flex flex-col sm:flex-row justify-between items-center gap-3 pt-4 mt-4 border-t border-[#E3E8EF]">
+                    <div className="flex items-center gap-2 text-[13px] text-slate-600">
                         <span>Results per page</span>
                         <select
-                            className="h-8 px-2 rounded-lg border border-slate-200 bg-white font-[600] text-slate-700"
+                            className="h-8 px-2 rounded-lg border border-[#D5DCE6] bg-white font-[600] text-slate-700"
                             value={itemsPerPage}
                             onChange={(e) => setItemsPerPage(Number(e.target.value))}
                         >
@@ -370,7 +370,7 @@ const ExpensesContent = () => {
                     </div>
                     <div className="flex items-center gap-1.5">
                         <button
-                            className="size-8 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 text-[13px] font-[600]"
+                            className="size-8 rounded-lg border border-[#D5DCE6] bg-white hover:bg-slate-50 disabled:opacity-40 text-[13px] font-[600]"
                             onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                             disabled={currentPage === 1}
                         >
@@ -380,7 +380,7 @@ const ExpensesContent = () => {
                             {currentPage} / {totalPages}
                         </span>
                         <button
-                            className="size-8 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 text-[13px] font-[600]"
+                            className="size-8 rounded-lg border border-[#D5DCE6] bg-white hover:bg-slate-50 disabled:opacity-40 text-[13px] font-[600]"
                             onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
                             disabled={currentPage === totalPages}
                         >

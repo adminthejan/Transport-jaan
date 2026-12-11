@@ -474,7 +474,7 @@ const Hero = ({ shipments = [], statistics = {}, monthlyData = [], leftColumnSlo
     const paymentList = useSeeAll(pendingPayments, 3);
 
     return (
-        <div className="min-h-screen w-full bg-gradient-to-b from-[#F5F8FF] via-[#F8FAFC] to-[#F8FAFC] poppins">
+        <div className="min-h-screen w-full bg-gradient-to-b from-[#E3EAF5] via-[#E9EEF5] to-[#E9EEF5] poppins">
             <div className="mx-auto w-full max-w-[1500px] px-4 sm:px-6 lg:px-8 py-5">
                 {/* Header */}
                 <div className="mb-3 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
@@ -482,7 +482,7 @@ const Hero = ({ shipments = [], statistics = {}, monthlyData = [], leftColumnSlo
                         <h1 className="text-2xl md:text-[26px] font-[700] text-slate-900">
                             <span className="text-[#0955AC]">Courier Booking</span> Dashboard
                         </h1>
-                        <p className="text-slate-500 text-[13px] mt-1">Manage and track your courier shipments — Documents • Parcels • Freight</p>
+                        <p className="text-slate-600 text-[13px] mt-1">Manage and track your courier shipments — Documents • Parcels • Freight</p>
                     </div>
                     <button
                         onClick={handleNewBooking}
@@ -494,7 +494,7 @@ const Hero = ({ shipments = [], statistics = {}, monthlyData = [], leftColumnSlo
 
                 <QuickActionsBar actions={quickActionTiles} className="mb-3" />
 
-                <div className="mb-3 flex w-fit rounded-xl border border-slate-200 bg-white p-1 shadow-sm">
+                <div className="mb-3 flex w-fit rounded-xl border border-[#D5DCE6] bg-white p-1 shadow-sm">
                     {[["all", "All"], ["domestic", "Domestic"], ["international", "International"]].map(([key, label]) => (
                         <button
                             key={key}
@@ -511,14 +511,14 @@ const Hero = ({ shipments = [], statistics = {}, monthlyData = [], leftColumnSlo
                 {/* KPI cards */}
                 <div className="grid grid-cols-2 md:grid-cols-3 2xl:grid-cols-6 gap-3 mb-4">
                     {kpiCards.map((card) => (
-                        <div key={card.label} className="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex items-center justify-between gap-2">
+                        <div key={card.label} className="bg-white rounded-2xl border border-[#D5DCE6] shadow-sm p-4 flex items-center justify-between gap-2">
                             <div className="min-w-0">
                                 <span className={`w-9 h-9 rounded-xl flex items-center justify-center mb-2.5 ${card.tint}`}>
                                     <card.icon className="w-[18px] h-[18px]" />
                                 </span>
                                 <p className="text-[19px] font-[700] text-slate-900 leading-tight truncate">{card.value}</p>
                                 <p className="text-[11.5px] font-[600] text-slate-600 mt-0.5">{card.label}</p>
-                                <p className="text-[10.5px] text-slate-500 truncate">{card.sub}</p>
+                                <p className="text-[10.5px] text-slate-600 truncate">{card.sub}</p>
                             </div>
                             <Sparkline data={card.trend} color={card.color} id={card.id} />
                         </div>
@@ -526,18 +526,18 @@ const Hero = ({ shipments = [], statistics = {}, monthlyData = [], leftColumnSlo
                 </div>
 
                 {/* Search & Filters */}
-                <div ref={listRef} className="mb-3 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+                <div ref={listRef} className="mb-3 bg-white rounded-2xl border border-[#D5DCE6] shadow-sm p-4 sm:p-5">
                     <div className="flex flex-wrap items-center gap-2.5">
                         <div className="relative flex-1 min-w-[220px]">
-                            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+                            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-600" />
                             <input
                                 value={q}
                                 onChange={(e) => setQ(e.target.value)}
                                 placeholder="Search shipments, locations, tracking ID..."
-                                className="h-10 w-full rounded-lg border border-slate-300 bg-white pl-10 pr-9 text-[13px] placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#0955AC] focus:border-transparent"
+                                className="h-10 w-full rounded-lg border border-slate-300 bg-white pl-10 pr-9 text-[13px] placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-[#0955AC] focus:border-transparent"
                             />
                             {q && (
-                                <button onClick={() => setQ("")} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-600">
+                                <button onClick={() => setQ("")} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 hover:text-slate-600">
                                     <X className="h-4 w-4" />
                                 </button>
                             )}
@@ -561,7 +561,7 @@ const Hero = ({ shipments = [], statistics = {}, monthlyData = [], leftColumnSlo
                     <AnimatePresence>
                         {showAdvancedFilters && (
                             <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.2 }} className="overflow-hidden">
-                                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-6 gap-2.5 pt-3.5 mt-3.5 border-t border-slate-100">
+                                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-6 gap-2.5 pt-3.5 mt-3.5 border-t border-[#E3E8EF]">
                                     <div>
                                         <label className="block text-[11.5px] font-medium text-slate-700 mb-1">Status</label>
                                         <select
@@ -635,7 +635,7 @@ const Hero = ({ shipments = [], statistics = {}, monthlyData = [], leftColumnSlo
                                         </button>
                                     </div>
                                 </div>
-                                <div className="mt-3 flex items-center gap-2 text-[11.5px] text-slate-500">
+                                <div className="mt-3 flex items-center gap-2 text-[11.5px] text-slate-600">
                                     <Info className="h-3.5 w-3.5" />
                                     <span>Showing {filteredShipments.length} of {flowShipments.length} shipments</span>
                                 </div>
@@ -645,15 +645,15 @@ const Hero = ({ shipments = [], statistics = {}, monthlyData = [], leftColumnSlo
                 </div>
 
                 {/* Shipments table (filters above) */}
-                <div className="mb-4 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-                    <div className="flex items-center justify-between px-5 py-3.5 border-b border-slate-100">
+                <div className="mb-4 overflow-hidden rounded-2xl border border-[#D5DCE6] bg-white shadow-sm">
+                    <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#E3E8EF]">
                         <h2 className="text-[15px] font-[700] text-slate-800">Your Shipments ({filteredShipments.length})</h2>
                     </div>
                     {filteredShipments.length > 0 ? (
                         <>
                         <div className={`overflow-x-auto ${shipmentList.scrollClass}`}>
                             <table className="w-full min-w-[900px] text-left text-[12.5px] text-slate-600">
-                                <thead className="bg-slate-50 text-[11px] uppercase tracking-wide text-slate-500">
+                                <thead className="bg-[#F1F4F9] text-[11px] uppercase tracking-wide text-slate-600">
                                     <tr>
                                         {["Shipment", "Route", "Packages", "Pickup", "Amount", "Payment", "Status", "Actions"].map((h) => (
                                             <th key={h} scope="col" className={`px-4 py-3 font-[700] ${h === "Actions" ? "text-right" : ""}`}>{h}</th>
@@ -665,7 +665,7 @@ const Hero = ({ shipments = [], statistics = {}, monthlyData = [], leftColumnSlo
                                         <tr key={shipment.id} className="align-top hover:bg-slate-50/60">
                                             <td className="px-4 py-3">
                                                 <p className="font-[700] text-slate-900 whitespace-nowrap">{shipment.code}</p>
-                                                <p className="text-[11px] text-slate-500">{shipment.isInternational ? "International" : "Domestic"} • {new Date(shipment.createdAt).toLocaleDateString()}</p>
+                                                <p className="text-[11px] text-slate-600">{shipment.isInternational ? "International" : "Domestic"} • {new Date(shipment.createdAt).toLocaleDateString()}</p>
                                             </td>
                                             <td className="px-4 py-3" title={`${shipment.from?.full || "N/A"} → ${shipment.to?.full || "N/A"}`}>
                                                 {shipment.from?.city || "N/A"} → {shipment.to?.city || "N/A"}
@@ -680,11 +680,11 @@ const Hero = ({ shipments = [], statistics = {}, monthlyData = [], leftColumnSlo
                                                     {shipment.paymentStatusLabel || shipment.paymentStatus}
                                                 </span>
                                                 {shipment.codEnabled && (
-                                                    <p className="mt-1 text-[11px] text-slate-500 whitespace-nowrap">COD • {formatCodAmount(shipment.codAmount, shipment.currencyCode || "LKR")}</p>
+                                                    <p className="mt-1 text-[11px] text-slate-600 whitespace-nowrap">COD • {formatCodAmount(shipment.codAmount, shipment.currencyCode || "LKR")}</p>
                                                 )}
                                             </td>
                                             <td className="px-4 py-3">
-                                                <span className={`inline-block whitespace-nowrap rounded-full border px-2.5 py-1 text-[11px] font-semibold ${statusMap[shipment.status]?.tone || "bg-slate-50 text-slate-700"}`}>
+                                                <span className={`inline-block whitespace-nowrap rounded-full border px-2.5 py-1 text-[11px] font-semibold ${statusMap[shipment.status]?.tone || "bg-[#F1F4F9] text-slate-700"}`}>
                                                     {statusMap[shipment.status]?.label || shipment.status}
                                                 </span>
                                                 {shipment.vendorApprovalStatus === "pending" && <p className="mt-1 text-[11px] text-amber-700">Awaiting vendor approval</p>}
@@ -700,7 +700,7 @@ const Hero = ({ shipments = [], statistics = {}, monthlyData = [], leftColumnSlo
                                                         )
                                                     ) : (
                                                         shipment.status !== "cancelled" && (
-                                                            <Link href={`/track-shipment?reference=${encodeURIComponent(shipment.code)}`} className="inline-flex items-center h-8 px-3 rounded-lg border border-slate-200 text-slate-700 font-[600] hover:bg-slate-100">
+                                                            <Link href={`/track-shipment?reference=${encodeURIComponent(shipment.code)}`} className="inline-flex items-center h-8 px-3 rounded-lg border border-[#D5DCE6] text-slate-700 font-[600] hover:bg-slate-100">
                                                                 Track
                                                             </Link>
                                                         )
@@ -719,7 +719,7 @@ const Hero = ({ shipments = [], statistics = {}, monthlyData = [], leftColumnSlo
                         <div className="pb-3"><SeeAllButton {...shipmentList} label="See all shipments" /></div>
                         </>
                     ) : (
-                        <div className="px-4 py-12 text-center text-slate-500">
+                        <div className="px-4 py-12 text-center text-slate-600">
                             <Package className="h-12 w-12 mx-auto mb-4 opacity-20" />
                             <p className="text-[15px] font-[600] mb-1">No shipments found</p>
                             <p className="text-[13px] mb-4">{shipments.length ? "Try adjusting your filters" : "Create your first courier booking to get started"}</p>
@@ -736,14 +736,14 @@ const Hero = ({ shipments = [], statistics = {}, monthlyData = [], leftColumnSlo
                     <div className="xl:col-span-2">{leftColumnSlot}</div>
 
                     <div className="space-y-4">
-                        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+                        <div className="bg-white rounded-2xl border border-[#D5DCE6] shadow-sm p-5">
                             <h3 className="text-[14px] font-[700] text-slate-800 mb-1">Pending Payments ({pendingPayments.length})</h3>
-                            <p className="text-[11.5px] text-slate-500 mb-3.5">Card payments due and cash on delivery</p>
+                            <p className="text-[11.5px] text-slate-600 mb-3.5">Card payments due and cash on delivery</p>
                             {pendingPayments.length > 0 ? (
                                 <>
                                 <div className={`space-y-2.5 ${paymentList.scrollClass}`}>
                                     {paymentList.visible.map((shipment) => (
-                                        <div key={shipment.id} className="rounded-xl border border-slate-200 p-3.5">
+                                        <div key={shipment.id} className="rounded-xl border border-[#D5DCE6] p-3.5">
                                             <div className="flex items-center justify-between gap-2 text-[12.5px] font-[600] text-slate-700">
                                                 <span className="truncate">{shipment.from?.city || "N/A"} → {shipment.to?.city || "N/A"}</span>
                                                 <span className="whitespace-nowrap text-slate-900 font-[700]">
@@ -753,7 +753,7 @@ const Hero = ({ shipments = [], statistics = {}, monthlyData = [], leftColumnSlo
                                                 </span>
                                             </div>
                                             <div className="mt-2 flex items-center justify-between text-[11.5px]">
-                                                <span className="text-slate-500">Ref: {shipment.code}</span>
+                                                <span className="text-slate-600">Ref: {shipment.code}</span>
                                                 <div className="flex items-center gap-1.5">
                                                     {!shipment.awaitingCardPayment ? (
                                                         <span className="rounded-full bg-amber-50 px-2 py-0.5 font-[600] text-amber-700">Pay on delivery</span>
@@ -764,7 +764,7 @@ const Hero = ({ shipments = [], statistics = {}, monthlyData = [], leftColumnSlo
                                                     ) : (
                                                         <span className="rounded-full bg-slate-100 px-2 py-0.5 font-[600] text-slate-600">Awaiting vendor</span>
                                                     )}
-                                                    <button onClick={() => handleViewShipment(shipment.id)} className="h-7 px-2.5 rounded-lg border border-slate-200 text-slate-700 font-[600] hover:bg-slate-100">
+                                                    <button onClick={() => handleViewShipment(shipment.id)} className="h-7 px-2.5 rounded-lg border border-[#D5DCE6] text-slate-700 font-[600] hover:bg-slate-100">
                                                         View
                                                     </button>
                                                 </div>
@@ -775,13 +775,13 @@ const Hero = ({ shipments = [], statistics = {}, monthlyData = [], leftColumnSlo
                                 <SeeAllButton {...paymentList} />
                                 </>
                             ) : (
-                                <p className="text-[12.5px] text-slate-500 text-center py-4">No pending payments</p>
+                                <p className="text-[12.5px] text-slate-600 text-center py-4">No pending payments</p>
                             )}
                         </div>
 
 
                         {attentionItems.length > 0 && (
-                            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+                            <div className="bg-white rounded-2xl border border-[#D5DCE6] shadow-sm p-5">
                                 <h3 className="text-[14px] font-[700] text-slate-800 mb-3.5">Attention Required</h3>
                                 <div className="space-y-1">
                                     {attentionItems.map((item) => (
@@ -801,9 +801,9 @@ const Hero = ({ shipments = [], statistics = {}, monthlyData = [], leftColumnSlo
 
                 {/* Charts */}
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mt-4 mb-4">
-                    <div className="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+                    <div className="lg:col-span-2 bg-white rounded-2xl border border-[#D5DCE6] shadow-sm p-5">
                         <h3 className="text-[15px] font-[700] text-slate-800">Booking Trends</h3>
-                        <p className="text-[12px] text-slate-500 mb-2">Documents • Parcels • Freight (last 6 months)</p>
+                        <p className="text-[12px] text-slate-600 mb-2">Documents • Parcels • Freight (last 6 months)</p>
                         <div className="h-[240px] w-full">
                             <ResponsiveContainer width="100%" height="100%">
                                 <AreaChart data={chartMonthlyData} margin={{ left: -20, right: 10, top: 10 }}>
@@ -833,9 +833,9 @@ const Hero = ({ shipments = [], statistics = {}, monthlyData = [], leftColumnSlo
                         </div>
                     </div>
 
-                    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+                    <div className="bg-white rounded-2xl border border-[#D5DCE6] shadow-sm p-5">
                         <h3 className="text-[15px] font-[700] text-slate-800">Category Mix</h3>
-                        <p className="text-[12px] text-slate-500 mb-2">Share of total packages</p>
+                        <p className="text-[12px] text-slate-600 mb-2">Share of total packages</p>
                         <div className="relative h-[180px] w-full">
                             <ResponsiveContainer width="100%" height="100%">
                                 <PieChart>
@@ -849,12 +849,12 @@ const Hero = ({ shipments = [], statistics = {}, monthlyData = [], leftColumnSlo
                             </ResponsiveContainer>
                             <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
                                 <p className="text-[20px] font-[700] text-slate-900">{totalPackages}</p>
-                                <p className="text-[10px] text-slate-500">Total Packages</p>
+                                <p className="text-[10px] text-slate-600">Total Packages</p>
                             </div>
                         </div>
                         <div className="mt-3 space-y-1.5">
                             {pieData.length === 0 ? (
-                                <p className="text-[12px] text-slate-500 text-center">No packages yet.</p>
+                                <p className="text-[12px] text-slate-600 text-center">No packages yet.</p>
                             ) : (
                                 pieData.map((d) => (
                                     <div key={d.name} className="flex items-center justify-between text-[12px]">
@@ -883,9 +883,9 @@ const Hero = ({ shipments = [], statistics = {}, monthlyData = [], leftColumnSlo
                             onClick={() => setShowExportModal(false)}
                         >
                             <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }} onClick={(e) => e.stopPropagation()} className="bg-white rounded-2xl shadow-xl max-w-md w-full">
-                                <div className="px-6 py-5 border-b border-slate-200 flex items-center justify-between">
+                                <div className="px-6 py-5 border-b border-[#D5DCE6] flex items-center justify-between">
                                     <h2 className="text-[18px] font-semibold text-slate-900">Export Shipments</h2>
-                                    <button onClick={() => setShowExportModal(false)} className="text-slate-500 hover:text-slate-600 transition">
+                                    <button onClick={() => setShowExportModal(false)} className="text-slate-600 hover:text-slate-600 transition">
                                         <X className="h-5 w-5" />
                                     </button>
                                 </div>
@@ -894,43 +894,43 @@ const Hero = ({ shipments = [], statistics = {}, monthlyData = [], leftColumnSlo
                                     <p className="text-[14px] text-slate-600 mb-4">Export all {filteredShipments.length} filtered shipments</p>
 
                                     <div className="space-y-2">
-                                        <button onClick={() => handleExportFormat("PDF")} className="w-full flex items-center justify-between p-4 rounded-xl border border-slate-200 hover:bg-slate-50 hover:border-[#0955AC] transition group">
+                                        <button onClick={() => handleExportFormat("PDF")} className="w-full flex items-center justify-between p-4 rounded-xl border border-[#D5DCE6] hover:bg-slate-50 hover:border-[#0955AC] transition group">
                                             <div className="flex items-center gap-3">
                                                 <div className="w-10 h-10 rounded-lg bg-red-50 flex items-center justify-center">
                                                     <FileText className="h-5 w-5 text-red-600" />
                                                 </div>
                                                 <div className="text-left">
                                                     <p className="text-[14px] font-medium text-slate-900">Export as PDF</p>
-                                                    <p className="text-[12px] text-slate-500">Printable document format</p>
+                                                    <p className="text-[12px] text-slate-600">Printable document format</p>
                                                 </div>
                                             </div>
-                                            <ChevronRightIcon className="h-5 w-5 text-slate-500 group-hover:text-[#0955AC]" />
+                                            <ChevronRightIcon className="h-5 w-5 text-slate-600 group-hover:text-[#0955AC]" />
                                         </button>
 
-                                        <button onClick={() => handleExportFormat("Excel")} className="w-full flex items-center justify-between p-4 rounded-xl border border-slate-200 hover:bg-slate-50 hover:border-[#0955AC] transition group">
+                                        <button onClick={() => handleExportFormat("Excel")} className="w-full flex items-center justify-between p-4 rounded-xl border border-[#D5DCE6] hover:bg-slate-50 hover:border-[#0955AC] transition group">
                                             <div className="flex items-center gap-3">
                                                 <div className="w-10 h-10 rounded-lg bg-green-50 flex items-center justify-center">
                                                     <File className="h-5 w-5 text-green-700" />
                                                 </div>
                                                 <div className="text-left">
                                                     <p className="text-[14px] font-medium text-slate-900">Export as Excel</p>
-                                                    <p className="text-[12px] text-slate-500">Spreadsheet format (.xlsx)</p>
+                                                    <p className="text-[12px] text-slate-600">Spreadsheet format (.xlsx)</p>
                                                 </div>
                                             </div>
-                                            <ChevronRightIcon className="h-5 w-5 text-slate-500 group-hover:text-[#0955AC]" />
+                                            <ChevronRightIcon className="h-5 w-5 text-slate-600 group-hover:text-[#0955AC]" />
                                         </button>
 
-                                        <button onClick={() => handleExportFormat("CSV")} className="w-full flex items-center justify-between p-4 rounded-xl border border-slate-200 hover:bg-slate-50 hover:border-[#0955AC] transition group">
+                                        <button onClick={() => handleExportFormat("CSV")} className="w-full flex items-center justify-between p-4 rounded-xl border border-[#D5DCE6] hover:bg-slate-50 hover:border-[#0955AC] transition group">
                                             <div className="flex items-center gap-3">
                                                 <div className="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center">
                                                     <FileText className="h-5 w-5 text-blue-600" />
                                                 </div>
                                                 <div className="text-left">
                                                     <p className="text-[14px] font-medium text-slate-900">Export as CSV</p>
-                                                    <p className="text-[12px] text-slate-500">Comma-separated values</p>
+                                                    <p className="text-[12px] text-slate-600">Comma-separated values</p>
                                                 </div>
                                             </div>
-                                            <ChevronRightIcon className="h-5 w-5 text-slate-500 group-hover:text-[#0955AC]" />
+                                            <ChevronRightIcon className="h-5 w-5 text-slate-600 group-hover:text-[#0955AC]" />
                                         </button>
                                     </div>
                                 </div>
@@ -940,7 +940,7 @@ const Hero = ({ shipments = [], statistics = {}, monthlyData = [], leftColumnSlo
                 </AnimatePresence>
 
                 {/* Footer */}
-                <div className="text-center text-xs text-slate-500 pb-2">© {new Date().getFullYear()} Courier Portal · Manage your shipments with ease</div>
+                <div className="text-center text-xs text-slate-600 pb-2">© {new Date().getFullYear()} Courier Portal · Manage your shipments with ease</div>
             </div>
         </div>
     );

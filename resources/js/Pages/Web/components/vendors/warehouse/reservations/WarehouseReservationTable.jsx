@@ -289,7 +289,7 @@ const WarehouseReservationTable = ({ reservations = [], setReservations, statusC
                         </div>
 
                         {/* Date Range */}
-                        <div className="text-[14px] font-[500] text-[#6B7280]">
+                        <div className="text-[14px] font-[500] text-[#4B5563]">
                             <div className="flex gap-2 items-center">
                                 <span>Start</span>
                                 <div className="w-[92px] h-[22px] bg-[#D9D9D957] border-[0.5px] border-[#0000004D] text-[11px] text-[#00000099] flex justify-center items-center rounded-[4px]">

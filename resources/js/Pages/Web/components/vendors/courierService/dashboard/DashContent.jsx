@@ -56,8 +56,8 @@ const STAGE_TONES = {
     out_for_delivery: { header: "bg-[#EEF4FF] text-[#1D4FD8]", border: "border-[#D5E3FB]" },
     exception: { header: "bg-[#FFF1F1] text-[#B91C1C]", border: "border-[#FAD4D4]" },
     delivered: { header: "bg-[#EDFAF2] text-[#15803D]", border: "border-[#CDEFDB]" },
-    cancelled: { header: "bg-[#F3F4F6] text-[#4B5563]", border: "border-[#E5E7EB]" },
-    default: { header: "bg-[#F3F4F6] text-[#374151]", border: "border-[#E5E7EB]" },
+    cancelled: { header: "bg-[#F3F4F6] text-[#4B5563]", border: "border-[#D5DCE6]" },
+    default: { header: "bg-[#F3F4F6] text-[#374151]", border: "border-[#D5DCE6]" },
 };
 
 const URGENT_STYLES = {
@@ -250,10 +250,10 @@ const DashContent = ({ mode = "dashboard" }) => {
             <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4 mb-5">
                 <div>
                     <h1 className="figtree text-[30px] lg:text-[34px] font-[700] text-[#0F2A52] leading-tight">{heading}</h1>
-                    <p className="text-[14px] text-[#6B7280] mt-1">
+                    <p className="text-[14px] text-[#4B5563] mt-1">
                         Real-time overview of your courier operations, shipments and performance.
                     </p>
-                    <p className="text-[12px] text-[#6B7280] mt-1">
+                    <p className="text-[12px] text-[#4B5563] mt-1">
                         Last refreshed: {dashboard.generatedAt || "-"}
                     </p>
                 </div>
@@ -288,10 +288,10 @@ const DashContent = ({ mode = "dashboard" }) => {
 
             {/* Dispatch Command Center + Booking Funnel */}
             <div className="grid grid-cols-1 xl:grid-cols-[1.05fr_1fr] gap-4 mb-5">
-                <div className="bg-white rounded-[14px] border border-[#E5E7EB] shadow-sm p-5">
+                <div className="bg-white rounded-[14px] border border-[#D5DCE6] shadow-sm p-5">
                     <div className="flex items-center justify-between mb-4">
                         <h2 className="text-[18px] font-[700] text-[#0F2A52]">Dispatch Command Center</h2>
-                        <p className="text-[12px] text-[#6B7280] hidden sm:block">Live operations shortcuts for fast triage</p>
+                        <p className="text-[12px] text-[#4B5563] hidden sm:block">Live operations shortcuts for fast triage</p>
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         {commandCenter.map((item) => {
@@ -324,7 +324,7 @@ const DashContent = ({ mode = "dashboard" }) => {
                     </div>
                 </div>
 
-                <div className="bg-white rounded-[14px] border border-[#E5E7EB] shadow-sm p-5">
+                <div className="bg-white rounded-[14px] border border-[#D5DCE6] shadow-sm p-5">
                     <h2 className="text-[18px] font-[700] text-[#0F2A52] mb-4">Booking Funnel</h2>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                         {bookingFunnel.length > 0 ? bookingFunnel.map((item, index) => (
@@ -336,7 +336,7 @@ const DashContent = ({ mode = "dashboard" }) => {
                                 <p className="text-[22px] font-[700] leading-none mt-1.5">{item.count}</p>
                             </div>
                         )) : (
-                            <p className="col-span-full text-[13px] text-[#6B7280]">No booking funnel data yet.</p>
+                            <p className="col-span-full text-[13px] text-[#4B5563]">No booking funnel data yet.</p>
                         )}
                     </div>
                 </div>
@@ -344,7 +344,7 @@ const DashContent = ({ mode = "dashboard" }) => {
 
             {/* Shipment Stage Board + Urgent Action Queue */}
             <div className="grid grid-cols-1 xl:grid-cols-[1.6fr_1fr] gap-4 mb-5">
-                <div className="bg-white rounded-[14px] border border-[#E5E7EB] shadow-sm p-5">
+                <div className="bg-white rounded-[14px] border border-[#D5DCE6] shadow-sm p-5">
                     <div className="flex items-center justify-between mb-4">
                         <h2 className="text-[18px] font-[700] text-[#0F2A52]">Shipment Stage Board</h2>
                         <a href={route("courierService.units")} className="inline-flex items-center gap-1 text-[12px] font-[600] text-[#0955AC]">
@@ -369,12 +369,12 @@ const DashContent = ({ mode = "dashboard" }) => {
                                 </div>
                             );
                         }) : (
-                            <p className="col-span-full text-[13px] text-[#6B7280]">No shipments in any stage yet.</p>
+                            <p className="col-span-full text-[13px] text-[#4B5563]">No shipments in any stage yet.</p>
                         )}
                     </div>
                 </div>
 
-                <div className="bg-white rounded-[14px] border border-[#E5E7EB] shadow-sm p-5">
+                <div className="bg-white rounded-[14px] border border-[#D5DCE6] shadow-sm p-5">
                     <div className="flex items-center justify-between mb-3">
                         <h2 className="text-[18px] font-[700] text-[#0F2A52]">Urgent Action Queue</h2>
                         <a href={route("courierService.tracking")} className="inline-flex items-center gap-1 text-[12px] font-[600] text-[#0955AC]">
@@ -393,7 +393,7 @@ const DashContent = ({ mode = "dashboard" }) => {
                                     </span>
                                     <div className="min-w-0 flex-1">
                                         <p className="text-[13px] font-[600] text-[#111827] truncate">{item.statusLabel}</p>
-                                        <p className="text-[11px] text-[#6B7280] truncate">{item.bookingNumber} • {item.trackingNumber}</p>
+                                        <p className="text-[11px] text-[#4B5563] truncate">{item.bookingNumber} • {item.trackingNumber}</p>
                                     </div>
                                     <div className="flex shrink-0 flex-col items-end gap-0.5 text-[11px] font-[600]">
                                         <a href={route("courierService.tracking", { q: item.trackingNumber })} className="text-[#0955AC] hover:underline">
@@ -406,7 +406,7 @@ const DashContent = ({ mode = "dashboard" }) => {
                                 </div>
                             );
                         }) : (
-                            <p className="py-4 text-[13px] text-[#6B7280]">No urgent actions right now.</p>
+                            <p className="py-4 text-[13px] text-[#4B5563]">No urgent actions right now.</p>
                         )}
                     </div>
                 </div>
@@ -414,12 +414,12 @@ const DashContent = ({ mode = "dashboard" }) => {
 
             {/* Provider Performance + Route Performance */}
             <div className="grid grid-cols-1 xl:grid-cols-2 gap-4 mb-5">
-                <div className="bg-white rounded-[14px] border border-[#E5E7EB] shadow-sm p-5">
+                <div className="bg-white rounded-[14px] border border-[#D5DCE6] shadow-sm p-5">
                     <h2 className="text-[18px] font-[700] text-[#0F2A52] mb-3">Provider Performance</h2>
                     <div className="overflow-x-auto">
                         <table className="min-w-full text-left text-[13px]">
                             <thead>
-                                <tr className="text-[11px] uppercase tracking-wide text-[#6B7280] border-b border-[#E5E7EB]">
+                                <tr className="text-[11px] uppercase tracking-wide text-[#4B5563] border-b border-[#D5DCE6]">
                                     <th className="px-3 py-2 font-[600]">Provider</th>
                                     <th className="px-3 py-2 font-[600]">Total</th>
                                     <th className="px-3 py-2 font-[600]">Delayed</th>
@@ -429,7 +429,7 @@ const DashContent = ({ mode = "dashboard" }) => {
                             </thead>
                             <tbody>
                                 {providerPerformance.length > 0 ? providerPerformance.map((item) => (
-                                    <tr key={item.provider} className="border-b border-[#F1F5F9] last:border-0">
+                                    <tr key={item.provider} className="border-b border-[#E3E8EF] last:border-0">
                                         <td className="px-3 py-2.5">
                                             <span className="flex items-center gap-2.5">
                                                 <span className="flex h-7 w-7 items-center justify-center rounded-[8px] bg-[#EAF1FF] text-[11px] font-[700] text-[#0955AC]">
@@ -449,7 +449,7 @@ const DashContent = ({ mode = "dashboard" }) => {
                                     </tr>
                                 )) : (
                                     <tr>
-                                        <td colSpan={5} className="px-3 py-6 text-center text-[#6B7280]">No provider performance records.</td>
+                                        <td colSpan={5} className="px-3 py-6 text-center text-[#4B5563]">No provider performance records.</td>
                                     </tr>
                                 )}
                             </tbody>
@@ -457,12 +457,12 @@ const DashContent = ({ mode = "dashboard" }) => {
                     </div>
                 </div>
 
-                <div className="bg-white rounded-[14px] border border-[#E5E7EB] shadow-sm p-5">
+                <div className="bg-white rounded-[14px] border border-[#D5DCE6] shadow-sm p-5">
                     <h2 className="text-[18px] font-[700] text-[#0F2A52] mb-3">Route Performance</h2>
                     <div className="overflow-x-auto">
                         <table className="min-w-full text-left text-[13px]">
                             <thead>
-                                <tr className="text-[11px] uppercase tracking-wide text-[#6B7280] border-b border-[#E5E7EB]">
+                                <tr className="text-[11px] uppercase tracking-wide text-[#4B5563] border-b border-[#D5DCE6]">
                                     <th className="px-3 py-2 font-[600]">Route</th>
                                     <th className="px-3 py-2 font-[600]">Shipments</th>
                                     <th className="px-3 py-2 font-[600]">Delayed</th>
@@ -471,7 +471,7 @@ const DashContent = ({ mode = "dashboard" }) => {
                             </thead>
                             <tbody>
                                 {topRoutes.length > 0 ? topRoutes.map((item) => (
-                                    <tr key={item.route} className="border-b border-[#F1F5F9] last:border-0">
+                                    <tr key={item.route} className="border-b border-[#E3E8EF] last:border-0">
                                         <td className="px-3 py-2.5 font-[600] text-[#111827]">{item.route}</td>
                                         <td className="px-3 py-2.5">{item.total}</td>
                                         <td className="px-3 py-2.5">{item.delayed}</td>
@@ -483,7 +483,7 @@ const DashContent = ({ mode = "dashboard" }) => {
                                     </tr>
                                 )) : (
                                     <tr>
-                                        <td colSpan={4} className="px-3 py-6 text-center text-[#6B7280]">No route insights available.</td>
+                                        <td colSpan={4} className="px-3 py-6 text-center text-[#4B5563]">No route insights available.</td>
                                     </tr>
                                 )}
                             </tbody>
@@ -492,12 +492,12 @@ const DashContent = ({ mode = "dashboard" }) => {
                 </div>
             </div>
 
-            <div className="bg-white rounded-[14px] border border-[#E5E7EB] shadow-sm p-4 lg:p-6">
+            <div className="bg-white rounded-[14px] border border-[#D5DCE6] shadow-sm p-4 lg:p-6">
                 <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4 mb-4">
                     <h2 className="text-[22px] font-[700] text-[#111827]">All Bookings</h2>
                     <div className="flex flex-col sm:flex-row gap-2">
                         <div className="h-[38px] min-w-[280px] bg-[#F3F4F6] rounded-[8px] px-3 flex items-center gap-2">
-                            <Search size={16} className="text-[#6B7280]" />
+                            <Search size={16} className="text-[#4B5563]" />
                             <input
                                 type="text"
                                 value={localFilters.q}
@@ -520,7 +520,7 @@ const DashContent = ({ mode = "dashboard" }) => {
                     <select
                         value={localFilters.status}
                         onChange={(e) => setLocalFilters((prev) => ({ ...prev, status: e.target.value }))}
-                        className="h-[38px] rounded-[8px] border border-[#E5E7EB] px-3 text-[14px]"
+                        className="h-[38px] rounded-[8px] border border-[#D5DCE6] px-3 text-[14px]"
                     >
                         <option value="">All Statuses</option>
                         {dashboard.filterOptions.statuses.map((item) => (
@@ -533,7 +533,7 @@ const DashContent = ({ mode = "dashboard" }) => {
                     <select
                         value={localFilters.service}
                         onChange={(e) => setLocalFilters((prev) => ({ ...prev, service: e.target.value }))}
-                        className="h-[38px] rounded-[8px] border border-[#E5E7EB] px-3 text-[14px]"
+                        className="h-[38px] rounded-[8px] border border-[#D5DCE6] px-3 text-[14px]"
                     >
                         <option value="">All Services</option>
                         {dashboard.filterOptions.services.map((service) => (
@@ -546,7 +546,7 @@ const DashContent = ({ mode = "dashboard" }) => {
                     <select
                         value={localFilters.category}
                         onChange={(e) => setLocalFilters((prev) => ({ ...prev, category: e.target.value }))}
-                        className="h-[38px] rounded-[8px] border border-[#E5E7EB] px-3 text-[14px]"
+                        className="h-[38px] rounded-[8px] border border-[#D5DCE6] px-3 text-[14px]"
                     >
                         <option value="">All Categories</option>
                         {dashboard.filterOptions.categories.map((category) => (
@@ -559,7 +559,7 @@ const DashContent = ({ mode = "dashboard" }) => {
                     <select
                         value={localFilters.urgentType}
                         onChange={(e) => setLocalFilters((prev) => ({ ...prev, urgentType: e.target.value }))}
-                        className="h-[38px] rounded-[8px] border border-[#E5E7EB] px-3 text-[14px]"
+                        className="h-[38px] rounded-[8px] border border-[#D5DCE6] px-3 text-[14px]"
                     >
                         {urgentTypes.map((item) => (
                             <option key={item.value || "all-priority"} value={item.value}>
@@ -568,8 +568,8 @@ const DashContent = ({ mode = "dashboard" }) => {
                         ))}
                     </select>
 
-                    <div className="h-[38px] rounded-[8px] border border-[#E5E7EB] px-3 text-[14px] flex items-center gap-2">
-                        <CalendarDays size={14} className="text-[#6B7280]" />
+                    <div className="h-[38px] rounded-[8px] border border-[#D5DCE6] px-3 text-[14px] flex items-center gap-2">
+                        <CalendarDays size={14} className="text-[#4B5563]" />
                         <input
                             type="date"
                             value={localFilters.fromDate}
@@ -578,8 +578,8 @@ const DashContent = ({ mode = "dashboard" }) => {
                         />
                     </div>
 
-                    <div className="h-[38px] rounded-[8px] border border-[#E5E7EB] px-3 text-[14px] flex items-center gap-2">
-                        <CalendarDays size={14} className="text-[#6B7280]" />
+                    <div className="h-[38px] rounded-[8px] border border-[#D5DCE6] px-3 text-[14px] flex items-center gap-2">
+                        <CalendarDays size={14} className="text-[#4B5563]" />
                         <input
                             type="date"
                             value={localFilters.toDate}
@@ -645,19 +645,19 @@ const DashContent = ({ mode = "dashboard" }) => {
                         <tbody>
                             {dashboard.rows.length > 0 ? (
                                 dashboard.rows.map((row) => (
-                                    <tr key={row.id} className="border-b border-[#E5E7EB] align-top">
+                                    <tr key={row.id} className="border-b border-[#D5DCE6] align-top">
                                         <td className="px-4 py-3">
                                             <div className="font-[600]">{row.bookingNumber}</div>
-                                            <div className="text-[12px] text-[#6B7280]">{row.trackingNumber}</div>
-                                            <div className="text-[12px] text-[#6B7280]">{row.bookingDate || "-"}</div>
+                                            <div className="text-[12px] text-[#4B5563]">{row.trackingNumber}</div>
+                                            <div className="text-[12px] text-[#4B5563]">{row.bookingDate || "-"}</div>
                                         </td>
                                         <td className="px-4 py-3 whitespace-nowrap">
                                             <div>{row.pickupDate || "-"}</div>
-                                            <div className="text-[12px] text-[#6B7280]">{row.pickupTime || "-"}</div>
+                                            <div className="text-[12px] text-[#4B5563]">{row.pickupTime || "-"}</div>
                                         </td>
                                         <td className="px-4 py-3 whitespace-nowrap">
                                             <div>{row.estimatedDelivery || "-"}</div>
-                                            <div className="text-[12px] text-[#6B7280]">{row.deliverySlot || "-"}</div>
+                                            <div className="text-[12px] text-[#4B5563]">{row.deliverySlot || "-"}</div>
                                         </td>
                                         <td className="px-4 py-3">
                                             <div className="flex items-center gap-2">
@@ -666,26 +666,26 @@ const DashContent = ({ mode = "dashboard" }) => {
                                                     {row.category}
                                                 </span>
                                             </div>
-                                            <div className="text-[12px] text-[#6B7280]">
+                                            <div className="text-[12px] text-[#4B5563]">
                                                 {row.packageType} × {row.packageCount} · {row.weightKg} kg
                                             </div>
-                                            <div className="text-[12px] text-[#6B7280]">{row.dimensions}</div>
+                                            <div className="text-[12px] text-[#4B5563]">{row.dimensions}</div>
                                             <span className="mt-1 inline-flex px-2 py-0.5 rounded-full text-[10px] font-[700] bg-[#EAF1FF] text-[#0F3D8A]">
                                                 {row.priority}
                                             </span>
                                         </td>
                                         <td className="px-4 py-3 min-w-[200px]">
                                             <div className="font-[600]">{row.customerContact || "-"}</div>
-                                            <div className="text-[12px] text-[#6B7280]">From: {row.pickupLocation || "-"}</div>
-                                            <div className="text-[12px] text-[#6B7280]">To: {row.deliveryLocation || "-"}</div>
+                                            <div className="text-[12px] text-[#4B5563]">From: {row.pickupLocation || "-"}</div>
+                                            <div className="text-[12px] text-[#4B5563]">To: {row.deliveryLocation || "-"}</div>
                                         </td>
                                         <td className="px-4 py-3 whitespace-nowrap">
                                             <div className="font-[600]">{row.paymentStatus}</div>
-                                            <div className="text-[12px] text-[#6B7280]">{row.paymentMethod || "-"}</div>
+                                            <div className="text-[12px] text-[#4B5563]">{row.paymentMethod || "-"}</div>
                                             {row.codAmount != null && (
-                                                <div className="text-[12px] text-[#6B7280]">COD: {row.currency} {row.codAmount.toLocaleString()}</div>
+                                                <div className="text-[12px] text-[#4B5563]">COD: {row.currency} {row.codAmount.toLocaleString()}</div>
                                             )}
-                                            <div className="text-[12px] text-[#6B7280]">
+                                            <div className="text-[12px] text-[#4B5563]">
                                                 Shipping: {row.shippingCharge != null ? `${row.currency} ${row.shippingCharge.toLocaleString()}` : "-"}
                                             </div>
                                             <div className="text-[12px] font-[600]">
@@ -694,7 +694,7 @@ const DashContent = ({ mode = "dashboard" }) => {
                                         </td>
                                         <td className="px-4 py-3">
                                             <div>{row.assignedProvider}</div>
-                                            <div className="text-[12px] text-[#6B7280]">{row.providerStatus}</div>
+                                            <div className="text-[12px] text-[#4B5563]">{row.providerStatus}</div>
                                         </td>
                                         <td className="px-4 py-3">
                                             <span
@@ -707,7 +707,7 @@ const DashContent = ({ mode = "dashboard" }) => {
                                 ))
                             ) : (
                                 <tr>
-                                    <td colSpan={8} className="px-4 py-6 text-center text-[#6B7280]">
+                                    <td colSpan={8} className="px-4 py-6 text-center text-[#4B5563]">
                                         No courier bookings found for the selected filters.
                                     </td>
                                 </tr>
@@ -717,7 +717,7 @@ const DashContent = ({ mode = "dashboard" }) => {
                 </div>
 
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mt-4">
-                    <p className="text-[13px] text-[#6B7280]">
+                    <p className="text-[13px] text-[#4B5563]">
                         Showing page {dashboard.pagination.page} of {dashboard.pagination.totalPages} ({dashboard.pagination.total} records)
                     </p>
                     <div className="flex items-center gap-2">

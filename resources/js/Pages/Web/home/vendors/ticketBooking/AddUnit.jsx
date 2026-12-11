@@ -258,7 +258,7 @@ const AddUnit = () => {
                         <h1 className="figtree text-[28px] md:text-[32px] font-[700] text-[#111827]">
                             {isEdit ? `Edit ${form.type === "bus" ? "Bus" : "Train"} Unit` : "Add Unit"}
                         </h1>
-                        <p className="text-[13px] text-[#6B7280] mt-1">
+                        <p className="text-[13px] text-[#4B5563] mt-1">
                             {form.type === "bus"
                                 ? "Add a new bus or train unit to your ticket booking service."
                                 : "Add your transport service details to start selling tickets."}
@@ -285,7 +285,7 @@ const AddUnit = () => {
                 </div>
 
                 {/* Unit Type Selector tabs */}
-                <div className="bg-white rounded-[12px] p-4 shadow-sm border border-[#E5E7EB] mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="bg-white rounded-[12px] p-4 shadow-sm border border-[#D5DCE6] mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
                         <p className="text-[12px] font-[700] text-[#4B5563] uppercase tracking-wider mb-2">Unit Type</p>
                         <div className="flex items-center gap-3">
@@ -318,7 +318,7 @@ const AddUnit = () => {
                             <button
                                 type="button"
                                 disabled
-                                className="flex items-center gap-2 px-4 py-2.5 rounded-[8px] font-[600] text-[13px] bg-[#F9FAFB] text-[#6B7280] opacity-60 cursor-not-allowed"
+                                className="flex items-center gap-2 px-4 py-2.5 rounded-[8px] font-[600] text-[13px] bg-[#F1F4F9] text-[#4B5563] opacity-60 cursor-not-allowed"
                             >
                                 <Plane size={16} />
                                 <span>Flight (Managed)</span>
@@ -328,11 +328,11 @@ const AddUnit = () => {
 
                     {/* Preview banner images */}
                     <div className="hidden lg:flex items-center gap-4 pr-2">
-                        <div className="h-16 w-28 rounded-lg overflow-hidden border border-gray-200 shadow-sm relative">
+                        <div className="h-16 w-28 rounded-lg overflow-hidden border border-[#D5DCE6] shadow-sm relative">
                             <img src={busImage} alt="Bus" className="w-full h-full object-cover" />
                             <span className="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-black/60 text-[10px] text-white font-[600]">Bus</span>
                         </div>
-                        <div className="h-16 w-28 rounded-lg overflow-hidden border border-gray-200 shadow-sm relative">
+                        <div className="h-16 w-28 rounded-lg overflow-hidden border border-[#D5DCE6] shadow-sm relative">
                             <img src={trainImage} alt="Train" className="w-full h-full object-cover" />
                             <span className="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-black/60 text-[10px] text-white font-[600]">Train</span>
                         </div>
@@ -346,9 +346,9 @@ const AddUnit = () => {
                             {/* Left column (2 cols) */}
                             <div className="lg:col-span-2 space-y-6">
                                 {/* Basic Information */}
-                                <div className="bg-white rounded-[12px] p-6 shadow-sm border border-[#E5E7EB]">
+                                <div className="bg-white rounded-[12px] p-6 shadow-sm border border-[#D5DCE6]">
                                     <h2 className="text-[17px] font-[700] text-[#111827] mb-1">Basic Information</h2>
-                                    <p className="text-[12px] text-[#6B7280] mb-5">Identify the bus vehicle and operator branding.</p>
+                                    <p className="text-[12px] text-[#4B5563] mb-5">Identify the bus vehicle and operator branding.</p>
 
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                         <div>
@@ -430,11 +430,11 @@ const AddUnit = () => {
                                 </div>
 
                                 {/* Route & Schedule */}
-                                <div className="bg-white rounded-[12px] p-6 shadow-sm border border-[#E5E7EB]">
+                                <div className="bg-white rounded-[12px] p-6 shadow-sm border border-[#D5DCE6]">
                                     <h2 className="text-[17px] font-[700] text-[#111827] mb-1 flex items-center gap-2">
                                         <MapPin size={18} className="text-[#0955AC]" /> Route & Schedule
                                     </h2>
-                                    <p className="text-[12px] text-[#6B7280] mb-5">Set default service route, station stops, and timings.</p>
+                                    <p className="text-[12px] text-[#4B5563] mb-5">Set default service route, station stops, and timings.</p>
 
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                         <div className="sm:col-span-2">
@@ -525,7 +525,7 @@ const AddUnit = () => {
                                                             className={`w-12 h-9 rounded-[8px] text-[13px] font-[700] transition-all cursor-pointer ${
                                                                 active
                                                                     ? "bg-[#0955AC] text-white shadow-sm"
-                                                                    : "bg-[#F3F4F6] text-[#6B7280] hover:bg-[#E5E7EB]"
+                                                                    : "bg-[#F3F4F6] text-[#4B5563] hover:bg-[#E5E7EB]"
                                                             }`}
                                                         >
                                                             {day}
@@ -538,9 +538,9 @@ const AddUnit = () => {
                                 </div>
 
                                 {/* Seating Details */}
-                                <div className="bg-white rounded-[12px] p-6 shadow-sm border border-[#E5E7EB]">
+                                <div className="bg-white rounded-[12px] p-6 shadow-sm border border-[#D5DCE6]">
                                     <h2 className="text-[17px] font-[700] text-[#111827] mb-1">Seating Details</h2>
-                                    <p className="text-[12px] text-[#6B7280] mb-5">Configure passenger seat configuration and layout numbering.</p>
+                                    <p className="text-[12px] text-[#4B5563] mb-5">Configure passenger seat configuration and layout numbering.</p>
 
                                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                                         <div>
@@ -597,9 +597,9 @@ const AddUnit = () => {
                             {/* Right column (Facilities, Pricing, Status) */}
                             <div className="space-y-6">
                                 {/* Facilities */}
-                                <div className="bg-white rounded-[12px] p-6 shadow-sm border border-[#E5E7EB]">
+                                <div className="bg-white rounded-[12px] p-6 shadow-sm border border-[#D5DCE6]">
                                     <h2 className="text-[17px] font-[700] text-[#111827] mb-1">Facilities</h2>
-                                    <p className="text-[12px] text-[#6B7280] mb-4">Select the facilities available on this bus.</p>
+                                    <p className="text-[12px] text-[#4B5563] mb-4">Select the facilities available on this bus.</p>
 
                                     <div className="space-y-2.5">
                                         {facilityList.map(({ id, label, icon: Icon }) => {
@@ -611,11 +611,11 @@ const AddUnit = () => {
                                                     className={`flex items-center justify-between p-3 rounded-[8px] border cursor-pointer transition-all ${
                                                         active
                                                             ? "border-[#0955AC] bg-[#F0F6FF] text-[#0955AC]"
-                                                            : "border-[#E5E7EB] bg-white text-[#4B5563] hover:bg-gray-50"
+                                                            : "border-[#D5DCE6] bg-white text-[#4B5563] hover:bg-gray-50"
                                                     }`}
                                                 >
                                                     <div className="flex items-center gap-3">
-                                                        <Icon size={18} className={active ? "text-[#0955AC]" : "text-[#6B7280]"} />
+                                                        <Icon size={18} className={active ? "text-[#0955AC]" : "text-[#4B5563]"} />
                                                         <span className="text-[13px] font-[600]">{label}</span>
                                                     </div>
                                                     <div
@@ -632,9 +632,9 @@ const AddUnit = () => {
                                 </div>
 
                                 {/* Pricing */}
-                                <div className="bg-white rounded-[12px] p-6 shadow-sm border border-[#E5E7EB]">
+                                <div className="bg-white rounded-[12px] p-6 shadow-sm border border-[#D5DCE6]">
                                     <h2 className="text-[17px] font-[700] text-[#111827] mb-1">Pricing</h2>
-                                    <p className="text-[12px] text-[#6B7280] mb-4">Set fare rate for this service.</p>
+                                    <p className="text-[12px] text-[#4B5563] mb-4">Set fare rate for this service.</p>
 
                                     <div className="space-y-3.5">
                                         <div>
@@ -642,7 +642,7 @@ const AddUnit = () => {
                                                 Base Fare (LKR) <span className="text-red-600">*</span>
                                             </label>
                                             <div className="relative">
-                                                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[12px] font-[700] text-[#6B7280]">LKR</span>
+                                                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[12px] font-[700] text-[#4B5563]">LKR</span>
                                                 <input
                                                     type="number"
                                                     min="0"
@@ -662,7 +662,7 @@ const AddUnit = () => {
                                                 Child Fare (Optional) (LKR)
                                             </label>
                                             <div className="relative">
-                                                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[12px] font-[700] text-[#6B7280]">LKR</span>
+                                                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[12px] font-[700] text-[#4B5563]">LKR</span>
                                                 <input
                                                     type="number"
                                                     min="0"
@@ -679,7 +679,7 @@ const AddUnit = () => {
                                 </div>
 
                                 {/* Status */}
-                                <div className="bg-white rounded-[12px] p-6 shadow-sm border border-[#E5E7EB]">
+                                <div className="bg-white rounded-[12px] p-6 shadow-sm border border-[#D5DCE6]">
                                     <h2 className="text-[17px] font-[700] text-[#111827] mb-1">Status</h2>
                                     <div className="flex items-center gap-6 mt-3">
                                         <label className="flex items-center gap-2 text-[13px] font-[600] text-[#374151] cursor-pointer">
@@ -717,9 +717,9 @@ const AddUnit = () => {
                             {/* Left column (2 cols) */}
                             <div className="lg:col-span-2 space-y-6">
                                 {/* Basic Information */}
-                                <div className="bg-white rounded-[12px] p-6 shadow-sm border border-[#E5E7EB]">
+                                <div className="bg-white rounded-[12px] p-6 shadow-sm border border-[#D5DCE6]">
                                     <h2 className="text-[17px] font-[700] text-[#111827] mb-1">Basic Information</h2>
-                                    <p className="text-[12px] text-[#6B7280] mb-5">Railway train name, number, and service classification.</p>
+                                    <p className="text-[12px] text-[#4B5563] mb-5">Railway train name, number, and service classification.</p>
 
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                         <div>
@@ -787,11 +787,11 @@ const AddUnit = () => {
                                 </div>
 
                                 {/* Route & Schedule */}
-                                <div className="bg-white rounded-[12px] p-6 shadow-sm border border-[#E5E7EB]">
+                                <div className="bg-white rounded-[12px] p-6 shadow-sm border border-[#D5DCE6]">
                                     <h2 className="text-[17px] font-[700] text-[#111827] mb-1 flex items-center gap-2">
                                         <MapPin size={18} className="text-[#0955AC]" /> Route & Schedule
                                     </h2>
-                                    <p className="text-[12px] text-[#6B7280] mb-5">Set stations line, departure, arrival, and running schedule.</p>
+                                    <p className="text-[12px] text-[#4B5563] mb-5">Set stations line, departure, arrival, and running schedule.</p>
 
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                         <div className="sm:col-span-2">
@@ -878,7 +878,7 @@ const AddUnit = () => {
                                                             className={`w-12 h-9 rounded-[8px] text-[13px] font-[700] transition-all cursor-pointer ${
                                                                 active
                                                                     ? "bg-[#0955AC] text-white shadow-sm"
-                                                                    : "bg-[#F3F4F6] text-[#6B7280] hover:bg-[#E5E7EB]"
+                                                                    : "bg-[#F3F4F6] text-[#4B5563] hover:bg-[#E5E7EB]"
                                                             }`}
                                                         >
                                                             {day}
@@ -891,9 +891,9 @@ const AddUnit = () => {
                                 </div>
 
                                 {/* Coach & Seating */}
-                                <div className="bg-white rounded-[12px] p-6 shadow-sm border border-[#E5E7EB]">
+                                <div className="bg-white rounded-[12px] p-6 shadow-sm border border-[#D5DCE6]">
                                     <h2 className="text-[17px] font-[700] text-[#111827] mb-1">Coach & Seating</h2>
-                                    <p className="text-[12px] text-[#6B7280] mb-5">Define passenger coaches, class type, and seating capacity.</p>
+                                    <p className="text-[12px] text-[#4B5563] mb-5">Define passenger coaches, class type, and seating capacity.</p>
 
                                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                                         <div>
@@ -953,7 +953,7 @@ const AddUnit = () => {
                                                 value={form.capacity}
                                                 onChange={handleChange}
                                                 required
-                                                className="w-full h-[40px] px-3.5 rounded-[8px] border border-[#D1D5DB] text-[13px] bg-gray-50 font-[700] text-[#0955AC]"
+                                                className="w-full h-[40px] px-3.5 rounded-[8px] border border-[#D1D5DB] text-[13px] bg-[#F1F4F9] font-[700] text-[#0955AC]"
                                             />
                                         </div>
 
@@ -979,9 +979,9 @@ const AddUnit = () => {
                             {/* Right column */}
                             <div className="space-y-6">
                                 {/* Facilities */}
-                                <div className="bg-white rounded-[12px] p-6 shadow-sm border border-[#E5E7EB]">
+                                <div className="bg-white rounded-[12px] p-6 shadow-sm border border-[#D5DCE6]">
                                     <h2 className="text-[17px] font-[700] text-[#111827] mb-1">Facilities</h2>
-                                    <p className="text-[12px] text-[#6B7280] mb-4">Select the facilities available on this train.</p>
+                                    <p className="text-[12px] text-[#4B5563] mb-4">Select the facilities available on this train.</p>
 
                                     <div className="space-y-2.5">
                                         {facilityList.map(({ id, label, icon: Icon }) => {
@@ -993,11 +993,11 @@ const AddUnit = () => {
                                                     className={`flex items-center justify-between p-3 rounded-[8px] border cursor-pointer transition-all ${
                                                         active
                                                             ? "border-[#0955AC] bg-[#F0F6FF] text-[#0955AC]"
-                                                            : "border-[#E5E7EB] bg-white text-[#4B5563] hover:bg-gray-50"
+                                                            : "border-[#D5DCE6] bg-white text-[#4B5563] hover:bg-gray-50"
                                                     }`}
                                                 >
                                                     <div className="flex items-center gap-3">
-                                                        <Icon size={18} className={active ? "text-[#0955AC]" : "text-[#6B7280]"} />
+                                                        <Icon size={18} className={active ? "text-[#0955AC]" : "text-[#4B5563]"} />
                                                         <span className="text-[13px] font-[600]">{label}</span>
                                                     </div>
                                                     <div
@@ -1014,9 +1014,9 @@ const AddUnit = () => {
                                 </div>
 
                                 {/* Pricing */}
-                                <div className="bg-white rounded-[12px] p-6 shadow-sm border border-[#E5E7EB]">
+                                <div className="bg-white rounded-[12px] p-6 shadow-sm border border-[#D5DCE6]">
                                     <h2 className="text-[17px] font-[700] text-[#111827] mb-1">Pricing</h2>
-                                    <p className="text-[12px] text-[#6B7280] mb-4">Set ticket fares by class tier.</p>
+                                    <p className="text-[12px] text-[#4B5563] mb-4">Set ticket fares by class tier.</p>
 
                                     <div className="space-y-3.5">
                                         <div>
@@ -1024,7 +1024,7 @@ const AddUnit = () => {
                                                 First Class Fare (LKR) <span className="text-red-600">*</span>
                                             </label>
                                             <div className="relative">
-                                                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[12px] font-[700] text-[#6B7280]">LKR</span>
+                                                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[12px] font-[700] text-[#4B5563]">LKR</span>
                                                 <input
                                                     type="number"
                                                     min="0"
@@ -1043,7 +1043,7 @@ const AddUnit = () => {
                                                 Second Class Fare (LKR) <span className="text-red-600">*</span>
                                             </label>
                                             <div className="relative">
-                                                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[12px] font-[700] text-[#6B7280]">LKR</span>
+                                                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[12px] font-[700] text-[#4B5563]">LKR</span>
                                                 <input
                                                     type="number"
                                                     min="0"
@@ -1062,7 +1062,7 @@ const AddUnit = () => {
                                                 Third Class Fare (LKR) <span className="text-red-600">*</span>
                                             </label>
                                             <div className="relative">
-                                                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[12px] font-[700] text-[#6B7280]">LKR</span>
+                                                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[12px] font-[700] text-[#4B5563]">LKR</span>
                                                 <input
                                                     type="number"
                                                     min="0"
@@ -1079,7 +1079,7 @@ const AddUnit = () => {
                                 </div>
 
                                 {/* Status */}
-                                <div className="bg-white rounded-[12px] p-6 shadow-sm border border-[#E5E7EB]">
+                                <div className="bg-white rounded-[12px] p-6 shadow-sm border border-[#D5DCE6]">
                                     <h2 className="text-[17px] font-[700] text-[#111827] mb-1">Status</h2>
                                     <div className="flex items-center gap-6 mt-3">
                                         <label className="flex items-center gap-2 text-[13px] font-[600] text-[#374151] cursor-pointer">
@@ -1109,9 +1109,9 @@ const AddUnit = () => {
                                 </div>
 
                                 {/* Additional Information */}
-                                <div className="bg-white rounded-[12px] p-6 shadow-sm border border-[#E5E7EB]">
+                                <div className="bg-white rounded-[12px] p-6 shadow-sm border border-[#D5DCE6]">
                                     <h2 className="text-[17px] font-[700] text-[#111827] mb-1">Additional Information</h2>
-                                    <p className="text-[12px] text-[#6B7280] mb-3">Notes / Description (Optional)</p>
+                                    <p className="text-[12px] text-[#4B5563] mb-3">Notes / Description (Optional)</p>
                                     <textarea
                                         rows={3}
                                         name="notes"
@@ -1126,7 +1126,7 @@ const AddUnit = () => {
                     )}
 
                     {/* Bottom Submit Actions */}
-                    <div className="flex items-center justify-end gap-3 pt-6 border-t border-[#E5E7EB]">
+                    <div className="flex items-center justify-end gap-3 pt-6 border-t border-[#D5DCE6]">
                         <button
                             type="button"
                             onClick={() => router.visit(route("ticketBooking.units"))}

@@ -144,7 +144,7 @@ const PaymentContent = () => {
                     <h1 className="figtree text-[28px] md:text-[34px] font-[700] text-[#111827]">
                         Ticket Booking Payment
                     </h1>
-                    <p className="text-[13px] text-[#6B7280] mt-1">
+                    <p className="text-[13px] text-[#4B5563] mt-1">
                         Track and manage all ticket booking revenue, invoices, and customer transactions.
                     </p>
                 </div>
@@ -153,9 +153,9 @@ const PaymentContent = () => {
             {/* 3 Stat Cards */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
                 {/* Total Revenue */}
-                <div className="bg-white rounded-[10px] p-5 border border-[#E5E7EB] shadow-sm flex items-center justify-between">
+                <div className="bg-white rounded-[10px] p-5 border border-[#D5DCE6] shadow-sm flex items-center justify-between">
                     <div>
-                        <p className="text-[12px] font-[600] text-[#6B7280]">Total Revenue</p>
+                        <p className="text-[12px] font-[600] text-[#4B5563]">Total Revenue</p>
                         <p className="text-[26px] font-[700] text-[#111827] mt-1">Rs. 486,200</p>
                         <span className="text-[11px] font-[600] text-[#16A34A] flex items-center gap-1 mt-1">
                             <TrendingUp size={13} /> Paid revenue
@@ -167,11 +167,11 @@ const PaymentContent = () => {
                 </div>
 
                 {/* Paid Bookings */}
-                <div className="bg-white rounded-[10px] p-5 border border-[#E5E7EB] shadow-sm flex items-center justify-between">
+                <div className="bg-white rounded-[10px] p-5 border border-[#D5DCE6] shadow-sm flex items-center justify-between">
                     <div>
-                        <p className="text-[12px] font-[600] text-[#6B7280]">Paid Bookings</p>
+                        <p className="text-[12px] font-[600] text-[#4B5563]">Paid Bookings</p>
                         <p className="text-[26px] font-[700] text-[#111827] mt-1">312</p>
-                        <span className="text-[11px] font-[600] text-[#6B7280] mt-1 block">
+                        <span className="text-[11px] font-[600] text-[#4B5563] mt-1 block">
                             512 Payments recorded
                         </span>
                     </div>
@@ -181,9 +181,9 @@ const PaymentContent = () => {
                 </div>
 
                 {/* Pending */}
-                <div className="bg-white rounded-[10px] p-5 border border-[#E5E7EB] shadow-sm flex items-center justify-between">
+                <div className="bg-white rounded-[10px] p-5 border border-[#D5DCE6] shadow-sm flex items-center justify-between">
                     <div>
-                        <p className="text-[12px] font-[600] text-[#6B7280]">Pending</p>
+                        <p className="text-[12px] font-[600] text-[#4B5563]">Pending</p>
                         <p className="text-[26px] font-[700] text-[#111827] mt-1">Rs. 42,850</p>
                         <span className="text-[11px] font-[600] text-amber-700 mt-1 block">
                             9 Payments pending
@@ -196,17 +196,17 @@ const PaymentContent = () => {
             </div>
 
             {/* Filter Bar */}
-            <div className="bg-white rounded-[12px] p-4 border border-[#E5E7EB] shadow-sm mb-6 flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div className="bg-white rounded-[12px] p-4 border border-[#D5DCE6] shadow-sm mb-6 flex flex-col md:flex-row md:items-center justify-between gap-3">
                 <div className="flex flex-wrap items-center gap-3 flex-1">
                     {/* Search */}
-                    <div className="w-full sm:w-[320px] h-[36px] bg-[#F9FAFB] rounded-[6px] border border-[#D1D5DB] flex items-center px-3 gap-2">
-                        <Search size={15} className="text-[#6B7280]" />
+                    <div className="w-full sm:w-[320px] h-[36px] bg-[#F1F4F9] rounded-[6px] border border-[#D1D5DB] flex items-center px-3 gap-2">
+                        <Search size={15} className="text-[#4B5563]" />
                         <input
                             type="text"
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                             placeholder="Search client name, unit, invoice ID..."
-                            className="w-full bg-transparent border-none text-[12px] outline-none focus:ring-0 placeholder:text-[#6B7280]"
+                            className="w-full bg-transparent border-none text-[12px] outline-none focus:ring-0 placeholder:text-[#4B5563]"
                         />
                     </div>
 
@@ -235,14 +235,14 @@ const PaymentContent = () => {
             </div>
 
             {/* Recent Transactions Table */}
-            <div className="bg-white rounded-[12px] border border-[#E5E7EB] shadow-sm overflow-hidden">
-                <div className="px-5 py-4 border-b border-[#E5E7EB]">
+            <div className="bg-white rounded-[12px] border border-[#D5DCE6] shadow-sm overflow-hidden">
+                <div className="px-5 py-4 border-b border-[#D5DCE6]">
                     <h2 className="text-[16px] font-[700] text-[#111827]">Recent Transactions</h2>
                 </div>
 
                 <div className="overflow-x-auto">
                     <table className="w-full text-left text-[13px] whitespace-nowrap">
-                        <thead className="bg-[#F8FAFC] border-b border-[#E5E7EB] text-[#4B5563] font-[700]">
+                        <thead className="bg-[#F1F4F9] border-b border-[#D5DCE6] text-[#4B5563] font-[700]">
                             <tr>
                                 <th className="px-4 py-3.5 text-center">
                                     <input
@@ -308,16 +308,16 @@ const PaymentContent = () => {
                     </table>
                 </div>
 
-                <div className="px-5 py-3.5 border-t border-[#E5E7EB] flex items-center justify-between text-[12px] text-[#6B7280]">
+                <div className="px-5 py-3.5 border-t border-[#D5DCE6] flex items-center justify-between text-[12px] text-[#4B5563]">
                     <p>Showing 1–{filteredTransactions.length} of {filteredTransactions.length} records</p>
                     <div className="flex items-center gap-1.5">
-                        <button type="button" disabled className="px-3 py-1 rounded border border-[#E5E7EB] opacity-50 cursor-not-allowed">
+                        <button type="button" disabled className="px-3 py-1 rounded border border-[#D5DCE6] opacity-50 cursor-not-allowed">
                             Previous
                         </button>
                         <button type="button" className="px-3 py-1 rounded bg-[#0955AC] text-white font-[700]">
                             1
                         </button>
-                        <button type="button" disabled className="px-3 py-1 rounded border border-[#E5E7EB] opacity-50 cursor-not-allowed">
+                        <button type="button" disabled className="px-3 py-1 rounded border border-[#D5DCE6] opacity-50 cursor-not-allowed">
                             Next
                         </button>
                     </div>

@@ -72,7 +72,7 @@ const CalendarGrid = ({ events = [], currentMonth, currentYear }) => {
     return (
       <div className="flex flex-col gap-4 p-4">
         {daysWithEvents.length === 0 && (
-          <div className="text-center text-gray-500 py-8">
+          <div className="text-center text-gray-600 py-8">
             No schedules for this month.
           </div>
         )}

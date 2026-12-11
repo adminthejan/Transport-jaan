@@ -550,7 +550,7 @@ const UnitContent = () => {
                     </span>
                     <div>
                         <h1 className="figtree text-[30px] lg:text-[34px] font-[700] text-[#0F2A52] leading-tight">Courier Shipments</h1>
-                        <p className="text-[14px] text-[#6B7280] mt-1">
+                        <p className="text-[14px] text-[#4B5563] mt-1">
                             Operational queue for assigned shipments in approved categories.
                         </p>
                     </div>
@@ -586,7 +586,7 @@ const UnitContent = () => {
                             className={`px-3 py-2 rounded-full text-[12px] font-[700] transition-colors ${
                                 filters.stage === pill.value
                                     ? "bg-[#0955AC] text-white border border-[#0955AC]"
-                                    : "bg-white text-[#4B5563] border border-[#E5E7EB] hover:border-[#0955AC]/40"
+                                    : "bg-white text-[#4B5563] border border-[#D5DCE6] hover:border-[#0955AC]/40"
                             }`}
                         >
                             {pill.label}
@@ -595,10 +595,10 @@ const UnitContent = () => {
                 </div>
             </div>
 
-            <div className="bg-white rounded-[14px] border border-[#E5E7EB] p-4 mt-6 shadow-sm">
+            <div className="bg-white rounded-[14px] border border-[#D5DCE6] p-4 mt-6 shadow-sm">
                 <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-8 gap-2 mb-4">
                     <div className="xl:col-span-2 h-[38px] rounded-[8px] bg-[#F3F4F6] px-3 flex items-center gap-2">
-                        <Search size={16} className="text-[#6B7280]" />
+                        <Search size={16} className="text-[#4B5563]" />
                         <input
                             type="text"
                             value={filters.q}
@@ -611,7 +611,7 @@ const UnitContent = () => {
                     <select
                         value={filters.category}
                         onChange={(e) => setFilters((prev) => ({ ...prev, category: e.target.value }))}
-                        className="h-[38px] rounded-[8px] border border-[#E5E7EB] px-3 text-[13px]"
+                        className="h-[38px] rounded-[8px] border border-[#D5DCE6] px-3 text-[13px]"
                     >
                         <option value="">Category</option>
                         {shipments.filterOptions.categories.map((item) => (
@@ -622,7 +622,7 @@ const UnitContent = () => {
                     <select
                         value={filters.service}
                         onChange={(e) => setFilters((prev) => ({ ...prev, service: e.target.value }))}
-                        className="h-[38px] rounded-[8px] border border-[#E5E7EB] px-3 text-[13px]"
+                        className="h-[38px] rounded-[8px] border border-[#D5DCE6] px-3 text-[13px]"
                     >
                         <option value="">Service</option>
                         {shipments.filterOptions.services.map((item) => (
@@ -633,7 +633,7 @@ const UnitContent = () => {
                     <select
                         value={filters.status}
                         onChange={(e) => setFilters((prev) => ({ ...prev, status: e.target.value }))}
-                        className="h-[38px] rounded-[8px] border border-[#E5E7EB] px-3 text-[13px]"
+                        className="h-[38px] rounded-[8px] border border-[#D5DCE6] px-3 text-[13px]"
                     >
                         <option value="">Status</option>
                         {shipments.filterOptions.statuses.map((item) => (
@@ -641,8 +641,8 @@ const UnitContent = () => {
                         ))}
                     </select>
 
-                    <div className="h-[38px] rounded-[8px] border border-[#E5E7EB] px-2 flex items-center gap-2">
-                        <CalendarDays size={14} className="text-[#6B7280]" />
+                    <div className="h-[38px] rounded-[8px] border border-[#D5DCE6] px-2 flex items-center gap-2">
+                        <CalendarDays size={14} className="text-[#4B5563]" />
                         <input
                             type="date"
                             value={filters.fromDate}
@@ -651,8 +651,8 @@ const UnitContent = () => {
                         />
                     </div>
 
-                    <div className="h-[38px] rounded-[8px] border border-[#E5E7EB] px-2 flex items-center gap-2">
-                        <CalendarDays size={14} className="text-[#6B7280]" />
+                    <div className="h-[38px] rounded-[8px] border border-[#D5DCE6] px-2 flex items-center gap-2">
+                        <CalendarDays size={14} className="text-[#4B5563]" />
                         <input
                             type="date"
                             value={filters.toDate}
@@ -671,7 +671,7 @@ const UnitContent = () => {
                 </div>
 
                 <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 mb-3">
-                    <p className="text-[13px] text-[#6B7280]">
+                    <p className="text-[13px] text-[#4B5563]">
                         {selectedIds.length} selected for bulk update
                     </p>
                     <div className="flex gap-2">
@@ -803,7 +803,7 @@ const UnitContent = () => {
                                                     <p>Status: {row.codCollectionStatus ? titleCase(row.codCollectionStatus) : "Pending"}</p>
                                                 </div>
                                             ) : (
-                                                <span className="text-[11px] text-[#6B7280]">No COD</span>
+                                                <span className="text-[11px] text-[#4B5563]">No COD</span>
                                             )}
                                         </td>
                                         <td className="px-3 py-3">
@@ -857,7 +857,7 @@ const UnitContent = () => {
                                                     </button>
                                                 ))}
                                                 {rowActions.length === 0 && (
-                                                    <span className="text-[11px] text-[#6B7280]">No actions</span>
+                                                    <span className="text-[11px] text-[#4B5563]">No actions</span>
                                                 )}
                                             </div>
                                         </td>
@@ -866,7 +866,7 @@ const UnitContent = () => {
                                 })
                             ) : (
                                 <tr>
-                                    <td colSpan={14} className="px-3 py-10 text-center text-[#6B7280]">
+                                    <td colSpan={14} className="px-3 py-10 text-center text-[#4B5563]">
                                         No assigned shipments found for current filters.
                                     </td>
                                 </tr>
@@ -892,11 +892,11 @@ const UnitContent = () => {
                                     <option key={count} value={count}>{count}</option>
                                 ))}
                             </select>
-                            <ChevronDown className="size-[14px] text-[#6B7280] absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" />
+                            <ChevronDown className="size-[14px] text-[#4B5563] absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" />
                         </div>
                     </div>
 
-                    <p className="text-[13px] text-[#6B7280]">
+                    <p className="text-[13px] text-[#4B5563]">
                         Page {shipments.pagination.page} / {shipments.pagination.totalPages} ({shipments.pagination.total} records)
                     </p>
 
@@ -928,7 +928,7 @@ const UnitContent = () => {
                         onClick={(e) => e.stopPropagation()}
                     >
                         <h2 className="text-[24px] font-[700]">Print Labels</h2>
-                        <p className="text-[13px] text-[#6B7280] mt-1">
+                        <p className="text-[13px] text-[#4B5563] mt-1">
                             Selected {printShipmentIds.length} shipment(s).
                         </p>
 
@@ -936,7 +936,7 @@ const UnitContent = () => {
                             <p className="text-[12px] text-[#B91C1C] mt-3">{labelCatalogError}</p>
                         )}
                         {labelCatalogBusy && (
-                            <p className="text-[11px] text-[#6B7280] mt-3">Loading label catalog...</p>
+                            <p className="text-[11px] text-[#4B5563] mt-3">Loading label catalog...</p>
                         )}
 
                         <div className="mt-4 space-y-3">
@@ -979,7 +979,7 @@ const UnitContent = () => {
                                     Mixed categories selected. Use a template scoped to all categories or print separately.
                                 </p>
                             )}
-                            <p className="text-[11px] text-[#6B7280]">
+                            <p className="text-[11px] text-[#4B5563]">
                                 Leave fields blank to use the label defaults configured in Settings.
                             </p>
                         </div>
@@ -1009,7 +1009,7 @@ const UnitContent = () => {
                 <div className="fixed inset-0 bg-black/40 z-50" onClick={closeCodCollectedModal}>
                     <div className="absolute right-0 top-0 h-full w-full max-w-[440px] bg-white p-6 overflow-y-auto" onClick={(e) => e.stopPropagation()}>
                         <h2 className="text-[22px] font-[700]">Record COD Collection</h2>
-                        <p className="text-[13px] text-[#6B7280] mt-1">
+                        <p className="text-[13px] text-[#4B5563] mt-1">
                             Shipment {codModalShipment?.bookingNumber || codModalShipment?.trackingNumber || "-"}
                         </p>
 
@@ -1026,7 +1026,7 @@ const UnitContent = () => {
                                 onChange={(e) => setCodCollectedAmount(e.target.value)}
                             />
                             {codModalShipment?.codRequestedAmount !== null && codModalShipment?.codRequestedAmount !== undefined && (
-                                <p className="text-[12px] text-[#6B7280] mt-2">
+                                <p className="text-[12px] text-[#4B5563] mt-2">
                                     Requested: {formatMoney(codModalShipment.codRequestedAmount, codModalShipment?.currency || "LKR")}
                                 </p>
                             )}
@@ -1103,7 +1103,7 @@ const UnitContent = () => {
                             )}
                         </div>
                         {Array.isArray(selectedShipment.details.packingLists) && selectedShipment.details.packingLists.length > 0 && (
-                            <div className="mt-5 border-t border-[#E5E7EB] pt-4">
+                            <div className="mt-5 border-t border-[#D5DCE6] pt-4">
                                 <div className="flex items-center justify-between gap-2">
                                     <p className="font-[700] text-[14px]">Packing List</p>
                                     <button

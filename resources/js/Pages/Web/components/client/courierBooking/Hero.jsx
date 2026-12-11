@@ -236,7 +236,7 @@ const Hero = () => {
     );
 
     return (
-        <div className="min-h-screen w-full bg-gradient-to-b from-[#F5F8FF] via-[#F8FAFC] to-[#F8FAFC] md:p-20 poppins">
+        <div className="min-h-screen w-full bg-gradient-to-b from-[#E3EAF5] via-[#E9EEF5] to-[#E9EEF5] md:p-20 poppins">
             <div className="mx-auto max-w-[1300px]">
                 {/* Header */}
                 <div className="mb-6 flex flex-col gap-4 md:mb-10 md:flex-row md:items-center md:justify-between">
@@ -253,7 +253,7 @@ const Hero = () => {
                         </p>
                     </div>
                     <div className="flex gap-2 justify-center items-center">
-                        <button className="inline-flex items-center h-10 px-6 py-6 rounded-2xl border border-slate-200 text-[16px] font-medium">
+                        <button className="inline-flex items-center h-10 px-6 py-6 rounded-2xl border border-[#D5DCE6] text-[16px] font-medium">
                             <Download className="mr-2 h-7 w-7" /> Export
                         </button>
                         <button className="inline-flex items-center h-10 px-6 py-6 rounded-2xl bg-[#0955AC] text-white text-[16px] font-medium">
@@ -318,12 +318,12 @@ const Hero = () => {
                                     <h3 className="font-semibold leading-none tracking-tight text-[16px]">
                                         Bookings by Month
                                     </h3>
-                                    <p className="text-[14px] text-slate-500 pt-1">
+                                    <p className="text-[14px] text-slate-600 pt-1">
                                         Documents • Parcels • Freight (year to
                                         date)
                                     </p>
                                 </div>
-                                <button className="inline-flex items-center h-10 px-3 rounded-xl border border-slate-200 text-[12px] font-[600] hover:bg-slate-100">
+                                <button className="inline-flex items-center h-10 px-3 rounded-xl border border-[#D5DCE6] text-[12px] font-[600] hover:bg-slate-100">
                                     <Filter className="mr-2 h-4 w-4" /> View
                                 </button>
                             </div>
@@ -456,7 +456,7 @@ const Hero = () => {
                             <h3 className="font-semibold leading-none tracking-tight text-[16px]">
                                 Category Mix
                             </h3>
-                            <p className="text-[14px] text-slate-500 mt-1">
+                            <p className="text-[14px] text-slate-600 mt-1">
                                 Share of total bookings
                             </p>
                         </div>
@@ -529,12 +529,12 @@ const Hero = () => {
                         <div className="grid items-center gap-3 md:grid-cols-2 lg:grid-cols-4 font-[600]">
                             {/* Search */}
                             <div className="relative">
-                                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+                                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-600" />
                                 <input
                                     value={q}
                                     onChange={(e) => setQ(e.target.value)}
                                     placeholder="Search routes, hubs…"
-                                    className="h-12 w-full rounded-[10px] border border-slate-300 bg-white pl-9 px-3 text-[14px] placeholder:text-slate-500 focus:outline-none"
+                                    className="h-12 w-full rounded-[10px] border border-slate-300 bg-white pl-9 px-3 text-[14px] placeholder:text-slate-600 focus:outline-none"
                                 />
                             </div>
 
@@ -630,7 +630,7 @@ const Hero = () => {
                                                 className={`px-8 py-2 rounded-xl border text-[12px] font-[600] transition ${
                                                     active
                                                         ? "bg-[#0955AC] text-white border-[#0955AC]"
-                                                        : "border-slate-200 hover:bg-slate-100"
+                                                        : "border-[#D5DCE6] hover:bg-slate-100"
                                                 }`}
                                             >
                                                 <span className="inline-flex items-center gap-2">
@@ -655,19 +655,19 @@ const Hero = () => {
                                     animate={{ opacity: 1, y: 0 }}
                                     transition={{ duration: 0.25 }}
                                 >
-                                    <div className="group rounded-2xl bg-white border border-slate-200 shadow-sm">
+                                    <div className="group rounded-2xl bg-white border border-[#D5DCE6] shadow-sm">
                                         <div className="px-10 pt-10 pb-5">
                                             <div className="flex items-start justify-between">
                                                 <div>
                                                     <h3 className="text-[18px] font-semibold leading-none tracking-tight">
                                                         {s.name}
                                                     </h3>
-                                                    <p className="mt-1 flex items-center gap-2 text-[12px] text-slate-500">
+                                                    <p className="mt-1 flex items-center gap-2 text-[12px] text-slate-600">
                                                         <MapPin className="h-3.5 w-3.5" />
                                                         {s.origin}
                                                     </p>
                                                 </div>
-                                                <span className="inline-flex items-center rounded-full border px-2 py-0.5 text-[12px] font-semibold bg-slate-50 text-slate-700">
+                                                <span className="inline-flex items-center rounded-full border px-2 py-0.5 text-[12px] font-semibold bg-[#F1F4F9] text-slate-700">
                                                     <Star className="mr-1 h-4 w-4" />
                                                     {s.rating}
                                                 </span>
@@ -685,7 +685,7 @@ const Hero = () => {
                                                             : `LKR ${s.price}`}
                                                     </span>
                                                 </div>
-                                                <div className="mt-1 flex items-center gap-2 text-slate-500">
+                                                <div className="mt-1 flex items-center gap-2 text-slate-600">
                                                     <ShieldCheck className="h-4 w-4" />{" "}
                                                     Insurance available
                                                 </div>
@@ -700,8 +700,8 @@ const Hero = () => {
                             ))}
 
                             {filteredServices.length === 0 && (
-                                <div className="rounded-2xl border-dashed border border-slate-200 bg-white">
-                                    <div className="px-4 py-10 text-center text-slate-500">
+                                <div className="rounded-2xl border-dashed border border-[#D5DCE6] bg-white">
+                                    <div className="px-4 py-10 text-center text-slate-600">
                                         No results. Try changing filters.
                                     </div>
                                 </div>
@@ -717,7 +717,7 @@ const Hero = () => {
                                 <h3 className="font-semibold leading-none tracking-tight text-[18px]">
                                     Upcoming Deliveries
                                 </h3>
-                                <p className="text-[14px] text-slate-500 mt-1">
+                                <p className="text-[14px] text-slate-600 mt-1">
                                     Next pickups & drop‑offs
                                 </p>
                             </div>
@@ -751,14 +751,14 @@ const Hero = () => {
                                                 {r.from} → {r.to}
                                             </span>
                                         </div>
-                                        <div className="mt-1 text-sm text-slate-500">
+                                        <div className="mt-1 text-sm text-slate-600">
                                             Hub: {r.hub}
                                         </div>
                                         <div className="mt-2 flex items-center justify-between text-[12px]">
-                                            <span className="text-slate-500">
+                                            <span className="text-slate-600">
                                                 Ref: {r.code}
                                             </span>
-                                            <button className="h-8 px-3 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 text-sm">
+                                            <button className="h-8 px-3 rounded-xl border border-[#D5DCE6] text-slate-700 hover:bg-slate-100 text-sm">
                                                 Manage
                                             </button>
                                         </div>
@@ -768,29 +768,29 @@ const Hero = () => {
                         </div>
 
                         {/* Quick Actions */}
-                        <div className="rounded-2xl bg-white border border-slate-200 shadow-sm">
+                        <div className="rounded-2xl bg-white border border-[#D5DCE6] shadow-sm">
                             <div className="px-10 pt-10 pb-5">
                                 <h3 className="font-semibold leading-none tracking-tight text-[18px]">
                                     Quick Actions
                                 </h3>
-                                <p className="text-[14px] text-slate-500 mt-1">
+                                <p className="text-[14px] text-slate-600 mt-1">
                                     Common tasks
                                 </p>
                             </div>
                             <div className="px-10 pb-10 grid grid-cols-2 gap-2 font-[500]">
-                                <button className="h-12 px-3 rounded-2xl border border-slate-200 text-left text-[12px] hover:bg-slate-100 inline-flex items-center">
+                                <button className="h-12 px-3 rounded-2xl border border-[#D5DCE6] text-left text-[12px] hover:bg-slate-100 inline-flex items-center">
                                     <Package className="mr-2 h-7 w-7" /> Create
                                     Parcel
                                 </button>
-                                <button className="h-12 px-3 rounded-2xl border border-slate-200 text-left text-[12px] hover:bg-slate-100 inline-flex items-center">
+                                <button className="h-12 px-3 rounded-2xl border border-[#D5DCE6] text-left text-[12px] hover:bg-slate-100 inline-flex items-center">
                                     <FileText className="mr-2 h-7 w-7" /> Send
                                     Document
                                 </button>
-                                <button className="h-12 px-3 rounded-2xl border border-slate-200 text-left text-[12px] hover:bg-slate-100 inline-flex items-center">
+                                <button className="h-12 px-3 rounded-2xl border border-[#D5DCE6] text-left text-[12px] hover:bg-slate-100 inline-flex items-center">
                                     <Truck className="mr-2 h-7 w-7" /> Book
                                     Freight
                                 </button>
-                                <button className="h-12 px-3 rounded-2xl border border-slate-200 text-left text-[12px] hover:bg-slate-100 inline-flex items-center">
+                                <button className="h-12 px-3 rounded-2xl border border-[#D5DCE6] text-left text-[12px] hover:bg-slate-100 inline-flex items-center">
                                     <Calendar className="mr-2 h-7 w-7" /> Change
                                     Dates
                                 </button>
@@ -805,7 +805,7 @@ const Hero = () => {
                         <h3 className="font-semibold leading-none tracking-tight text-[18px]">
                             Recent Activity
                         </h3>
-                        <p className="text-[14px] text-slate-500 mt-1">
+                        <p className="text-[14px] text-slate-600 mt-1">
                             Latest courier bookings and updates
                         </p>
                     </div>
@@ -813,7 +813,7 @@ const Hero = () => {
                         <div className="overflow-x-auto">
                             <table className="w-full table-auto border-separate border-spacing-y-5 text-[14px]">
                                 <thead>
-                                    <tr className="text-left text-slate-500">
+                                    <tr className="text-left text-slate-600">
                                         <th className="px-3 py-2">Category</th>
                                         <th className="px-3 py-2">Service</th>
                                         <th className="px-3 py-2">Pickup</th>
@@ -832,7 +832,7 @@ const Hero = () => {
                                             className="rounded-xl bg-white shadow-sm"
                                         >
                                             <td className="px-3 py-3">
-                                                <div className="inline-flex items-center gap-2 rounded-full bg-slate-50 px-2 py-1 text-slate-700">
+                                                <div className="inline-flex items-center gap-2 rounded-full bg-[#F1F4F9] px-2 py-1 text-slate-700">
                                                     <ModeIcon
                                                         mode={r.mode}
                                                         className="h-4 w-4"
@@ -877,7 +877,7 @@ const Hero = () => {
                 </div>
 
                 {/* Footer */}
-                <div className="mt-8 text-center text-xs text-slate-500">
+                <div className="mt-8 text-center text-xs text-slate-600">
                     © {new Date().getFullYear()} Courier Portal · Document •
                     Parcel • Freight
                 </div>

@@ -15,7 +15,7 @@ const ClientMainDashboard = ({ csrf_token }) => {
     }, [csrf_token]);
 
     return (
-        <div className="min-h-screen bg-gradient-to-b from-[#F5F8FF] via-[#F8FAFC] to-[#F8FAFC]">
+        <div className="min-h-screen bg-gradient-to-b from-[#E3EAF5] via-[#E9EEF5] to-[#E9EEF5]">
             <Head title="Client Dashboard" />
             <ClientHeader />
             <div className="mx-auto flex w-full max-w-[1560px] items-start gap-2 px-4 pt-6 sm:px-6 lg:px-8">

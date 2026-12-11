@@ -164,7 +164,7 @@ const ScheduleModal = ({ unit, stations, schedule, onClose }) => {
                         </div>
                     )}
 
-                    <div className="md:col-span-2 flex justify-end gap-3 pt-3 border-t border-gray-100">
+                    <div className="md:col-span-2 flex justify-end gap-3 pt-3 border-t border-[#E3E8EF]">
                         <button type="button" onClick={() => onClose(false)} className="px-5 py-2 rounded-[6px] bg-gray-100 text-[14px] font-[600]">
                             Cancel
                         </button>
@@ -266,7 +266,7 @@ const UnitDetailsContent = () => {
                         </thead>
                         <tbody>
                             {unit.schedules.map((s) => (
-                                <tr key={s.id} className="border-b border-gray-100">
+                                <tr key={s.id} className="border-b border-[#E3E8EF]">
                                     <td className="px-4 py-3">
                                         {s.departureStation} → {s.arrivalStation}
                                         {s.isExpressway && <span className="ml-2 text-[10px] px-1.5 py-0.5 bg-[#0955AC1A] text-[#0955AC] rounded">Expressway</span>}

@@ -243,7 +243,7 @@ const WarehouseSpecsFields = ({ specs, onChange, documents = {}, onDocumentChang
                                     className="block w-full text-sm text-gray-600 file:mr-3 file:rounded-md file:border-0 file:bg-blue-50 file:px-3 file:py-2 file:text-blue-700 hover:file:bg-blue-100"
                                 />
                                 {documents[key] ? (
-                                    <p className="text-xs text-gray-500 truncate">{documents[key].name}</p>
+                                    <p className="text-xs text-gray-600 truncate">{documents[key].name}</p>
                                 ) : existing ? (
                                     <a href={`/storage/${existing}`} target="_blank" rel="noreferrer" className="text-xs text-blue-600 hover:underline">View current file</a>
                                 ) : null}

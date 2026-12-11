@@ -9,12 +9,12 @@ import UserDropdown from "./UserDropdown";
 /*  Re-usable components (unchanged)                                   */
 /* ------------------------------------------------------------------ */
 const Section = ({ title, description, children, editBtn }) => (
-  <section className="bg-white rounded-[10px] border border-gray-200 p-6 md:p-10">
+  <section className="bg-white rounded-[10px] border border-[#D5DCE6] p-6 md:p-10">
     <div className="mb-6 flex items-center justify-between">
       <div>
         <h2 className="text-[18px] font-[700] text-gray-900">{title}</h2>
         {description && (
-          <p className="text-[12px] text-gray-500">{description}</p>
+          <p className="text-[12px] text-gray-600">{description}</p>
         )}
       </div>
       {editBtn}
@@ -29,7 +29,7 @@ const Field = ({ label, htmlFor, children, required, help }) => (
       {label} {required && <span className="text-red-600">*</span>}
     </span>
     <div className="mt-1">{children}</div>
-    {help && <p className="mt-1 text-[10px] text-gray-500">{help}</p>}
+    {help && <p className="mt-1 text-[10px] text-gray-600">{help}</p>}
   </label>
 );
 
@@ -43,7 +43,7 @@ const Toggle = ({ label, checked, onChange, description }) => (
     <div>
       <p className="text-[14px] font-medium text-gray-900">{label}</p>
       {description && (
-        <p className="text-[10px] text-gray-500">{description}</p>
+        <p className="text-[10px] text-gray-600">{description}</p>
       )}
     </div>
     <button
@@ -275,7 +275,7 @@ const Settings = () => {
               {/* Photo */}
               <div className="md:col-span-1">
                 <div className="flex items-center gap-4">
-                  <div className="sm:h-40 sm:w-40 w-20 h-20 rounded-full overflow-hidden bg-gray-100 border border-gray-200">
+                  <div className="sm:h-40 sm:w-40 w-20 h-20 rounded-full overflow-hidden bg-gray-100 border border-[#D5DCE6]">
                     {photoPreview ? (
                       <img
                         src={photoPreview}
@@ -283,7 +283,7 @@ const Settings = () => {
                         className="h-full w-full object-cover"
                       />
                     ) : (
-                      <div className="h-full w-full flex items-center justify-center text-gray-500 sm:text-[14px] text-[10px]">
+                      <div className="h-full w-full flex items-center justify-center text-gray-600 sm:text-[14px] text-[10px]">
                         No photo
                       </div>
                     )}
@@ -319,7 +319,7 @@ const Settings = () => {
                       <ErrorText>
                         {clientErrors.image || errors.image}
                       </ErrorText>
-                      <p className="text-[12px] text-gray-500">
+                      <p className="text-[12px] text-gray-600">
                         JPG, PNG, or WEBP up to {MAX_AVATAR_MB}MB.
                       </p>
                     </div>
@@ -473,7 +473,7 @@ const Settings = () => {
                 </Field>
               ))}
             </div>
-            <p className="mt-2 text-xs text-gray-500">
+            <p className="mt-2 text-xs text-gray-600">
               If you fill any password field, all three are required. Password
               must be at least 8 characters.
             </p>
@@ -578,7 +578,7 @@ const Settings = () => {
                 </Field>
               </div>
             </div>
-            <p className="mt-2 text-xs text-gray-500">
+            <p className="mt-2 text-xs text-gray-600">
               Tip: Integrate Payments.lk and collect a payment method token on the frontend.
             </p>
           </EditableSection>

@@ -117,7 +117,7 @@ const WarehouseInfo = ({ warehouseData = {} }) => {
                             
                             {/* Detailed Pricing Breakdown */}
                             {(data.security_deposit || data.setup_fee || data.tax_rate || data.final_amount) && (
-                                <div className="mt-2 p-2 bg-gray-50 rounded text-xs text-left border">
+                                <div className="mt-2 p-2 bg-[#F1F4F9] rounded text-xs text-left border">
                                     <div className="font-semibold text-[#444444] mb-1">Pricing Details:</div>
                                     
                                     {data.monthly_rate && (

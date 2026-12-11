@@ -214,7 +214,7 @@ const PoliciesTab = ({ vehicleId, initialPdfUrl = null }) => {
       </div>
 
       {noId ? (
-        <div className="border border-dashed border-gray-300 rounded-lg p-10 text-center text-gray-500">
+        <div className="border border-dashed border-gray-300 rounded-lg p-10 text-center text-gray-600">
           This page doesn’t include a vehicle id. Open the unit from your list or add <code>?id=123</code> to the URL.
         </div>
       ) : viewerUrl ? (
@@ -228,7 +228,7 @@ const PoliciesTab = ({ vehicleId, initialPdfUrl = null }) => {
           </div>
         </div>
       ) : (
-        <div className="border border-dashed border-gray-300 rounded-lg p-10 text-center text-gray-500">
+        <div className="border border-dashed border-gray-300 rounded-lg p-10 text-center text-gray-600">
           No PDF uploaded yet. Click <span className="font-semibold">Upload PDF</span> and then{" "}
           <span className="font-semibold">Save</span>.
         </div>

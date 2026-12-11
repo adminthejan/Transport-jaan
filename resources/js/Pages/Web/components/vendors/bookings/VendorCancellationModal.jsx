@@ -99,7 +99,7 @@ const VendorCancellationModal = ({ booking, isOpen, onClose, onSuccess }) => {
                     >
                         <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden">
                             {/* Header */}
-                            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-white">
+                            <div className="flex items-center justify-between px-6 py-4 border-b border-[#D5DCE6] bg-white">
                                 <h2 className="text-lg font-semibold text-slate-900">
                                     {step === "policy" && "Cancellation Policy"}
                                     {step === "confirm" && "Confirm Cancellation"}
@@ -110,7 +110,7 @@ const VendorCancellationModal = ({ booking, isOpen, onClose, onSuccess }) => {
                                 <button
                                     onClick={handleClose}
                                     disabled={loading}
-                                    className="text-slate-500 hover:text-slate-600 disabled:opacity-50"
+                                    className="text-slate-600 hover:text-slate-600 disabled:opacity-50"
                                 >
                                     <X className="h-5 w-5" />
                                 </button>
@@ -141,7 +141,7 @@ const VendorCancellationModal = ({ booking, isOpen, onClose, onSuccess }) => {
                                                 </div>
 
                                                 {/* Refund Amount */}
-                                                <div className="bg-slate-50 rounded-lg p-4 space-y-3">
+                                                <div className="bg-[#F1F4F9] rounded-lg p-4 space-y-3">
                                                     <div className="flex justify-between items-center">
                                                         <span className="text-slate-600">Booking Amount:</span>
                                                         <span className="font-semibold text-slate-900">
@@ -154,7 +154,7 @@ const VendorCancellationModal = ({ booking, isOpen, onClose, onSuccess }) => {
                                                             {policyData.refund_details?.refund_percentage}%
                                                         </span>
                                                     </div>
-                                                    <div className="flex justify-between items-center pt-3 border-t border-slate-200">
+                                                    <div className="flex justify-between items-center pt-3 border-t border-[#D5DCE6]">
                                                         <span className="font-semibold text-slate-900">Customer Will Receive:</span>
                                                         <span className="text-2xl font-bold text-green-700">
                                                             Rs {policyData.refund_details?.refund_amount?.toFixed(2) || "0.00"}
@@ -198,7 +198,7 @@ const VendorCancellationModal = ({ booking, isOpen, onClose, onSuccess }) => {
                                                 className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0955AC] focus:border-transparent resize-none text-sm"
                                                 rows={4}
                                             />
-                                            <p className="text-xs text-slate-500 mt-1">
+                                            <p className="text-xs text-slate-600 mt-1">
                                                 {cancellationReason.length}/500
                                             </p>
                                         </div>
@@ -225,7 +225,7 @@ const VendorCancellationModal = ({ booking, isOpen, onClose, onSuccess }) => {
                                                 Rs {policyData?.refund_details?.refund_amount?.toFixed(2) || "0.00"}
                                             </strong> will be processed to the customer.
                                         </p>
-                                        <p className="text-xs text-slate-500 text-center">
+                                        <p className="text-xs text-slate-600 text-center">
                                             Redirecting in a moment...
                                         </p>
                                     </div>
@@ -245,7 +245,7 @@ const VendorCancellationModal = ({ booking, isOpen, onClose, onSuccess }) => {
                             </div>
 
                             {/* Footer Actions */}
-                            <div className="px-6 py-4 border-t border-slate-200 bg-slate-50 flex gap-3">
+                            <div className="px-6 py-4 border-t border-[#D5DCE6] bg-[#F1F4F9] flex gap-3">
                                 {step === "policy" && (
                                     <>
                                         <button

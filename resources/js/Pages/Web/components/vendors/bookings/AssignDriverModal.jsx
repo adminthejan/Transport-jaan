@@ -44,7 +44,7 @@ const AssignDriverModal = ({ booking, drivers = [], isOpen, onClose, onSuccess }
     <div className="fixed inset-0 bg-black/50 flex justify-center items-center z-50 p-4">
       <div className="bg-white p-6 rounded-lg w-full max-w-[420px] shadow-lg">
         <h2 className="text-[18px] font-[700] mb-1">Assign Driver</h2>
-        <p className="text-[13px] text-gray-500 mb-4">Booking {booking.id}</p>
+        <p className="text-[13px] text-gray-600 mb-4">Booking {booking.id}</p>
 
         {drivers.length === 0 ? (
           <div className="mb-4 p-3 bg-amber-50 border border-amber-200 rounded text-[13px] text-amber-700">

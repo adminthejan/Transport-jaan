@@ -475,7 +475,7 @@ const BookingContent = () => {
                                     { name: "Nov", done: 320, cancelled: 170 },
                                     { name: "Dec", done: 500, cancelled: 250 },
                                 ].map((item, index) => (
-                                    <div key={index} className="bg-gray-50 rounded-md p-3">
+                                    <div key={index} className="bg-[#F1F4F9] rounded-md p-3">
                                         <div className="font-medium text-gray-700 mb-2">{item.name}</div>
                                         <div className="flex justify-between items-center">
                                             <span className="font-bold text-blue-600 text-sm">{item.done} done</span>

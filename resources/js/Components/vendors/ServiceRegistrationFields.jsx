@@ -128,7 +128,7 @@ const ServiceRegistrationFields = ({
 
     if (!requiredFields || requiredFields.length === 0) {
         return (
-            <div className="text-center py-6 text-gray-500 text-sm">
+            <div className="text-center py-6 text-gray-600 text-sm">
                 <Check className="w-8 h-8 mx-auto mb-2 text-green-700" />
                 <p>No documents or requirements needed for this sub-category.</p>
             </div>
@@ -145,7 +145,7 @@ const ServiceRegistrationFields = ({
                     <div
                         key={key}
                         className={`p-4 rounded-lg border transition-colors ${
-                            error ? "border-red-300 bg-red-50" : "border-gray-200 bg-gray-50"
+                            error ? "border-red-300 bg-red-50" : "border-[#D5DCE6] bg-[#F1F4F9]"
                         }`}
                     >
                         <div className="flex items-start gap-2 mb-2">
@@ -154,17 +154,17 @@ const ServiceRegistrationFields = ({
                                 {field.required && field.type !== "checkbox" && <span className="text-red-600 ml-1">*</span>}
                             </label>
                             {field.type === "checkbox" && (
-                                <span className="text-xs text-gray-500 bg-gray-200 px-2 py-0.5 rounded">
+                                <span className="text-xs text-gray-600 bg-gray-200 px-2 py-0.5 rounded">
                                     Optional
                                 </span>
                             )}
                             {(field.type === "file" || field.type === "file_with_dates") && (
-                                <span className="text-xs text-gray-500 bg-gray-200 px-2 py-0.5 rounded">
+                                <span className="text-xs text-gray-600 bg-gray-200 px-2 py-0.5 rounded">
                                     Upload document
                                 </span>
                             )}
                             {field.type === "file_optional" && (
-                                <span className="text-xs text-gray-500 bg-gray-200 px-2 py-0.5 rounded">
+                                <span className="text-xs text-gray-600 bg-gray-200 px-2 py-0.5 rounded">
                                     Optional
                                 </span>
                             )}
@@ -202,7 +202,7 @@ const ServiceRegistrationFields = ({
                         {(field.type === "file" || field.type === "file_optional") && (
                             <div>
                                 {hasFile(key, field.type) ? (
-                                    <div className="flex items-center gap-3 bg-white p-3 rounded-lg border border-gray-200">
+                                    <div className="flex items-center gap-3 bg-white p-3 rounded-lg border border-[#D5DCE6]">
                                         <FileText className="w-5 h-5 text-[#0955AC]" />
                                         <span className="text-sm text-gray-700 flex-1 truncate">
                                             {getFileName(key, field.type)}
@@ -218,8 +218,8 @@ const ServiceRegistrationFields = ({
                                 ) : (
                                     <label className="flex flex-col items-center justify-center w-full h-24 border-2 border-dashed border-gray-300 rounded-lg cursor-pointer hover:bg-white hover:border-[#0955AC] transition-colors">
                                         <div className="flex flex-col items-center justify-center pt-1 pb-2">
-                                            <Upload className="w-6 h-6 text-gray-500 mb-1" />
-                                            <p className="text-xs text-gray-500">
+                                            <Upload className="w-6 h-6 text-gray-600 mb-1" />
+                                            <p className="text-xs text-gray-600">
                                                 Click to upload (PDF, JPG, PNG - Max 5MB)
                                             </p>
                                         </div>
@@ -247,7 +247,7 @@ const ServiceRegistrationFields = ({
                             <div className="space-y-3">
                                 {/* File upload */}
                                 {hasFile(key, field.type) ? (
-                                    <div className="flex items-center gap-3 bg-white p-3 rounded-lg border border-gray-200">
+                                    <div className="flex items-center gap-3 bg-white p-3 rounded-lg border border-[#D5DCE6]">
                                         <FileText className="w-5 h-5 text-[#0955AC]" />
                                         <span className="text-sm text-gray-700 flex-1 truncate">
                                             {getFileName(key, field.type)}
@@ -263,8 +263,8 @@ const ServiceRegistrationFields = ({
                                 ) : (
                                     <label className="flex flex-col items-center justify-center w-full h-24 border-2 border-dashed border-gray-300 rounded-lg cursor-pointer hover:bg-white hover:border-[#0955AC] transition-colors">
                                         <div className="flex flex-col items-center justify-center pt-1 pb-2">
-                                            <Upload className="w-6 h-6 text-gray-500 mb-1" />
-                                            <p className="text-xs text-gray-500">
+                                            <Upload className="w-6 h-6 text-gray-600 mb-1" />
+                                            <p className="text-xs text-gray-600">
                                                 Click to upload (PDF, JPG, PNG - Max 5MB)
                                             </p>
                                         </div>
@@ -288,7 +288,7 @@ const ServiceRegistrationFields = ({
                                 {/* Date fields */}
                                 <div className="grid grid-cols-2 gap-3">
                                     <div>
-                                        <label className="text-xs text-gray-500 mb-1 block">
+                                        <label className="text-xs text-gray-600 mb-1 block">
                                             <Calendar className="w-3 h-3 inline mr-1" />
                                             Effective Date
                                         </label>
@@ -306,7 +306,7 @@ const ServiceRegistrationFields = ({
                                         />
                                     </div>
                                     <div>
-                                        <label className="text-xs text-gray-500 mb-1 block">
+                                        <label className="text-xs text-gray-600 mb-1 block">
                                             <Calendar className="w-3 h-3 inline mr-1" />
                                             Expiry Date
                                         </label>

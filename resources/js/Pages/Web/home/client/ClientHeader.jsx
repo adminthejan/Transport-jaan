@@ -75,7 +75,7 @@ const SidebarAccordion = ({ icon: Icon, label, isOpen, onToggle, panelId, childr
             <Icon className="w-[18px] h-[18px] shrink-0 text-[#0955AC]" />
             <span className="flex-1 text-left truncate">{label}</span>
             <ChevronDown
-                className={`w-4 h-4 text-gray-500 transition-transform duration-200 ${
+                className={`w-4 h-4 text-gray-600 transition-transform duration-200 ${
                     isOpen ? "rotate-180 text-[#0955AC]" : ""
                 }`}
             />
@@ -348,7 +348,7 @@ const ClientHeader = () => {
                             {isTrackOpen && (
                                 <>
                                     <div className="fixed inset-0 z-40" onClick={() => setIsTrackOpen(false)} />
-                                    <div className="absolute right-0 mt-2 w-[320px] bg-white rounded-xl shadow-lg border border-gray-100 z-50 p-4">
+                                    <div className="absolute right-0 mt-2 w-[320px] bg-white rounded-xl shadow-lg border border-[#E3E8EF] z-50 p-4">
                                         <p className="text-sm font-semibold text-gray-800 mb-3">Track a booking</p>
                                         <TrackWidget onNavigate={() => setIsTrackOpen(false)} />
                                     </div>
@@ -424,20 +424,20 @@ const ClientHeader = () => {
                                         className="fixed inset-0 z-40"
                                         onClick={() => setIsProfileOpen(false)}
                                     />
-                                    <div className="absolute right-0 mt-2 w-52 bg-white rounded-xl shadow-lg border border-gray-100 z-50 overflow-hidden">
+                                    <div className="absolute right-0 mt-2 w-52 bg-white rounded-xl shadow-lg border border-[#E3E8EF] z-50 overflow-hidden">
                                         {auth?.user && (
-                                            <div className="px-4 py-3 border-b border-gray-100">
+                                            <div className="px-4 py-3 border-b border-[#E3E8EF]">
                                                 <p className="text-sm font-semibold text-gray-800 truncate">{auth.user.name}</p>
-                                                <p className="text-xs text-gray-500 truncate">{auth.user.email}</p>
+                                                <p className="text-xs text-gray-600 truncate">{auth.user.email}</p>
                                             </div>
                                         )}
                                         {isActivePath("/clientDashboardSettings") ? (
                                             <Link
                                                 href={"/client/dashboard"}
                                                 onClick={() => setIsProfileOpen(false)}
-                                                className="flex items-center gap-2 px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 transition-colors border-b border-gray-100"
+                                                className="flex items-center gap-2 px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 transition-colors border-b border-[#E3E8EF]"
                                             >
-                                                <svg className="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <svg className="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
                                                 </svg>
                                                 Dashboard
@@ -448,7 +448,7 @@ const ClientHeader = () => {
                                                 onClick={() => setIsProfileOpen(false)}
                                                 className="flex items-center gap-2 px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
                                             >
-                                                <svg className="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <svg className="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                                                 </svg>
                                                 My Profile
@@ -537,13 +537,13 @@ const ClientHeader = () => {
                                     setIsSearchOpen(true);
                                     setIsMenuOpen(false);
                                 }}
-                                className="w-full h-[46px] rounded-[12px] bg-white shadow-md border border-gray-100 px-4 flex items-center gap-3 text-[#5B6B83] hover:border-[#0955AC]/40 transition-colors"
+                                className="w-full h-[46px] rounded-[12px] bg-white shadow-md border border-[#E3E8EF] px-4 flex items-center gap-3 text-[#5B6B83] hover:border-[#0955AC]/40 transition-colors"
                             >
                                 <SearchIcon className="w-[17px] h-[17px] text-[#0955AC]" />
                                 <span className="text-[13px] font-[600] flex-1 text-left">
                                     Search dashboard
                                 </span>
-                                <span className="text-[10px] font-[700] text-gray-500 bg-gray-100 px-1.5 py-[2px] rounded">
+                                <span className="text-[10px] font-[700] text-gray-600 bg-gray-100 px-1.5 py-[2px] rounded">
                                     ⌘K
                                 </span>
                             </button>
@@ -656,8 +656,8 @@ const ClientHeader = () => {
                             />
 
                             {/* ---------- Scroll-to-section links (Home, About Us, …) ---------- */}
-                            <div className="mt-4 pt-4 border-t border-gray-100">
-                                <p className="px-3 mb-1 text-[11px] font-[700] text-gray-500 uppercase tracking-wide">
+                            <div className="mt-4 pt-4 border-t border-[#E3E8EF]">
+                                <p className="px-3 mb-1 text-[11px] font-[700] text-gray-600 uppercase tracking-wide">
                                     Explore
                                 </p>
                                 <button
@@ -665,7 +665,7 @@ const ClientHeader = () => {
                                     onClick={() => handleScrollTo("home")}
                                     className="w-full flex items-center gap-3 h-10 px-3 rounded-[10px] text-[13px] font-[600] text-gray-600 hover:bg-[#EEF3FA] hover:text-[#0955AC] transition-colors"
                                 >
-                                    <Home className="w-4 h-4 text-gray-500" />
+                                    <Home className="w-4 h-4 text-gray-600" />
                                     Home
                                 </button>
                                 <button
@@ -673,7 +673,7 @@ const ClientHeader = () => {
                                     onClick={() => handleScrollTo("about")}
                                     className="w-full flex items-center gap-3 h-10 px-3 rounded-[10px] text-[13px] font-[600] text-gray-600 hover:bg-[#EEF3FA] hover:text-[#0955AC] transition-colors"
                                 >
-                                    <Info className="w-4 h-4 text-gray-500" />
+                                    <Info className="w-4 h-4 text-gray-600" />
                                     About Us
                                 </button>
                                 <button
@@ -681,7 +681,7 @@ const ClientHeader = () => {
                                     onClick={() => handleScrollTo("services")}
                                     className="w-full flex items-center gap-3 h-10 px-3 rounded-[10px] text-[13px] font-[600] text-gray-600 hover:bg-[#EEF3FA] hover:text-[#0955AC] transition-colors"
                                 >
-                                    <LayoutGrid className="w-4 h-4 text-gray-500" />
+                                    <LayoutGrid className="w-4 h-4 text-gray-600" />
                                     Our Services
                                 </button>
                                 <button
@@ -689,7 +689,7 @@ const ClientHeader = () => {
                                     onClick={() => handleScrollTo("blog")}
                                     className="w-full flex items-center gap-3 h-10 px-3 rounded-[10px] text-[13px] font-[600] text-gray-600 hover:bg-[#EEF3FA] hover:text-[#0955AC] transition-colors"
                                 >
-                                    <Newspaper className="w-4 h-4 text-gray-500" />
+                                    <Newspaper className="w-4 h-4 text-gray-600" />
                                     Blog
                                 </button>
                                 <button
@@ -697,14 +697,14 @@ const ClientHeader = () => {
                                     onClick={() => handleScrollTo("contact")}
                                     className="w-full flex items-center gap-3 h-10 px-3 rounded-[10px] text-[13px] font-[600] text-gray-600 hover:bg-[#EEF3FA] hover:text-[#0955AC] transition-colors"
                                 >
-                                    <Mail className="w-4 h-4 text-gray-500" />
+                                    <Mail className="w-4 h-4 text-gray-600" />
                                     Contact Us
                                 </button>
                             </div>
                         </nav>
 
                         {/* Auth footer */}
-                        <div className="border-t border-gray-100 px-5 py-4 bg-gray-50/60 shrink-0">
+                        <div className="border-t border-[#E3E8EF] px-5 py-4 bg-[#F1F4F9]/60 shrink-0">
                             {auth?.user ? (
                                 <button
                                     onClick={handleOpenLogoutModal}

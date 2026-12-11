@@ -89,7 +89,7 @@ const bucketOf = (status = "") => {
 };
 
 const Card = ({ className = "", children, id }) => (
-  <div id={id} className={`rounded-2xl border border-slate-200/70 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.08)] ${className}`}>
+  <div id={id} className={`rounded-2xl border border-[#D5DCE6] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.08)] ${className}`}>
     {children}
   </div>
 );
@@ -101,7 +101,7 @@ const Kpi = ({ icon: Icon, label, value, accent }) => (
     </span>
     <div className="min-w-0">
       <p className="poppins truncate text-[22px] font-[700] leading-tight text-slate-900">{value}</p>
-      <p className="text-[12px] font-[500] text-slate-500">{label}</p>
+      <p className="text-[12px] font-[500] text-slate-600">{label}</p>
     </div>
   </Card>
 );
@@ -120,7 +120,7 @@ const StatusBar = ({ totals }) => {
 };
 
 const Legend = ({ label, value, dot }) => (
-  <div className="flex items-center gap-1.5 text-[12px] text-slate-500">
+  <div className="flex items-center gap-1.5 text-[12px] text-slate-600">
     <span className={`h-2 w-2 rounded-full ${dot}`} />
     <span>{label}</span>
     <span className="font-[700] text-slate-800">{value}</span>
@@ -135,12 +135,12 @@ const ServiceCard = ({ icon: Icon, accent, title, description, totals, actions, 
       </span>
       <div className="min-w-0 flex-1">
         <h2 className="poppins text-[16px] font-[700] text-slate-900">{title}</h2>
-        <p className="text-[12.5px] leading-snug text-slate-500">{description}</p>
+        <p className="text-[12.5px] leading-snug text-slate-600">{description}</p>
       </div>
       <Link
         href={manageHref}
         aria-label={`Open ${title}`}
-        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-slate-100 hover:text-blue-600"
+        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-slate-600 transition-colors hover:bg-slate-100 hover:text-blue-600"
       >
         <ArrowUpRight className="h-4 w-4" />
       </Link>
@@ -149,10 +149,10 @@ const ServiceCard = ({ icon: Icon, accent, title, description, totals, actions, 
     <div className="mt-5 flex items-end justify-between">
       <div>
         <p className="poppins text-[28px] font-[700] leading-none text-slate-900">{totals.total}</p>
-        <p className="mt-1 text-[12px] text-slate-500">booking{totals.total === 1 ? "" : "s"} in total</p>
+        <p className="mt-1 text-[12px] text-slate-600">booking{totals.total === 1 ? "" : "s"} in total</p>
       </div>
       {totals.spent > 0 && (
-        <p className="text-right text-[12px] text-slate-500">
+        <p className="text-right text-[12px] text-slate-600">
           Spent
           <span className="block text-[14px] font-[700] text-slate-800">
             {currency} {money(totals.spent)}
@@ -171,14 +171,14 @@ const ServiceCard = ({ icon: Icon, accent, title, description, totals, actions, 
       </div>
     </div>
 
-    {note && <p className="mt-3 rounded-lg bg-slate-50 px-3 py-2 text-[11.5px] leading-snug text-slate-500">{note}</p>}
+    {note && <p className="mt-3 rounded-lg bg-[#F1F4F9] px-3 py-2 text-[11.5px] leading-snug text-slate-600">{note}</p>}
 
     <div className="mt-5 flex flex-wrap gap-2">
       {actions.map((a) => (
         <Link
           key={a.label}
           href={a.href}
-          className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-[12px] font-[600] text-slate-700 transition-colors hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
+          className="inline-flex items-center gap-1 rounded-full border border-[#D5DCE6] bg-white px-3 py-1.5 text-[12px] font-[600] text-slate-700 transition-colors hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
         >
           <Plus className="h-3.5 w-3.5" /> {a.label}
         </Link>
@@ -187,7 +187,7 @@ const ServiceCard = ({ icon: Icon, accent, title, description, totals, actions, 
 
     <Link
       href={manageHref}
-      className="mt-5 inline-flex items-center gap-1 border-t border-slate-100 pt-3.5 text-[12.5px] font-[700] text-blue-600 hover:text-blue-700"
+      className="mt-5 inline-flex items-center gap-1 border-t border-[#E3E8EF] pt-3.5 text-[12.5px] font-[700] text-blue-600 hover:text-blue-700"
     >
       {manageLabel} <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
     </Link>
@@ -232,12 +232,12 @@ const TrendChart = ({ trends }) => {
       </svg>
       <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
         {SERIES.map((x) => (
-          <span key={x.key} className="flex items-center gap-1.5 text-[11.5px] text-slate-500">
+          <span key={x.key} className="flex items-center gap-1.5 text-[11.5px] text-slate-600">
             <span className="h-2 w-2 rounded-full" style={{ background: x.color }} /> {x.label}
           </span>
         ))}
       </div>
-      {empty && <p className="mt-2 text-[12px] text-slate-500">No bookings in the last six months yet.</p>}
+      {empty && <p className="mt-2 text-[12px] text-slate-600">No bookings in the last six months yet.</p>}
     </div>
   );
 };
@@ -324,8 +324,8 @@ const TYPE_META = {
 const SEVERITY = {
   high: { ring: "border-rose-200 bg-rose-50/60", icon: "bg-rose-100 text-rose-700", btn: "bg-rose-700 hover:bg-rose-800 text-white", Icon: AlertCircle },
   medium: { ring: "border-amber-200 bg-amber-50/60", icon: "bg-amber-100 text-amber-700", btn: "bg-blue-600 hover:bg-blue-700 text-white", Icon: CreditCard },
-  low: { ring: "border-slate-200 bg-slate-50/60", icon: "bg-blue-100 text-blue-600", btn: "bg-blue-600 hover:bg-blue-700 text-white", Icon: Info },
-  info: { ring: "border-slate-200 bg-slate-50/60", icon: "bg-emerald-100 text-emerald-700", btn: "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50", Icon: CalendarClock },
+  low: { ring: "border-[#D5DCE6] bg-[#F1F4F9]/60", icon: "bg-blue-100 text-blue-600", btn: "bg-blue-600 hover:bg-blue-700 text-white", Icon: Info },
+  info: { ring: "border-[#D5DCE6] bg-[#F1F4F9]/60", icon: "bg-emerald-100 text-emerald-700", btn: "border border-[#D5DCE6] bg-white text-slate-700 hover:bg-slate-50", Icon: CalendarClock },
 };
 
 // POST ctas (one-click "Retry payment") go through Inertia so the redirect to checkout is followed.
@@ -349,12 +349,12 @@ const Sparkline = ({ data = [], color = "#2563eb" }) => {
   );
 };
 
-const StatCard = ({ icon: Icon, tone, label, value, sub, subTone = "text-slate-500", spark, color }) => (
+const StatCard = ({ icon: Icon, tone, label, value, sub, subTone = "text-slate-600", spark, color }) => (
   <Card className="p-4">
     <div className="flex items-start gap-3">
       <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${tone}`}><Icon className="h-5 w-5" /></span>
       <div className="min-w-0">
-        <p className="text-[12px] font-[500] text-slate-500">{label}</p>
+        <p className="text-[12px] font-[500] text-slate-600">{label}</p>
         <p className="poppins truncate text-[22px] font-[700] leading-tight text-slate-900">{value}</p>
       </div>
     </div>
@@ -420,27 +420,27 @@ const BookingsTable = ({ bookings, currency }) => {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="poppins text-[17px] font-[700] text-slate-900">Your Bookings</h2>
         <div className="flex flex-1 flex-wrap items-center justify-end gap-2">
-          <label className="flex min-w-[200px] max-w-[340px] flex-1 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2">
-            <Search className="h-4 w-4 text-slate-500" />
-            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by reference, service…" className="w-full border-0 bg-transparent p-0 text-[12.5px] text-slate-700 placeholder:text-slate-500 focus:outline-none focus:ring-0" />
+          <label className="flex min-w-[200px] max-w-[340px] flex-1 items-center gap-2 rounded-xl border border-[#D5DCE6] bg-white px-3 py-2">
+            <Search className="h-4 w-4 text-slate-600" />
+            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by reference, service…" className="w-full border-0 bg-transparent p-0 text-[12.5px] text-slate-700 placeholder:text-slate-600 focus:outline-none focus:ring-0" />
           </label>
-          <button type="button" onClick={exportCsv} className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-[12.5px] font-[600] text-slate-700 hover:bg-slate-50"><Download className="h-4 w-4" /> Export</button>
+          <button type="button" onClick={exportCsv} className="inline-flex items-center gap-1.5 rounded-xl border border-[#D5DCE6] bg-white px-3 py-2 text-[12.5px] font-[600] text-slate-700 hover:bg-slate-50"><Download className="h-4 w-4" /> Export</button>
         </div>
       </div>
       <div className="mt-3 flex flex-wrap gap-1.5">
         {TABS.map((t) => (
-          <button key={t.key} type="button" onClick={() => setTab(t.key)} className={`rounded-lg px-3.5 py-1.5 text-[12.5px] font-[600] transition-colors ${tab === t.key ? "bg-blue-600 text-white" : "text-slate-500 hover:bg-slate-100"}`}>{t.label}</button>
+          <button key={t.key} type="button" onClick={() => setTab(t.key)} className={`rounded-lg px-3.5 py-1.5 text-[12.5px] font-[600] transition-colors ${tab === t.key ? "bg-blue-600 text-white" : "text-slate-600 hover:bg-slate-100"}`}>{t.label}</button>
         ))}
       </div>
       <div className={`mt-3 overflow-x-auto ${page.scrollClass}`}>
         <table className="w-full min-w-[720px] text-left text-[12.5px]">
           <thead className={page.open ? "sticky top-0 z-[1] bg-white" : ""}>
-            <tr className="border-b border-slate-100 text-[11.5px] font-[700] uppercase tracking-wide text-slate-500">
+            <tr className="border-b border-[#E3E8EF] text-[11.5px] font-[700] uppercase tracking-wide text-slate-600">
               <th className="py-2.5 pr-3">Service</th><th className="pr-3">Reference</th><th className="pr-3">Date</th><th className="pr-3">Amount</th><th className="pr-3">Status</th><th className="text-right">Action</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
-            {rows.length === 0 && <tr><td colSpan={6} className="py-8 text-center text-slate-500">No bookings match this view.</td></tr>}
+            {rows.length === 0 && <tr><td colSpan={6} className="py-8 text-center text-slate-600">No bookings match this view.</td></tr>}
             {page.visible.map((b) => {
               const meta = TYPE_META[b.type] || TYPE_META.Courier;
               return (
@@ -459,7 +459,7 @@ const BookingsTable = ({ bookings, currency }) => {
                     {rowCta(b) ? (
                       <ActionButton cta={rowCta(b)} className="inline-flex rounded-lg bg-blue-600 px-3 py-1.5 text-[12px] font-[700] text-white hover:bg-blue-700" />
                     ) : (
-                      <Link href={b.view_url} className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-[12px] font-[700] text-blue-600 hover:bg-blue-50"><Eye className="h-3.5 w-3.5" /> View</Link>
+                      <Link href={b.view_url} className="inline-flex items-center gap-1 rounded-lg border border-[#D5DCE6] px-3 py-1.5 text-[12px] font-[700] text-blue-600 hover:bg-blue-50"><Eye className="h-3.5 w-3.5" /> View</Link>
                     )}
                   </td>
                 </tr>
@@ -487,7 +487,7 @@ const ActionRequired = ({ actions, currency }) => {
       <div className="flex flex-col items-center gap-2 py-8 text-center">
         <span className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-50 text-emerald-700"><CheckCircle2 className="h-6 w-6" /></span>
         <p className="text-[13px] font-[600] text-slate-700">You're all caught up</p>
-        <p className="text-[12px] text-slate-500">No payments or approvals are waiting on you.</p>
+        <p className="text-[12px] text-slate-600">No payments or approvals are waiting on you.</p>
       </div>
     ) : (
       <>
@@ -499,7 +499,7 @@ const ActionRequired = ({ actions, currency }) => {
               <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${sv.icon}`}><sv.Icon className="h-4 w-4" /></span>
               <div className="min-w-0 flex-1">
                 <p className="truncate text-[13px] font-[700] text-slate-800">{a.title}</p>
-                <p className="truncate text-[11.5px] text-slate-500">{a.detail}{a.amount ? ` · ${currency} ${money(a.amount)}` : ""}</p>
+                <p className="truncate text-[11.5px] text-slate-600">{a.detail}{a.amount ? ` · ${currency} ${money(a.amount)}` : ""}</p>
               </div>
               <ActionButton cta={a.cta} className={`shrink-0 rounded-lg px-3 py-1.5 text-[12px] font-[700] transition-colors ${sv.btn}`} />
             </li>
@@ -519,7 +519,7 @@ const NextUp = ({ item, currency }) => {
       <Card className="flex flex-col items-center justify-center gap-2 p-6 text-center">
         <span className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-50 text-blue-600"><CalendarClock className="h-6 w-6" /></span>
         <p className="poppins text-[15px] font-[700] text-slate-800">Nothing scheduled</p>
-        <p className="text-[12px] text-slate-500">Book a service and your next one shows up here.</p>
+        <p className="text-[12px] text-slate-600">Book a service and your next one shows up here.</p>
       </Card>
     );
   }
@@ -532,15 +532,15 @@ const NextUp = ({ item, currency }) => {
         <h2 className="poppins flex-1 text-[17px] font-[700] text-slate-900">Next Up</h2>
         <span className="rounded-full bg-blue-50 px-3 py-1 text-[11.5px] font-[700] text-blue-600">{days <= 0 ? "Today" : days === 1 ? "Tomorrow" : `In ${days} days`}</span>
       </div>
-      <div className="mt-4 grid grid-cols-2 gap-3 rounded-2xl border border-slate-100 bg-slate-50/60 p-4 sm:grid-cols-4">
-        <div><p className="text-[11px] text-slate-500">Service</p><p className="text-[13px] font-[700] text-slate-800">{item.type}</p></div>
-        <div><p className="text-[11px] text-slate-500">Reference</p><p className="text-[13px] font-[700] text-slate-800">{item.reference}</p></div>
-        <div><p className="text-[11px] text-slate-500">Date</p><p className="text-[13px] font-[700] text-slate-800">{fmtDate(item.date)}</p></div>
-        <div><p className="text-[11px] text-slate-500">Status</p><span className={`mt-0.5 inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-[700] capitalize ring-1 ring-inset ${STATUS_TONE[bucketOf(item.status)]}`}>{String(item.status).replace(/_/g, " ")}</span></div>
+      <div className="mt-4 grid grid-cols-2 gap-3 rounded-2xl border border-[#E3E8EF] bg-[#F1F4F9]/60 p-4 sm:grid-cols-4">
+        <div><p className="text-[11px] text-slate-600">Service</p><p className="text-[13px] font-[700] text-slate-800">{item.type}</p></div>
+        <div><p className="text-[11px] text-slate-600">Reference</p><p className="text-[13px] font-[700] text-slate-800">{item.reference}</p></div>
+        <div><p className="text-[11px] text-slate-600">Date</p><p className="text-[13px] font-[700] text-slate-800">{fmtDate(item.date)}</p></div>
+        <div><p className="text-[11px] text-slate-600">Status</p><span className={`mt-0.5 inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-[700] capitalize ring-1 ring-inset ${STATUS_TONE[bucketOf(item.status)]}`}>{String(item.status).replace(/_/g, " ")}</span></div>
       </div>
       <div className="mt-4 flex flex-wrap gap-2.5">
-        <Link href={item.view_url} className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2 text-[12.5px] font-[700] text-slate-700 hover:bg-slate-50"><Eye className="h-4 w-4" /> View details</Link>
-        <Link href="/track" className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2 text-[12.5px] font-[700] text-slate-700 hover:bg-slate-50"><Search className="h-4 w-4" /> Track</Link>
+        <Link href={item.view_url} className="inline-flex items-center gap-1.5 rounded-xl border border-[#D5DCE6] bg-white px-4 py-2 text-[12.5px] font-[700] text-slate-700 hover:bg-slate-50"><Eye className="h-4 w-4" /> View details</Link>
+        <Link href="/track" className="inline-flex items-center gap-1.5 rounded-xl border border-[#D5DCE6] bg-white px-4 py-2 text-[12.5px] font-[700] text-slate-700 hover:bg-slate-50"><Search className="h-4 w-4" /> Track</Link>
         <Link href="/client/dashboard#bookings" className="inline-flex items-center gap-1.5 rounded-xl border border-rose-200 bg-white px-4 py-2 text-[12.5px] font-[700] text-rose-700 hover:bg-rose-50">Manage / cancel</Link>
       </div>
     </Card>
@@ -557,7 +557,7 @@ const SpendBars = ({ trends }) => {
         <div key={i} className="flex flex-1 flex-col items-center gap-1.5">
           <span className="text-[11px] font-[700] text-slate-600">{v}</span>
           <div className="w-full rounded-t-lg bg-gradient-to-t from-blue-600 to-blue-400" style={{ height: `${Math.max(6, (v / max) * 100)}px` }} />
-          <span className="text-[11px] text-slate-500">{months[i]}</span>
+          <span className="text-[11px] text-slate-600">{months[i]}</span>
         </div>
       ))}
     </div>
@@ -702,7 +702,7 @@ const ClientCardDashboard = () => {
             {/* Quick actions live in the hero so they are visible without scrolling. */}
             <div className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-6" aria-label="Quick actions">
               {QUICK_ACTIONS.map((x) => (
-                <Link key={x.label} href={x.href} className="flex flex-col items-center gap-1.5 rounded-xl border border-slate-200 bg-white/90 px-2 py-2.5 text-center transition-all hover:border-blue-200 hover:shadow-md">
+                <Link key={x.label} href={x.href} className="flex flex-col items-center gap-1.5 rounded-xl border border-[#D5DCE6] bg-white/90 px-2 py-2.5 text-center transition-all hover:border-blue-200 hover:shadow-md">
                   <x.icon className={`h-5 w-5 ${x.tone}`} />
                   <span className="text-[11.5px] font-[700] leading-tight text-slate-700">{x.label}</span>
                 </Link>
@@ -713,12 +713,12 @@ const ClientCardDashboard = () => {
 
         <Card className="flex flex-col justify-between p-5">
           <div>
-            <div className="flex items-center gap-2 text-[12px] font-[600] text-slate-500">
+            <div className="flex items-center gap-2 text-[12px] font-[600] text-slate-600">
               <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-50 text-blue-600"><Wallet className="h-4 w-4" /></span>
               Wallet balance
             </div>
             <p className="poppins mt-3 text-[32px] font-[700] leading-none text-slate-900">{wallet ? `${currency} ${money(wallet.balance)}` : "—"}</p>
-            {!wallet && <p className="mt-1 text-[11.5px] text-slate-500">Balance unavailable right now.</p>}
+            {!wallet && <p className="mt-1 text-[11.5px] text-slate-600">Balance unavailable right now.</p>}
           </div>
           <Link href="/client/wallet" className="mt-5 inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2.5 text-[12.5px] font-[700] text-white transition-colors hover:bg-slate-800">Top up / manage <ArrowRight className="h-4 w-4" /></Link>
         </Card>
@@ -727,11 +727,11 @@ const ClientCardDashboard = () => {
       {/* Quick booking */}
       <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
         {QUICK_BOOK.map((q) => (
-          <Link key={q.label} href={q.href} className="flex items-center gap-3 rounded-2xl border border-slate-200/70 bg-white p-3.5 shadow-sm transition-shadow hover:shadow-md">
+          <Link key={q.label} href={q.href} className="flex items-center gap-3 rounded-2xl border border-[#D5DCE6] bg-white p-3.5 shadow-sm transition-shadow hover:shadow-md">
             <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${q.tone}`}><q.icon className="h-5 w-5" /></span>
             <span className="min-w-0">
               <span className="poppins block truncate text-[13px] font-[700] text-slate-900">{q.label}</span>
-              <span className="block truncate text-[11.5px] text-slate-500">{q.sub}</span>
+              <span className="block truncate text-[11.5px] text-slate-600">{q.sub}</span>
             </span>
           </Link>
         ))}
@@ -758,7 +758,7 @@ const ClientCardDashboard = () => {
       <div className="mt-4 grid gap-4 lg:grid-cols-3">
         <Card className="p-5">
           <PanelHead title="Booking Activity" />
-          <p className="-mt-2 mb-3 text-[11.5px] text-slate-500">Last 6 months</p>
+          <p className="-mt-2 mb-3 text-[11.5px] text-slate-600">Last 6 months</p>
           <SpendBars trends={overview?.trends} />
         </Card>
         <Card className="p-5 lg:col-span-1">
@@ -768,9 +768,9 @@ const ClientCardDashboard = () => {
         <Card className="flex flex-col p-5">
           <PanelHead title="Payment Summary" href="/client/wallet" label="Transactions" />
           <dl className="space-y-3 text-[13px]">
-            <div className="flex justify-between"><dt className="text-slate-500">Pending payments</dt><dd className="font-[700] text-amber-700">{currency} {money(payments.pending)}</dd></div>
-            <div className="flex justify-between"><dt className="text-slate-500">Completed payments</dt><dd className="font-[700] text-emerald-700">{currency} {money(payments.paid)}</dd></div>
-            <div className="flex justify-between"><dt className="text-slate-500">Refunds</dt><dd className="font-[700] text-slate-800">{currency} {money(payments.refunds)}</dd></div>
+            <div className="flex justify-between"><dt className="text-slate-600">Pending payments</dt><dd className="font-[700] text-amber-700">{currency} {money(payments.pending)}</dd></div>
+            <div className="flex justify-between"><dt className="text-slate-600">Completed payments</dt><dd className="font-[700] text-emerald-700">{currency} {money(payments.paid)}</dd></div>
+            <div className="flex justify-between"><dt className="text-slate-600">Refunds</dt><dd className="font-[700] text-slate-800">{currency} {money(payments.refunds)}</dd></div>
           </dl>
           <div className="mt-auto pt-4">
             <Link href="/client/wallet" className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-blue-200 bg-white px-4 py-2.5 text-[12.5px] font-[700] text-blue-600 hover:bg-blue-50">View all payments <ArrowRight className="h-4 w-4" /></Link>
@@ -794,7 +794,7 @@ const ClientCardDashboard = () => {
           {HELP.map((x) => (
             <Link key={x.label} href={x.href} className="flex items-center gap-3">
               <span className={`flex h-9 w-9 items-center justify-center rounded-full ${x.tone}`}><x.icon className="h-4 w-4" /></span>
-              <span><span className="block text-[12.5px] font-[700] text-slate-800">{x.label}</span><span className="block text-[11px] text-slate-500">{x.sub}</span></span>
+              <span><span className="block text-[12.5px] font-[700] text-slate-800">{x.label}</span><span className="block text-[11px] text-slate-600">{x.sub}</span></span>
             </Link>
           ))}
           <Link href="/chat" className="ml-auto flex items-center justify-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-[12px] font-[700] text-rose-700 hover:bg-rose-100"><Siren className="h-3.5 w-3.5" /> Emergency Support</Link>

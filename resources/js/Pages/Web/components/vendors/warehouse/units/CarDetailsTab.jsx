@@ -211,9 +211,9 @@ const CarDetailsTab = ({ warehouseData = {} }) => {
                                 <div className="flex flex-row gap-3 justify-center items-center">
                                     <img src={star} className="w-[16px]" />
                                     <h1 className="text-[14px] font-[400]">4.8</h1>
-                                    <h1 className="text-[12px] font-[500] text-[#6B7280]">(44 Reviews)</h1>
+                                    <h1 className="text-[12px] font-[500] text-[#4B5563]">(44 Reviews)</h1>
                                 </div>
-                                <h1 className="text-[14px] font-[400] text-[#6B7280]">Warehouse Owner • Joined 2 years ago</h1>
+                                <h1 className="text-[14px] font-[400] text-[#4B5563]">Warehouse Owner • Joined 2 years ago</h1>
                             </div>
                         </div>
                     </div>

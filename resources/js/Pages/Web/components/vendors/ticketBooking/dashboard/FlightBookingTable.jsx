@@ -31,7 +31,7 @@ const FlightBookingTable = ({ bookings }) => {
 
     if (tableData.length === 0) {
         return (
-            <div className="py-6 w-full flex flex-col items-center justify-center text-slate-500">
+            <div className="py-6 w-full flex flex-col items-center justify-center text-slate-600">
                 <p className="text-[15px] font-[600] text-slate-600">No bookings found</p>
                 <p className="text-[12px] mt-0.5">Try adjusting your search or filter criteria</p>
             </div>
@@ -44,7 +44,7 @@ const FlightBookingTable = ({ bookings }) => {
             <div className="hidden md:block overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                     <thead>
-                        <tr className="border-y border-slate-100 bg-slate-50/80 text-[11px] font-[600] text-slate-500 uppercase tracking-wider">
+                        <tr className="border-y border-[#E3E8EF] bg-[#F1F4F9]/80 text-[11px] font-[600] text-slate-600 uppercase tracking-wider">
                             <th className="py-3 px-3">Booking ID</th>
                             <th className="py-3 px-3">Booking Date</th>
                             <th className="py-3 px-3">Client Name</th>
@@ -59,7 +59,7 @@ const FlightBookingTable = ({ bookings }) => {
                         {paginatedRows.map((row, index) => (
                             <tr key={index} className="hover:bg-slate-50/70 transition-colors">
                                 <td className="py-3.5 px-3 font-[600] text-[#0955AC] whitespace-nowrap">{row.id}</td>
-                                <td className="py-3.5 px-3 text-slate-500 whitespace-nowrap">{row.date}</td>
+                                <td className="py-3.5 px-3 text-slate-600 whitespace-nowrap">{row.date}</td>
                                 <td className="py-3.5 px-3 font-[500] text-slate-800 whitespace-nowrap">{row.customer}</td>
                                 <td className="py-3.5 px-3 whitespace-nowrap">
                                     <div className="font-[600] text-slate-800">{row.unitName}</div>
@@ -68,7 +68,7 @@ const FlightBookingTable = ({ bookings }) => {
                                     </span>
                                 </td>
                                 <td className="py-3.5 px-3 text-slate-700 font-[500] whitespace-nowrap">{row.route}</td>
-                                <td className="py-3.5 px-3 text-[12px] text-slate-500 whitespace-nowrap">
+                                <td className="py-3.5 px-3 text-[12px] text-slate-600 whitespace-nowrap">
                                     <div>Date: <span className="font-[600] text-slate-700">{row.travelDate}</span></div>
                                     <div>Seats: <span className="font-[600] text-slate-700">{row.seatsLabel}</span></div>
                                 </td>
@@ -102,7 +102,7 @@ const FlightBookingTable = ({ bookings }) => {
             {/* Mobile Cards */}
             <div className="md:hidden space-y-3">
                 {paginatedRows.map((row, index) => (
-                    <div key={index} className="rounded-xl border border-slate-200 bg-slate-50/50 p-4 text-[13px] space-y-2">
+                    <div key={index} className="rounded-xl border border-[#D5DCE6] bg-[#F1F4F9]/50 p-4 text-[13px] space-y-2">
                         <div className="flex justify-between items-center">
                             <span className="font-[700] text-[#0955AC]">{row.id}</span>
                             <span
@@ -112,11 +112,11 @@ const FlightBookingTable = ({ bookings }) => {
                                 {row.status}
                             </span>
                         </div>
-                        <div className="flex justify-between"><span className="text-slate-500">Client</span><span className="font-[600]">{row.customer}</span></div>
-                        <div className="flex justify-between"><span className="text-slate-500">Unit</span><span className="font-[500]">{row.unitName} ({row.unitLabel})</span></div>
-                        <div className="flex justify-between"><span className="text-slate-500">Route</span><span className="font-[500]">{row.route}</span></div>
-                        <div className="flex justify-between"><span className="text-slate-500">Travel</span><span className="text-[12px]">{row.travelDate} · {row.seatsLabel}</span></div>
-                        <div className="flex justify-between items-center pt-2 border-t border-slate-200/70">
+                        <div className="flex justify-between"><span className="text-slate-600">Client</span><span className="font-[600]">{row.customer}</span></div>
+                        <div className="flex justify-between"><span className="text-slate-600">Unit</span><span className="font-[500]">{row.unitName} ({row.unitLabel})</span></div>
+                        <div className="flex justify-between"><span className="text-slate-600">Route</span><span className="font-[500]">{row.route}</span></div>
+                        <div className="flex justify-between"><span className="text-slate-600">Travel</span><span className="text-[12px]">{row.travelDate} · {row.seatsLabel}</span></div>
+                        <div className="flex justify-between items-center pt-2 border-t border-[#D5DCE6]">
                             <span className="font-[700] text-slate-900">{row.price}</span>
                             <span className="px-2 py-0.5 rounded-full text-[11px] font-[600]" style={{ backgroundColor: row.paymentBg, color: row.paymentColor }}>
                                 {row.paymentStatus}
@@ -127,13 +127,13 @@ const FlightBookingTable = ({ bookings }) => {
             </div>
 
             {/* Pagination */}
-            <div className="flex flex-col sm:flex-row justify-between items-center gap-3 pt-4 mt-4 border-t border-slate-100">
-                <div className="flex items-center gap-2 text-[13px] text-slate-500">
+            <div className="flex flex-col sm:flex-row justify-between items-center gap-3 pt-4 mt-4 border-t border-[#E3E8EF]">
+                <div className="flex items-center gap-2 text-[13px] text-slate-600">
                     <span>Results per page</span>
                     <select
                         value={itemsPerPage}
                         onChange={(e) => setItemsPerPage(parseInt(e.target.value, 10))}
-                        className="h-8 px-2 rounded-lg border border-slate-200 bg-white font-[600] text-slate-700"
+                        className="h-8 px-2 rounded-lg border border-[#D5DCE6] bg-white font-[600] text-slate-700"
                     >
                         <option value={5}>5</option>
                         <option value={10}>10</option>
@@ -146,7 +146,7 @@ const FlightBookingTable = ({ bookings }) => {
                     <button
                         onClick={() => goToPage(currentPage - 1)}
                         disabled={currentPage === 1}
-                        className="size-8 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 text-[13px] font-[600]"
+                        className="size-8 rounded-lg border border-[#D5DCE6] bg-white hover:bg-slate-50 disabled:opacity-40 text-[13px] font-[600]"
                     >
                         &lt;
                     </button>
@@ -156,7 +156,7 @@ const FlightBookingTable = ({ bookings }) => {
                             className={`size-8 rounded-lg text-[13px] font-[600] border transition-colors ${
                                 currentPage === pageNumber
                                     ? "bg-[#0955AC] border-[#0955AC] text-white"
-                                    : "bg-white border-slate-200 text-slate-700 hover:bg-slate-50"
+                                    : "bg-white border-[#D5DCE6] text-slate-700 hover:bg-slate-50"
                             }`}
                             onClick={() => goToPage(pageNumber)}
                         >
@@ -166,7 +166,7 @@ const FlightBookingTable = ({ bookings }) => {
                     <button
                         onClick={() => goToPage(currentPage + 1)}
                         disabled={currentPage === totalPages}
-                        className="size-8 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 text-[13px] font-[600]"
+                        className="size-8 rounded-lg border border-[#D5DCE6] bg-white hover:bg-slate-50 disabled:opacity-40 text-[13px] font-[600]"
                     >
                         &gt;
                     </button>

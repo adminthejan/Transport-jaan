@@ -312,7 +312,7 @@ const CourierBookingDashboard = () => {
     );
 
     return (
-        <div className="bg-gradient-to-b from-[#F5F8FF] via-[#F8FAFC] to-[#F8FAFC] min-h-screen">
+        <div className="bg-gradient-to-b from-[#E3EAF5] via-[#E9EEF5] to-[#E9EEF5] min-h-screen">
             <Head title="Courier Booking Dashboard" />
             <ClientShell>
 

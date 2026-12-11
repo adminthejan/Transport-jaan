@@ -8,7 +8,7 @@ const MobileClientCards = ({ clients, handleEdit, handleDelete }) => {
       {clients.map((client) => (
         <div
           key={client.id}
-          className="bg-white border border-gray-200 rounded-[10px] p-4 shadow-sm"
+          className="bg-white border border-[#D5DCE6] rounded-[10px] p-4 shadow-sm"
         >
           <div className="flex items-center gap-3 mb-3">
             <img src={proPic} className="size-[50px] rounded-full" />

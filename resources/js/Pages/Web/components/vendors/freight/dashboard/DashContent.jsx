@@ -610,7 +610,7 @@ const DashContent = () => {
                                     ].map((item, index) => (
                                         <div
                                             key={index}
-                                            className="flex justify-between items-center py-2 px-4 bg-gray-50 rounded-md"
+                                            className="flex justify-between items-center py-2 px-4 bg-[#F1F4F9] rounded-md"
                                         >
                                             <span className="font-medium text-gray-700">
                                                 {item.name}
@@ -659,7 +659,7 @@ const DashContent = () => {
                                     ].map((item, index) => (
                                         <div
                                             key={index}
-                                            className="flex justify-between items-center py-2 px-4 bg-gray-50 rounded-md"
+                                            className="flex justify-between items-center py-2 px-4 bg-[#F1F4F9] rounded-md"
                                         >
                                             <span className="font-medium text-gray-700">
                                                 {item.name}
@@ -723,7 +723,7 @@ const DashContent = () => {
                                         return (
                                             <div
                                                 key={index}
-                                                className="flex justify-between items-center py-2 px-4 bg-gray-50 rounded-md"
+                                                className="flex justify-between items-center py-2 px-4 bg-[#F1F4F9] rounded-md"
                                             >
                                                 <div className="flex items-center gap-2">
                                                     <span
@@ -838,13 +838,13 @@ const DashContent = () => {
                                         <div className="absolute right-0 mt-2 w-40 bg-white border border-gray-300 rounded-[6px] shadow-lg z-50">
                                             <button
                                                 onClick={exportFreightToCSV}
-                                                className="w-full text-left px-4 py-2 hover:bg-gray-100 font-[500] text-[14px] border-b border-gray-200"
+                                                className="w-full text-left px-4 py-2 hover:bg-gray-100 font-[500] text-[14px] border-b border-[#D5DCE6]"
                                             >
                                                 Export to CSV
                                             </button>
                                             <button
                                                 onClick={exportFreightToPDF}
-                                                className="w-full text-left px-4 py-2 hover:bg-gray-100 font-[500] text-[14px] border-b border-gray-200"
+                                                className="w-full text-left px-4 py-2 hover:bg-gray-100 font-[500] text-[14px] border-b border-[#D5DCE6]"
                                             >
                                                 Export to PDF
                                             </button>
@@ -862,7 +862,7 @@ const DashContent = () => {
 
                         {/* Filter Panel */}
                         {showFreightFilters && (
-                            <div className="border border-gray-300 rounded-[8px] p-4 bg-gray-50 w-full">
+                            <div className="border border-gray-300 rounded-[8px] p-4 bg-[#F1F4F9] w-full">
                                 <div className="flex justify-between items-center mb-4">
                                     <h3 className="font-[600] text-[16px]">Filters</h3>
                                     <div className="flex items-center gap-2">
@@ -874,7 +874,7 @@ const DashContent = () => {
                                         </button>
                                         <button
                                             onClick={() => setShowFreightFilters(false)}
-                                            className="text-gray-500 hover:text-gray-700 text-[24px] font-bold"
+                                            className="text-gray-600 hover:text-gray-700 text-[24px] font-bold"
                                         >
                                             ×
                                         </button>
@@ -1003,17 +1003,17 @@ const DashContent = () => {
 
                                 <div>
                                     {bookings.length === 0 ? (
-                                        <div className="py-6 flex flex-col items-center justify-center h-64 text-gray-500">
-                                            <Package size={48} className="mb-4 text-gray-500" />
+                                        <div className="py-6 flex flex-col items-center justify-center h-64 text-gray-600">
+                                            <Package size={48} className="mb-4 text-gray-600" />
                                             <span className="text-lg font-medium">No bookings found</span>
-                                            <span className="text-sm text-gray-500">Your freight bookings will appear here</span>
+                                            <span className="text-sm text-gray-600">Your freight bookings will appear here</span>
                                         </div>
                                     ) : (
                                         paginatedBookings.map((booking, index) => (
                                             <div
                                                 key={booking.id}
                                                 className={`grid grid-cols-8 min-h-[58px] items-center rounded-[8px] text-[12px] px-12 py-3 gap-x-6 min-w-[1200px] ${
-                                                    index % 2 === 0 ? "bg-white" : "bg-[#F8FAFC]"
+                                                    index % 2 === 0 ? "bg-white" : "bg-[#F1F4F9]"
                                                 }`}
                                             >
                                                 <div className="font-[600] text-[#0955AC]">
@@ -1063,14 +1063,14 @@ const DashContent = () => {
                             {/* Mobile Cards */}
                             <div className="md:hidden space-y-4">
                                 {bookings.length === 0 ? (
-                                    <div className="py-6 flex flex-col items-center justify-center h-64 text-gray-500">
-                                        <Package size={48} className="mb-4 text-gray-500" />
+                                    <div className="py-6 flex flex-col items-center justify-center h-64 text-gray-600">
+                                        <Package size={48} className="mb-4 text-gray-600" />
                                         <span className="text-lg font-medium">No bookings found</span>
-                                        <span className="text-sm text-gray-500">Your freight bookings will appear here</span>
+                                        <span className="text-sm text-gray-600">Your freight bookings will appear here</span>
                                     </div>
                                 ) : (
                                     paginatedBookings.map((booking, index) => (
-                                        <div key={booking.id} className="bg-white border border-gray-200 rounded-[8px] p-4 shadow-sm">
+                                        <div key={booking.id} className="bg-white border border-[#D5DCE6] rounded-[8px] p-4 shadow-sm">
                                             <div className="flex justify-between items-start mb-3">
                                                 <div className="font-[600] text-[#0955AC] text-[16px]">
                                                     {booking.id}

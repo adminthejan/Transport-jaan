@@ -158,26 +158,26 @@ const ClientTable = () => {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
                 <div>
                     <h2 className="text-[18px] font-[700] text-slate-900">All Clients</h2>
-                    <p className="text-[12px] text-slate-500 mt-0.5">
+                    <p className="text-[12px] text-slate-600 mt-0.5">
                         Showing {currentClients.length} of {filteredClients.length} clients
                     </p>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2.5">
                     <div className="relative flex-1 sm:flex-initial sm:w-64">
-                        <Search className="size-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                        <Search className="size-4 text-slate-600 absolute left-3 top-1/2 -translate-y-1/2" />
                         <input
                             type="text"
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
                             placeholder="Search name, email, phone..."
-                            className="w-full h-9 pl-9 pr-3 rounded-xl border border-slate-200 bg-slate-50/70 text-[13px] focus:outline-none focus:ring-2 focus:ring-[#0955AC]/30 focus:bg-white"
+                            className="w-full h-9 pl-9 pr-3 rounded-xl border border-[#D5DCE6] bg-[#F1F4F9]/70 text-[13px] focus:outline-none focus:ring-2 focus:ring-[#0955AC]/30 focus:bg-white"
                         />
                     </div>
                     <select
                         value={typeFilter}
                         onChange={(e) => setTypeFilter(e.target.value)}
-                        className="h-9 px-3 rounded-xl border border-slate-200 bg-slate-50/70 text-[13px] font-[500] text-slate-700"
+                        className="h-9 px-3 rounded-xl border border-[#D5DCE6] bg-[#F1F4F9]/70 text-[13px] font-[500] text-slate-700"
                     >
                         <option value="All">All Types</option>
                         <option value="Land">Land</option>
@@ -188,16 +188,16 @@ const ClientTable = () => {
                         <button
                             type="button"
                             onClick={() => setShowExportMenu(!showExportMenu)}
-                            className="h-9 px-3.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-[13px] font-[600] inline-flex items-center gap-1.5 cursor-pointer"
+                            className="h-9 px-3.5 rounded-xl border border-[#D5DCE6] bg-white hover:bg-slate-50 text-slate-700 text-[13px] font-[600] inline-flex items-center gap-1.5 cursor-pointer"
                         >
                             <Download className="size-3.5" />
                             Export
                             <DropdownIcon className="size-3.5" />
                         </button>
                         {showExportMenu && (
-                            <div className="absolute right-0 mt-2 w-40 bg-white border border-slate-200 rounded-xl shadow-lg z-50 overflow-hidden">
-                                <button onClick={exportToCSV} className="w-full text-left px-4 py-2 hover:bg-slate-50 text-[13px] border-b border-slate-100">Export to CSV</button>
-                                <button onClick={exportToPDF} className="w-full text-left px-4 py-2 hover:bg-slate-50 text-[13px] border-b border-slate-100">Export to PDF</button>
+                            <div className="absolute right-0 mt-2 w-40 bg-white border border-[#D5DCE6] rounded-xl shadow-lg z-50 overflow-hidden">
+                                <button onClick={exportToCSV} className="w-full text-left px-4 py-2 hover:bg-slate-50 text-[13px] border-b border-[#E3E8EF]">Export to CSV</button>
+                                <button onClick={exportToPDF} className="w-full text-left px-4 py-2 hover:bg-slate-50 text-[13px] border-b border-[#E3E8EF]">Export to PDF</button>
                                 <button onClick={exportToXLSX} className="w-full text-left px-4 py-2 hover:bg-slate-50 text-[13px]">Export to XLSX</button>
                             </div>
                         )}
@@ -210,7 +210,7 @@ const ClientTable = () => {
                 <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse">
                         <thead>
-                            <tr className="border-y border-slate-100 bg-slate-50/80 text-[11px] font-[600] text-slate-500 uppercase tracking-wider">
+                            <tr className="border-y border-[#E3E8EF] bg-[#F1F4F9]/80 text-[11px] font-[600] text-slate-600 uppercase tracking-wider">
                                 <th className="py-3 px-3">Client</th>
                                 <th className="py-3 px-3">Contact No</th>
                                 <th className="py-3 px-3">Address</th>
@@ -228,11 +228,11 @@ const ClientTable = () => {
                                                 <img
                                                     src={client.image || proPic}
                                                     alt={client.name}
-                                                    className="size-9 rounded-full object-cover border border-slate-200 bg-slate-100 shrink-0"
+                                                    className="size-9 rounded-full object-cover border border-[#D5DCE6] bg-slate-100 shrink-0"
                                                 />
                                                 <div>
                                                     <div className="font-[600] text-slate-900">{client.name}</div>
-                                                    <div className="text-[12px] text-slate-500">{client.email}</div>
+                                                    <div className="text-[12px] text-slate-600">{client.email}</div>
                                                 </div>
                                             </div>
                                         </td>
@@ -251,7 +251,7 @@ const ClientTable = () => {
                                 ))
                             ) : (
                                 <tr>
-                                    <td colSpan="6" className="py-12 text-center text-slate-500 text-[13px]">
+                                    <td colSpan="6" className="py-12 text-center text-slate-600 text-[13px]">
                                         No clients found for the selected filter.
                                     </td>
                                 </tr>
@@ -266,9 +266,9 @@ const ClientTable = () => {
                 <div className="space-y-3">
                     {currentClients.length > 0 ? (
                         currentClients.map((client) => (
-                            <div key={client.id} className="rounded-xl border border-slate-200 bg-slate-50/50 p-4 space-y-2.5 text-[13px]">
+                            <div key={client.id} className="rounded-xl border border-[#D5DCE6] bg-[#F1F4F9]/50 p-4 space-y-2.5 text-[13px]">
                                 <div className="flex items-center gap-3">
-                                    <img src={client.image || proPic} className="size-11 rounded-full object-cover border border-slate-200" alt={client.name} />
+                                    <img src={client.image || proPic} className="size-11 rounded-full object-cover border border-[#D5DCE6]" alt={client.name} />
                                     <div className="min-w-0 flex-1">
                                         <div className="flex items-center justify-between gap-2">
                                             <h3 className="font-[700] text-slate-900 truncate">{client.name}</h3>
@@ -276,30 +276,30 @@ const ClientTable = () => {
                                                 {client.vehicle_type || "Land"}
                                             </span>
                                         </div>
-                                        <p className="text-[12px] text-slate-500 truncate">{client.email}</p>
+                                        <p className="text-[12px] text-slate-600 truncate">{client.email}</p>
                                     </div>
                                 </div>
                                 <div className="flex justify-between text-slate-600"><span>Phone</span><span className="font-[500]">{client.phone || "—"}</span></div>
                                 <div className="flex justify-between text-slate-600"><span>Bookings</span><span className="font-[700] text-slate-900">{client.bookings_count || 0}</span></div>
-                                <div className="flex justify-between text-slate-600 pt-2 border-t border-slate-200/70">
+                                <div className="flex justify-between text-slate-600 pt-2 border-t border-[#D5DCE6]">
                                     <span>Total Spent</span>
                                     <span className="font-[700] text-[#0955AC]">${Number(client.total_spent || 0).toFixed(2)}</span>
                                 </div>
                             </div>
                         ))
                     ) : (
-                        <p className="text-center text-slate-500 text-[13px] py-8">No clients found.</p>
+                        <p className="text-center text-slate-600 text-[13px] py-8">No clients found.</p>
                     )}
                 </div>
             )}
 
             {/* Pagination */}
             {filteredClients.length > 0 && (
-                <div className="flex flex-col sm:flex-row justify-between items-center gap-3 pt-4 mt-4 border-t border-slate-100">
-                    <div className="flex items-center gap-2 text-[13px] text-slate-500">
+                <div className="flex flex-col sm:flex-row justify-between items-center gap-3 pt-4 mt-4 border-t border-[#E3E8EF]">
+                    <div className="flex items-center gap-2 text-[13px] text-slate-600">
                         <span>Results per page</span>
                         <select
-                            className="h-8 px-2 rounded-lg border border-slate-200 bg-white font-[600] text-slate-700"
+                            className="h-8 px-2 rounded-lg border border-[#D5DCE6] bg-white font-[600] text-slate-700"
                             value={itemsPerPage}
                             onChange={(e) => setItemsPerPage(Number(e.target.value))}
                         >
@@ -310,7 +310,7 @@ const ClientTable = () => {
                     </div>
                     <div className="flex items-center gap-1.5">
                         <button
-                            className="size-8 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 text-[13px] font-[600]"
+                            className="size-8 rounded-lg border border-[#D5DCE6] bg-white hover:bg-slate-50 disabled:opacity-40 text-[13px] font-[600]"
                             onClick={() => goToPage(currentPage - 1)}
                             disabled={currentPage === 1}
                         >
@@ -318,14 +318,14 @@ const ClientTable = () => {
                         </button>
                         {getPageNumbers().map((num, idx) =>
                             num === "..." ? (
-                                <span key={idx} className="px-2 text-slate-500">...</span>
+                                <span key={idx} className="px-2 text-slate-600">...</span>
                             ) : (
                                 <button
                                     key={num}
                                     className={`size-8 rounded-lg text-[13px] font-[600] border transition-colors ${
                                         currentPage === num
                                             ? "bg-[#0955AC] border-[#0955AC] text-white"
-                                            : "bg-white border-slate-200 text-slate-700 hover:bg-slate-50"
+                                            : "bg-white border-[#D5DCE6] text-slate-700 hover:bg-slate-50"
                                     }`}
                                     onClick={() => goToPage(num)}
                                 >
@@ -334,7 +334,7 @@ const ClientTable = () => {
                             )
                         )}
                         <button
-                            className="size-8 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 text-[13px] font-[600]"
+                            className="size-8 rounded-lg border border-[#D5DCE6] bg-white hover:bg-slate-50 disabled:opacity-40 text-[13px] font-[600]"
                             onClick={() => goToPage(currentPage + 1)}
                             disabled={currentPage === totalPages}
                         >

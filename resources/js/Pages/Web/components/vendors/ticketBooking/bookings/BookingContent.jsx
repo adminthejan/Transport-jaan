@@ -33,7 +33,7 @@ const paymentStatusColors = {
 };
 
 const cardCls =
-    "rounded-2xl border border-slate-200/70 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.08)]";
+    "rounded-2xl border border-[#D5DCE6] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.08)]";
 
 const BookingContent = () => {
     const { initialBookings = [], server_error } = usePage().props;
@@ -100,7 +100,7 @@ const BookingContent = () => {
                     <h1 className="figtree text-[24px] sm:text-[28px] font-[700] text-slate-900 tracking-tight">
                         Ticket Bookings
                     </h1>
-                    <p className="text-[13px] text-slate-500 mt-0.5">
+                    <p className="text-[13px] text-slate-600 mt-0.5">
                         Manage your bus, train and flight bookings and track performance.
                     </p>
                 </div>
@@ -119,7 +119,7 @@ const BookingContent = () => {
                     return (
                         <div key={c.label} className={`${cardCls} p-4 flex items-center justify-between gap-3`}>
                             <div className="min-w-0">
-                                <p className="text-[12px] font-[500] text-slate-500 truncate">{c.label}</p>
+                                <p className="text-[12px] font-[500] text-slate-600 truncate">{c.label}</p>
                                 <p className="text-[22px] font-[700] text-slate-900 mt-1 leading-tight">{c.value}</p>
                             </div>
                             <div className={`size-9 rounded-xl flex items-center justify-center shrink-0 ${c.tone}`}>
@@ -136,10 +136,10 @@ const BookingContent = () => {
                     {isMobile ? (
                         <div className="w-full space-y-2">
                             {monthlyAggregate.length === 0 ? (
-                                <p className="text-center text-slate-500 text-[13px] py-8">No booking data yet.</p>
+                                <p className="text-center text-slate-600 text-[13px] py-8">No booking data yet.</p>
                             ) : (
                                 monthlyAggregate.map((item) => (
-                                    <div key={item.key} className="bg-slate-50 rounded-xl p-3 flex justify-between items-center text-[13px]">
+                                    <div key={item.key} className="bg-[#F1F4F9] rounded-xl p-3 flex justify-between items-center text-[13px]">
                                         <span className="font-[600] text-slate-700">{MONTH_NAMES[item.month]} {item.year}</span>
                                         <div className="flex gap-3">
                                             <span className="font-[700] text-[#0955AC]">{item.done} done</span>
@@ -169,11 +169,11 @@ const BookingContent = () => {
                             </svg>
                             <div className="absolute flex flex-col items-center">
                                 <span className="text-[22px] font-[700] text-slate-900">{stats.total}</span>
-                                <span className="text-[10px] font-[500] text-slate-500">Total Tickets</span>
+                                <span className="text-[10px] font-[500] text-slate-600">Total Tickets</span>
                             </div>
                         </div>
                     </div>
-                    <div className="space-y-2 pt-3 border-t border-slate-100 text-[12px]">
+                    <div className="space-y-2 pt-3 border-t border-[#E3E8EF] text-[12px]">
                         <div className="flex justify-between items-center">
                             <span className="flex items-center gap-2 text-slate-600"><Plane className="size-3.5 text-[#0955AC]" /> Flight</span>
                             <span className="font-[600] text-slate-800">35%</span>
@@ -206,7 +206,7 @@ const BookingContent = () => {
                             <div key={r.route} className="space-y-1">
                                 <div className="flex justify-between items-center text-[12px]">
                                     <span className="font-[600] text-slate-800 flex items-center gap-1.5">
-                                        <MapPin className="size-3.5 text-slate-500" /> {r.route}
+                                        <MapPin className="size-3.5 text-slate-600" /> {r.route}
                                     </span>
                                     <span className="text-slate-600 font-[600]">{r.sold} sold ({r.occupancy}%)</span>
                                 </div>
@@ -246,19 +246,19 @@ const BookingContent = () => {
 
                     <div className="flex flex-wrap items-center gap-2.5">
                         <div className="relative flex-1 sm:flex-initial sm:w-64">
-                            <Search className="size-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                            <Search className="size-4 text-slate-600 absolute left-3 top-1/2 -translate-y-1/2" />
                             <input
                                 type="text"
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
                                 placeholder="Search client, unit, route..."
-                                className="w-full h-9 pl-9 pr-3 rounded-xl border border-slate-200 bg-slate-50/70 text-[13px] focus:outline-none focus:ring-2 focus:ring-[#0955AC]/30 focus:bg-white"
+                                className="w-full h-9 pl-9 pr-3 rounded-xl border border-[#D5DCE6] bg-[#F1F4F9]/70 text-[13px] focus:outline-none focus:ring-2 focus:ring-[#0955AC]/30 focus:bg-white"
                             />
                         </div>
                         <select
                             value={statusFilter}
                             onChange={(e) => setStatusFilter(e.target.value)}
-                            className="h-9 px-3 rounded-xl border border-slate-200 bg-slate-50/70 text-[13px] font-[500] text-slate-700"
+                            className="h-9 px-3 rounded-xl border border-[#D5DCE6] bg-[#F1F4F9]/70 text-[13px] font-[500] text-slate-700"
                         >
                             <option value="All">All Status</option>
                             <option value="Pending">Pending</option>

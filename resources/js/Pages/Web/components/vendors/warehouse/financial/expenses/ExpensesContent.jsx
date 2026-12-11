@@ -214,7 +214,7 @@ const ExpensesContent = () => {
                     <h1 className="figtree text-[28px] md:text-[34px] font-[700] text-[#111827]">
                         Warehouse Expenses
                     </h1>
-                    <p className="text-[13px] text-[#6B7280] mt-1">
+                    <p className="text-[13px] text-[#4B5563] mt-1">
                         Track and manage all warehouse related expenses, vendors and payments.
                     </p>
                 </div>
@@ -233,8 +233,8 @@ const ExpensesContent = () => {
             {/* 5 Stat Cards */}
             <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-3.5 mb-6">
                 {/* Total Expenses */}
-                <div className="bg-white rounded-[10px] p-4 border border-[#E5E7EB] shadow-sm">
-                    <p className="text-[12px] font-[600] text-[#6B7280]">Total Expenses</p>
+                <div className="bg-white rounded-[10px] p-4 border border-[#D5DCE6] shadow-sm">
+                    <p className="text-[12px] font-[600] text-[#4B5563]">Total Expenses</p>
                     <p className="text-[22px] font-[700] text-[#111827] mt-1">LKR 2,450,000</p>
                     <div className="flex items-center gap-1 mt-1 text-[11px] font-[600] text-[#16A34A]">
                         <TrendingUp size={13} />
@@ -243,8 +243,8 @@ const ExpensesContent = () => {
                 </div>
 
                 {/* Pending Expenses */}
-                <div className="bg-white rounded-[10px] p-4 border border-[#E5E7EB] shadow-sm">
-                    <p className="text-[12px] font-[600] text-[#6B7280]">Pending Expenses</p>
+                <div className="bg-white rounded-[10px] p-4 border border-[#D5DCE6] shadow-sm">
+                    <p className="text-[12px] font-[600] text-[#4B5563]">Pending Expenses</p>
                     <p className="text-[22px] font-[700] text-[#111827] mt-1">LKR 320,000</p>
                     <div className="flex items-center gap-1 mt-1 text-[11px] font-[600] text-amber-700">
                         <span>8 due</span>
@@ -252,8 +252,8 @@ const ExpensesContent = () => {
                 </div>
 
                 {/* Overdue Expenses */}
-                <div className="bg-white rounded-[10px] p-4 border border-[#E5E7EB] shadow-sm">
-                    <p className="text-[12px] font-[600] text-[#6B7280]">Overdue Expenses</p>
+                <div className="bg-white rounded-[10px] p-4 border border-[#D5DCE6] shadow-sm">
+                    <p className="text-[12px] font-[600] text-[#4B5563]">Overdue Expenses</p>
                     <p className="text-[22px] font-[700] text-[#111827] mt-1">LKR 180,000</p>
                     <div className="flex items-center gap-1 mt-1 text-[11px] font-[600] text-[#DC2626]">
                         <span>3 past due</span>
@@ -261,8 +261,8 @@ const ExpensesContent = () => {
                 </div>
 
                 {/* This Month Expenses */}
-                <div className="bg-white rounded-[10px] p-4 border border-[#E5E7EB] shadow-sm">
-                    <p className="text-[12px] font-[600] text-[#6B7280]">This Month Expenses</p>
+                <div className="bg-white rounded-[10px] p-4 border border-[#D5DCE6] shadow-sm">
+                    <p className="text-[12px] font-[600] text-[#4B5563]">This Month Expenses</p>
                     <p className="text-[22px] font-[700] text-[#111827] mt-1">LKR 680,000</p>
                     <div className="flex items-center gap-1 mt-1 text-[11px] font-[600] text-[#16A34A]">
                         <TrendingUp size={13} />
@@ -271,27 +271,27 @@ const ExpensesContent = () => {
                 </div>
 
                 {/* Maintenance Cost */}
-                <div className="bg-white rounded-[10px] p-4 border border-[#E5E7EB] shadow-sm col-span-2 md:col-span-1">
-                    <p className="text-[12px] font-[600] text-[#6B7280]">Maintenance Cost</p>
+                <div className="bg-white rounded-[10px] p-4 border border-[#D5DCE6] shadow-sm col-span-2 md:col-span-1">
+                    <p className="text-[12px] font-[600] text-[#4B5563]">Maintenance Cost</p>
                     <p className="text-[22px] font-[700] text-[#111827] mt-1">LKR 450,000</p>
-                    <div className="flex items-center gap-1 mt-1 text-[11px] font-[600] text-[#6B7280]">
+                    <div className="flex items-center gap-1 mt-1 text-[11px] font-[600] text-[#4B5563]">
                         <span>Warehouse upkeep</span>
                     </div>
                 </div>
             </div>
 
             {/* Filter Bar */}
-            <div className="bg-white rounded-[12px] p-4 border border-[#E5E7EB] shadow-sm mb-6 flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div className="bg-white rounded-[12px] p-4 border border-[#D5DCE6] shadow-sm mb-6 flex flex-col md:flex-row md:items-center justify-between gap-3">
                 <div className="flex flex-wrap items-center gap-3 flex-1">
                     {/* Search */}
-                    <div className="w-full sm:w-[260px] h-[36px] bg-[#F9FAFB] rounded-[6px] border border-[#D1D5DB] flex items-center px-3 gap-2">
-                        <Search size={15} className="text-[#6B7280]" />
+                    <div className="w-full sm:w-[260px] h-[36px] bg-[#F1F4F9] rounded-[6px] border border-[#D1D5DB] flex items-center px-3 gap-2">
+                        <Search size={15} className="text-[#4B5563]" />
                         <input
                             type="text"
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                             placeholder="Search by expense ID, vendor..."
-                            className="w-full bg-transparent border-none text-[12px] outline-none focus:ring-0 placeholder:text-[#6B7280]"
+                            className="w-full bg-transparent border-none text-[12px] outline-none focus:ring-0 placeholder:text-[#4B5563]"
                         />
                     </div>
 
@@ -333,7 +333,7 @@ const ExpensesContent = () => {
                     </select>
 
                     <div className="h-[36px] px-3 rounded-[6px] border border-[#D1D5DB] flex items-center gap-2 bg-white text-[12px] text-[#374151]">
-                        <CalendarDays size={14} className="text-[#6B7280]" />
+                        <CalendarDays size={14} className="text-[#4B5563]" />
                         <span>Date Range</span>
                     </div>
 
@@ -356,15 +356,15 @@ const ExpensesContent = () => {
             {/* Split Grid: Recent Expenses Table (Left) + Expense Details Sidebar (Right) */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 {/* Table (8 cols on lg) */}
-                <div className="lg:col-span-8 bg-white rounded-[12px] border border-[#E5E7EB] shadow-sm overflow-hidden flex flex-col justify-between">
+                <div className="lg:col-span-8 bg-white rounded-[12px] border border-[#D5DCE6] shadow-sm overflow-hidden flex flex-col justify-between">
                     <div>
-                        <div className="px-5 py-4 border-b border-[#E5E7EB]">
+                        <div className="px-5 py-4 border-b border-[#D5DCE6]">
                             <h2 className="text-[16px] font-[700] text-[#111827]">Recent Expenses</h2>
                         </div>
 
                         <div className="overflow-x-auto">
                             <table className="w-full text-left text-[13px] whitespace-nowrap">
-                                <thead className="bg-[#F8FAFC] border-b border-[#E5E7EB] text-[#4B5563] font-[700]">
+                                <thead className="bg-[#F1F4F9] border-b border-[#D5DCE6] text-[#4B5563] font-[700]">
                                     <tr>
                                         <th className="px-3.5 py-3 text-center">
                                             <input type="checkbox" className="w-3.5 h-3.5 text-[#0955AC] rounded border-gray-300" />
@@ -405,7 +405,7 @@ const ExpensesContent = () => {
                                                 </td>
                                                 <td className="px-3.5 py-3">
                                                     <span className="font-[600] text-[#111827]">{exp.unitId}</span>
-                                                    <span className="text-[11px] text-[#6B7280] block">{exp.warehouseName}</span>
+                                                    <span className="text-[11px] text-[#4B5563] block">{exp.warehouseName}</span>
                                                 </td>
                                                 <td className="px-3.5 py-3 font-[600] text-[#111827]">
                                                     {exp.vendorSupplier}
@@ -434,7 +434,7 @@ const ExpensesContent = () => {
                                                         {exp.paymentStatus}
                                                     </span>
                                                 </td>
-                                                <td className="px-3.5 py-3 text-[12px] text-[#6B7280]">
+                                                <td className="px-3.5 py-3 text-[12px] text-[#4B5563]">
                                                     {exp.dueDate}
                                                 </td>
                                                 <td className="px-3.5 py-3 text-center">
@@ -464,16 +464,16 @@ const ExpensesContent = () => {
                         </div>
                     </div>
 
-                    <div className="px-5 py-3.5 border-t border-[#E5E7EB] flex items-center justify-between text-[12px] text-[#6B7280]">
+                    <div className="px-5 py-3.5 border-t border-[#D5DCE6] flex items-center justify-between text-[12px] text-[#4B5563]">
                         <p>Showing 1–{filteredExpenses.length} of {filteredExpenses.length} expenses</p>
                         <div className="flex items-center gap-1.5">
-                            <button type="button" disabled className="px-3 py-1 rounded border border-[#E5E7EB] opacity-50 cursor-not-allowed">
+                            <button type="button" disabled className="px-3 py-1 rounded border border-[#D5DCE6] opacity-50 cursor-not-allowed">
                                 Previous
                             </button>
                             <button type="button" className="px-3 py-1 rounded bg-[#0955AC] text-white font-[700]">
                                 1
                             </button>
-                            <button type="button" disabled className="px-3 py-1 rounded border border-[#E5E7EB] opacity-50 cursor-not-allowed">
+                            <button type="button" disabled className="px-3 py-1 rounded border border-[#D5DCE6] opacity-50 cursor-not-allowed">
                                 Next
                             </button>
                         </div>
@@ -481,7 +481,7 @@ const ExpensesContent = () => {
                 </div>
 
                 {/* Expense Details Sidebar (4 cols on lg) */}
-                <div className="lg:col-span-4 bg-white rounded-[12px] border border-[#E5E7EB] shadow-sm p-5 flex flex-col justify-between">
+                <div className="lg:col-span-4 bg-white rounded-[12px] border border-[#D5DCE6] shadow-sm p-5 flex flex-col justify-between">
                     {selectedExpense ? (
                         <div>
                             <div className="flex items-center justify-between pb-3 border-b border-[#F3F4F6] mb-4">
@@ -501,34 +501,34 @@ const ExpensesContent = () => {
                             </div>
 
                             {/* Vendor card */}
-                            <div className="p-3.5 bg-[#F9FAFB] rounded-[8px] border border-[#E5E7EB] mb-4 text-[12px]">
+                            <div className="p-3.5 bg-[#F1F4F9] rounded-[8px] border border-[#D5DCE6] mb-4 text-[12px]">
                                 <p className="font-[700] text-[13px] text-[#111827]">{selectedExpense.vendorSupplier}</p>
-                                <p className="text-[#6B7280] mt-0.5">{selectedExpense.vendorContact}</p>
+                                <p className="text-[#4B5563] mt-0.5">{selectedExpense.vendorContact}</p>
                             </div>
 
                             {/* Details list */}
-                            <div className="p-3.5 bg-[#F9FAFB] rounded-[8px] border border-[#E5E7EB] mb-4 text-[12px] space-y-1">
-                                <p className="text-[#6B7280] text-[11px]">Warehouse & Unit</p>
+                            <div className="p-3.5 bg-[#F1F4F9] rounded-[8px] border border-[#D5DCE6] mb-4 text-[12px] space-y-1">
+                                <p className="text-[#4B5563] text-[11px]">Warehouse & Unit</p>
                                 <p className="font-[600] text-[#111827]">{selectedExpense.unitId} ({selectedExpense.warehouseName})</p>
-                                <p className="text-[#6B7280] text-[11px] pt-1">Expense Type</p>
+                                <p className="text-[#4B5563] text-[11px] pt-1">Expense Type</p>
                                 <p className="font-[600] text-[#111827]">{selectedExpense.expenseType}</p>
-                                <p className="text-[#6B7280] text-[11px] pt-1">Payment Method & Date</p>
+                                <p className="text-[#4B5563] text-[11px] pt-1">Payment Method & Date</p>
                                 <p className="font-[500] text-[#374151]">{selectedExpense.paymentMethod} • {selectedExpense.date}</p>
-                                <p className="text-[#6B7280] text-[11px] pt-1">Description</p>
+                                <p className="text-[#4B5563] text-[11px] pt-1">Description</p>
                                 <p className="font-[500] text-[#374151]">{selectedExpense.description}</p>
                             </div>
 
                             {/* Breakdown table */}
-                            <div className="border border-[#E5E7EB] rounded-[8px] p-3.5 text-[12px] space-y-2 mb-5">
-                                <div className="flex justify-between text-[#6B7280]">
+                            <div className="border border-[#D5DCE6] rounded-[8px] p-3.5 text-[12px] space-y-2 mb-5">
+                                <div className="flex justify-between text-[#4B5563]">
                                     <span>Maintenance</span>
                                     <span>{selectedExpense.maintenanceCost.toLocaleString()}</span>
                                 </div>
-                                <div className="flex justify-between text-[#6B7280]">
+                                <div className="flex justify-between text-[#4B5563]">
                                     <span>Replacement</span>
                                     <span>{selectedExpense.replacementCost.toLocaleString()}</span>
                                 </div>
-                                <div className="border-t border-[#E5E7EB] pt-2 flex justify-between font-[700] text-[14px] text-[#111827]">
+                                <div className="border-t border-[#D5DCE6] pt-2 flex justify-between font-[700] text-[14px] text-[#111827]">
                                     <span>Total Amount (LKR)</span>
                                     <span className="text-[#0955AC]">{selectedExpense.amount.toLocaleString()}</span>
                                 </div>
@@ -557,7 +557,7 @@ const ExpensesContent = () => {
                             </div>
                         </div>
                     ) : (
-                        <div className="py-20 text-center text-[#6B7280]">
+                        <div className="py-20 text-center text-[#4B5563]">
                             Select an expense to inspect details
                         </div>
                     )}
@@ -571,15 +571,15 @@ const ExpensesContent = () => {
                     onClick={() => setIsAddModalOpen(false)}
                 >
                     <div
-                        className="bg-white rounded-[12px] p-6 max-w-lg w-full shadow-2xl border border-gray-100 max-h-[90vh] overflow-y-auto"
+                        className="bg-white rounded-[12px] p-6 max-w-lg w-full shadow-2xl border border-[#E3E8EF] max-h-[90vh] overflow-y-auto"
                         onClick={(e) => e.stopPropagation()}
                     >
-                        <div className="flex items-center justify-between pb-3 border-b border-gray-100 mb-4">
+                        <div className="flex items-center justify-between pb-3 border-b border-[#E3E8EF] mb-4">
                             <h3 className="text-[18px] font-[700] text-[#111827]">Add Warehouse Expense</h3>
                             <button
                                 type="button"
                                 onClick={() => setIsAddModalOpen(false)}
-                                className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 hover:bg-gray-200"
+                                className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-gray-200"
                             >
                                 ✕
                             </button>
@@ -686,7 +686,7 @@ const ExpensesContent = () => {
                                 />
                             </div>
 
-                            <div className="mt-6 flex justify-end gap-2 pt-4 border-t border-gray-100">
+                            <div className="mt-6 flex justify-end gap-2 pt-4 border-t border-[#E3E8EF]">
                                 <button
                                     type="button"
                                     onClick={() => setIsAddModalOpen(false)}

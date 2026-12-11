@@ -173,7 +173,7 @@ const CarBookingTableTwo = ({ bookings, setBookings, statusColors }) => {
                         </div>
                     </div>
                     <div><span className="md:hidden font-bold">Plan: </span>{booking.plan}</div>
-                    <div className="text-[14px] font-[500] text-[#6B7280]">
+                    <div className="text-[14px] font-[500] text-[#4B5563]">
                         <span className="md:hidden font-bold">Date: </span>
                         <div className="flex flex-row gap-2 justify-start items-center">
                             <h1>Start</h1>

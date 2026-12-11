@@ -17,7 +17,7 @@ import car3 from "../../../assets/vendors/dashboard/icons/car3.svg";
 import proPicTwo from "../../../assets/vendors/tracking/proPic.svg";
 
 const cardCls =
-    "rounded-2xl border border-slate-200/70 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.08)]";
+    "rounded-2xl border border-[#D5DCE6] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.08)]";
 
 const INITIAL_FLEET = [
     {
@@ -129,7 +129,7 @@ const TrackingContent = () => {
                     <h1 className="figtree text-[24px] sm:text-[28px] font-[700] text-slate-900 tracking-tight">
                         Fleet Live Tracking
                     </h1>
-                    <p className="text-[13px] text-slate-500 mt-0.5">
+                    <p className="text-[13px] text-slate-600 mt-0.5">
                         Monitor active vehicle trips, driver assignments and live routes in real-time.
                     </p>
                 </div>
@@ -146,7 +146,7 @@ const TrackingContent = () => {
                     return (
                         <div key={c.label} className={`${cardCls} p-4 flex items-center justify-between gap-3`}>
                             <div>
-                                <p className="text-[12px] font-[500] text-slate-500">{c.label}</p>
+                                <p className="text-[12px] font-[500] text-slate-600">{c.label}</p>
                                 <p className="text-[24px] font-[700] text-slate-900 mt-1 leading-tight">{c.value}</p>
                             </div>
                             <div className={`size-10 rounded-xl flex items-center justify-center shrink-0 ${c.tone}`}>
@@ -166,7 +166,7 @@ const TrackingContent = () => {
                         <select
                             value={statusFilter}
                             onChange={(e) => setStatusFilter(e.target.value)}
-                            className="h-8 px-2.5 rounded-lg border border-slate-200 bg-slate-50 text-[12px] font-[600] text-slate-700"
+                            className="h-8 px-2.5 rounded-lg border border-[#D5DCE6] bg-[#F1F4F9] text-[12px] font-[600] text-slate-700"
                         >
                             <option value="All">All Status</option>
                             <option value="On Trip">On Trip</option>
@@ -176,13 +176,13 @@ const TrackingContent = () => {
                     </div>
 
                     <div className="relative">
-                        <Search className="size-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                        <Search className="size-4 text-slate-600 absolute left-3 top-1/2 -translate-y-1/2" />
                         <input
                             type="text"
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                             placeholder="Search driver, vehicle, plate..."
-                            className="w-full h-9 pl-9 pr-3 rounded-xl border border-slate-200 bg-slate-50/70 text-[13px] focus:outline-none focus:ring-2 focus:ring-[#0955AC]/30 focus:bg-white"
+                            className="w-full h-9 pl-9 pr-3 rounded-xl border border-[#D5DCE6] bg-[#F1F4F9]/70 text-[13px] focus:outline-none focus:ring-2 focus:ring-[#0955AC]/30 focus:bg-white"
                         />
                     </div>
 
@@ -196,13 +196,13 @@ const TrackingContent = () => {
                                     className={`p-3.5 rounded-xl border transition-all cursor-pointer flex items-center gap-3.5 ${
                                         active
                                             ? "border-[#0955AC] bg-blue-50/40 ring-1 ring-[#0955AC]/20"
-                                            : "border-slate-200/80 bg-white hover:border-slate-300 hover:bg-slate-50/50"
+                                            : "border-[#D5DCE6] bg-white hover:border-slate-300 hover:bg-slate-50/50"
                                     }`}
                                 >
                                     <img
                                         src={item.img}
                                         alt={item.vehicle}
-                                        className="w-16 h-12 object-cover rounded-lg bg-slate-50 border border-slate-100 shrink-0"
+                                        className="w-16 h-12 object-cover rounded-lg bg-[#F1F4F9] border border-[#E3E8EF] shrink-0"
                                     />
                                     <div className="min-w-0 flex-1">
                                         <div className="flex items-center justify-between gap-2">
@@ -212,7 +212,7 @@ const TrackingContent = () => {
                                             </span>
                                         </div>
                                         <p className="text-[12px] text-slate-600 font-[500] truncate mt-0.5">
-                                            {item.vehicle} · <span className="text-slate-500">{item.plate}</span>
+                                            {item.vehicle} · <span className="text-slate-600">{item.plate}</span>
                                         </p>
                                         <p className="text-[11px] text-[#0955AC] font-[500] truncate mt-1 flex items-center gap-1">
                                             <MapPin className="size-3 shrink-0" />
@@ -223,16 +223,16 @@ const TrackingContent = () => {
                             );
                         })}
                         {filteredFleet.length === 0 && (
-                            <p className="text-center text-slate-500 text-[13px] py-10">No matching vehicles found.</p>
+                            <p className="text-center text-slate-600 text-[13px] py-10">No matching vehicles found.</p>
                         )}
                     </div>
                 </div>
 
                 {/* Right: Map & Selected Trip Telemetry */}
                 <div className={`${cardCls} xl:col-span-7 p-5 flex flex-col gap-5`}>
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#E3E8EF]">
                         <div className="flex items-center gap-3">
-                            <img src={proPicTwo} alt={selectedVehicle.driver} className="size-11 rounded-full object-cover border border-slate-200" />
+                            <img src={proPicTwo} alt={selectedVehicle.driver} className="size-11 rounded-full object-cover border border-[#D5DCE6]" />
                             <div>
                                 <div className="flex items-center gap-2">
                                     <h2 className="text-[16px] font-[700] text-slate-900">{selectedVehicle.vehicle}</h2>
@@ -240,7 +240,7 @@ const TrackingContent = () => {
                                         {selectedVehicle.plate}
                                     </span>
                                 </div>
-                                <p className="text-[12px] text-slate-500 flex items-center gap-1.5 mt-0.5">
+                                <p className="text-[12px] text-slate-600 flex items-center gap-1.5 mt-0.5">
                                     <User className="size-3.5" /> Driver: <span className="font-[600] text-slate-700">{selectedVehicle.driver}</span>
                                 </p>
                             </div>
@@ -251,13 +251,13 @@ const TrackingContent = () => {
                     </div>
 
                     {/* Map Preview */}
-                    <div className="relative rounded-xl overflow-hidden border border-slate-200/80 bg-slate-50 h-[280px] flex items-center justify-center">
+                    <div className="relative rounded-xl overflow-hidden border border-[#D5DCE6] bg-[#F1F4F9] h-[280px] flex items-center justify-center">
                         <img src={map} alt="Live Tracking Map" className="w-full h-full object-cover" />
-                        <div className="absolute bottom-3 left-3 right-3 bg-white/95 backdrop-blur rounded-xl border border-slate-200/80 p-3 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+                        <div className="absolute bottom-3 left-3 right-3 bg-white/95 backdrop-blur rounded-xl border border-[#D5DCE6] p-3 flex flex-wrap items-center justify-between gap-3 shadow-sm">
                             <div className="flex items-center gap-2 text-[12px]">
                                 <MapPin className="size-4 text-[#0955AC]" />
                                 <span className="font-[600] text-slate-800">{selectedVehicle.pickup}</span>
-                                <span className="text-slate-500">→</span>
+                                <span className="text-slate-600">→</span>
                                 <span className="font-[600] text-slate-800">{selectedVehicle.dropoff}</span>
                             </div>
                             <span className="text-[12px] font-[700] text-[#0955AC]">Speed: {selectedVehicle.speed}</span>
@@ -266,20 +266,20 @@ const TrackingContent = () => {
 
                     {/* Telemetry Metrics */}
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                        <div className="p-3 rounded-xl bg-slate-50/80 border border-slate-100">
-                            <p className="text-[11px] text-slate-500 flex items-center gap-1"><Clock className="size-3" /> ETA</p>
+                        <div className="p-3 rounded-xl bg-[#F1F4F9]/80 border border-[#E3E8EF]">
+                            <p className="text-[11px] text-slate-600 flex items-center gap-1"><Clock className="size-3" /> ETA</p>
                             <p className="text-[15px] font-[700] text-slate-900 mt-1">{selectedVehicle.eta}</p>
                         </div>
-                        <div className="p-3 rounded-xl bg-slate-50/80 border border-slate-100">
-                            <p className="text-[11px] text-slate-500 flex items-center gap-1"><Navigation className="size-3" /> Distance</p>
+                        <div className="p-3 rounded-xl bg-[#F1F4F9]/80 border border-[#E3E8EF]">
+                            <p className="text-[11px] text-slate-600 flex items-center gap-1"><Navigation className="size-3" /> Distance</p>
                             <p className="text-[15px] font-[700] text-slate-900 mt-1">{selectedVehicle.distance}</p>
                         </div>
-                        <div className="p-3 rounded-xl bg-slate-50/80 border border-slate-100">
-                            <p className="text-[11px] text-slate-500 flex items-center gap-1"><Calendar className="size-3" /> Start</p>
+                        <div className="p-3 rounded-xl bg-[#F1F4F9]/80 border border-[#E3E8EF]">
+                            <p className="text-[11px] text-slate-600 flex items-center gap-1"><Calendar className="size-3" /> Start</p>
                             <p className="text-[13px] font-[600] text-slate-800 mt-1">{selectedVehicle.startDate}</p>
                         </div>
-                        <div className="p-3 rounded-xl bg-slate-50/80 border border-slate-100">
-                            <p className="text-[11px] text-slate-500 flex items-center gap-1"><Calendar className="size-3" /> Return</p>
+                        <div className="p-3 rounded-xl bg-[#F1F4F9]/80 border border-[#E3E8EF]">
+                            <p className="text-[11px] text-slate-600 flex items-center gap-1"><Calendar className="size-3" /> Return</p>
                             <p className="text-[13px] font-[600] text-slate-800 mt-1">{selectedVehicle.endDate}</p>
                         </div>
                     </div>

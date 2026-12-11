@@ -520,7 +520,7 @@ export default function Driver() {
             <a
               href={driverDownload(editing, kind)}
               download
-              className="px-3 py-2 rounded-lg border border-gray-200 bg-white hover:bg-gray-50"
+              className="px-3 py-2 rounded-lg border border-[#D5DCE6] bg-white hover:bg-gray-50"
             >
               Download
             </a>
@@ -531,7 +531,7 @@ export default function Driver() {
             key={`preview-${field}-${imageRefreshKey}`}
             src={previewSrc}
             alt={`${typeof label === "string" ? label : "Image"} preview`}
-            className="mt-2 h-16 w-16 object-cover rounded-md border border-gray-200"
+            className="mt-2 h-16 w-16 object-cover rounded-md border border-[#D5DCE6]"
           />
         ) : null}
         {errors[field] && (
@@ -557,7 +557,7 @@ export default function Driver() {
           href={dlHref}
           download
           title="Download"
-          className="inline-flex items-center justify-center w-8 h-8 rounded-md border border-gray-200 bg-white hover:bg-gray-50"
+          className="inline-flex items-center justify-center w-8 h-8 rounded-md border border-[#D5DCE6] bg-white hover:bg-gray-50"
         >
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4 text-[#0955AC]" aria-hidden="true">
             <path d="M3 14.5A1.5 1.5 0 014.5 13h11a1.5 1.5 0 010 3h-11A1.5 1.5 0 013 14.5z" />
@@ -580,7 +580,7 @@ export default function Driver() {
 
   return (
     <div className="flex bg-gray-100 min-h-screen">
-    <div className={`fixed inset-y-0 left-0 z-30 w-64 bg-white border-r border-gray-200 transform transition-transform duration-300 md:relative md:translate-x-0 ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
+    <div className={`fixed inset-y-0 left-0 z-30 w-64 bg-white border-r border-[#D5DCE6] transform transition-transform duration-300 md:relative md:translate-x-0 ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
         <SideMenu />
       </div>
 
@@ -641,7 +641,7 @@ export default function Driver() {
           <form
             ref={formRef}
             onSubmit={submit}
-            className="bg-white rounded-lg p-5 border border-gray-200"
+            className="bg-white rounded-lg p-5 border border-[#D5DCE6]"
           >
             {/* Approval Workflow Info */}
             <div className="mb-4 p-4 bg-blue-50 border border-blue-200 rounded-lg flex items-start gap-3">
@@ -681,7 +681,7 @@ export default function Driver() {
                 {errors.phone && <span className="text-red-600 text-xs">{errors.phone}</span>}
                 {!errors.phone && warnings.phone && <span className="text-yellow-700 text-xs">Warning: {warnings.phone}</span>}
                 {!errors.phone && !warnings.phone && form.phone && (
-                  <span className="text-gray-500 text-xs">Format: +94 77 123 4567 or 0771234567</span>
+                  <span className="text-gray-600 text-xs">Format: +94 77 123 4567 or 0771234567</span>
                 )}
               </div>
 
@@ -711,7 +711,7 @@ export default function Driver() {
                 {errors.license_no && <span className="text-red-600 text-xs">{errors.license_no}</span>}
                 {!errors.license_no && warnings.license_no && <span className="text-yellow-700 text-xs">Warning: {warnings.license_no}</span>}
                 {!errors.license_no && !warnings.license_no && form.license_no && (
-                  <span className="text-gray-500 text-xs">5-20 characters: letters, numbers, -, /, spaces</span>
+                  <span className="text-gray-600 text-xs">5-20 characters: letters, numbers, -, /, spaces</span>
                 )}
               </div>
 
@@ -764,7 +764,7 @@ export default function Driver() {
                     ))
                   }
                 </select>
-                {!form.vehicle_category && <span className="text-gray-500 text-xs">First select a vehicle category</span>}
+                {!form.vehicle_category && <span className="text-gray-600 text-xs">First select a vehicle category</span>}
                 {errors.license_type && <span className="text-red-600 text-xs">{errors.license_type}</span>}
               </div>
 
@@ -781,7 +781,7 @@ export default function Driver() {
                 {errors.vehicle_no && <span className="text-red-600 text-xs">{errors.vehicle_no}</span>}
                 {!errors.vehicle_no && warnings.vehicle_no && <span className="text-yellow-700 text-xs">Warning: {warnings.vehicle_no}</span>}
                 {!errors.vehicle_no && !warnings.vehicle_no && form.vehicle_no && (
-                  <span className="text-gray-500 text-xs">Format: Province Code + Letters/Numbers (e.g., WP ABC-1234)</span>
+                  <span className="text-gray-600 text-xs">Format: Province Code + Letters/Numbers (e.g., WP ABC-1234)</span>
                 )}
               </div> */}
 
@@ -858,7 +858,7 @@ export default function Driver() {
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-3 pt-5 border-t border-gray-200 mt-5">
+            <div className="flex items-center justify-end gap-3 pt-5 border-t border-[#D5DCE6] mt-5">
               {editing && (
                 <button
                   type="button"
@@ -966,9 +966,9 @@ export default function Driver() {
 
         {/* ==================== TABLE ==================== */}
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
-          <div className="w-full bg-white rounded-lg border border-gray-200">
+          <div className="w-full bg-white rounded-lg border border-[#D5DCE6]">
             {/* Header with chips */}
-            <div className="px-4 sm:px-5 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3 bg-white border-b border-gray-200 rounded-t-lg">
+            <div className="px-4 sm:px-5 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3 bg-white border-b border-[#D5DCE6] rounded-t-lg">
               <div className="flex items-center gap-4">
                 <div className="flex text-[#0955AC] text-[14px] font-[700]">
                   <button
@@ -1040,15 +1040,15 @@ export default function Driver() {
 
                 <tbody>
                   {loading ? (
-                    <tr><td colSpan={13} className="px-6 py-10 text-center text-gray-500">Loading…</td></tr>
+                    <tr><td colSpan={13} className="px-6 py-10 text-center text-gray-600">Loading…</td></tr>
                   ) : rows.length === 0 ? (
-                    <tr><td colSpan={13} className="px-6 py-10 text-center text-gray-500">No drivers found.</td></tr>
+                    <tr><td colSpan={13} className="px-6 py-10 text-center text-gray-600">No drivers found.</td></tr>
                   ) : (
                     rows.map((r) => {
                       const isOpen = expandedRows.has(r.id);
                       return (
                         <React.Fragment key={r.id}>
-                          <tr className="border-t border-gray-200">
+                          <tr className="border-t border-[#D5DCE6]">
                             <td className="px-4 sm:px-6 py-3 whitespace-nowrap font-medium">{r.full_name}</td>
                             <td className="px-4 sm:px-6 py-3 whitespace-nowrap">{r.phone}</td>
                             <td className="px-4 sm:px-6 py-3 whitespace-nowrap">{r.vehicle_type}</td>
@@ -1087,7 +1087,7 @@ export default function Driver() {
                               <button
                                 type="button"
                                 onClick={() => toggleExpand(r.id)}
-                                className="px-3 py-1.5 rounded-md border border-gray-200 bg-white hover:bg-gray-50 text-[13px] font-semibold"
+                                className="px-3 py-1.5 rounded-md border border-[#D5DCE6] bg-white hover:bg-gray-50 text-[13px] font-semibold"
                               >
                                 {isOpen ? "Hide" : "Details"}
                               </button>
@@ -1102,20 +1102,20 @@ export default function Driver() {
                           </tr>
 
                           {isOpen && (
-                            <tr className="border-t border-gray-100 bg-[#FAFAFA]">
+                            <tr className="border-t border-[#E3E8EF] bg-[#FAFAFA]">
                               <td colSpan={13} className="px-4 sm:px-6 py-4">
                                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                                   {/* Driver details */}
                                   {/* <div className="space-y-1">
-                                    <div className="text-xs text-gray-500">Email</div>
+                                    <div className="text-xs text-gray-600">Email</div>
                                     <div className="text-sm text-gray-900 break-words">{r.email || "—"}</div>
                                   </div>
                                   <div className="space-y-1">
-                                    <div className="text-xs text-gray-500">Address</div>
+                                    <div className="text-xs text-gray-600">Address</div>
                                     <div className="text-sm text-gray-900 whitespace-pre-line">{r.address || "—"}</div>
                                   </div> */}
                                   {/* <div className="space-y-1">
-                                    <div className="text-xs text-gray-500">Notes</div>
+                                    <div className="text-xs text-gray-600">Notes</div>
                                     <div className="text-sm text-gray-900 whitespace-pre-line">{r.notes || "—"}</div>
                                   </div> */}
 
@@ -1170,20 +1170,20 @@ export default function Driver() {
               </table>
             </div>
 
-            <div className="flex items-center justify-between px-4 sm:px-6 py-3 border-t border-gray-200 bg-gray-50 rounded-b-lg">
+            <div className="flex items-center justify-between px-4 sm:px-6 py-3 border-t border-[#D5DCE6] bg-[#F1F4F9] rounded-b-lg">
               <span className="text-sm text-[#595959]">
                 Page {meta.current_page} of {meta.last_page} • {meta.total} result(s)
               </span>
               <div className="flex items-center gap-2">
                 <button
-                  className="h-9 px-4 bg-[#F3F3F3] rounded-md border border-gray-200 disabled:opacity-40"
+                  className="h-9 px-4 bg-[#F3F3F3] rounded-md border border-[#D5DCE6] disabled:opacity-40"
                   onClick={() => fetchData(meta.current_page - 1)}
                   disabled={meta.current_page <= 1}
                 >
                   Prev
                 </button>
                 <button
-                  className="h-9 px-4 bg-[#F3F3F3] rounded-md border border-gray-200 disabled:opacity-40"
+                  className="h-9 px-4 bg-[#F3F3F3] rounded-md border border-[#D5DCE6] disabled:opacity-40"
                   onClick={() => fetchData(meta.current_page + 1)}
                   disabled={meta.current_page >= meta.last_page}
                 >
@@ -1204,12 +1204,12 @@ export default function Driver() {
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 p-4">
             <div className="bg-white rounded-xl shadow-2xl w-full max-w-lg">
               {/* Header */}
-              <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200">
+              <div className="flex items-center justify-between px-6 py-4 border-b border-[#D5DCE6]">
                 <h3 className="text-[16px] font-bold text-gray-800">Renew Driver License</h3>
                 <button
                   type="button"
                   onClick={() => { setRenewingDriverId(null); setRenewErrors({}); }}
-                  className="text-gray-500 hover:text-gray-600"
+                  className="text-gray-600 hover:text-gray-600"
                 >
                   <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
                     <path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" />
@@ -1217,9 +1217,9 @@ export default function Driver() {
                 </button>
               </div>
               {/* Driver info */}
-              <div className="px-6 py-3 bg-gray-50 border-b border-gray-100">
+              <div className="px-6 py-3 bg-[#F1F4F9] border-b border-[#E3E8EF]">
                 <p className="text-[13px] text-gray-600">Submitting renewal for: <span className="font-semibold text-gray-800">{driver.full_name}</span></p>
-                {driver.license_no && <p className="text-[12px] text-gray-500 mt-0.5">Current license: {driver.license_no} · Expires {driver.license_expiry}</p>}
+                {driver.license_no && <p className="text-[12px] text-gray-600 mt-0.5">Current license: {driver.license_no} · Expires {driver.license_expiry}</p>}
                 {driver.license_review_status === 'rejected' && (
                   <p className="text-red-600 text-[12px] mt-1 font-semibold">⚠ Previous submission was rejected. Please submit a new document.</p>
                 )}

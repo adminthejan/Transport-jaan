@@ -201,7 +201,7 @@ const CarBookingTableTwo = ({ bookings = [], setBookings, statusColors = {}, pay
                             </div>
 
                             <div
-                                className="text-[12px] sm:text-[13px] font-[500] text-[#6B7280] cursor-pointer"
+                                className="text-[12px] sm:text-[13px] font-[500] text-[#4B5563] cursor-pointer"
                                 onClick={() => handleRowClick(booking, idx)}
                             >
                                 <div className="w-fit px-2 h-[22px] bg-[#D9D9D957] border-[0.5px] border-[#0000004D] text-[10px] sm:text-[11px] text-[#00000099] flex justify-center items-center rounded-[4px]">
@@ -270,7 +270,7 @@ const CarBookingTableTwo = ({ bookings = [], setBookings, statusColors = {}, pay
                 {currentBookings.map((booking, idx) => (
                     <div
                         key={`${booking.bookingType}-${booking.rawId}`}
-                        className="bg-white rounded-lg p-4 shadow-sm border border-gray-200 cursor-pointer hover:shadow-md transition-shadow"
+                        className="bg-white rounded-lg p-4 shadow-sm border border-[#D5DCE6] cursor-pointer hover:shadow-md transition-shadow"
                         style={{ boxShadow: "2px 2px 8px #0000001A" }}
                         onClick={() => handleRowClick(booking, idx)}
                     >
@@ -298,7 +298,7 @@ const CarBookingTableTwo = ({ bookings = [], setBookings, statusColors = {}, pay
                             </div>
                         </div>
 
-                        <div className="bg-[#F9FAFB] rounded-md p-3 mb-3">
+                        <div className="bg-[#F1F4F9] rounded-md p-3 mb-3">
                             <div className="flex justify-between items-center mb-2">
                                 <span className="text-[12px] text-[#6B6B6A] flex items-center gap-1">
                                     <UnitIcon type={booking.bookingType} /> Unit:
@@ -333,7 +333,7 @@ const CarBookingTableTwo = ({ bookings = [], setBookings, statusColors = {}, pay
                             </div>
                         </div>
 
-                        <div className="flex justify-between items-center pt-3 border-t border-gray-200">
+                        <div className="flex justify-between items-center pt-3 border-t border-[#D5DCE6]">
                             <div>
                                 <div className="text-[11px] text-[#6B6B6A]">Payment</div>
                                 <div className="text-[16px] font-[700]">{formatAmount(booking.amount)}</div>
@@ -351,7 +351,7 @@ const CarBookingTableTwo = ({ bookings = [], setBookings, statusColors = {}, pay
                         </div>
 
                         {booking.status !== "Cancelled" && (
-                            <div className="mt-4 pt-4 border-t border-gray-200" onClick={(e) => e.stopPropagation()}>
+                            <div className="mt-4 pt-4 border-t border-[#D5DCE6]" onClick={(e) => e.stopPropagation()}>
                                 <button
                                     onClick={() => handleCancel(booking, startIdx + idx)}
                                     className="w-full py-2 px-3 bg-red-600 text-white rounded-lg text-[13px] font-[600] hover:bg-red-700 transition-colors flex items-center justify-center gap-2"

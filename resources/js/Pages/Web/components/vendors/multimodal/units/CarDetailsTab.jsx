@@ -157,9 +157,9 @@ const CarDetailsTab = () => (
                                 {" "}
                                 <img src={star} className="w-[16px]" />
                                 <h1 className="text-[14px] font-[400]">4.0</h1>
-                                <h1 className="text-[12px] font-[500] text-[#6B7280]">(180 Reviews)</h1>
+                                <h1 className="text-[12px] font-[500] text-[#4B5563]">(180 Reviews)</h1>
                             </div>
-                            <h1 className="text-[14px] font-[400] text-[#6B7280]">Joined 7 moths ago</h1>
+                            <h1 className="text-[14px] font-[400] text-[#4B5563]">Joined 7 moths ago</h1>
                         </div>
                     </div>
                 </div>

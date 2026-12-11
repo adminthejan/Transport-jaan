@@ -178,7 +178,7 @@ const CalendarContent = () => {
                     </span>
                     <div>
                         <h1 className="figtree text-[30px] lg:text-[34px] font-[700] text-[#0F2A52] leading-tight">Courier Operations Calendar</h1>
-                        <p className="text-[14px] text-[#6B7280] mt-1">
+                        <p className="text-[14px] text-[#4B5563] mt-1">
                             Plan pickups, monitor delivery windows, and resolve exceptions by day.
                         </p>
                     </div>
@@ -202,10 +202,10 @@ const CalendarContent = () => {
                 <KpiCard label="Active Shipments" value={calendar.summary.activeShipments} icon={CheckCircle2} tone="purple" />
             </div>
 
-            <div className="bg-white rounded-[14px] border border-[#E5E7EB] shadow-sm p-4 mb-6">
+            <div className="bg-white rounded-[14px] border border-[#D5DCE6] shadow-sm p-4 mb-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-[1fr_auto_auto_auto] gap-3 items-center">
                     <div className="h-[38px] rounded-[8px] bg-[#F3F4F6] px-3 flex items-center gap-2">
-                        <Search size={16} className="text-[#6B7280]" />
+                        <Search size={16} className="text-[#4B5563]" />
                         <input
                             type="text"
                             value={search}
@@ -223,7 +223,7 @@ const CalendarContent = () => {
                     <select
                         value={calendar.filters?.eventType || "all"}
                         onChange={(e) => applyFilters({ eventType: e.target.value })}
-                        className="h-[38px] rounded-[8px] border border-[#E5E7EB] px-3 text-[13px]"
+                        className="h-[38px] rounded-[8px] border border-[#D5DCE6] px-3 text-[13px]"
                     >
                         {(calendar.eventTypeOptions || []).map((opt) => (
                             <option key={opt.value} value={opt.value}>{opt.label}</option>
@@ -256,8 +256,8 @@ const CalendarContent = () => {
             </div>
 
             <div className="grid grid-cols-1 xl:grid-cols-[1fr_330px] gap-5">
-                <div className="bg-white rounded-[14px] border border-[#E5E7EB] shadow-sm p-4">
-                    <div className="grid grid-cols-7 gap-2 text-center text-[12px] font-[700] text-[#6B7280] mb-2">
+                <div className="bg-white rounded-[14px] border border-[#D5DCE6] shadow-sm p-4">
+                    <div className="grid grid-cols-7 gap-2 text-center text-[12px] font-[700] text-[#4B5563] mb-2">
                         <div>Sun</div>
                         <div>Mon</div>
                         <div>Tue</div>
@@ -286,7 +286,7 @@ const CalendarContent = () => {
                                             className={`min-h-[112px] rounded-[10px] border p-2 text-left transition-colors ${
                                                 active
                                                     ? "border-[#0955AC] bg-[#0955AC12]"
-                                                    : "border-[#E5E7EB] hover:bg-[#F8FAFC]"
+                                                    : "border-[#D5DCE6] hover:bg-[#F8FAFC]"
                                             } ${day.inMonth ? "" : "opacity-50"}`}
                                         >
                                             <div className="flex items-center justify-between mb-1">
@@ -299,7 +299,7 @@ const CalendarContent = () => {
                                                     </span>
                                                 )}
                                             </div>
-                                            <div className="text-[10px] text-[#6B7280] mb-1">{bucket.total} events</div>
+                                            <div className="text-[10px] text-[#4B5563] mb-1">{bucket.total} events</div>
                                             <div className="space-y-1">
                                                 {dayEvents.slice(0, 2).map((event) => (
                                                     <div key={event.id} className={`text-[10px] px-2 py-1 rounded ${toneClasses[event.tone] || "bg-[#F3F4F6] text-[#374151]"}`}>
@@ -307,7 +307,7 @@ const CalendarContent = () => {
                                                     </div>
                                                 ))}
                                                 {dayEvents.length > 2 && (
-                                                    <div className="text-[10px] text-[#6B7280]">+{dayEvents.length - 2} more</div>
+                                                    <div className="text-[10px] text-[#4B5563]">+{dayEvents.length - 2} more</div>
                                                 )}
                                             </div>
                                         </button>
@@ -319,9 +319,9 @@ const CalendarContent = () => {
                 </div>
 
                 <div className="space-y-4">
-                    <div className="bg-white rounded-[14px] border border-[#E5E7EB] shadow-sm p-4">
+                    <div className="bg-white rounded-[14px] border border-[#D5DCE6] shadow-sm p-4">
                         <h2 className="text-[18px] font-[700] mb-1">Daily Agenda</h2>
-                        <p className="text-[12px] text-[#6B7280] mb-3">{selectedDate || "Select a date"}</p>
+                        <p className="text-[12px] text-[#4B5563] mb-3">{selectedDate || "Select a date"}</p>
 
                         <div className="space-y-2 max-h-[360px] overflow-y-auto pr-1">
                             {agenda.length > 0 ? (
@@ -336,14 +336,14 @@ const CalendarContent = () => {
                                     </div>
                                 ))
                             ) : (
-                                <div className="text-[13px] text-[#6B7280] bg-[#F8FAFC] border border-[#E5E7EB] rounded-[8px] px-3 py-4">
+                                <div className="text-[13px] text-[#4B5563] bg-[#F1F4F9] border border-[#D5DCE6] rounded-[8px] px-3 py-4">
                                     No scheduled events for this date.
                                 </div>
                             )}
                         </div>
                     </div>
 
-                    <div className="bg-white rounded-[14px] border border-[#E5E7EB] shadow-sm p-4">
+                    <div className="bg-white rounded-[14px] border border-[#D5DCE6] shadow-sm p-4">
                         <div className="flex items-center gap-2 mb-3">
                             <AlertTriangle size={16} className="text-[#B91C1C]" />
                             <h2 className="text-[16px] font-[700]">Exception Queue</h2>
@@ -358,14 +358,14 @@ const CalendarContent = () => {
                                     </div>
                                 ))
                             ) : (
-                                <div className="text-[13px] text-[#6B7280] bg-[#F8FAFC] border border-[#E5E7EB] rounded-[8px] px-3 py-4">
+                                <div className="text-[13px] text-[#4B5563] bg-[#F1F4F9] border border-[#D5DCE6] rounded-[8px] px-3 py-4">
                                     No exception events in this period.
                                 </div>
                             )}
                         </div>
                     </div>
 
-                    <div className="bg-white rounded-[14px] border border-[#E5E7EB] shadow-sm p-4">
+                    <div className="bg-white rounded-[14px] border border-[#D5DCE6] shadow-sm p-4">
                         <div className="flex items-center gap-2 mb-2">
                             <Truck size={16} className="text-[#0955AC]" />
                             <h2 className="text-[16px] font-[700]">Legend</h2>

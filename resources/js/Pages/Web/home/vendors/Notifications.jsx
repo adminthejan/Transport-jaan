@@ -176,15 +176,15 @@ const NotificationsPage = () => {
           <div className="flex justify-between items-center">
             <div className="flex gap-8">
               <div>
-                <p className="text-gray-500 text-sm">Total Notifications</p>
+                <p className="text-gray-600 text-sm">Total Notifications</p>
                 <p className="text-2xl font-bold">{notifications.length}</p>
               </div>
               <div>
-                <p className="text-gray-500 text-sm">Unread</p>
+                <p className="text-gray-600 text-sm">Unread</p>
                 <p className="text-2xl font-bold text-red-600">{unreadCount}</p>
               </div>
               <div>
-                <p className="text-gray-500 text-sm">Read</p>
+                <p className="text-gray-600 text-sm">Read</p>
                 <p className="text-2xl font-bold text-green-700">
                   {notifications.length - unreadCount}
                 </p>
@@ -240,7 +240,7 @@ const NotificationsPage = () => {
           {loading ? (
             <div className="px-8 py-20 text-center">
               <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-gray-900 mx-auto mb-4"></div>
-              <p className="text-gray-500">Loading notifications...</p>
+              <p className="text-gray-600">Loading notifications...</p>
             </div>
           ) : filteredNotifications.length === 0 ? (
             <div className="px-8 py-20 text-center">
@@ -257,10 +257,10 @@ const NotificationsPage = () => {
                   d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"
                 />
               </svg>
-              <p className="text-gray-500 text-lg font-semibold">
+              <p className="text-gray-600 text-lg font-semibold">
                 {filter === "all" ? "No notifications yet" : `No ${filter} notifications`}
               </p>
-              <p className="text-gray-500 text-sm mt-2">
+              <p className="text-gray-600 text-sm mt-2">
                 {filter === "all"
                   ? "When you receive notifications, they will appear here"
                   : `You don't have any ${filter} notifications at the moment`}
@@ -289,16 +289,16 @@ const NotificationsPage = () => {
                             {notification.message}
                           </p>
                           {notification.vehicle_name && (
-                            <p className="text-sm text-gray-500 mt-1">
+                            <p className="text-sm text-gray-600 mt-1">
                               Vehicle: {notification.vehicle_name}
                             </p>
                           )}
                           {notification.client_name && (
-                            <p className="text-sm text-gray-500 mt-1">
+                            <p className="text-sm text-gray-600 mt-1">
                               Client: {notification.client_name}
                             </p>
                           )}
-                          <p className="text-xs text-gray-500 mt-2">
+                          <p className="text-xs text-gray-600 mt-2">
                             {notification.created_at}
                           </p>
                         </div>

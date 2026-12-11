@@ -119,7 +119,7 @@ const UserDropdown = ({ settingsRoute }) => {
 
       {isOpen && (
         <div
-          className="fixed w-[200px] bg-white rounded-lg shadow-lg border border-gray-200 py-2 z-[9999]"
+          className="fixed w-[200px] bg-white rounded-lg shadow-lg border border-[#D5DCE6] py-2 z-[9999]"
           style={{ top: dropdownPos.top, right: dropdownPos.right }}
         >
           <button

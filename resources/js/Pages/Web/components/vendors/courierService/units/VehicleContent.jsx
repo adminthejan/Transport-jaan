@@ -60,7 +60,7 @@ const VehicleContent = () => {
             <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
                 <div>
                     <h1 className="figtree text-[34px] font-[700]">My Vehicles</h1>
-                    <p className="text-[14px] text-[#6B7280] mt-1">
+                    <p className="text-[14px] text-[#4B5563] mt-1">
                         Delivery vehicles registered to your courier fleet.
                     </p>
                 </div>
@@ -77,7 +77,7 @@ const VehicleContent = () => {
             {vehicles.length === 0 ? (
                 <div className="bg-white rounded-[10px] p-10 mt-6 text-center" style={{ boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08)" }}>
                     <p className="text-[15px] text-[#374151] font-[600]">No vehicles registered yet.</p>
-                    <p className="text-[13px] text-[#6B7280] mt-1">
+                    <p className="text-[13px] text-[#4B5563] mt-1">
                         Add a delivery vehicle to start accepting courier assignments for it.
                     </p>
                     <button
@@ -104,7 +104,7 @@ const VehicleContent = () => {
                                         <h2 className="text-[17px] font-[700]">
                                             {vehicle.brand || "Unnamed"} {vehicle.model || ""}
                                         </h2>
-                                        <p className="text-[12px] text-[#6B7280]">
+                                        <p className="text-[12px] text-[#4B5563]">
                                             {vehicle.vehicle_type || "Vehicle"} • {vehicle.registration_number || "No plate number"}
                                         </p>
                                     </div>
@@ -114,10 +114,10 @@ const VehicleContent = () => {
                                 </div>
 
                                 <div className="grid grid-cols-2 gap-2 mt-3 text-[12px] text-[#374151]">
-                                    <p><span className="text-[#6B7280]">Base:</span> {vehicle.base_location || "-"}</p>
-                                    <p><span className="text-[#6B7280]">Areas:</span> {vehicle.service_areas || "-"}</p>
-                                    <p><span className="text-[#6B7280]">Capacity:</span> {vehicle.capacity_kg ? `${vehicle.capacity_kg} kg` : "-"}</p>
-                                    <p><span className="text-[#6B7280]">Volume:</span> {vehicle.volume_cbm ? `${vehicle.volume_cbm} m³` : "-"}</p>
+                                    <p><span className="text-[#4B5563]">Base:</span> {vehicle.base_location || "-"}</p>
+                                    <p><span className="text-[#4B5563]">Areas:</span> {vehicle.service_areas || "-"}</p>
+                                    <p><span className="text-[#4B5563]">Capacity:</span> {vehicle.capacity_kg ? `${vehicle.capacity_kg} kg` : "-"}</p>
+                                    <p><span className="text-[#4B5563]">Volume:</span> {vehicle.volume_cbm ? `${vehicle.volume_cbm} m³` : "-"}</p>
                                 </div>
 
                                 <div className="flex flex-wrap gap-2 mt-3">
@@ -143,7 +143,7 @@ const VehicleContent = () => {
                                     )}
                                 </div>
 
-                                <div className="mt-3 pt-3 border-t border-[#E5E7EB] flex items-center justify-between">
+                                <div className="mt-3 pt-3 border-t border-[#D5DCE6] flex items-center justify-between">
                                     <p className="text-[13px] font-[700] text-[#0955AC]">
                                         {pricePerKm ? `LKR ${pricePerKm}/km` : "No per-km rate set"}
                                         {baseFee ? ` + ${baseFee} base` : ""}

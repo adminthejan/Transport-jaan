@@ -960,7 +960,7 @@ const EditUnit = () => {
                     <option value="per_cbm">Per CBM</option>
                     <option value="flat_rate">Flat rate</option>
                   </select>
-                  <p className="text-[12px] text-gray-500">How customers search for and are priced on this listing.</p>
+                  <p className="text-[12px] text-gray-600">How customers search for and are priced on this listing.</p>
                 </div>
 
                 <div className="space-y-2">
@@ -977,7 +977,7 @@ const EditUnit = () => {
                       max="60"
                       className="w-full border border-[#D1D5DB] rounded-[6px] px-4 py-3 focus:ring-2 focus:ring-[#0955AC] focus:border-[#0955AC] bg-white text-[14px]"
                     />
-                    <span className="text-gray-500">to</span>
+                    <span className="text-gray-600">to</span>
                     <input
                       type="number"
                       name="temperature_max_c"
@@ -990,7 +990,7 @@ const EditUnit = () => {
                       className="w-full border border-[#D1D5DB] rounded-[6px] px-4 py-3 focus:ring-2 focus:ring-[#0955AC] focus:border-[#0955AC] bg-white text-[14px]"
                     />
                   </div>
-                  <p className="text-[12px] text-gray-500">Leave empty for ambient storage (no temperature control).</p>
+                  <p className="text-[12px] text-gray-600">Leave empty for ambient storage (no temperature control).</p>
                 </div>
 
                 <div className="space-y-2 col-span-full">
@@ -1102,7 +1102,7 @@ const EditUnit = () => {
                     <input id="temp_max_c" type="number" name="temp_max_c" min="-100" max="60" step="0.1"
                       className="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                       value={form.temp_max_c} onChange={handleChange} placeholder="e.g. -18" />
-                    <p className="text-xs text-gray-500">Range the facility can hold. Leave both blank for ambient (not temperature controlled).</p>
+                    <p className="text-xs text-gray-600">Range the facility can hold. Leave both blank for ambient (not temperature controlled).</p>
                     {errors.temp_max_c && <div className="text-[#DC2626] text-[12px] mt-1">{errors.temp_max_c}</div>}
                   </div>
               </div>
@@ -1155,7 +1155,7 @@ const EditUnit = () => {
               </div>
 
               {/* Detailed Pricing Section */}
-              <div className="mt-8 p-6 bg-gray-50 rounded-lg border border-gray-200">
+              <div className="mt-8 p-6 bg-[#F1F4F9] rounded-lg border border-[#D5DCE6]">
                 <h3 className="text-lg font-semibold text-gray-900 mb-4">Detailed Pricing</h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">
@@ -1188,7 +1188,7 @@ const EditUnit = () => {
                       onChange={handleChange}
                       placeholder="0.00"
                     />
-                    <p className="text-xs text-gray-500">If set, clients are charged booked sq ft &times; this rate. Leave blank to pro-rate the monthly rate by share of total area.</p>
+                    <p className="text-xs text-gray-600">If set, clients are charged booked sq ft &times; this rate. Leave blank to pro-rate the monthly rate by share of total area.</p>
                     {errors.rate_per_sqft && <div className="text-red-600 text-sm mt-1">{errors.rate_per_sqft}</div>}
                   </div>
 
@@ -1243,12 +1243,12 @@ const EditUnit = () => {
 
                   <div className="space-y-2 sm:col-span-2">
                     <label className="block text-[14px] font-medium text-gray-700">Services offered on this listing</label>
-                    <p className="text-[12px] text-gray-500 mb-2">
+                    <p className="text-[12px] text-gray-600 mb-2">
                       What clients can book on top of storage. Shown to clients as a separate "Services" filter from Warehouse Type.
                     </p>
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                       {warehouseServices.map((service) => (
-                        <label key={service.value} className="flex items-center gap-2 border border-gray-200 rounded-lg px-3 py-2">
+                        <label key={service.value} className="flex items-center gap-2 border border-[#D5DCE6] rounded-lg px-3 py-2">
                           <input
                             type="checkbox"
                             checked={form.services.includes(service.value)}
@@ -1382,7 +1382,7 @@ const EditUnit = () => {
                 {existingTermsPdf && !removeTermsPdf && (
                   <div className="space-y-2">
                     <label className="block text-[14px] font-medium text-gray-700">Current Terms PDF</label>
-                    <div className="border rounded-lg p-4 bg-gray-50">
+                    <div className="border rounded-lg p-4 bg-[#F1F4F9]">
                       <div className="flex items-center justify-between">
                         <span className="text-sm text-gray-700">Terms & Conditions PDF</span>
                         <div className="flex gap-2">
@@ -1459,7 +1459,7 @@ const EditUnit = () => {
                   <label className="block text-[14px] font-medium text-gray-700">Add New Warehouse Images</label>
                   <div className="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-lg hover:border-blue-500 transition-colors duration-150">
                     <div className="space-y-1 text-center">
-                      <svg className="mx-auto h-12 w-12 text-gray-500" stroke="currentColor" fill="none" viewBox="0 0 48 48" aria-hidden="true">
+                      <svg className="mx-auto h-12 w-12 text-gray-600" stroke="currentColor" fill="none" viewBox="0 0 48 48" aria-hidden="true">
                         <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
                       <div className="flex text-sm text-gray-600">
@@ -1469,7 +1469,7 @@ const EditUnit = () => {
                         </label>
                         <p className="pl-1">or drag and drop</p>
                       </div>
-                      <p className="text-xs text-gray-500">PNG, JPG, GIF, WebP, SVG up to 10MB each (max 20 images total)</p>
+                      <p className="text-xs text-gray-600">PNG, JPG, GIF, WebP, SVG up to 10MB each (max 20 images total)</p>
                     </div>
                   </div>
                   {errors.images && <div className="text-[#DC2626] text-[12px] mt-1">{errors.images}</div>}
@@ -1498,9 +1498,9 @@ const EditUnit = () => {
                         {existingDocuments.map((docUrl, idx) => {
                           const isRemoved = originalDocumentPaths[idx] && documentsToRemove.includes(originalDocumentPaths[idx]);
                           return (
-                            <div key={docUrl} className={`flex items-center justify-between p-2 border rounded ${isRemoved ? 'bg-red-50 border-red-200' : 'bg-gray-50'}`}>
+                            <div key={docUrl} className={`flex items-center justify-between p-2 border rounded ${isRemoved ? 'bg-red-50 border-red-200' : 'bg-[#F1F4F9]'}`}>
                               <div className="flex items-center">
-                                <svg className="w-5 h-5 text-gray-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <svg className="w-5 h-5 text-gray-600 mr-2" fill="currentColor" viewBox="0 0 20 20">
                                   <path fillRule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clipRule="evenodd"></path>
                                 </svg>
                                 <span className="text-sm text-gray-700">Document {idx + 1}</span>
@@ -1524,7 +1524,7 @@ const EditUnit = () => {
                   <label className="block text-[14px] font-medium text-gray-700">Add New Legal Documents</label>
                   <div className="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-lg hover:border-blue-500 transition-colors duration-150">
                     <div className="space-y-1 text-center">
-                      <svg className="mx-auto h-12 w-12 text-gray-500" stroke="currentColor" fill="none" viewBox="0 0 48 48" aria-hidden="true">
+                      <svg className="mx-auto h-12 w-12 text-gray-600" stroke="currentColor" fill="none" viewBox="0 0 48 48" aria-hidden="true">
                         <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
                       <div className="flex text-sm text-gray-600">
@@ -1534,7 +1534,7 @@ const EditUnit = () => {
                         </label>
                         <p className="pl-1">or drag and drop</p>
                       </div>
-                      <p className="text-xs text-gray-500">PDF, DOC, DOCX, TXT up to 10MB each (max 20 files total)</p>
+                      <p className="text-xs text-gray-600">PDF, DOC, DOCX, TXT up to 10MB each (max 20 files total)</p>
                     </div>
                   </div>
 
@@ -1557,7 +1557,7 @@ const EditUnit = () => {
             </section>
 
             {/* Form Actions */}
-            <div className="flex items-center justify-end gap-4 pt-6 border-t border-gray-200">
+            <div className="flex items-center justify-end gap-4 pt-6 border-t border-[#D5DCE6]">
               <button type="button" className="px-6 py-2.5 border border-gray-300 text-gray-700 font-[700] figtree rounded-lg focus:outline-none" onClick={() => (window.location.href = '/vendors/warehouse/units')}>
                 Cancel
               </button>
@@ -1587,7 +1587,7 @@ const EditUnit = () => {
                   setShowSuccessModal(false);
                   window.location.href = '/vendors/warehouse/units';
                 }}
-                className="absolute top-4 right-4 text-gray-500 hover:text-gray-700 text-2xl"
+                className="absolute top-4 right-4 text-gray-600 hover:text-gray-700 text-2xl"
                 aria-label="Close"
               >
                 ✕
@@ -1621,7 +1621,7 @@ const EditUnit = () => {
             <div className="figtree text-[#222222] text-[16px] font-[400] bg-white rounded-[20px] p-8 w-[643px] max-w-[90%] shadow-lg flex flex-col items-start relative">
               <button
                 onClick={() => setShowErrorModal(false)}
-                className="absolute top-4 right-4 text-gray-500 hover:text-gray-700 text-2xl"
+                className="absolute top-4 right-4 text-gray-600 hover:text-gray-700 text-2xl"
                 aria-label="Close"
               >
                 ✕
@@ -1655,7 +1655,7 @@ const EditUnit = () => {
             <div className="figtree text-[#222222] text-[16px] font-[400] bg-white rounded-[20px] p-8 w-[643px] max-w-[90%] shadow-lg flex flex-col items-center relative">
               <button
                 onClick={() => setShowConfirmModal(false)}
-                className="absolute top-4 right-4 text-gray-500 hover:text-gray-700 text-2xl"
+                className="absolute top-4 right-4 text-gray-600 hover:text-gray-700 text-2xl"
                 aria-label="Close"
               >
                 ✕

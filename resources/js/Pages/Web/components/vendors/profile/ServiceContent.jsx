@@ -105,7 +105,7 @@ const ServiceContent = ({ activeService, activeMode, services, landVehicles = []
                 </h2>
 
                 {vehicles.length === 0 ? (
-                    <div className='bg-gray-50 border border-gray-200 rounded-lg px-6 py-8 text-center'>
+                    <div className='bg-[#F1F4F9] border border-[#D5DCE6] rounded-lg px-6 py-8 text-center'>
                         <p className='text-gray-600'>No {activeMode.toLowerCase()} vehicles available.</p>
                     </div>
                 ) : (
@@ -204,12 +204,12 @@ const ServiceContent = ({ activeService, activeMode, services, landVehicles = []
                     Ticket Booking Services
                 </h2>
 
-                <div className='bg-gray-50 border border-gray-200 rounded-lg px-6 py-8 text-center'>
+                <div className='bg-[#F1F4F9] border border-[#D5DCE6] rounded-lg px-6 py-8 text-center'>
                     <div className='text-center mb-2'>
                         <div className='text-3xl mb-2'>ℹ️</div>
                         <h3 className='font-bold text-lg text-[#0955AC]'>No Service Available</h3>
                     </div>
-                    <p className='text-sm text-gray-500 mt-2'>This service is not available for this vendor profile right now.</p>
+                    <p className='text-sm text-gray-600 mt-2'>This service is not available for this vendor profile right now.</p>
                 </div>
             </div>
         );
@@ -224,7 +224,7 @@ const ServiceContent = ({ activeService, activeMode, services, landVehicles = []
                 </h2>
 
                 {warehouseUnits.length === 0 ? (
-                    <div className='bg-gray-50 border border-gray-200 rounded-lg px-6 py-8 text-center'>
+                    <div className='bg-[#F1F4F9] border border-[#D5DCE6] rounded-lg px-6 py-8 text-center'>
                         <p className='text-gray-600'>No warehouse units available.</p>
                     </div>
                 ) : (
@@ -243,7 +243,7 @@ const ServiceContent = ({ activeService, activeMode, services, landVehicles = []
                                             className='w-full h-full object-contain'
                                         />
                                     ) : (
-                                        <div className='w-full h-full flex items-center justify-center text-center text-gray-500'>
+                                        <div className='w-full h-full flex items-center justify-center text-center text-gray-600'>
                                             <div>
                                                 <div className='text-4xl mb-1'>🏢</div>
                                                 <div className='text-xs'>No Image</div>
@@ -334,16 +334,16 @@ const ServiceContent = ({ activeService, activeMode, services, landVehicles = []
                 </h2>
 
                 {flightSchedules.length === 0 ? (
-                    <div className='bg-gray-50 border border-gray-200 rounded-lg px-6 py-8 text-center'>
+                    <div className='bg-[#F1F4F9] border border-[#D5DCE6] rounded-lg px-6 py-8 text-center'>
                         <p className='text-gray-600'>No flight schedules available.</p>
-                        <p className='text-sm text-gray-500 mt-2'>This vendor offers aviation services but flight schedules are not yet configured.</p>
+                        <p className='text-sm text-gray-600 mt-2'>This vendor offers aviation services but flight schedules are not yet configured.</p>
                     </div>
                 ) : (
                     <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'>
                         {flightSchedules.map((flight, index) => (
                             <div
                                 key={index}
-                                className='bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-lg transition-shadow p-6'
+                                className='bg-white border border-[#D5DCE6] rounded-lg overflow-hidden hover:shadow-lg transition-shadow p-6'
                             >
                                 <div className='text-center mb-4'>
                                     <div className='text-4xl mb-2'>✈️</div>
@@ -374,16 +374,16 @@ const ServiceContent = ({ activeService, activeMode, services, landVehicles = []
                 </h2>
 
                 {trainSchedules.length === 0 ? (
-                    <div className='bg-gray-50 border border-gray-200 rounded-lg px-6 py-8 text-center'>
+                    <div className='bg-[#F1F4F9] border border-[#D5DCE6] rounded-lg px-6 py-8 text-center'>
                         <p className='text-gray-600'>No train schedules available.</p>
-                        <p className='text-sm text-gray-500 mt-2'>This vendor offers railway services but train schedules are not yet configured.</p>
+                        <p className='text-sm text-gray-600 mt-2'>This vendor offers railway services but train schedules are not yet configured.</p>
                     </div>
                 ) : (
                     <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'>
                         {trainSchedules.map((train, index) => (
                             <div
                                 key={index}
-                                className='bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-lg transition-shadow p-6'
+                                className='bg-white border border-[#D5DCE6] rounded-lg overflow-hidden hover:shadow-lg transition-shadow p-6'
                             >
                                 <div className='text-center mb-4'>
                                     <div className='text-4xl mb-2'>🚂</div>
@@ -413,12 +413,12 @@ const ServiceContent = ({ activeService, activeMode, services, landVehicles = []
                     Freight Services
                 </h2>
 
-                <div className='bg-gray-50 border border-gray-200 rounded-lg px-6 py-8 text-center'>
+                <div className='bg-[#F1F4F9] border border-[#D5DCE6] rounded-lg px-6 py-8 text-center'>
                     <div className='text-center mb-2'>
                         <div className='text-3xl mb-2'>ℹ️</div>
                         <h3 className='font-bold text-lg text-[#0955AC]'>No Service Available</h3>
                     </div>
-                    <p className='text-sm text-gray-500 mt-2'>This service is not available for this vendor profile right now.</p>
+                    <p className='text-sm text-gray-600 mt-2'>This service is not available for this vendor profile right now.</p>
                 </div>
             </div>
         );
@@ -432,9 +432,9 @@ const ServiceContent = ({ activeService, activeMode, services, landVehicles = []
                     Waterborne Transport Services
                 </h2>
 
-                <div className='bg-gray-50 border border-gray-200 rounded-lg px-6 py-8 text-center'>
+                <div className='bg-[#F1F4F9] border border-[#D5DCE6] rounded-lg px-6 py-8 text-center'>
                     <p className='text-gray-600'>Waterborne transport services available.</p>
-                    <p className='text-sm text-gray-500 mt-2'>Cruise line and private yacht/boat services offered by this vendor.</p>
+                    <p className='text-sm text-gray-600 mt-2'>Cruise line and private yacht/boat services offered by this vendor.</p>
                     <div className='mt-4'>
                         <button className='bg-[#0A55AC] text-white px-4 py-2 rounded hover:bg-[#0a4b97] transition text-sm'>
                             Contact for Details
@@ -454,19 +454,19 @@ const ServiceContent = ({ activeService, activeMode, services, landVehicles = []
                 </h2>
 
                 {courierServices.length === 0 ? (
-                    <div className='bg-gray-50 border border-gray-200 rounded-lg px-6 py-8 text-center'>
+                    <div className='bg-[#F1F4F9] border border-[#D5DCE6] rounded-lg px-6 py-8 text-center'>
                         <div className='text-center mb-2'>
                             <div className='text-3xl mb-2'>ℹ️</div>
                             <h3 className='font-bold text-lg text-[#0955AC]'>No Service Available</h3>
                         </div>
-                        <p className='text-sm text-gray-500 mt-2'>This service is not available for this vendor profile right now.</p>
+                        <p className='text-sm text-gray-600 mt-2'>This service is not available for this vendor profile right now.</p>
                     </div>
                 ) : (
                     <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'>
                         {courierServices.map((service, index) => (
                             <div
                                 key={index}
-                                className='bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-lg transition-shadow p-6'
+                                className='bg-white border border-[#D5DCE6] rounded-lg overflow-hidden hover:shadow-lg transition-shadow p-6'
                             >
                                 <div className='text-center mb-4'>
                                     <div className='text-4xl mb-2'>📦</div>

@@ -309,7 +309,7 @@ const SideMenu = () => {
                 
 
                 {/* Logout – fixed bottom
-        <div className="flex-shrink-0 mt-2 pt-4 border-t border-gray-200 w-full">
+        <div className="flex-shrink-0 mt-2 pt-4 border-t border-[#D5DCE6] w-full">
           <div
             className="figtree flex items-center gap-5 text-[18px] font-[500] text-[#00000066] px-3 py-2.5 hover:bg-[#FEF2F2] hover:text-[#DC2626] rounded-lg w-full transition-all duration-200 group cursor-pointer"
             onClick={() => (window.location.href = "/logout")}

@@ -262,7 +262,7 @@ const CarBookingTable = ({ data = [], loading = false }) => {
                                 </div>
                             </div>
                             <div>{row.term}</div>
-                            <div className="text-[14px] font-[500] text-[#6B7280] space-y-2">
+                            <div className="text-[14px] font-[500] text-[#4B5563] space-y-2">
                                 <div className="flex flex-row gap-2 justify-start items-center">
                                     <h1>Start</h1>
                                     <div className="w-[90px] h-[19px] border-[0.5px] bg-[#D9D9D957] border-[#0000004D] text-[10px] font-[500] text-[#00000099] flex justify-center items-center rounded-[4px]">
@@ -335,7 +335,7 @@ const CarBookingTable = ({ data = [], loading = false }) => {
                             <span className="font-[600]">Term</span>
                             <span className="text-gray-600">{row.term}</span>
                         </div>
-                        <div className="space-y-1 text-[#6B7280]">
+                        <div className="space-y-1 text-[#4B5563]">
                             <div className="flex justify-between items-center">
                                 <span className="font-[600] text-black">Start</span>
                                 <div className="w-[90px] h-[19px] border-[0.5px] bg-[#D9D9D957] border-[#0000004D] text-[10px] font-[500] text-[#00000099] flex justify-center items-center rounded-[4px]">

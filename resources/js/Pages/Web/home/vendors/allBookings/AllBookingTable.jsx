@@ -61,7 +61,7 @@ const AllBookingTable = ({ bookings, rows }) => {
 
     if (tableData.length === 0) {
         return (
-            <div className="py-12 w-full flex flex-col items-center justify-center text-slate-500">
+            <div className="py-12 w-full flex flex-col items-center justify-center text-slate-600">
                 <p className="text-[15px] font-[600] text-slate-600">No bookings found</p>
                 <p className="text-[12px] mt-0.5">Try adjusting your filters</p>
             </div>
@@ -74,7 +74,7 @@ const AllBookingTable = ({ bookings, rows }) => {
             <div className="hidden md:block overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                     <thead>
-                        <tr className="border-y border-slate-100 bg-slate-50/80 text-[11px] font-[600] text-slate-500 uppercase tracking-wider">
+                        <tr className="border-y border-[#E3E8EF] bg-[#F1F4F9]/80 text-[11px] font-[600] text-slate-600 uppercase tracking-wider">
                             <th className="py-3 px-3">Booking ID</th>
                             <th className="py-3 px-3">Booking Date</th>
                             <th className="py-3 px-3">Client Name</th>
@@ -88,10 +88,10 @@ const AllBookingTable = ({ bookings, rows }) => {
                         {tableData.map((row, index) => (
                             <tr key={index} className="hover:bg-slate-50/70 transition-colors">
                                 <td className="py-3.5 px-3 font-[600] text-[#0955AC] whitespace-nowrap">{row.id}</td>
-                                <td className="py-3.5 px-3 text-slate-500 whitespace-nowrap">{row.date}</td>
+                                <td className="py-3.5 px-3 text-slate-600 whitespace-nowrap">{row.date}</td>
                                 <td className="py-3.5 px-3 font-[500] text-slate-800 whitespace-nowrap">{row.customer}</td>
                                 <td className="py-3.5 px-3 text-slate-700 font-[500] whitespace-nowrap">{row.transport}</td>
-                                <td className="py-3.5 px-3 text-[12px] text-slate-500 whitespace-nowrap">
+                                <td className="py-3.5 px-3 text-[12px] text-slate-600 whitespace-nowrap">
                                     <div>Start: <span className="font-[600] text-slate-700">{row.startDate}</span></div>
                                     <div>End: <span className="font-[600] text-slate-700">{row.endDate}</span></div>
                                 </td>
@@ -114,17 +114,17 @@ const AllBookingTable = ({ bookings, rows }) => {
             {/* Mobile View */}
             <div className="md:hidden space-y-3">
                 {tableData.map((row, index) => (
-                    <div key={index} className="rounded-xl border border-slate-200 bg-slate-50/50 p-4 text-[13px] space-y-2">
+                    <div key={index} className="rounded-xl border border-[#D5DCE6] bg-[#F1F4F9]/50 p-4 text-[13px] space-y-2">
                         <div className="flex justify-between items-center">
                             <span className="font-[700] text-[#0955AC]">{row.id}</span>
                             <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-[600] border capitalize ${statusBadge(row.status)}`}>
                                 {row.status}
                             </span>
                         </div>
-                        <div className="flex justify-between"><span className="text-slate-500">Client</span><span className="font-[600]">{row.customer}</span></div>
-                        <div className="flex justify-between"><span className="text-slate-500">Service</span><span className="font-[500]">{row.transport}</span></div>
-                        <div className="flex justify-between"><span className="text-slate-500">Dates</span><span className="text-[12px]">{row.startDate} → {row.endDate}</span></div>
-                        <div className="flex justify-between items-center pt-2 border-t border-slate-200/70">
+                        <div className="flex justify-between"><span className="text-slate-600">Client</span><span className="font-[600]">{row.customer}</span></div>
+                        <div className="flex justify-between"><span className="text-slate-600">Service</span><span className="font-[500]">{row.transport}</span></div>
+                        <div className="flex justify-between"><span className="text-slate-600">Dates</span><span className="text-[12px]">{row.startDate} → {row.endDate}</span></div>
+                        <div className="flex justify-between items-center pt-2 border-t border-[#D5DCE6]">
                             <span className="font-[700] text-slate-900">{row.price}</span>
                             <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-[600] border capitalize ${paymentBadge(row.paymentStatus)}`}>
                                 {row.paymentStatus}

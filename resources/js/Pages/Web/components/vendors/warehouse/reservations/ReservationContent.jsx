@@ -766,7 +766,7 @@ const ReservationContent = () => {
                                         </div>
 
                                         {/* Mobile Actions */}
-                                        <div className="mt-3 pt-3 border-t border-gray-200" onClick={(e) => e.stopPropagation()}>
+                                        <div className="mt-3 pt-3 border-t border-[#D5DCE6]" onClick={(e) => e.stopPropagation()}>
                                             {!["cancelled", "expired"].includes(reservation.status?.toLowerCase()) && (
                                                 <button
                                                     onClick={(e) => openCancelModal(reservation, e)}
@@ -1094,7 +1094,7 @@ const ReservationContent = () => {
                                             <label className="text-[12px] font-[500] text-[#6B6B6A]">
                                                 Cancellation Reason
                                             </label>
-                                            <div className="text-[14px] font-[600] bg-gray-50 p-3 rounded">
+                                            <div className="text-[14px] font-[600] bg-[#F1F4F9] p-3 rounded">
                                                 {selectedReservation.cancellation_reason}
                                             </div>
                                         </div>
@@ -1193,7 +1193,7 @@ const ReservationContent = () => {
                             </div>
 
                             {/* Reservation Details */}
-                            <div className="bg-gray-50 rounded-lg p-4 space-y-2">
+                            <div className="bg-[#F1F4F9] rounded-lg p-4 space-y-2">
                                 <div className="flex justify-between text-[13px]">
                                     <span className="text-gray-600">Client:</span>
                                     <span className="font-[600]">{reservationToCancel.company_name}</span>
@@ -1220,18 +1220,18 @@ const ReservationContent = () => {
                                 <textarea
                                     value={cancellationReason}
                                     onChange={(e) => setCancellationReason(e.target.value)}
-                                    className="w-full p-3 bg-white border-2 border-gray-200 rounded-lg outline-none focus:border-red-400 transition-colors resize-none"
+                                    className="w-full p-3 bg-white border-2 border-[#D5DCE6] rounded-lg outline-none focus:border-red-400 transition-colors resize-none"
                                     rows="4"
                                     placeholder="Please provide a detailed reason for cancelling this reservation (minimum 10 characters)..."
                                 />
-                                <p className="text-[12px] text-gray-500 mt-1">
+                                <p className="text-[12px] text-gray-600 mt-1">
                                     {cancellationReason.length} / 10 minimum characters
                                 </p>
                             </div>
                         </div>
 
                         {/* Modal Footer */}
-                        <div className="px-6 py-4 bg-gray-50 rounded-b-lg flex justify-end gap-3">
+                        <div className="px-6 py-4 bg-[#F1F4F9] rounded-b-lg flex justify-end gap-3">
                             <button
                                 onClick={closeCancelModal}
                                 className="px-5 py-2 bg-white border-2 border-gray-300 hover:bg-gray-50 rounded-lg text-[14px] font-[600] text-gray-700 transition-colors"
@@ -1304,7 +1304,7 @@ const ReservationContent = () => {
                             </div>
 
                             {/* Reservation Details */}
-                            <div className="bg-gray-50 rounded-lg p-4 space-y-3">
+                            <div className="bg-[#F1F4F9] rounded-lg p-4 space-y-3">
                                 <h3 className="text-[14px] font-[700] text-gray-800 border-b pb-2">Reservation Details</h3>
 
                                 <div className="grid grid-cols-2 gap-3">
@@ -1346,7 +1346,7 @@ const ReservationContent = () => {
                             {cancellationToView.cancellation_reason && (
                                 <div>
                                     <h3 className="text-[14px] font-[700] text-gray-800 mb-2">Cancellation Reason</h3>
-                                    <div className="bg-gray-50 border border-gray-200 rounded-lg p-4">
+                                    <div className="bg-[#F1F4F9] border border-[#D5DCE6] rounded-lg p-4">
                                         <p className="text-[14px] text-gray-700 whitespace-pre-wrap">
                                             {cancellationToView.cancellation_reason}
                                         </p>
@@ -1377,7 +1377,7 @@ const ReservationContent = () => {
                         </div>
 
                         {/* Modal Footer */}
-                        <div className="px-6 py-4 bg-gray-50 rounded-b-lg flex justify-end">
+                        <div className="px-6 py-4 bg-[#F1F4F9] rounded-b-lg flex justify-end">
                             <button
                                 onClick={closeViewCancellationModal}
                                 className="px-6 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-lg text-[14px] font-[600] transition-colors"

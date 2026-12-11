@@ -330,7 +330,7 @@ const TrackingContent = () => {
                     </span>
                     <div>
                         <h1 className="figtree text-[30px] lg:text-[34px] font-[700] text-[#0F2A52] leading-tight">Courier Tracking</h1>
-                        <p className="text-[14px] text-[#6B7280] mt-1">
+                        <p className="text-[14px] text-[#4B5563] mt-1">
                             Real-time shipment monitoring, SLA risk detection, and exception operations.
                         </p>
                     </div>
@@ -343,7 +343,7 @@ const TrackingContent = () => {
                 ))}
             </div>
 
-            <div className="bg-white rounded-[14px] border border-[#E5E7EB] shadow-sm p-4 mt-6">
+            <div className="bg-white rounded-[14px] border border-[#D5DCE6] shadow-sm p-4 mt-6">
                 <div className="flex flex-wrap items-center gap-2 mb-4">
                     <button
                         type="button"
@@ -383,7 +383,7 @@ const TrackingContent = () => {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-10 gap-2 mb-4">
                     <div className="xl:col-span-2 h-[38px] rounded-[8px] bg-[#F3F4F6] px-3 flex items-center gap-2">
-                        <Search size={16} className="text-[#6B7280]" />
+                        <Search size={16} className="text-[#4B5563]" />
                         <input
                             type="text"
                             value={filters.q}
@@ -393,38 +393,38 @@ const TrackingContent = () => {
                         />
                     </div>
 
-                    <select value={filters.category} onChange={(e) => setFilters((prev) => ({ ...prev, category: e.target.value }))} className="h-[38px] rounded-[8px] border border-[#E5E7EB] px-3 text-[13px]">
+                    <select value={filters.category} onChange={(e) => setFilters((prev) => ({ ...prev, category: e.target.value }))} className="h-[38px] rounded-[8px] border border-[#D5DCE6] px-3 text-[13px]">
                         <option value="">Category</option>
                         {filterOptions.categories.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}
                     </select>
 
-                    <select value={filters.service} onChange={(e) => setFilters((prev) => ({ ...prev, service: e.target.value }))} className="h-[38px] rounded-[8px] border border-[#E5E7EB] px-3 text-[13px]">
+                    <select value={filters.service} onChange={(e) => setFilters((prev) => ({ ...prev, service: e.target.value }))} className="h-[38px] rounded-[8px] border border-[#D5DCE6] px-3 text-[13px]">
                         <option value="">Service</option>
                         {filterOptions.services.map((item) => <option key={item} value={item}>{item}</option>)}
                     </select>
 
-                    <select value={filters.stage} onChange={(e) => setFilters((prev) => ({ ...prev, stage: e.target.value }))} className="h-[38px] rounded-[8px] border border-[#E5E7EB] px-3 text-[13px]">
+                    <select value={filters.stage} onChange={(e) => setFilters((prev) => ({ ...prev, stage: e.target.value }))} className="h-[38px] rounded-[8px] border border-[#D5DCE6] px-3 text-[13px]">
                         <option value="">Stage</option>
                         {filterOptions.stages.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}
                     </select>
 
-                    <select value={filters.sla} onChange={(e) => setFilters((prev) => ({ ...prev, sla: e.target.value }))} className="h-[38px] rounded-[8px] border border-[#E5E7EB] px-3 text-[13px]">
+                    <select value={filters.sla} onChange={(e) => setFilters((prev) => ({ ...prev, sla: e.target.value }))} className="h-[38px] rounded-[8px] border border-[#D5DCE6] px-3 text-[13px]">
                         <option value="">SLA Status</option>
                         {filterOptions.slaStatuses.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}
                     </select>
 
-                    <select value={filters.groupBy} onChange={(e) => setFilters((prev) => ({ ...prev, groupBy: e.target.value }))} className="h-[38px] rounded-[8px] border border-[#E5E7EB] px-3 text-[13px]">
+                    <select value={filters.groupBy} onChange={(e) => setFilters((prev) => ({ ...prev, groupBy: e.target.value }))} className="h-[38px] rounded-[8px] border border-[#D5DCE6] px-3 text-[13px]">
                         <option value="">Group By</option>
                         {filterOptions.groupByOptions.map((item) => <option key={item.value || "none"} value={item.value}>{item.label}</option>)}
                     </select>
 
-                    <div className="h-[38px] rounded-[8px] border border-[#E5E7EB] px-2 flex items-center gap-2">
-                        <CalendarDays size={14} className="text-[#6B7280]" />
+                    <div className="h-[38px] rounded-[8px] border border-[#D5DCE6] px-2 flex items-center gap-2">
+                        <CalendarDays size={14} className="text-[#4B5563]" />
                         <input type="date" value={filters.fromDate} onChange={(e) => setFilters((prev) => ({ ...prev, fromDate: e.target.value }))} className="w-full border-none outline-none focus:ring-0 text-[13px]" />
                     </div>
 
-                    <div className="h-[38px] rounded-[8px] border border-[#E5E7EB] px-2 flex items-center gap-2">
-                        <CalendarDays size={14} className="text-[#6B7280]" />
+                    <div className="h-[38px] rounded-[8px] border border-[#D5DCE6] px-2 flex items-center gap-2">
+                        <CalendarDays size={14} className="text-[#4B5563]" />
                         <input type="date" value={filters.toDate} onChange={(e) => setFilters((prev) => ({ ...prev, toDate: e.target.value }))} className="w-full border-none outline-none focus:ring-0 text-[13px]" />
                     </div>
 
@@ -481,12 +481,12 @@ const TrackingContent = () => {
                     <div className="mb-4 overflow-x-auto">
                         <div className="flex gap-3 min-w-max">
                             {providerStats.map((item) => (
-                                <div key={item.provider} className="min-w-[220px] rounded-[10px] border border-[#E5E7EB] px-3 py-3 bg-[#FAFAFA]">
+                                <div key={item.provider} className="min-w-[220px] rounded-[10px] border border-[#D5DCE6] px-3 py-3 bg-[#FAFAFA]">
                                     <p className="text-[12px] font-[700] text-[#111827]">{item.provider}</p>
-                                    <p className="text-[12px] text-[#6B7280] mt-1">Total: {item.total}</p>
-                                    <p className="text-[12px] text-[#6B7280]">In Transit: {item.inTransit}</p>
-                                    <p className="text-[12px] text-[#6B7280]">Delayed: {item.delayed}</p>
-                                    <p className="text-[12px] text-[#6B7280]">Exceptions: {item.exceptions}</p>
+                                    <p className="text-[12px] text-[#4B5563] mt-1">Total: {item.total}</p>
+                                    <p className="text-[12px] text-[#4B5563]">In Transit: {item.inTransit}</p>
+                                    <p className="text-[12px] text-[#4B5563]">Delayed: {item.delayed}</p>
+                                    <p className="text-[12px] text-[#4B5563]">Exceptions: {item.exceptions}</p>
                                 </div>
                             ))}
                         </div>
@@ -515,7 +515,7 @@ const TrackingContent = () => {
                                     const rowActions = buildRowActions(row);
 
                                     return (
-                                    <tr key={row.id} className="border-b border-[#E5E7EB] cursor-pointer" onClick={() => setSelectedShipment(row)}>
+                                    <tr key={row.id} className="border-b border-[#D5DCE6] cursor-pointer" onClick={() => setSelectedShipment(row)}>
                                         <td className="px-3 py-3 font-[700]">{row.trackingNumber}</td>
                                         <td className="px-3 py-3">{row.bookingNumber}</td>
                                         <td className="px-3 py-3">{row.origin} to {row.destination}</td>
@@ -532,7 +532,7 @@ const TrackingContent = () => {
                                                     <p>Status: {row.codCollectionStatus ? titleCase(row.codCollectionStatus) : "Pending"}</p>
                                                 </div>
                                             ) : (
-                                                <span className="text-[11px] text-[#6B7280]">No COD</span>
+                                                <span className="text-[11px] text-[#4B5563]">No COD</span>
                                             )}
                                         </td>
                                         <td className="px-3 py-3">
@@ -547,7 +547,7 @@ const TrackingContent = () => {
                                                         {actionLabels[action] || titleCase(action)}
                                                     </button>
                                                 ))}
-                                                {rowActions.length === 0 && <span className="text-[11px] text-[#6B7280]">No actions</span>}
+                                                {rowActions.length === 0 && <span className="text-[11px] text-[#4B5563]">No actions</span>}
                                             </div>
                                         </td>
                                     </tr>
@@ -555,7 +555,7 @@ const TrackingContent = () => {
                                 })
                             ) : (
                                 <tr>
-                                    <td colSpan={10} className="px-3 py-10 text-center text-[#6B7280]">No tracking records found for current filters.</td>
+                                    <td colSpan={10} className="px-3 py-10 text-center text-[#4B5563]">No tracking records found for current filters.</td>
                                 </tr>
                             )}
                         </tbody>
@@ -577,11 +577,11 @@ const TrackingContent = () => {
                             >
                                 {filterOptions.perPageOptions.map((count) => <option key={count} value={count}>{count}</option>)}
                             </select>
-                            <ChevronDown className="size-[14px] text-[#6B7280] absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" />
+                            <ChevronDown className="size-[14px] text-[#4B5563] absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" />
                         </div>
                     </div>
 
-                    <p className="text-[13px] text-[#6B7280]">Page {tracking.pagination.page} / {tracking.pagination.totalPages} ({tracking.pagination.total} records)</p>
+                    <p className="text-[13px] text-[#4B5563]">Page {tracking.pagination.page} / {tracking.pagination.totalPages} ({tracking.pagination.total} records)</p>
 
                     <div className="flex gap-2">
                         <button type="button" disabled={tracking.pagination.page <= 1} onClick={() => submitFilters(tracking.pagination.page - 1)} className="h-[34px] px-3 rounded-[6px] border border-[#D1D5DB] text-[13px] disabled:opacity-50">Previous</button>
@@ -594,7 +594,7 @@ const TrackingContent = () => {
                 <div className="fixed inset-0 bg-black/40 z-50" onClick={closeCodCollectedModal}>
                     <div className="absolute right-0 top-0 h-full w-full max-w-[440px] bg-white p-6 overflow-y-auto" onClick={(e) => e.stopPropagation()}>
                         <h2 className="text-[22px] font-[700]">Record COD Collection</h2>
-                        <p className="text-[13px] text-[#6B7280] mt-1">
+                        <p className="text-[13px] text-[#4B5563] mt-1">
                             Shipment {codModalShipment?.bookingNumber || codModalShipment?.trackingNumber || "-"}
                         </p>
 
@@ -611,7 +611,7 @@ const TrackingContent = () => {
                                 onChange={(e) => setCodCollectedAmount(e.target.value)}
                             />
                             {codModalShipment?.codRequestedAmount !== null && codModalShipment?.codRequestedAmount !== undefined && (
-                                <p className="text-[12px] text-[#6B7280] mt-2">
+                                <p className="text-[12px] text-[#4B5563] mt-2">
                                     Requested: {formatMoney(codModalShipment.codRequestedAmount, codModalShipment?.currency || "LKR")}
                                 </p>
                             )}
@@ -667,15 +667,15 @@ const TrackingContent = () => {
                         <div className="space-y-2">
                             {(selectedShipment.timeline || []).length > 0 ? (
                                 selectedShipment.timeline.map((event, index) => (
-                                    <div key={`${event.recordedAt || "na"}-${index}`} className="rounded-[8px] border border-[#E5E7EB] p-3">
+                                    <div key={`${event.recordedAt || "na"}-${index}`} className="rounded-[8px] border border-[#D5DCE6] p-3">
                                         <p className="text-[12px] font-[700]">{event.statusLabel}</p>
-                                        <p className="text-[12px] text-[#6B7280]">{event.recordedAt || "-"}</p>
+                                        <p className="text-[12px] text-[#4B5563]">{event.recordedAt || "-"}</p>
                                         <p className="text-[12px]">{event.location || "No location"}</p>
-                                        <p className="text-[12px] text-[#6B7280]">{event.description || "-"}</p>
+                                        <p className="text-[12px] text-[#4B5563]">{event.description || "-"}</p>
                                     </div>
                                 ))
                             ) : (
-                                <p className="text-[13px] text-[#6B7280]">No tracking timeline events.</p>
+                                <p className="text-[13px] text-[#4B5563]">No tracking timeline events.</p>
                             )}
                         </div>
 

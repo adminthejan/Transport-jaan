@@ -101,7 +101,7 @@ const ActivityRow = ({ item, drawConnector }) => {
       <div className="flex-1 pt-2">
         <p className="text-[16px] md:text-[18px] leading-6">
           <span className="font-[700]">{bold}</span>
-          {rest ? <span className="text-[#6B7280] font-[600]"> {" "}{rest}</span> : null}
+          {rest ? <span className="text-[#4B5563] font-[600]"> {" "}{rest}</span> : null}
         </p>
         {datetime && (
           <p className="text-[14px] md:text-[16px] font-[600] text-[#0F0F0F80] mt-2">{fmtTime(datetime)}</p>
@@ -126,7 +126,7 @@ const Section = ({ title, items }) => (
         ))}
       </div>
     ) : (
-      <p className="text-sm text-gray-500 px-2">No activity {title.toLowerCase()}.</p>
+      <p className="text-sm text-gray-600 px-2">No activity {title.toLowerCase()}.</p>
     )}
   </>
 );

@@ -124,7 +124,7 @@ const CardDashboard = () => {
         <h1 className="poppins mt-1 text-[30px] font-[700] leading-tight text-slate-900 sm:text-[34px]">
           Hello, {String(auth?.user?.name || "there").split(" ")[0]} 👋
         </h1>
-        <p className="mt-1 text-[14px] text-slate-500">Pick a service to manage your bookings, units and earnings.</p>
+        <p className="mt-1 text-[14px] text-slate-600">Pick a service to manage your bookings, units and earnings.</p>
       </div>
       <div className="grid w-full max-w-[1280px] grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {services.map((service, index) => (

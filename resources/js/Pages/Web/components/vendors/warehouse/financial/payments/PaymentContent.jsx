@@ -197,7 +197,7 @@ const PaymentContent = () => {
                     <h1 className="figtree text-[28px] md:text-[34px] font-[700] text-[#111827]">
                         Warehouse Payment
                     </h1>
-                    <p className="text-[13px] text-[#6B7280] mt-1">
+                    <p className="text-[13px] text-[#4B5563] mt-1">
                         Track and manage payments, invoices and financial transactions for your warehouse units.
                     </p>
                 </div>
@@ -206,8 +206,8 @@ const PaymentContent = () => {
             {/* 5 Stat Cards */}
             <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-3.5 mb-6">
                 {/* Total Revenue */}
-                <div className="bg-white rounded-[10px] p-4 border border-[#E5E7EB] shadow-sm">
-                    <p className="text-[12px] font-[600] text-[#6B7280]">Total Revenue</p>
+                <div className="bg-white rounded-[10px] p-4 border border-[#D5DCE6] shadow-sm">
+                    <p className="text-[12px] font-[600] text-[#4B5563]">Total Revenue</p>
                     <p className="text-[22px] font-[700] text-[#111827] mt-1">LKR 2,450,000</p>
                     <div className="flex items-center gap-1 mt-1 text-[11px] font-[600] text-[#16A34A]">
                         <TrendingUp size={13} />
@@ -216,8 +216,8 @@ const PaymentContent = () => {
                 </div>
 
                 {/* Outstanding Payments */}
-                <div className="bg-white rounded-[10px] p-4 border border-[#E5E7EB] shadow-sm">
-                    <p className="text-[12px] font-[600] text-[#6B7280]">Outstanding Payments</p>
+                <div className="bg-white rounded-[10px] p-4 border border-[#D5DCE6] shadow-sm">
+                    <p className="text-[12px] font-[600] text-[#4B5563]">Outstanding Payments</p>
                     <p className="text-[22px] font-[700] text-[#111827] mt-1">LKR 320,000</p>
                     <div className="flex items-center gap-1 mt-1 text-[11px] font-[600] text-[#DC2626]">
                         <TrendingDown size={13} />
@@ -226,8 +226,8 @@ const PaymentContent = () => {
                 </div>
 
                 {/* Pending Payments */}
-                <div className="bg-white rounded-[10px] p-4 border border-[#E5E7EB] shadow-sm">
-                    <p className="text-[12px] font-[600] text-[#6B7280]">Pending Payments</p>
+                <div className="bg-white rounded-[10px] p-4 border border-[#D5DCE6] shadow-sm">
+                    <p className="text-[12px] font-[600] text-[#4B5563]">Pending Payments</p>
                     <p className="text-[22px] font-[700] text-[#111827] mt-1">LKR 180,000</p>
                     <div className="flex items-center gap-1 mt-1 text-[11px] font-[600] text-[#16A34A]">
                         <TrendingUp size={13} />
@@ -236,17 +236,17 @@ const PaymentContent = () => {
                 </div>
 
                 {/* Security Deposits */}
-                <div className="bg-white rounded-[10px] p-4 border border-[#E5E7EB] shadow-sm">
-                    <p className="text-[12px] font-[600] text-[#6B7280]">Security Deposits</p>
+                <div className="bg-white rounded-[10px] p-4 border border-[#D5DCE6] shadow-sm">
+                    <p className="text-[12px] font-[600] text-[#4B5563]">Security Deposits</p>
                     <p className="text-[22px] font-[700] text-[#111827] mt-1">LKR 450,000</p>
-                    <div className="flex items-center gap-1 mt-1 text-[11px] font-[600] text-[#6B7280]">
+                    <div className="flex items-center gap-1 mt-1 text-[11px] font-[600] text-[#4B5563]">
                         <span>4 active deposits held</span>
                     </div>
                 </div>
 
                 {/* Refunds */}
-                <div className="bg-white rounded-[10px] p-4 border border-[#E5E7EB] shadow-sm col-span-2 md:col-span-1">
-                    <p className="text-[12px] font-[600] text-[#6B7280]">Refunds</p>
+                <div className="bg-white rounded-[10px] p-4 border border-[#D5DCE6] shadow-sm col-span-2 md:col-span-1">
+                    <p className="text-[12px] font-[600] text-[#4B5563]">Refunds</p>
                     <p className="text-[22px] font-[700] text-[#111827] mt-1">LKR 25,000</p>
                     <div className="flex items-center gap-1 mt-1 text-[11px] font-[600] text-[#16A34A]">
                         <TrendingDown size={13} />
@@ -256,17 +256,17 @@ const PaymentContent = () => {
             </div>
 
             {/* Filter Bar */}
-            <div className="bg-white rounded-[12px] p-4 border border-[#E5E7EB] shadow-sm mb-6 flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div className="bg-white rounded-[12px] p-4 border border-[#D5DCE6] shadow-sm mb-6 flex flex-col md:flex-row md:items-center justify-between gap-3">
                 <div className="flex flex-wrap items-center gap-3 flex-1">
                     {/* Search */}
-                    <div className="w-full sm:w-[280px] h-[36px] bg-[#F9FAFB] rounded-[6px] border border-[#D1D5DB] flex items-center px-3 gap-2">
-                        <Search size={15} className="text-[#6B7280]" />
+                    <div className="w-full sm:w-[280px] h-[36px] bg-[#F1F4F9] rounded-[6px] border border-[#D1D5DB] flex items-center px-3 gap-2">
+                        <Search size={15} className="text-[#4B5563]" />
                         <input
                             type="text"
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                             placeholder="Search by Company, Client, Unit, Invoice ID"
-                            className="w-full bg-transparent border-none text-[12px] outline-none focus:ring-0 placeholder:text-[#6B7280]"
+                            className="w-full bg-transparent border-none text-[12px] outline-none focus:ring-0 placeholder:text-[#4B5563]"
                         />
                     </div>
 
@@ -297,7 +297,7 @@ const PaymentContent = () => {
 
                     {/* Date range picker */}
                     <div className="h-[36px] px-3 rounded-[6px] border border-[#D1D5DB] flex items-center gap-2 bg-white text-[12px] text-[#374151]">
-                        <CalendarDays size={14} className="text-[#6B7280]" />
+                        <CalendarDays size={14} className="text-[#4B5563]" />
                         <span>01/09/2025 - 30/09/2025</span>
                     </div>
 
@@ -323,15 +323,15 @@ const PaymentContent = () => {
             {/* Split Grid: Recent Transactions Table (Left) + Payment Details Sidebar (Right) */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 {/* Table (8 cols on lg) */}
-                <div className="lg:col-span-8 bg-white rounded-[12px] border border-[#E5E7EB] shadow-sm overflow-hidden flex flex-col justify-between">
+                <div className="lg:col-span-8 bg-white rounded-[12px] border border-[#D5DCE6] shadow-sm overflow-hidden flex flex-col justify-between">
                     <div>
-                        <div className="px-5 py-4 border-b border-[#E5E7EB]">
+                        <div className="px-5 py-4 border-b border-[#D5DCE6]">
                             <h2 className="text-[16px] font-[700] text-[#111827]">Recent Transactions</h2>
                         </div>
 
                         <div className="overflow-x-auto">
                             <table className="w-full text-left text-[13px] whitespace-nowrap">
-                                <thead className="bg-[#F8FAFC] border-b border-[#E5E7EB] text-[#4B5563] font-[700]">
+                                <thead className="bg-[#F1F4F9] border-b border-[#D5DCE6] text-[#4B5563] font-[700]">
                                     <tr>
                                         <th className="px-3.5 py-3 text-center">
                                             <input
@@ -387,7 +387,7 @@ const PaymentContent = () => {
                                                 <td className="px-3.5 py-3 text-[#374151]">
                                                     {txn.paymentType}
                                                 </td>
-                                                <td className="px-3.5 py-3 text-[11px] text-[#6B7280]">
+                                                <td className="px-3.5 py-3 text-[11px] text-[#4B5563]">
                                                     {txn.billingPeriod}
                                                 </td>
                                                 <td className="px-3.5 py-3 font-[700] text-[#111827]">
@@ -396,7 +396,7 @@ const PaymentContent = () => {
                                                 <td className="px-3.5 py-3 font-[600] text-emerald-700">
                                                     LKR {txn.amountPaid.toLocaleString()}
                                                 </td>
-                                                <td className="px-3.5 py-3 text-[12px] text-[#6B7280]">
+                                                <td className="px-3.5 py-3 text-[12px] text-[#4B5563]">
                                                     LKR {txn.remaining.toLocaleString()}
                                                 </td>
                                                 <td className="px-3.5 py-3 text-[12px] text-[#374151]">
@@ -433,16 +433,16 @@ const PaymentContent = () => {
                         </div>
                     </div>
 
-                    <div className="px-5 py-3.5 border-t border-[#E5E7EB] flex items-center justify-between text-[12px] text-[#6B7280]">
+                    <div className="px-5 py-3.5 border-t border-[#D5DCE6] flex items-center justify-between text-[12px] text-[#4B5563]">
                         <p>Showing 1–{filteredTransactions.length} of {filteredTransactions.length} transactions</p>
                         <div className="flex items-center gap-1.5">
-                            <button type="button" disabled className="px-3 py-1 rounded border border-[#E5E7EB] opacity-50 cursor-not-allowed">
+                            <button type="button" disabled className="px-3 py-1 rounded border border-[#D5DCE6] opacity-50 cursor-not-allowed">
                                 Previous
                             </button>
                             <button type="button" className="px-3 py-1 rounded bg-[#0955AC] text-white font-[700]">
                                 1
                             </button>
-                            <button type="button" disabled className="px-3 py-1 rounded border border-[#E5E7EB] opacity-50 cursor-not-allowed">
+                            <button type="button" disabled className="px-3 py-1 rounded border border-[#D5DCE6] opacity-50 cursor-not-allowed">
                                 Next
                             </button>
                         </div>
@@ -450,7 +450,7 @@ const PaymentContent = () => {
                 </div>
 
                 {/* Payment Details Sidebar (4 cols on lg) */}
-                <div className="lg:col-span-4 bg-white rounded-[12px] border border-[#E5E7EB] shadow-sm p-5 flex flex-col justify-between">
+                <div className="lg:col-span-4 bg-white rounded-[12px] border border-[#D5DCE6] shadow-sm p-5 flex flex-col justify-between">
                     {selectedTxn ? (
                         <div>
                             <div className="flex items-center justify-between pb-3 border-b border-[#F3F4F6] mb-4">
@@ -470,38 +470,38 @@ const PaymentContent = () => {
                             </div>
 
                             {/* Client card */}
-                            <div className="p-3.5 bg-[#F9FAFB] rounded-[8px] border border-[#E5E7EB] mb-4 text-[12px]">
+                            <div className="p-3.5 bg-[#F1F4F9] rounded-[8px] border border-[#D5DCE6] mb-4 text-[12px]">
                                 <p className="font-[700] text-[13px] text-[#111827]">{selectedTxn.clientCompany}</p>
-                                <p className="text-[#6B7280] mt-0.5">{selectedTxn.clientEmail} • {selectedTxn.clientPhone}</p>
+                                <p className="text-[#4B5563] mt-0.5">{selectedTxn.clientEmail} • {selectedTxn.clientPhone}</p>
                             </div>
 
                             {/* Warehouse & Unit */}
-                            <div className="p-3.5 bg-[#F9FAFB] rounded-[8px] border border-[#E5E7EB] mb-4 text-[12px] space-y-1">
-                                <p className="text-[#6B7280] text-[11px]">Warehouse & Unit</p>
+                            <div className="p-3.5 bg-[#F1F4F9] rounded-[8px] border border-[#D5DCE6] mb-4 text-[12px] space-y-1">
+                                <p className="text-[#4B5563] text-[11px]">Warehouse & Unit</p>
                                 <p className="font-[600] text-[#111827]">{selectedTxn.warehouseName} / {selectedTxn.unitId}</p>
-                                <p className="text-[#6B7280] text-[11px] pt-1">Payment Type</p>
+                                <p className="text-[#4B5563] text-[11px] pt-1">Payment Type</p>
                                 <p className="font-[600] text-[#111827]">{selectedTxn.serviceDetail}</p>
-                                <p className="text-[#6B7280] text-[11px] pt-1">Billing Period</p>
+                                <p className="text-[#4B5563] text-[11px] pt-1">Billing Period</p>
                                 <p className="font-[500] text-[#374151]">{selectedTxn.billingPeriod}</p>
-                                <p className="text-[#6B7280] text-[11px] pt-1">Payment Method & Date</p>
+                                <p className="text-[#4B5563] text-[11px] pt-1">Payment Method & Date</p>
                                 <p className="font-[500] text-[#374151]">{selectedTxn.paymentMethod} • {selectedTxn.paymentDate}</p>
                             </div>
 
                             {/* Fee Breakdown */}
-                            <div className="border border-[#E5E7EB] rounded-[8px] p-3.5 text-[12px] space-y-2 mb-5">
-                                <div className="flex justify-between text-[#6B7280]">
+                            <div className="border border-[#D5DCE6] rounded-[8px] p-3.5 text-[12px] space-y-2 mb-5">
+                                <div className="flex justify-between text-[#4B5563]">
                                     <span>Base Storage Fee</span>
                                     <span>LKR {selectedTxn.baseStorageFee.toLocaleString()}</span>
                                 </div>
-                                <div className="flex justify-between text-[#6B7280]">
+                                <div className="flex justify-between text-[#4B5563]">
                                     <span>Additional Services</span>
                                     <span>LKR {selectedTxn.additionalServices.toLocaleString()}</span>
                                 </div>
-                                <div className="flex justify-between text-[#6B7280]">
+                                <div className="flex justify-between text-[#4B5563]">
                                     <span>Tax (18% VAT/SSCL)</span>
                                     <span>LKR {selectedTxn.tax.toLocaleString()}</span>
                                 </div>
-                                <div className="border-t border-[#E5E7EB] pt-2 flex justify-between font-[700] text-[14px] text-[#111827]">
+                                <div className="border-t border-[#D5DCE6] pt-2 flex justify-between font-[700] text-[14px] text-[#111827]">
                                     <span>Total Amount</span>
                                     <span className="text-[#0955AC]">LKR {selectedTxn.finalTotal.toLocaleString()}</span>
                                 </div>
@@ -509,14 +509,14 @@ const PaymentContent = () => {
                                     <span>Amount Paid</span>
                                     <span>LKR {selectedTxn.amountPaid.toLocaleString()}</span>
                                 </div>
-                                <div className="flex justify-between text-[12px] text-[#6B7280]">
+                                <div className="flex justify-between text-[12px] text-[#4B5563]">
                                     <span>Outstanding Balance</span>
                                     <span>LKR {selectedTxn.remaining.toLocaleString()}</span>
                                 </div>
                             </div>
 
                             {/* Status note */}
-                            <p className="text-[11px] text-[#6B7280] text-center mb-4">
+                            <p className="text-[11px] text-[#4B5563] text-center mb-4">
                                 Payment processed in full via payment gateway.
                             </p>
 
@@ -539,7 +539,7 @@ const PaymentContent = () => {
                             </div>
                         </div>
                     ) : (
-                        <div className="py-20 text-center text-[#6B7280]">
+                        <div className="py-20 text-center text-[#4B5563]">
                             Select a transaction to inspect details
                         </div>
                     )}

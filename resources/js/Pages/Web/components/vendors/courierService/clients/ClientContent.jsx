@@ -167,7 +167,7 @@ const ClientContent = () => {
                     </span>
                     <div>
                         <h1 className="figtree text-[30px] lg:text-[34px] font-[700] text-[#0F2A52] leading-tight">Courier Clients</h1>
-                        <p className="text-[14px] text-[#6B7280] mt-1">
+                        <p className="text-[14px] text-[#4B5563] mt-1">
                             Client portfolio, risk intelligence, and relationship operations for assigned shipments.
                         </p>
                     </div>
@@ -180,10 +180,10 @@ const ClientContent = () => {
                 ))}
             </div>
 
-            <div className="bg-white rounded-[14px] border border-[#E5E7EB] shadow-sm p-4 mt-6">
+            <div className="bg-white rounded-[14px] border border-[#D5DCE6] shadow-sm p-4 mt-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-7 gap-2 mb-4">
                     <div className="xl:col-span-2 h-[38px] rounded-[8px] bg-[#F3F4F6] px-3 flex items-center gap-2">
-                        <Search size={16} className="text-[#6B7280]" />
+                        <Search size={16} className="text-[#4B5563]" />
                         <input
                             type="text"
                             value={filters.q}
@@ -193,28 +193,28 @@ const ClientContent = () => {
                         />
                     </div>
 
-                    <select value={filters.category} onChange={(e) => setFilters((prev) => ({ ...prev, category: e.target.value }))} className="h-[38px] rounded-[8px] border border-[#E5E7EB] px-3 text-[13px]">
+                    <select value={filters.category} onChange={(e) => setFilters((prev) => ({ ...prev, category: e.target.value }))} className="h-[38px] rounded-[8px] border border-[#D5DCE6] px-3 text-[13px]">
                         <option value="">Category Mix</option>
                         {clients.filterOptions.categories.map((item) => (
                             <option key={item.value} value={item.value}>{item.label}</option>
                         ))}
                     </select>
 
-                    <select value={filters.tier} onChange={(e) => setFilters((prev) => ({ ...prev, tier: e.target.value }))} className="h-[38px] rounded-[8px] border border-[#E5E7EB] px-3 text-[13px]">
+                    <select value={filters.tier} onChange={(e) => setFilters((prev) => ({ ...prev, tier: e.target.value }))} className="h-[38px] rounded-[8px] border border-[#D5DCE6] px-3 text-[13px]">
                         <option value="">Client Tier</option>
                         {clients.filterOptions.tiers.map((item) => (
                             <option key={item.value} value={item.value}>{item.label}</option>
                         ))}
                     </select>
 
-                    <select value={filters.risk} onChange={(e) => setFilters((prev) => ({ ...prev, risk: e.target.value }))} className="h-[38px] rounded-[8px] border border-[#E5E7EB] px-3 text-[13px]">
+                    <select value={filters.risk} onChange={(e) => setFilters((prev) => ({ ...prev, risk: e.target.value }))} className="h-[38px] rounded-[8px] border border-[#D5DCE6] px-3 text-[13px]">
                         <option value="">Risk Level</option>
                         {clients.filterOptions.risks.map((item) => (
                             <option key={item.value} value={item.value}>{item.label}</option>
                         ))}
                     </select>
 
-                    <select value={filters.watchlist} onChange={(e) => setFilters((prev) => ({ ...prev, watchlist: e.target.value }))} className="h-[38px] rounded-[8px] border border-[#E5E7EB] px-3 text-[13px]">
+                    <select value={filters.watchlist} onChange={(e) => setFilters((prev) => ({ ...prev, watchlist: e.target.value }))} className="h-[38px] rounded-[8px] border border-[#D5DCE6] px-3 text-[13px]">
                         <option value="">Watchlist</option>
                         <option value="only">Watchlist Only</option>
                     </select>
@@ -245,10 +245,10 @@ const ClientContent = () => {
                         <tbody>
                             {clients.rows.length > 0 ? (
                                 clients.rows.map((row) => (
-                                    <tr key={row.id} className="border-b border-[#E5E7EB] cursor-pointer" onClick={() => setSelectedClient(row)}>
+                                    <tr key={row.id} className="border-b border-[#D5DCE6] cursor-pointer" onClick={() => setSelectedClient(row)}>
                                         <td className="px-3 py-3">
                                             <div className="font-[700]">{row.name || "Unknown"}</div>
-                                            <div className="text-[11px] text-[#6B7280]">{row.company || row.email || "-"}</div>
+                                            <div className="text-[11px] text-[#4B5563]">{row.company || row.email || "-"}</div>
                                         </td>
                                         <td className="px-3 py-3">{titleCase(row.clientTier)}</td>
                                         <td className="px-3 py-3">{row.categoryMix}</td>
@@ -271,7 +271,7 @@ const ClientContent = () => {
                                 ))
                             ) : (
                                 <tr>
-                                    <td colSpan={12} className="px-3 py-10 text-center text-[#6B7280]">No clients found for current filters.</td>
+                                    <td colSpan={12} className="px-3 py-10 text-center text-[#4B5563]">No clients found for current filters.</td>
                                 </tr>
                             )}
                         </tbody>
@@ -295,11 +295,11 @@ const ClientContent = () => {
                                     <option key={count} value={count}>{count}</option>
                                 ))}
                             </select>
-                            <ChevronDown className="size-[14px] text-[#6B7280] absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" />
+                            <ChevronDown className="size-[14px] text-[#4B5563] absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" />
                         </div>
                     </div>
 
-                    <p className="text-[13px] text-[#6B7280]">Page {clients.pagination.page} / {clients.pagination.totalPages} ({clients.pagination.total} records)</p>
+                    <p className="text-[13px] text-[#4B5563]">Page {clients.pagination.page} / {clients.pagination.totalPages} ({clients.pagination.total} records)</p>
 
                     <div className="flex gap-2">
                         <button type="button" disabled={clients.pagination.page <= 1} onClick={() => submitFilters(clients.pagination.page - 1)} className="h-[34px] px-3 rounded-[6px] border border-[#D1D5DB] text-[13px] disabled:opacity-50">Previous</button>
@@ -329,7 +329,7 @@ const ClientContent = () => {
                             <p><span className="font-[700]">SLA %:</span> {selectedClient.slaPerformance}%</p>
                             <p><span className="font-[700]">Account Owner:</span> {selectedClient.accountOwner || "-"}</p>
                             <p><span className="font-[700]">Internal Notes:</span></p>
-                            <div className="rounded-[8px] bg-[#F9FAFB] border border-[#E5E7EB] p-3 text-[12px] whitespace-pre-wrap">{selectedClient.internalNotes || "No notes added yet."}</div>
+                            <div className="rounded-[8px] bg-[#F1F4F9] border border-[#D5DCE6] p-3 text-[12px] whitespace-pre-wrap">{selectedClient.internalNotes || "No notes added yet."}</div>
                         </div>
 
                         <div className="mt-4 space-y-2">

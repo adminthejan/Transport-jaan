@@ -202,7 +202,7 @@ const CourierShipmentDetail = () => {
 
     return (
         <ClientShell>
-            <div className="min-h-screen w-full bg-gradient-to-b from-[#F5F8FF] via-[#F8FAFC] to-[#F8FAFC] p-4 md:p-8 poppins">
+            <div className="min-h-screen w-full bg-gradient-to-b from-[#E3EAF5] via-[#E9EEF5] to-[#E9EEF5] p-4 md:p-8 poppins">
                 {successNotice && (
                     <div role="status" className="fixed top-6 right-6 z-50 flex max-w-sm items-start gap-3 rounded-xl bg-green-700 px-5 py-4 text-white shadow-lg">
                         <div className="flex-1 text-sm">
@@ -222,12 +222,12 @@ const CourierShipmentDetail = () => {
                                 </svg>
                             </div>
                             <h2 className="mt-4 text-xl font-semibold">Order confirmed</h2>
-                            <p className="mt-1 text-sm text-gray-500">{successNotice || 'Your courier request has been submitted.'}</p>
+                            <p className="mt-1 text-sm text-gray-600">{successNotice || 'Your courier request has been submitted.'}</p>
 
-                            <p className="mt-5 text-xs font-semibold uppercase tracking-wide text-gray-500">Your order code</p>
+                            <p className="mt-5 text-xs font-semibold uppercase tracking-wide text-gray-600">Your order code</p>
                             <div className="mt-1 flex items-center justify-center gap-2">
-                                <span className="rounded-lg border border-gray-200 bg-[#F4F8FF] px-4 py-2 text-lg font-bold tracking-wide text-[#0955AC]">{trackingCode}</span>
-                                <button type="button" onClick={() => copyValue('popup-code', trackingCode)} className="rounded-lg border border-gray-200 px-3 py-2 text-xs font-semibold text-gray-600 hover:border-[#0955AC] hover:text-[#0955AC]">
+                                <span className="rounded-lg border border-[#D5DCE6] bg-[#F4F8FF] px-4 py-2 text-lg font-bold tracking-wide text-[#0955AC]">{trackingCode}</span>
+                                <button type="button" onClick={() => copyValue('popup-code', trackingCode)} className="rounded-lg border border-[#D5DCE6] px-3 py-2 text-xs font-semibold text-gray-600 hover:border-[#0955AC] hover:text-[#0955AC]">
                                     {copiedField === 'popup-code' ? 'Copied' : 'Copy'}
                                 </button>
                             </div>
@@ -236,7 +236,7 @@ const CourierShipmentDetail = () => {
                                     Tracking PIN: <strong>{trackingPin}</strong>
                                 </p>
                             )}
-                            <p className="mt-2 text-xs text-gray-500">Saved with this shipment. You only need them to track without logging in.</p>
+                            <p className="mt-2 text-xs text-gray-600">Saved with this shipment. You only need them to track without logging in.</p>
 
                             <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:justify-center">
                                 <a href={trackingUrl} className="rounded-lg border border-[#0955AC] px-4 py-2 text-sm font-semibold text-[#0955AC] hover:bg-[#0955AC] hover:text-white">Track this shipment</a>
@@ -307,7 +307,7 @@ const CourierShipmentDetail = () => {
                                     )}
                                     <button
                                         onClick={handleDownloadBill}
-                                        className="inline-flex items-center h-10 px-6 rounded-2xl border border-slate-200 text-[14px] font-medium hover:bg-slate-50"
+                                        className="inline-flex items-center h-10 px-6 rounded-2xl border border-[#D5DCE6] text-[14px] font-medium hover:bg-slate-50"
                                     >
                                         <Download className="mr-2 h-5 w-5" />
                                         Bill
@@ -367,17 +367,17 @@ const CourierShipmentDetail = () => {
                                 <h2 className="text-[20px] font-semibold mb-6">Shipment Overview</h2>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                     <div>
-                                        <label className="text-[12px] text-slate-500 uppercase tracking-wide">Pickup Date</label>
+                                        <label className="text-[12px] text-slate-600 uppercase tracking-wide">Pickup Date</label>
                                         <div className="flex items-center gap-2 mt-1">
-                                            <Calendar className="h-4 w-4 text-slate-500" />
+                                            <Calendar className="h-4 w-4 text-slate-600" />
                                             <p className="text-[16px] font-medium">{shipment.pickupDate || 'Not scheduled'}</p>
                                         </div>
                                     </div>
                                     {shipment.pickupWindowStart && shipment.pickupWindowEnd && (
                                         <div>
-                                            <label className="text-[12px] text-slate-500 uppercase tracking-wide">Pickup Window</label>
+                                            <label className="text-[12px] text-slate-600 uppercase tracking-wide">Pickup Window</label>
                                             <div className="flex items-center gap-2 mt-1">
-                                                <Clock className="h-4 w-4 text-slate-500" />
+                                                <Clock className="h-4 w-4 text-slate-600" />
                                                 <p className="text-[16px] font-medium">
                                                     {shipment.pickupWindowStart} - {shipment.pickupWindowEnd}
                                                 </p>
@@ -385,9 +385,9 @@ const CourierShipmentDetail = () => {
                                         </div>
                                     )}
                                     <div>
-                                        <label className="text-[12px] text-slate-500 uppercase tracking-wide">Total Packages</label>
+                                        <label className="text-[12px] text-slate-600 uppercase tracking-wide">Total Packages</label>
                                         <div className="flex items-center gap-2 mt-1">
-                                            <Package className="h-4 w-4 text-slate-500" />
+                                            <Package className="h-4 w-4 text-slate-600" />
                                             <p className="text-[16px] font-medium">{shipment.packages?.length || 0}</p>
                                         </div>
                                     </div>
@@ -404,29 +404,29 @@ const CourierShipmentDetail = () => {
                                     </h3>
                                     <div className="space-y-3 text-[14px]">
                                         <div className="flex items-start gap-2">
-                                            <User className="h-4 w-4 text-slate-500 mt-0.5" />
+                                            <User className="h-4 w-4 text-slate-600 mt-0.5" />
                                             <div>
                                                 <p className="font-medium">{shipment.sender?.name}</p>
                                                 {shipment.sender?.company && (
-                                                    <p className="text-slate-500">{shipment.sender.company}</p>
+                                                    <p className="text-slate-600">{shipment.sender.company}</p>
                                                 )}
                                             </div>
                                         </div>
                                         {shipment.sender?.email && (
                                             <div className="flex items-center gap-2">
-                                                <Mail className="h-4 w-4 text-slate-500" />
+                                                <Mail className="h-4 w-4 text-slate-600" />
                                                 <p className="text-slate-600">{shipment.sender.email}</p>
                                             </div>
                                         )}
                                         {shipment.sender?.phone && (
                                             <div className="flex items-center gap-2">
-                                                <Phone className="h-4 w-4 text-slate-500" />
+                                                <Phone className="h-4 w-4 text-slate-600" />
                                                 <p className="text-slate-600">{shipment.sender.phone}</p>
                                             </div>
                                         )}
                                         {shipment.sender?.address && (
                                             <div className="flex items-start gap-2 pt-2 border-t">
-                                                <MapPin className="h-4 w-4 text-slate-500 mt-0.5" />
+                                                <MapPin className="h-4 w-4 text-slate-600 mt-0.5" />
                                                 <div className="text-slate-600">
                                                     <p>{shipment.sender.address.line1}</p>
                                                     {shipment.sender.address.line2 && <p>{shipment.sender.address.line2}</p>}
@@ -452,29 +452,29 @@ const CourierShipmentDetail = () => {
                                     </h3>
                                     <div className="space-y-3 text-[14px]">
                                         <div className="flex items-start gap-2">
-                                            <User className="h-4 w-4 text-slate-500 mt-0.5" />
+                                            <User className="h-4 w-4 text-slate-600 mt-0.5" />
                                             <div>
                                                 <p className="font-medium">{shipment.recipient?.name}</p>
                                                 {shipment.recipient?.company && (
-                                                    <p className="text-slate-500">{shipment.recipient.company}</p>
+                                                    <p className="text-slate-600">{shipment.recipient.company}</p>
                                                 )}
                                             </div>
                                         </div>
                                         {shipment.recipient?.email && (
                                             <div className="flex items-center gap-2">
-                                                <Mail className="h-4 w-4 text-slate-500" />
+                                                <Mail className="h-4 w-4 text-slate-600" />
                                                 <p className="text-slate-600">{shipment.recipient.email}</p>
                                             </div>
                                         )}
                                         {shipment.recipient?.phone && (
                                             <div className="flex items-center gap-2">
-                                                <Phone className="h-4 w-4 text-slate-500" />
+                                                <Phone className="h-4 w-4 text-slate-600" />
                                                 <p className="text-slate-600">{shipment.recipient.phone}</p>
                                             </div>
                                         )}
                                         {shipment.recipient?.address && (
                                             <div className="flex items-start gap-2 pt-2 border-t">
-                                                <MapPin className="h-4 w-4 text-slate-500 mt-0.5" />
+                                                <MapPin className="h-4 w-4 text-slate-600 mt-0.5" />
                                                 <div className="text-slate-600">
                                                     <p>{shipment.recipient.address.line1}</p>
                                                     {shipment.recipient.address.line2 && <p>{shipment.recipient.address.line2}</p>}
@@ -511,36 +511,36 @@ const CourierShipmentDetail = () => {
                                                 </div>
                                                 <div className="grid grid-cols-2 md:grid-cols-3 gap-4 text-[14px]">
                                                     <div>
-                                                        <label className="text-slate-500 text-[12px]">Provider</label>
+                                                        <label className="text-slate-600 text-[12px]">Provider</label>
                                                         <p className="font-medium">{pkg.provider}</p>
                                                     </div>
                                                     <div>
-                                                        <label className="text-slate-500 text-[12px]">Service</label>
+                                                        <label className="text-slate-600 text-[12px]">Service</label>
                                                         <p className="font-medium">{pkg.service}</p>
                                                     </div>
                                                     <div>
-                                                        <label className="text-slate-500 text-[12px]">ETA</label>
+                                                        <label className="text-slate-600 text-[12px]">ETA</label>
                                                         <p className="font-medium">{pkg.eta || 'TBD'}</p>
                                                     </div>
                                                     <div>
-                                                        <label className="text-slate-500 text-[12px]">Weight</label>
+                                                        <label className="text-slate-600 text-[12px]">Weight</label>
                                                         <p className="font-medium">{formatWeightKg(pkg.weight)}</p>
                                                     </div>
                                                     <div>
-                                                        <label className="text-slate-500 text-[12px]">Volumetric weight</label>
+                                                        <label className="text-slate-600 text-[12px]">Volumetric weight</label>
                                                         <p className="font-medium">{formatWeightKg(computeVolumetricWeightKg(pkg.length, pkg.width, pkg.height))}</p>
                                                     </div>
                                                     <div>
-                                                        <label className="text-slate-500 text-[12px]">Quantity</label>
+                                                        <label className="text-slate-600 text-[12px]">Quantity</label>
                                                         <p className="font-medium">{pkg.quantity}</p>
                                                     </div>
                                                     <div>
-                                                        <label className="text-slate-500 text-[12px]">Price</label>
+                                                        <label className="text-slate-600 text-[12px]">Price</label>
                                                         <p className="font-medium">${Number(pkg.price || 0).toFixed(2)}</p>
                                                     </div>
                                                     {(pkg.length && pkg.width && pkg.height) && (
                                                         <div className="col-span-2 md:col-span-3">
-                                                            <label className="text-slate-500 text-[12px]">Dimensions (L × W × H)</label>
+                                                            <label className="text-slate-600 text-[12px]">Dimensions (L × W × H)</label>
                                                             <p className="font-medium">
                                                                 {pkg.length} × {pkg.width} × {pkg.height} cm
                                                             </p>
@@ -548,7 +548,7 @@ const CourierShipmentDetail = () => {
                                                     )}
                                                     {pkg.description && (
                                                         <div className="col-span-2 md:col-span-3">
-                                                            <label className="text-slate-500 text-[12px]">Description</label>
+                                                            <label className="text-slate-600 text-[12px]">Description</label>
                                                             <p className="text-slate-600">{pkg.description}</p>
                                                         </div>
                                                     )}
@@ -556,7 +556,7 @@ const CourierShipmentDetail = () => {
                                             </div>
                                         ))
                                     ) : (
-                                        <p className="text-slate-500 text-center py-4">No package information available</p>
+                                        <p className="text-slate-600 text-center py-4">No package information available</p>
                                     )}
                                 </div>
                             </div>
@@ -570,7 +570,7 @@ const CourierShipmentDetail = () => {
                                     <h3 className="text-[18px] font-semibold mb-4">Tracking</h3>
                                     <div className="space-y-3 text-sm">
                                         <div className="flex items-center justify-between gap-3">
-                                            <span className="text-slate-500">Tracking ID</span>
+                                            <span className="text-slate-600">Tracking ID</span>
                                             <span className="flex items-center gap-2 font-semibold">
                                                 {trackingCode}
                                                 <button type="button" onClick={() => copyValue('code', trackingCode)} className="text-[#0955AC] text-xs underline">
@@ -580,7 +580,7 @@ const CourierShipmentDetail = () => {
                                         </div>
                                         {trackingPin && (
                                             <div className="flex items-center justify-between gap-3">
-                                                <span className="text-slate-500">Tracking PIN</span>
+                                                <span className="text-slate-600">Tracking PIN</span>
                                                 <span className="flex items-center gap-2 font-semibold">
                                                     {trackingPin}
                                                     <button type="button" onClick={() => copyValue('pin', trackingPin)} className="text-[#0955AC] text-xs underline">
@@ -635,7 +635,7 @@ const CourierShipmentDetail = () => {
                                     <div className="pt-3 border-t space-y-2">
                                         <div className="flex justify-between">
                                             <span className="text-slate-600">Cash on Delivery</span>
-                                            <span className={`font-semibold ${codEnabled ? 'text-emerald-700' : 'text-slate-500'}`}>
+                                            <span className={`font-semibold ${codEnabled ? 'text-emerald-700' : 'text-slate-600'}`}>
                                                 {codEnabled ? 'Enabled' : 'Disabled'}
                                             </span>
                                         </div>
@@ -709,9 +709,9 @@ const CourierShipmentDetail = () => {
                                 <div className="space-y-4">
                                     {shipment.trackingEvents && shipment.trackingEvents.length > 0 ? (
                                         shipment.trackingEvents.map((event, index) => (
-                                            <div key={event.id} className="relative pl-6 pb-4 border-l-2 border-slate-200 last:border-0">
+                                            <div key={event.id} className="relative pl-6 pb-4 border-l-2 border-[#D5DCE6] last:border-0">
                                                 <div className="absolute left-[-9px] top-0 h-4 w-4 rounded-full bg-[#0955AC] border-2 border-white"></div>
-                                                <div className="text-[12px] text-slate-500 mb-1">
+                                                <div className="text-[12px] text-slate-600 mb-1">
                                                     {new Date(event.timestamp).toLocaleString()}
                                                 </div>
                                                 <div className="text-[14px] font-medium mb-1">{event.status}</div>
@@ -719,12 +719,12 @@ const CourierShipmentDetail = () => {
                                                     <div className="text-[12px] text-slate-600 mb-1">{event.location}</div>
                                                 )}
                                                 {event.description && (
-                                                    <div className="text-[12px] text-slate-500">{event.description}</div>
+                                                    <div className="text-[12px] text-slate-600">{event.description}</div>
                                                 )}
                                             </div>
                                         ))
                                     ) : (
-                                        <p className="text-slate-500 text-[14px] text-center py-4">
+                                        <p className="text-slate-600 text-[14px] text-center py-4">
                                             No tracking events yet
                                         </p>
                                     )}
@@ -736,15 +736,15 @@ const CourierShipmentDetail = () => {
                                 <h3 className="text-[18px] font-semibold mb-4">Shipment Info</h3>
                                 <div className="space-y-3 text-[14px]">
                                     <div>
-                                        <label className="text-slate-500 text-[12px]">Created</label>
+                                        <label className="text-slate-600 text-[12px]">Created</label>
                                         <p className="font-medium">{new Date(shipment.createdAt).toLocaleString()}</p>
                                     </div>
                                     <div>
-                                        <label className="text-slate-500 text-[12px]">Last Updated</label>
+                                        <label className="text-slate-600 text-[12px]">Last Updated</label>
                                         <p className="font-medium">{new Date(shipment.updatedAt).toLocaleString()}</p>
                                     </div>
                                     <div>
-                                        <label className="text-slate-500 text-[12px]">Reference</label>
+                                        <label className="text-slate-600 text-[12px]">Reference</label>
                                         <p className="font-medium font-mono">{shipment.code}</p>
                                     </div>
                                 </div>
